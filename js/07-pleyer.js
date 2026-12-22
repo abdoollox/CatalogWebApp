@@ -15,9 +15,9 @@
     uz: { hp: "Garri Potter", fb: "Fantastik maxluqlar", qism: "-qism", watch: "Ilovada ko'rish", resume: "Davom etish · %s",
           pause: "Pauza", left: "%s qoldi", seen: "%s ko'rildi", av: "Ovoz va sifat", rail: "Kolleksiya", now: "Hozir",
           lang: "Til", dub: "Dublyaj", q: "Sifat", chLang: "Qaysi tilda ko'rasiz?", chDub: "Qaysi dublyaj?", chQ: "Qaysi sifatda?",
-          soon: "Tez orada", bad: "Bu qurilmada ochilmadi", band: "Hozir ko'ruvchilar juda ko'p — birozdan keyin urinib ko'ring yoki filmni yuklab oling.",
+          soon: "Tez orada", bad: "Bu qurilmada ochilmadi", band: "Hozir ko'ruvchilar juda ko'p — birozdan keyin urinib ko'ring yoki pastdagi tugma bilan filmni Telegram'ga oling.",
           note: "Internet sekin bo'lsa, HD yoki SD sifatni tanlang. Filmni yuklab olsangiz, internetsiz ham ko'rasiz.",
-          bot: "Telegram'da ko'rish", sent: "Film bot chatiga yuborildi", openChat: "Chatni ochish", soat: "soat", daq: "daqiqa", til: "til", dubl: "dublyaj",
+          kor: "%s kishi ko'ryapti", qayta: "Qayta urinish", bot: "Telegram'da ko'rish", sent: "Film bot chatiga yuborildi", openChat: "Chatni ochish", soat: "soat", daq: "daqiqa", til: "til", dubl: "dublyaj",
           err: "Film ochilmadi. Boshqa sifatni tanlang yoki bot orqali yuklab oling.", wait: "Ulanmoqda…",
           alt: "Bu sifat qurilmangizda ochilmadi — %s ga o'tdik.", cant: "Bu qurilmada ochilmasligi mumkin",
           noLang: "Bu qurilma %s nusxani o'ynata olmaydi (fayl formati). Boshqa tilni tanlang yoki bot orqali yuklab oling.",
@@ -25,9 +25,9 @@
     ru: { hp: "Гарри Поттер", fb: "Фантастические твари", qism: "-я часть", watch: "Смотреть здесь", resume: "Продолжить · %s",
           pause: "Пауза", left: "Осталось %s", seen: "Просмотрено %s", av: "Звук и качество", rail: "Коллекция", now: "Сейчас",
           lang: "Язык", dub: "Дубляж", q: "Качество", chLang: "На каком языке смотреть?", chDub: "Какой дубляж?", chQ: "Какое качество?",
-          soon: "Скоро", bad: "Не открылось на этом устройстве", band: "Сейчас слишком много зрителей — попробуйте чуть позже или скачайте фильм.",
+          soon: "Скоро", bad: "Не открылось на этом устройстве", band: "Сейчас слишком много зрителей — попробуйте чуть позже или получите фильм в Telegram кнопкой ниже.",
           note: "Если интернет медленный, выберите HD или SD. Скачанный фильм можно смотреть без интернета.",
-          bot: "Смотреть в Telegram", sent: "Фильм отправлен в чат с ботом", openChat: "Открыть чат", soat: "ч", daq: "мин", til: "языка", dubl: "дубляжа",
+          kor: "Смотрят сейчас: %s", qayta: "Попробовать снова", bot: "Смотреть в Telegram", sent: "Фильм отправлен в чат с ботом", openChat: "Открыть чат", soat: "ч", daq: "мин", til: "языка", dubl: "дубляжа",
           err: "Фильм не открылся. Выберите другое качество или скачайте через бота.", wait: "Подключение…",
           alt: "Это качество не открылось на вашем устройстве — переключили на %s.", cant: "Может не открыться на этом устройстве",
           noLang: "Это устройство не может воспроизвести версию «%s» (формат файла). Выберите другой язык или скачайте через бота.",
@@ -35,9 +35,9 @@
     en: { hp: "Harry Potter", fb: "Fantastic Beasts", qism: "", part: "Part ", watch: "Watch here", resume: "Resume · %s",
           pause: "Pause", left: "%s left", seen: "%s watched", av: "Audio & quality", rail: "Collection", now: "Now",
           lang: "Language", dub: "Dubbing", q: "Quality", chLang: "Which language?", chDub: "Which dubbing?", chQ: "Which quality?",
-          soon: "Coming soon", bad: "Didn't open on this device", band: "Too many viewers right now — try again a bit later or download the film.",
+          soon: "Coming soon", bad: "Didn't open on this device", band: "Too many viewers right now — try again a bit later or get the film in Telegram with the button below.",
           note: "If your internet is slow, pick HD or SD. Download the film to watch it offline.",
-          bot: "Watch in Telegram", sent: "The film is in your bot chat", openChat: "Open chat", soat: "h", daq: "min", til: "languages", dubl: "dubs",
+          kor: "%s watching now", qayta: "Try again", bot: "Watch in Telegram", sent: "The film is in your bot chat", openChat: "Open chat", soat: "h", daq: "min", til: "languages", dubl: "dubs",
           err: "The film didn't open. Pick another quality or download it via the bot.", wait: "Connecting…",
           alt: "This quality didn't open on your device — switched to %s.", cant: "May not open on this device",
           noLang: "This device can't play the %s version (file format). Pick another language or download it via the bot.",
@@ -68,7 +68,8 @@
       headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": init },
       body: JSON.stringify({ film: id })
     }).then(function (r) { return r.json(); }).then(function (res) {
-      plInfo[id] = { res: res, t: Date.now() };
+      // «Band» eslab qolinmaydi: aks holda joy bo'shasa ham 5 daqiqa «band» deb turardi
+      if (res && res.error !== "band") { plInfo[id] = { res: res, t: Date.now() }; }
       cb(res);
     })["catch"](function () { cb(null); });
   }
@@ -222,7 +223,7 @@
     var oyn = !!vid.getAttribute("src") && !vid.paused;
     $("scr-pleyer").classList.toggle("oyn", oyn);
     var saq = $("pl-box").classList.contains("bosh") ? plPosGet(pl.id) : 0;      // film boshlanmaguncha
-    $("pl-cta-t").textContent = oyn ? x.pause : (t || saq > 30) ? x.resume.replace("%s", plVaqt(t || saq)) : x.watch;
+    $("pl-cta-t").textContent = pl.res && !pl.res.key ? x.qayta : oyn ? x.pause : (t || saq > 30) ? x.resume.replace("%s", plVaqt(t || saq)) : x.watch;
     // To'xtagan joy chizig'i - film boshlanmaguncha (saqlangan joy bo'lsa)
     var dur = plDur(), r = $("pl-resume");
     r.classList.toggle("hidden", !(saq > 30 && dur));
@@ -430,7 +431,9 @@
 
   function plPP() {
     var vid = $("pl-video");
+    if (pl.res && !pl.res.key) { plYukla2(); return; }           // band edi - qaytadan so'raymiz
     if (!vid.getAttribute("src")) { return; }
+    if (vid.paused && plKalitEski()) { plKalitYangi(true); return; }
     if (vid.paused) { var p = vid.play(); if (p && p["catch"]) { p["catch"](function () {}); } } else { vid.pause(); }
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
   }
@@ -574,6 +577,7 @@
     var vid = $("pl-video"), v = plVer(pl.lang, pl.dub, pl.q);
     plRender();
     if (!v) { plMsg(plTx().err); return; }
+    if (!pl.res.key) { plCta(); return; }                        // band: faqat Telegram'ga olish mumkin
     if (pl.v === v.v) { return; }
     var t = davom ? (vid.currentTime || pl.t) : plPosGet(pl.id), edi = davom && (!vid.paused || pl.edi);
     pl.edi = false;
@@ -653,25 +657,36 @@
     plCta();
     plRail();
     plMsg("");
+    plKorQoy(0);
+    plYukla2();
+  }
+
+  /* Serverdan nusxalar va kalitni olib, filmni qo'yadi (ochilganda va «Qayta urinish»da). */
+  function plYukla2() {
+    var id = pl.id;
+    $("scr-pleyer").classList.add("pl-yuk");
     plLoad(id, function (res) {
       if (pl.id !== id || $("scr-pleyer").classList.contains("hidden")) { return; }
       $("scr-pleyer").classList.remove("pl-yuk");
-      if (res && res.error === "band") { plMsg(plTx().band); return; }
+      var band = !!(res && res.error === "band");
+      if (band && !(res.versions && res.versions.length)) { plMsg(plTx().band); return; }
       if (res && res.error === "not_subscribed") {
         plClose();
         showToast(T[lang].notSubscribed, "err");
         openInBot(id, false);
         return;
       }
-      if (!res || !res.ok) {
+      if (!res || (!res.ok && !band)) {
         // Pleyer yopiq (sinov rejimi) yoki server javob bermadi - film avvalgidek bot orqali
         if (res && res.error === "yopiq") { try { window.localStorage.setItem(PL_YOPIQ_KEY, String(Date.now())); } catch (e) {} }
         plClose();
         play(id);
         return;
       }
-      if (!res.ready) { plMsg(plTx().notReady); return; }
+      if (!res.ready && !band) { plMsg(plTx().notReady); return; }
       pl.res = res;
+      plKorQoy(res.kor);
+      plPingBosh();
       if (!plHas(pl.lang, pl.dub)) {
         var bor = res.versions[0];
         if (!bor) { plMsg(plTx().soon); plRender(); return; }
@@ -680,6 +695,7 @@
       }
       pl.q = plPickQ(pl.lang, pl.dub, null);
       plGo(false);
+      if (band) { plMsg(plTx().band); return; }
       if (!plCan(plVer(pl.lang, pl.dub, pl.q))) { plNoLang(); }
     });
   }
@@ -722,6 +738,8 @@
   function plXato() {
     var vid = $("pl-video");
     if (!vid.getAttribute("src") || !pl.v) { return; }
+    // Kalit muddati tugagan bo'lsa ayb faylda emas - yangi kalit bilan o'sha joydan davom etamiz
+    if (plKalitEski()) { plKalitYangi(true); return; }
     pl.bad[pl.v] = 1;
     var eski = pl.q, q = plPickQ(pl.lang, pl.dub, null);
     if (!q) { plRender(); try { vid.pause(); } catch (e) {} plNoLang(); return; }
@@ -735,8 +753,52 @@
     }
   }
 
+  /* Kalit (server beradi, 24 soat): "odam.muddat.imzo". Pleyer ochiq qoldirilib keyin qaytilsa eskiradi. */
+  function plKalitEski() {
+    var m = pl.res && pl.res.key ? parseInt(String(pl.res.key).split(".")[1], 10) : 0;
+    return !!m && Date.now() / 1000 > m - 60;
+  }
+  function plKalitYangi(oynat) {
+    var id = pl.id;
+    if (pl.kalitKut || !id) { return; }
+    pl.kalitKut = true;
+    delete plInfo[id];
+    plLoad(id, function (res) {
+      pl.kalitKut = false;
+      if (pl.id !== id || !res || !res.ok || !res.key) { return; }
+      pl.res = res;
+      pl.v = null;
+      pl.edi = !!oynat;
+      plGo(true);
+    });
+  }
+
+  /* «N kishi ko'ryapti» (egasi, 2026-12-22): sahifa ochiq turganda har 40 soniyada serverga belgi; o'ynayotgan bo'lsa
+     odam sanoqqa kiradi. Bitta (faqat o'zi) bo'lsa ko'rsatilmaydi. */
+  var plPingT = 0;
+  function plKorQoy(n) {
+    n = parseInt(n, 10) || 0;
+    $("pl-kor").classList.toggle("hidden", n < 2);
+    $("pl-kor-t").textContent = n < 2 ? "" : plTx().kor.replace("%s", n);
+  }
+  function plPing() {
+    var id = pl.id, init = "", vid = $("pl-video");
+    try { init = (tg && tg.initData) || ""; } catch (e) {}
+    if (!id || !init || !window.fetch || document.hidden) { return; }
+    var oyn = !!vid.getAttribute("src") && !vid.paused && vid.readyState > 2;
+    window.fetch(API_PL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": init },
+      body: JSON.stringify({ ping: 1, oyn: oyn ? 1 : 0 })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (pl.id === id && res && res.ok) { plKorQoy(res.kor); }
+    })["catch"](function () {});
+  }
+  function plPingBosh() { clearInterval(plPingT); plPingT = setInterval(plPing, 40000); }
+
   function plClose() {
     var vid = $("pl-video");
+    clearInterval(plPingT);
     if (pl.id && vid.currentTime > 5) { plPosSet(pl.id, vid.currentTime); }
     // Manbani olib tashlaymiz - aks holda brauzer yuklashda davom etadi (server trafigi)
     try { vid.pause(); } catch (e) {}

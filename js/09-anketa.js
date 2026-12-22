@@ -190,7 +190,8 @@
     ankKarta();
     if (ankKut || Date.now() - ankVaqt < 600000) { return; }
     ankKut = true;
-    ankPost({}, function (res) {
+    // Yangi odamga server birinchi kuni «on: false» deydi; xabardagi tugma bilan kirgan odam kutmaydi (havola)
+    ankPost(ankSp ? { havola: 1 } : {}, function (res) {
       ankKut = false;
       ankVaqt = Date.now();
       if (res && res.ok) {
