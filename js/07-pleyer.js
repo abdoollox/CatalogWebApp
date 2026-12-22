@@ -4,16 +4,16 @@
    Fayllar Telegram'da qoladi; server (bot, hppleyer.py) ularni bo'lakma-bo'lak olib shu zahoti uzatadi.
    Kim ko'rishini SERVER hal qiladi (/pleyer ochiq|sinov): "yopiq" yoki xato bo'lsa - karta avvalgidek sifat oynasini
    ochadi; kanalga a'zo bo'lmaganga - bot yuboradigan qoidaning o'zi (obuna taklifi).
-   Ko'rinish «Kino zali»: kadr -> sarlavha -> kumush asosiy tugma -> «Ovoz va sifat» kartasi (pastdan tanlov,
-   plSheet) -> kolleksiya qatori. Boshqaruv tugmalari o'zimizniki - har qurilmada bir xil.
+   Ko'rinish «Kino zali» (2026-12-22 dan kutubxona bilan bir xil): butun enli rasm (#pl-art) ustida nom va ikki tugma ->
+   «Ovoz va sifat» (uch katak, pastdan tanlov - plSheet) -> kolleksiya qatori. Film boshlangach kadr yig'iladi. Boshqaruv tugmalari o'zimizniki - har qurilmada bir xil.
    Almashtirganda film o'sha daqiqadan davom etadi; qayerda to'xtagani shu qurilmada eslanadi (hp_pl_pos).
    Sifat ochilmasa (brauzer o'ynata olmasa) - belgilanadi va boshqa sifatga o'zi o'tadi (plXato).
    Kutubxona qismi - zamonaviy uslub (qahramon, sehrli bezak yo'q). */
 "use strict";
   var API_PL = "https://bot.tizimshunos.uz/api/pleyer";
   var PL_TX = {
-    uz: { hp: "Garri Potter", fb: "Fantastik maxluqlar", qism: "-qism", watch: "Ilovada ko'rish", resume: "Davom etish · %s",
-          pause: "Pauza", left: "%s qoldi", seen: "%s ko'rildi", av: "Ovoz va sifat", rail: "Kolleksiya", now: "Hozir",
+    uz: { hp: "Garri Potter", fb: "Fantastik maxluqlar", qism: "-qism", watch: "Ko'rish", resume: "Davom etish",
+          pause: "Pauza", left: "%s qoldi", av: "Ovoz va sifat", rail: "Kolleksiya", now: "Hozir",
           lang: "Til", dub: "Dublyaj", q: "Sifat", chLang: "Qaysi tilda ko'rasiz?", chDub: "Qaysi dublyaj?", chQ: "Qaysi sifatda?",
           soon: "Tez orada", bad: "Bu qurilmada ochilmadi", band: "Hozir ko'ruvchilar juda ko'p — birozdan keyin urinib ko'ring yoki filmni yuklab oling.",
           note: "Internet sekin bo'lsa, HD yoki SD sifatni tanlang. Filmni yuklab olsangiz, internetsiz ham ko'rasiz.",
@@ -22,8 +22,8 @@
           alt: "Bu sifat qurilmangizda ochilmadi — %s ga o'tdik.", cant: "Bu qurilmada ochilmasligi mumkin",
           noLang: "Bu qurilma %s nusxani o'ynata olmaydi (fayl formati). Boshqa tilni tanlang yoki bot orqali yuklab oling.",
           notReady: "Pleyer hali Telegram'ga ulanmagan: botga ilova kaliti berilishi kerak (/pleyer)." },
-    ru: { hp: "Гарри Поттер", fb: "Фантастические твари", qism: "-я часть", watch: "Смотреть здесь", resume: "Продолжить · %s",
-          pause: "Пауза", left: "Осталось %s", seen: "Просмотрено %s", av: "Звук и качество", rail: "Коллекция", now: "Сейчас",
+    ru: { hp: "Гарри Поттер", fb: "Фантастические твари", qism: "-я часть", watch: "Смотреть", resume: "Продолжить",
+          pause: "Пауза", left: "Осталось %s", av: "Звук и качество", rail: "Коллекция", now: "Сейчас",
           lang: "Язык", dub: "Дубляж", q: "Качество", chLang: "На каком языке смотреть?", chDub: "Какой дубляж?", chQ: "Какое качество?",
           soon: "Скоро", bad: "Не открылось на этом устройстве", band: "Сейчас слишком много зрителей — попробуйте чуть позже или скачайте фильм.",
           note: "Если интернет медленный, выберите HD или SD. Скачанный фильм можно смотреть без интернета.",
@@ -32,8 +32,8 @@
           alt: "Это качество не открылось на вашем устройстве — переключили на %s.", cant: "Может не открыться на этом устройстве",
           noLang: "Это устройство не может воспроизвести версию «%s» (формат файла). Выберите другой язык или скачайте через бота.",
           notReady: "Плеер ещё не подключён к Telegram: боту нужен ключ приложения (/pleyer)." },
-    en: { hp: "Harry Potter", fb: "Fantastic Beasts", qism: "", part: "Part ", watch: "Watch here", resume: "Resume · %s",
-          pause: "Pause", left: "%s left", seen: "%s watched", av: "Audio & quality", rail: "Collection", now: "Now",
+    en: { hp: "Harry Potter", fb: "Fantastic Beasts", qism: "", part: "Part ", watch: "Watch", resume: "Continue",
+          pause: "Pause", left: "%s left", av: "Audio & quality", rail: "Collection", now: "Now",
           lang: "Language", dub: "Dubbing", q: "Quality", chLang: "Which language?", chDub: "Which dubbing?", chQ: "Which quality?",
           soon: "Coming soon", bad: "Didn't open on this device", band: "Too many viewers right now — try again a bit later or download the film.",
           note: "If your internet is slow, pick HD or SD. Download the film to watch it offline.",
@@ -198,7 +198,8 @@
 
   function plYorliq(id) {
     var x = plTx(), fb = id.indexOf("fb") === 0, n = parseInt(id.replace(/\D/g, ""), 10) || 1;
-    return (fb ? x.fb : x.hp) + "  ·  " + (x.part ? x.part + n : n + x.qism);
+    var q = x.part ? x.part + n : n + x.qism;
+    return fb ? q.charAt(0).toUpperCase() + q.slice(1) : x.hp + ", " + (x.part ? q.toLowerCase() : q);      // «Fantastik maxluqlar» filmning o'z nomida bor
   }
 
   // Yil · davomiyligi · [sifat] · nechta til va dublyaj
@@ -224,21 +225,12 @@
     var oyn = !!vid.getAttribute("src") && !vid.paused;
     $("scr-pleyer").classList.toggle("oyn", oyn);
     var saq = $("pl-box").classList.contains("bosh") ? plPosGet(pl.id) : 0;      // film boshlanmaguncha
-    $("pl-cta-t").textContent = pl.res && !pl.res.key ? x.qayta : oyn ? x.pause : (t || saq > 30) ? x.resume.replace("%s", plVaqt(t || saq)) : x.watch;
+    $("pl-cta-t").textContent = pl.res && !pl.res.key ? x.qayta : oyn ? x.pause : (t || saq > 30) ? x.resume : x.watch;
     // To'xtagan joy chizig'i - film boshlanmaguncha (saqlangan joy bo'lsa)
     var dur = plDur(), r = $("pl-resume");
     r.classList.toggle("hidden", !(saq > 30 && dur));
     if (saq > 30 && dur) {
-      var f = Math.min(100, saq / dur * 100) + "%", k = $("pl-resume-k"), ch = x.seen.split("%s");
-      $("pl-resume-f").style.width = f;
-      $("pl-resume-d").style.left = f;
-      // «55:20 ko'rildi» - vaqt qalin
-      k.textContent = "";
-      k.appendChild(document.createTextNode(ch[0]));
-      var bv = document.createElement("b");
-      bv.textContent = plVaqt(saq);
-      k.appendChild(bv);
-      k.appendChild(document.createTextNode(ch[1] || ""));
+      $("pl-resume-f").style.width = Math.min(100, saq / dur * 100) + "%";
       $("pl-resume-t").textContent = x.left.replace("%s", plUzun(Math.max(0, dur - saq)));
     }
   }
@@ -256,12 +248,9 @@
     var d = PL_DUBS.filter(function (r) { return r[0] === pl.dub; })[0];
     $("pl-v-dub").textContent = d ? d[1] : "—";
     var vq = $("pl-v-q");
-    vq.textContent = pl.q ? plQNom(pl.q) + " " : "—";
-    if (v && v.size) { var em = document.createElement("em"); em.textContent = "· " + plHajm(v.size); vq.appendChild(em); }
-    // Yuklab olish: aynan shu tanlov (til · dublyaj · sifat · hajm)
+    vq.textContent = pl.q ? plQNom(pl.q) : "—";
+    $("pl-hajm").textContent = v ? plHajm(v.size) : "";      // aynan shu tanlovning hajmi (yuklab olishda ham shu ketadi)
     $("pl-bot-t").textContent = x.bot;
-    $("pl-bot-s").textContent = v ? [pl.lang !== lang ? PL_LANG[pl.lang] : "", pl.lang === "uz" && d ? d[1] : "", plQNom(pl.q), plHajm(v.size)]
-      .filter(Boolean).join(" · ") : x.soon;
     $("pl-bot").disabled = !v;
     plMeta();
   }
@@ -339,6 +328,7 @@
   function plRail() {
     var box = $("pl-rail"), x = plTx();
     $("pl-l-rail").textContent = x.rail;
+    $("pl-n-rail").textContent = MOVIES.concat(MOVIES_FB).length + " " + FILM_WORD[lang];
     box.innerHTML = "";
     MOVIES.concat(MOVIES_FB).forEach(function (m) {
       var b = document.createElement("button");
@@ -349,8 +339,10 @@
       img.loading = "lazy";
       b.appendChild(img);
       imgTry(img, [poster(m.id), "img/" + m.id + "_uz.jpg?v=3"]);
-      var s = document.createElement("small");
-      s.textContent = m.id === pl.id ? x.now : (m[lang] || m.uz);
+      var nb = document.createElement("b"), s = document.createElement("small");
+      nb.textContent = m[lang] || m.uz;
+      s.textContent = m.id === pl.id ? x.now : m.id.replace(/\D/g, "") + " · " + PL_YIL[m.id];
+      b.appendChild(nb);
       b.appendChild(s);
       b.onclick = function () {
         if (m.id === pl.id) { return; }
@@ -507,6 +499,7 @@
     // Bo'sh joyga tegish: tugmalarni ko'rsatadi/yashiradi; tez ikki marta - chap/o'ng chetda 10 soniya
     box.addEventListener("click", function (e) {
       if (e.target.closest(".pl-bar, .pl-topbar, .pl-mid button")) { return; }
+      if (box.classList.contains("bosh")) { plPP(); return; }          // rasmning o'zi ham «Ko'rish»
       var r = box.getBoundingClientRect(), xx = (e.clientX - r.left) / r.width, now = Date.now();
       var chet = xx < 0.38 ? "l" : xx > 0.62 ? "r" : "";
       if (chet && !box.classList.contains("bosh") && now - plTapT < 320 && Math.abs(xx - plTapX) < 0.25) {
@@ -617,6 +610,7 @@
       ["canplay", "seeked", "pause"].forEach(function (ev) { vid.addEventListener(ev, function () { box.classList.remove("kut"); }); });
       vid.addEventListener("playing", function () {
         box.classList.remove("kut");
+        box.classList.add("kadr");                             // birinchi kadr tayyor - rasm yo'qoladi
         plRasmTekshir();
         // Kutubxonada ✓ («ko'rilgan») va «keyingi film» - botdan olingandagidek
         try { if (pl.id && !watched[key(pl.id)]) { watched[key(pl.id)] = true; persist(); } } catch (e) {}
@@ -639,13 +633,17 @@
     vid.removeAttribute("src");
     try { vid.load(); } catch (e) {}
     box.classList.add("bosh");
-    box.classList.remove("oyn", "ui-yoq", "kut", "tor");
+    box.classList.remove("oyn", "ui-yoq", "kut", "tor", "kadr");
     box.style.removeProperty("--pl-ar");
     $("pl-kick").textContent = plYorliq(id);
     $("pl-title").textContent = qsFilmName(id);
     $("pl-toptt").textContent = qsFilmName(id);
     $("pl-note").textContent = x.note;
-    vid.poster = "img/wide/" + id + "_" + lang + ".jpg";
+    var art = document.createElement("img");
+    art.alt = "";
+    $("pl-art").innerHTML = "";
+    $("pl-art").appendChild(art);
+    imgTry(art, [poster(id), "img/" + id + "_uz.jpg?v=3"]);
     $("scr-cat").classList.add("hidden");
     $("scr-pleyer").classList.remove("hidden");
     $("scr-pleyer").classList.add("pl-yuk");
@@ -745,7 +743,7 @@
     var eski = pl.q, q = plPickQ(pl.lang, pl.dub, null);
     if (!q) { plRender(); try { vid.pause(); } catch (e) {} plNoLang(); return; }
     pl.q = q;
-    pl.edi = true;
+    pl.edi = !$("pl-box").classList.contains("bosh");       // hali «Ko'rish» bosilmagan bo'lsa o'zi boshlanmaydi
     plGo(true);
     var nom = plQNom(q);
     if (eski !== q && nom) {

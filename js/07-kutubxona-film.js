@@ -1,6 +1,6 @@
 /* Kutubxona «Kino zali» ko'rinishi (egasi so'radi, 2026-12-22; ui-ux-pro-max qoidalari bo'yicha).
    Tepada butun enli kadr: to'xtagan film («Davom etish») yoki navbatdagisi, ostida ikkita aniq tugma. Keyin bo'limlarga
-   o'tish qatori (kv-nav), uchtadan qator film rasmlari, soundtrack va kitoblar. Pleyer sahifasi bilan bir uslub.
+   o'tish qatori (kv-nav), ikkitadan qator film rasmlari (egasi, 2026-12-22), soundtrack va kitoblar. Pleyer sahifasi bilan bir uslub.
    renderHero, renderCards - renderCatalog (07-kutubxona.js) chaqiradi; rowSection - 06-soundtrack.js da. */
 "use strict";
   var KV_TX = {
@@ -79,15 +79,15 @@
   function kvYil(m) { return String(m.year || PL_YIL[m.id] || ""); }
 
   /* Film: rasm to'silmaydi - nomi va yili ostida. Ko'rilgan bo'lsa burchakda ✓, to'xtagan bo'lsa pastida chiziq. */
-  function kvKarta(m, n) {
+  function kvKarta(m, n, keng) {
     var tayyor = isReady(m.id), joy = tayyor ? kvJoy(m.id) : 0;
     var kor = tayyor && !joy && !!watched[key(m.id)];      // yarmida to'xtagan film - ✓ emas, chiziq
-    var b = kvEl("button", "kv-film" + (tayyor ? "" : " soon") + (kor ? " kor" : "")), rs = kvEl("span", "kv-rasm"), img = kvEl("img");
+    var b = kvEl("button", "kv-film" + (tayyor ? "" : " soon") + (kor ? " kor" : "") + (keng ? " keng" : "")), rs = kvEl("span", "kv-rasm"), img = kvEl("img");
     b.type = "button";
     img.alt = "";
     img.loading = "lazy";
     img.decoding = "async";
-    imgTry(img, [poster(m.id), "img/" + m.id + "_uz.jpg?v=3"]);
+    imgTry(img, (keng ? ["img/wide/" + m.id + "_" + lang + ".jpg"] : []).concat([poster(m.id), "img/" + m.id + "_uz.jpg?v=3"]));
     rs.appendChild(img);
     if (kor) { var ok = kvEl("span", "kv-ok"); ok.innerHTML = KV_OK; rs.appendChild(ok); }
     if (joy) { var ch = kvEl("span", "kv-foiz"), f = kvEl("i"); f.style.width = Math.max(4, joy / (KV_DAQ[m.id] * 60) * 100) + "%"; ch.appendChild(f); rs.appendChild(ch); }
@@ -99,20 +99,17 @@
     return b;
   }
 
-  // To'qqizinchi katak: sakkiz filmdan nechtasi ko'rilgan. Bosilsa navbatdagi film.
+  // Filmlar ostidagi keng qator: sakkiz filmdan nechtasi ko'rilgan. Bosilsa navbatdagi film.
   function kvMarafon() {
-    var x = kvT(), n = MOVIES.filter(function (m) { return watched[key(m.id)]; }).length, j = MOVIES.length, C = 2 * Math.PI * 34;
-    var b = kvEl("button", "kv-film kv-mar"), rs = kvEl("span", "kv-rasm"), i = nextIndex();
+    var x = kvT(), n = MOVIES.filter(function (m) { return watched[key(m.id)]; }).length, j = MOVIES.length, i = nextIndex();
+    var b = kvEl("button", "kv-mar"), tx = kvEl("span", "kv-mar-t"), ch = kvEl("span", "kv-mar-c");
     b.type = "button";
-    rs.innerHTML = '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/>' + (n ? '<circle class="on" cx="40" cy="40" r="34" stroke-dasharray="' +
-      (C * n / j).toFixed(1) + " " + C.toFixed(1) + '"/>' : "") + "</svg>";
-    var son = kvEl("span", "kv-son");
-    son.appendChild(kvEl("strong", "", String(n)));
-    son.appendChild(kvEl("em", "", "/ " + j));
-    rs.appendChild(son);
-    b.appendChild(rs);
-    b.appendChild(kvEl("b", "", x.marafon));
-    b.appendChild(kvEl("small", "", n >= j ? x.mTam : x.mQol.replace("%s", j - n)));
+    tx.appendChild(kvEl("b", "", x.marafon));
+    tx.appendChild(kvEl("small", "", n >= j ? x.mTam : x.mQol.replace("%s", j - n)));
+    b.appendChild(tx);
+    b.appendChild(kvEl("strong", "", n + " / " + j));
+    MOVIES.forEach(function (m) { ch.appendChild(kvEl("i", watched[key(m.id)] ? "on" : "")); });
+    b.appendChild(ch);
     b.onclick = function () { filmOch(MOVIES[i < 0 ? 0 : i].id); };
     return b;
   }
@@ -130,7 +127,7 @@
     if (MOVIES_FB.length) {
       fb = rowSection(SERIES_TITLE.fb[lang], MOVIES_FB.length + " " + FILM_WORD[lang]);
       fb.scroller.className = "kv-grid";
-      MOVIES_FB.forEach(function (m, i) { fb.scroller.appendChild(kvKarta(m, i + 1)); });
+      MOVIES_FB.forEach(function (m, i) { fb.scroller.appendChild(kvKarta(m, i + 1, i === 0 && MOVIES_FB.length % 2 === 1)); });
       rows.appendChild(fb);
     }
     if (ms) { rows.appendChild(kvBolim(ms, "1")); }
