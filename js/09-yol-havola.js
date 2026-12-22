@@ -18,8 +18,8 @@
     var uy = false;
     try { uy = hasHouse(); } catch (e) {}
     var xat = [["t", "#scr-cat #hogc", goWorld], ["k", "#lt #lt-go"]];
-    if (k === "yukla") { return [["t", "#rows .card:not(.soon)"], ["k", "#scr-pleyer #pl-bot"]]; }
-    if (k === "pleyer") { return [["t", "#rows .card:not(.soon)"], ["k", "#scr-pleyer .pl-cta-row"]]; }
+    if (k === "yukla") { return [["t", "#rows .kv-film:not(.soon)"], ["k", "#scr-pleyer #pl-bot"]]; }
+    if (k === "pleyer") { return [["t", "#rows .kv-film:not(.soon)"], ["k", "#scr-pleyer .pl-cta-row"]]; }
     if (k === "ost") { return [["t", "#rows .ms-row .ms-card:not(.lock)"], ["k", "#scr-album #ms-play"]]; }
     if (k === "kitob") { return [["t", "#rows .kt-shelf .kt-bk"], ["t", "#rows .kt-info .kt-go"], ["t", "#scr-kitob #kt-acts button"]]; }
     if (k === "til") { return [["t", "#scr-cat #pm-btn"], ["k", "#pm #pm-langs"]]; }

@@ -98,7 +98,7 @@
   function kqQism(n) {
     if (n === 1) {
       // 2026-10-17: karta pleyerni ochadi - film ilovada ko'riladi, yuklab olish alohida tugma
-      return [kqQ("#rows .rowsec .rowsec-h", "f1"), kqQ("#rows .card:not(.soon)", "f2", { tap: true }),
+      return [kqQ("#rows .rowsec .rowsec-h", "f1"), kqQ("#rows .kv-film:not(.soon)", "f2", { tap: true }),
               kqQ("#scr-pleyer .pl-cta-row", "p1"), kqQ("#scr-pleyer #pl-bot", "p3"),
               kqQ("#scr-pleyer #pl-rows", "p2"), kqQ("#scr-pleyer #pl-back", "p4", { tap: true })];
     }
@@ -114,7 +114,7 @@
             kqQ("#scr-kitob #kt-acts button", "k3", { tap: true }), kqQ("#scr-oqish #kr-aa", "k4"), kqQ("#scr-oqish #kr-nav", "k5")];
   }
   // Qism boshlanishi uchun kerakli joy kutubxonada bormi (albomlar/kitoblar serverdan kelmagan bo'lsa - keyinroq)
-  var KQ_BOSH = { 1: "#rows .card:not(.soon)", 2: "#scr-cat #pm-btn", 3: "#rows .ms-row .ms-card:not(.lock)", 4: "#rows .kt-info .kt-go" };
+  var KQ_BOSH = { 1: "#rows .kv-film:not(.soon)", 2: "#scr-cat #pm-btn", 3: "#rows .ms-row .ms-card:not(.lock)", 4: "#rows .kt-info .kt-go" };
 
   var kqTm = 0, kqQayta = 0;
   // Kutubxona ochilganda / ilovaga qaytilganda: navbatdagi qism (biroz kutib)

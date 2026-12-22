@@ -4640,3 +4640,86 @@ body.ank-ochiq{overflow:hidden}
 .goy-r-och{flex:none;color:var(--dim);font-size:18px;line-height:1;transition:transform .2s}
 .goy-r.ochiq .goy-r-och{transform:rotate(90deg)}
 .goy-izoh{margin:2px 0 0;font:500 11.5px/1.4 'Manrope',sans-serif;color:var(--dim)}
+
+/* ===== KUTUBXONA «KINO ZALI» (2026-12-22) - js/07-kutubxona-film.js. Oraliqlar 4/8 px pog'onada, bosiladigan joylar kamida 44 px ===== */
+#scr-cat{--btn:44px}
+/* Sarlavha kadr ustida turadi */
+#scr-cat .cat-head{position:relative;z-index:3;padding:0 0 8px}
+#scr-cat .cat-head h1{font-size:18px;letter-spacing:.08em;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+#scr-cat .cat-head .kicker{color:rgba(238,241,245,.78);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#scr-cat .cat-head .coin,#scr-cat .cat-head .owl-btn,#scr-cat .cat-head .pm-btn{background:rgba(10,13,18,.5);border:1px solid rgba(255,255,255,.18);
+  box-shadow:none;color:var(--text);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* Kadr */
+.kv-hero{position:relative;margin:-74px -18px 20px;padding:0 18px;min-height:508px;display:flex;align-items:flex-end;isolation:isolate}
+.kv-art{position:absolute;inset:0 0 auto;height:440px;z-index:-1;overflow:hidden;cursor:pointer}
+.kv-art img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.kv-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(12,15,20,.7) 0,rgba(12,15,20,.1) 26%,rgba(12,15,20,0) 42%,rgba(12,15,20,.72) 74%,var(--bg) 99%)}
+.kv-in{width:100%;display:flex;flex-direction:column;align-items:flex-start}
+.kv-kick{font:700 12px/1 'Manrope',sans-serif;color:var(--gold-hi)}
+.kv-title{margin:10px 0 0;font:500 42px/1 'Cormorant Garamond',serif;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.kv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:12px;font:500 13px/1.4 'Manrope',sans-serif;color:#b9c1cd}
+.kv-meta i{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.4)}
+.kv-joy{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px}
+.kv-chiz{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.kv-chiz i{display:block;height:100%;border-radius:2px;background:var(--gold)}
+.kv-joy b{flex:none;font:600 12px/1 'Manrope',sans-serif;color:#b9c1cd}
+.kv-tug{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:20px}
+.kv-tug button{min-width:0;height:52px;padding:0 12px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  font:700 15px/1 'Manrope',sans-serif;white-space:nowrap;transition:opacity .15s,background .15s}
+.kv-tug svg{flex:none;width:22px;height:22px}
+/* Asosiy tugma hamma fakultetda oq: har rangdagi kadr ustida aniq o'qiladi; fakultet rangi - mayda urg'ularda */
+.kv-b1{border:0;background:#f4f6f9;color:#0e1117}
+.kv-b2{border:0;background:rgba(255,255,255,.12);color:#fff}
+.kv-tug button:active{opacity:.78}
+/* Serial sanog'i va xat: bir xil sokin qator */
+#scr-cat .srl{margin-bottom:12px;border-radius:14px;border-color:var(--line);box-shadow:none}
+#scr-cat .srl.mini .srl-mini-tx b{font:700 15px/1 'Manrope',sans-serif;color:#fff}
+#scr-cat .srl.mini .srl-mini-tx span{font:500 12px/1 'Manrope',sans-serif;letter-spacing:0;text-transform:none;color:#b9c1cd}
+#scr-cat .hogc{margin-bottom:12px;border-radius:14px;box-shadow:none}
+#scr-cat .hogc-t{font:600 15px/1.2 'Manrope',sans-serif}
+#scr-cat .hogc-k{font-size:11.5px;letter-spacing:0;text-transform:none}
+/* Bo'limlar qatori */
+.kv-nav{position:sticky;top:var(--fs,0px);z-index:20;display:flex;gap:4px;margin:0 -18px 8px;padding:6px 14px;background:rgba(12,15,20,.86);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.kv-nav button{flex:1;height:44px;border:0;border-radius:12px;background:none;color:var(--dim);cursor:pointer;font:600 14px/1 'Manrope',sans-serif;transition:color .15s,background .15s}
+.kv-nav button.on{background:rgba(255,255,255,.1);color:#fff}
+/* Bo'lim sarlavhalari */
+#rows .rowsec{gap:14px;margin-bottom:36px}
+#rows .rowsec:first-child{margin-top:8px}
+#rows .rowsec-h b{font:700 19px/1.2 'Manrope',sans-serif;letter-spacing:-.01em}
+#rows .rowsec-h span{font:500 13px/1 'Manrope',sans-serif}
+/* Filmlar: uchtadan */
+.kv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}
+.kv-film{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer}
+.kv-rasm{position:relative;display:block;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--bg2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:opacity .15s}
+.kv-rasm img{width:100%;height:100%;object-fit:cover;display:block}
+.kv-film:active .kv-rasm{opacity:.75}
+.kv-film>b{margin-top:9px;font:600 13px/1.3 'Manrope',sans-serif;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kv-film>small{margin-top:3px;font:500 12px/1.3 'Manrope',sans-serif;color:var(--dim)}
+.kv-ok{position:absolute;right:7px;top:7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink)}
+.kv-ok svg{width:14px;height:14px}
+.kv-foiz{position:absolute;left:8px;right:8px;bottom:8px;height:4px;border-radius:2px;background:rgba(0,0,0,.55);overflow:hidden}
+.kv-foiz i{display:block;height:100%;border-radius:2px;background:var(--gold)}
+.kv-film.soon{cursor:default}
+.kv-film.soon .kv-rasm img{filter:grayscale(1);opacity:.35}
+.kv-mar .kv-rasm{display:grid;place-items:center;background:var(--card);box-shadow:none}
+.kv-mar svg{width:74%;transform:rotate(-90deg)}
+.kv-mar circle{fill:none;stroke:rgba(255,255,255,.1);stroke-width:5}
+.kv-mar circle.on{stroke:var(--gold);stroke-linecap:round}
+.kv-son{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;gap:3px;align-content:center;flex-wrap:wrap}
+.kv-son strong{font:700 24px/1 'Manrope',sans-serif}
+.kv-son em{font:600 13px/1 'Manrope',sans-serif;font-style:normal;color:var(--dim)}
+/* Soundtrack va kitoblar */
+#rows .ms-row{gap:12px}
+#rows .ms-name{font:600 14px/1.25 'Manrope',sans-serif;padding-right:8%}
+#rows .ms-sub{font-size:12px;margin-top:-3px}
+#rows .kt-plank{background:linear-gradient(180deg,#2b323d,#171c24);box-shadow:0 12px 24px rgba(0,0,0,.45)}
+#rows .kt-info-t{font:600 16px/1.25 'Manrope',sans-serif}
+#rows .kt-info-s{font-size:12.5px}
+#rows .kt-go{min-height:44px;padding:0 22px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font:700 14px/1 'Manrope',sans-serif}
+#scr-cat button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:350px){.kv-title{font-size:36px}.kv-tug button{font-size:14px;gap:6px;padding:0 8px}}
+#scr-cat .cat-head .kicker{white-space:nowrap}
+@media (min-width:480px){.kv-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+@media (max-width:350px){#scr-cat .cat-head .kicker{letter-spacing:.12em}}

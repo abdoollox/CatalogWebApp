@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=ec8c0030">
+<link rel="stylesheet" href="css/app.css?v=b0e7258c">
 </head>
 <body>
 <div class="shell">
@@ -34,6 +34,21 @@
         <button class="coin" id="world-btn" aria-label="Xogvarts"><span class="coin-934" id="coin-934"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.89 23.19A7.6 7.6 0 0 1 22 18.5a.5.5 0 0 0-.5-.5h-19a.5.5 0 0 0-.5.5a7.6 7.6 0 0 1-1.89 4.69a.51.51 0 0 0-.06.53a.5.5 0 0 0 .45.28h9a.5.5 0 0 0 .5-.5V22a2 2 0 0 1 4 0v1.5a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .45-.28a.51.51 0 0 0-.06-.53M2.5 16.5h19a.5.5 0 0 0 .5-.5v-4.39a1 1 0 0 0-.09-.41l-1.57-3.55a1 1 0 0 1-.09-.41v-.53a.5.5 0 0 1 .24-.43L22 5.4a1 1 0 0 0-.14-1.78l-2-.82a.76.76 0 0 0-.7.08a.74.74 0 0 0-.33.62v3.74a1 1 0 0 1-.09.41l-1.65 3.55a1 1 0 0 0-.09.41V14a.5.5 0 0 1-.5.5H16a.5.5 0 0 1-.5-.5V9.65a1 1 0 0 0-.17-.55l-2.41-3.62a1 1 0 0 1-.17-.56V4a.5.5 0 0 1 .25-.47l1.46-.88a1 1 0 0 0-.15-1.78l-2-.82a.76.76 0 0 0-.7.08a.74.74 0 0 0-.33.62v4.17a1 1 0 0 1-.17.56L8.67 9.1a1 1 0 0 0-.17.55V14a.5.5 0 0 1-.5.5h-.5A.5.5 0 0 1 7 14v-2.39a1 1 0 0 0-.09-.41L5.34 7.65a1 1 0 0 1-.09-.41v-.53a.5.5 0 0 1 .24-.43L7 5.4a1 1 0 0 0-.14-1.78l-2-.82a.76.76 0 0 0-.7.08a.74.74 0 0 0-.33.62v3.74a1 1 0 0 1-.09.41L2.09 11.2a1 1 0 0 0-.09.41V16a.5.5 0 0 0 .5.5m9.5-6a1 1 0 1 1-1 1a1 1 0 0 1 1-1"/></svg></span><span class="coin-lt hidden" id="coin-lt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17z"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span class="coin-wax"></span></span><span class="coin-dot hidden" id="world-dot"></span></button>
       </div>
     </div>
+
+    <!-- Kino zali: davom etayotgan yoki navbatdagi film (js/07-kutubxona-film.js, kv*) -->
+    <section class="kv-hero hidden" id="hero">
+      <span class="kv-art" id="kv-art"></span>
+      <div class="kv-in">
+        <span class="kv-kick" id="kv-kick"></span>
+        <h2 class="kv-title" id="kv-title"></h2>
+        <span class="kv-meta" id="kv-meta"></span>
+        <span class="kv-joy hidden" id="kv-joy"><span class="kv-chiz"><i id="kv-chiz"></i></span><b id="kv-qoldi"></b></span>
+        <div class="kv-tug">
+          <button class="kv-b1" id="kv-kor" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7z"/></svg><span></span></button>
+          <button class="kv-b2" id="kv-yuk" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg><span></span></button>
+        </div>
+      </div>
+    </section>
 
     <!-- Saralanmagan odamga: Xogvartsdan xat keldi (js/07-kutubxona.js renderWorldBtn) -->
     <div class="hogc hidden" id="hogc" role="button" tabindex="0">
@@ -71,18 +86,7 @@
       <span class="srb-bd"><span class="srb-tx"><b id="srb-t"></b><small id="srb-s"></small></span><span class="srb-go" id="srb-go"></span></span>
     </button>
 
-    <button class="hero hidden" id="hero" type="button">
-      <span class="hero-art" id="hero-art"><span class="hero-kick" id="hero-kick"></span></span>
-      <span class="hero-body">
-        <span class="hero-tx">
-          <span class="hero-title" id="hero-title"></span>
-          <span class="hero-ticks" id="hero-ticks"></span>
-          <span class="hero-meta" id="hero-meta"></span>
-        </span>
-        <span class="hero-play">▶</span>
-      </span>
-    </button>
-
+    <nav class="kv-nav hidden" id="kv-nav"></nav>
     <div id="rows"></div>
   </div>
 
@@ -1865,9 +1869,10 @@
 <script src="js/03-dostlar.js?v=b5f7bd48"></script>
 <script src="js/04-kubok-oyna.js?v=2c25cbe4"></script>
 <script src="js/05-umumiy.js?v=d92cd4c8"></script>
-<script src="js/06-soundtrack.js?v=876391c6"></script>
-<script src="js/07-pleyer.js?v=e56674f8"></script>
+<script src="js/06-soundtrack.js?v=c3680ea6"></script>
+<script src="js/07-pleyer.js?v=b7d5e068"></script>
 <script src="js/07-kutubxona.js?v=ee7cd7e2"></script>
+<script src="js/07-kutubxona-film.js?v=7afa60d4"></script>
 <script src="js/07-kitoblar.js?v=5fa1e3cd"></script>
 <script src="js/07-kitob-matn.js?v=5ad05696"></script>
 <script src="js/07-odam.js?v=80456dd6"></script>
@@ -1891,8 +1896,8 @@
 <script src="js/09-gazeta-olam.js?v=bd7408c6"></script>
 <script src="js/09-gazeta.js?v=f1c0a83a"></script>
 <script src="js/09-yoriqnoma.js?v=aca2818a"></script>
-<script src="js/09-yol-havola.js?v=39cc9d83"></script>
-<script src="js/09-yoriqnoma-kutubxona.js?v=7f21eac7"></script>
+<script src="js/09-yol-havola.js?v=6ee8e005"></script>
+<script src="js/09-yoriqnoma-kutubxona.js?v=ac0fa5c3"></script>
 <script src="js/09-yoriqnoma-fanlar.js?v=0a7defbe"></script>
 <script src="js/09-xarid.js?v=1d3d6378"></script>
 <script src="js/09-galleon.js?v=13ca25e2"></script>

@@ -176,6 +176,7 @@
     try {
       var d = JSON.parse(window.localStorage.getItem("hp_pl_pos") || "{}");
       d[id] = Math.floor(t);
+      window.localStorage.setItem("hp_pl_ox", id);      // oxirgi ko'rilgani - kutubxonadagi «Davom etish»
       window.localStorage.setItem("hp_pl_pos", JSON.stringify(d));
     } catch (e) {}
   }
