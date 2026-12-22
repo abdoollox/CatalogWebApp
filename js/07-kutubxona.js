@@ -4,9 +4,9 @@
    narsani chaqirmang - tekshiruv: tools/tartib.js */
 "use strict";
   /* ---------- HBO SERIALI E'LONI ----------
-     Premyera 25-dekabr 2026. Sanash Toshkent vaqti bilan shu kun boshigacha
-     (24-dekabr 19:00 UTC). Serial kutubxonaga qo'shilgach karta olib tashlanadi. */
-  var SRL_AT = Date.UTC(2026, 11, 24, 19, 0, 0);
+     Premyera 25-dekabr 2026, HBO'da 3:00 (AQSH sharqi) = Toshkentda 13:00, birdan ikki qism; keyingilari
+     3-yanvardan har yakshanba 20:00 ET (Toshkentda dushanba 6:00), oxirgi 8-qism 7-fevral. Serial kutubxonaga qo'shilgach karta olib tashlanadi. */
+  var SRL_AT = Date.UTC(2026, 11, 25, 8, 0, 0);
   var SRL_TX = {
     uz: { chip: "Yangi serial", date: "25-dekabr", sub: "1-mavsum · Hikmatlar Toshi · 8 qism",
           d: "kun", h: "soat", m: "daqiqa", s: "soniya",
@@ -125,21 +125,21 @@
   var SR_NEW_MS = 7 * 864e5;        // shuncha vaqt "YANGI" belgisi turadi
   var SR_TX = {
     uz: { chipNew: "Yangi qism", chip: "Serial", chipTest: "Sinov", go: "Tomosha qilish",
-          out: function (s, e) { return s + "-fasl · " + e + "-qism chiqdi"; },
+          out: function (s, e, a) { return s + "-fasl · " + (a ? a + " va " + e + "-qismlar chiqdi" : e + "-qism chiqdi"); },
           cnt: function (n, all) { return all ? n + " / " + all + " qism" : n + " qism"; },
           kick: "HBO · 2026", season: function (s) { return s + "-fasl"; }, ep: function (e) { return e + "-qism"; },
           soon: "Tez orada", isNew: "YANGI", min: "daq", only: "faqat", sent: "Qism chatga yuborildi", slow: "Biroz kuting…",
           mon: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
           date: function (d, m) { return d + "-" + m; } },
     ru: { chipNew: "Новая серия", chip: "Сериал", chipTest: "Тест", go: "Смотреть",
-          out: function (s, e) { return "Сезон " + s + " · вышла " + e + " серия"; },
+          out: function (s, e, a) { return "Сезон " + s + (a ? " · вышли серии " + a + " и " + e : " · вышла " + e + " серия"); },
           cnt: function (n, all) { return all ? n + " / " + all + " серий" : "серий: " + n; },
           kick: "HBO · 2026", season: function (s) { return "Сезон " + s; }, ep: function (e) { return "Серия " + e; },
           soon: "Скоро", isNew: "НОВАЯ", min: "мин", only: "только", sent: "Серия отправлена в чат", slow: "Подождите немного…",
           mon: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
           date: function (d, m) { return d + " " + m; } },
     en: { chipNew: "New episode", chip: "Series", chipTest: "Test", go: "Watch",
-          out: function (s, e) { return "Season " + s + " · Episode " + e + " is out"; },
+          out: function (s, e, a) { return "Season " + s + (a ? " · Episodes " + a + " and " + e + " are out" : " · Episode " + e + " is out"); },
           cnt: function (n, all) { return all ? n + " / " + all + " episodes" : n + " episodes"; },
           kick: "HBO · 2026", season: function (s) { return "Season " + s; }, ep: function (e) { return "Episode " + e; },
           soon: "Coming soon", isNew: "NEW", min: "min", only: "only", sent: "Episode sent to your chat", slow: "One moment…",
@@ -148,7 +148,7 @@
   };
   var SR_LANG = { uz: "O'zbekcha", ru: "Русский", en: "English" };
   var srData = null;       // {eps:[{s,e,lang,dur,at}], test, covers:{s1e3: versiya}}
-  var srAsked = false, srSeason = null, srBusy = false, srScroll = 0, srPending = false;
+  var srAsked = 0, srSeason = null, srBusy = false, srScroll = 0, srPending = false;
   // Bot xabari ostidagi "Barcha qismlar" tugmasi ilovani ?serial=1 bilan ochadi
   try { srPending = /(^|[?&#])(tgWebAppStartParam=serial|serial=1)\b/.test(window.location.href) ||
         ((window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe || {}).start_param === "serial"); } catch (e) {}
@@ -156,8 +156,9 @@
   function srInit() { try { return (tg && tg.initData) || ""; } catch (e) { return ""; } }
 
   function srLoad() {
-    if (srAsked || !window.fetch) { return; }
-    srAsked = true;
+    // 5 daqiqada bir martadan ko'p so'ralmaydi; ilovaga qaytilganda ham yangilanadi (premyera kuni ochiq turgan bo'lsa)
+    if (Date.now() - srAsked < 5 * 60 * 1000 || !window.fetch) { return; }
+    srAsked = Date.now();
     try { srData = JSON.parse(window.localStorage.getItem("hp_serial") || "null"); } catch (e) { srData = null; }
     window.fetch(API_SERIAL, { headers: { "X-Telegram-Init-Data": srInit() } })
       .then(function (r) { return r.json(); })
@@ -170,6 +171,8 @@
         srMaybeOpen();
       })["catch"](function () {});
   }
+
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && srAsked) { srLoad(); } });
 
   // Qismlar: {fasl: {qism: {til: yozuv}}}
   function srTree() {
@@ -205,7 +208,9 @@
     var e = es[es.length - 1], it = srPick(tree[s][e]);
     var yangi = it && it.at && (Date.now() - it.at * 1000 < SR_NEW_MS);
     $("srb-chip").textContent = srData.test ? x.chipTest : yangi ? x.chipNew : x.chip;
-    $("srb-t").textContent = x.out(s, e);
+    // Bir kunda ikki qism chiqqan bo'lsa (premyera) - ikkalasi aytiladi
+    var oldin = es.length > 1 ? es[es.length - 2] : 0, itO = oldin && srPick(tree[s][oldin]);
+    $("srb-t").textContent = x.out(s, e, itO && it && Math.abs(it.at - itO.at) < 86400 ? oldin : 0);
     $("srb-s").textContent = x.cnt(es.length, SR_TOTAL[s]);
     $("srb-go").textContent = x.go;
     $("srb-art").style.backgroundImage = "url('" + srArt("s" + s + "e" + e) + "')";

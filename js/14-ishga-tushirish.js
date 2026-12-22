@@ -158,7 +158,8 @@
       if (saved) {
         openCatalog(saved, false);
         // Foydalanuvchi shunday sozlagan bo'lsa - to'g'ridan-to'g'ri xaritaga.
-        if (readStart() === "world") { openHub(); }
+        // Serial havolasi bilan kelgan bo'lsa - kutubxonada qoladi (serial sahifasi o'zi ochiladi)
+        if (readStart() === "world" && !srPending) { openHub(); }
       } else { $("scr-lang").classList.remove("hidden"); }
     }
 

@@ -1594,6 +1594,9 @@ function classify(p){
     return {t:"film", origin:m[1], film:m[2], lang:m[3], dub:m[4] || "", q:m[5] || "?", lab:"Filmni oldi", ic:"🎬"};
   if((m = p.match(/^([a-z]{2}\d+)_(uz|ru|en)$/)))
     return {t:"film", origin:"?", film:m[1], lang:m[2], q:"?", lab:"Filmni oldi", ic:"🎬"};
+  // Serial qismi bot chatiga olindi (2026-12-22)
+  if((m = p.match(/^sr_s(\d+)e(\d+)_(uz|ru|en)$/)))
+    return {t:"serial", lang:m[3], lab:"Serial: " + m[1] + "-fasl " + m[2] + "-qismni oldi (" + m[3] + ")", ic:"🎬"};
   return {t:"other", lab:p || "—", ic:"•"};
 }
 
