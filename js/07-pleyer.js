@@ -15,9 +15,9 @@
     uz: { hp: "Garri Potter", fb: "Fantastik maxluqlar", qism: "-qism", watch: "Ilovada ko'rish", resume: "Davom etish · %s",
           pause: "Pauza", left: "%s qoldi", seen: "%s ko'rildi", av: "Ovoz va sifat", rail: "Kolleksiya", now: "Hozir",
           lang: "Til", dub: "Dublyaj", q: "Sifat", chLang: "Qaysi tilda ko'rasiz?", chDub: "Qaysi dublyaj?", chQ: "Qaysi sifatda?",
-          soon: "Tez orada", bad: "Bu qurilmada ochilmadi", band: "Hozir ko'ruvchilar juda ko'p — birozdan keyin urinib ko'ring yoki pastdagi tugma bilan filmni Telegram'ga oling.",
+          soon: "Tez orada", bad: "Bu qurilmada ochilmadi", band: "Hozir ko'ruvchilar juda ko'p — birozdan keyin urinib ko'ring yoki filmni yuklab oling.",
           note: "Internet sekin bo'lsa, HD yoki SD sifatni tanlang. Filmni yuklab olsangiz, internetsiz ham ko'rasiz.",
-          kor: "%s kishi ko'ryapti", qayta: "Qayta urinish", bot: "Telegram'da ko'rish", sent: "Film bot chatiga yuborildi", openChat: "Chatni ochish", soat: "soat", daq: "daqiqa", til: "til", dubl: "dublyaj",
+          kor: "%s kishi ko'ryapti", qayta: "Qayta urinish", bot: "Yuklab olish", sent: "Film bot chatiga yuborildi", openChat: "Chatni ochish", soat: "soat", daq: "daqiqa", til: "til", dubl: "dublyaj",
           err: "Film ochilmadi. Boshqa sifatni tanlang yoki bot orqali yuklab oling.", wait: "Ulanmoqda…",
           alt: "Bu sifat qurilmangizda ochilmadi — %s ga o'tdik.", cant: "Bu qurilmada ochilmasligi mumkin",
           noLang: "Bu qurilma %s nusxani o'ynata olmaydi (fayl formati). Boshqa tilni tanlang yoki bot orqali yuklab oling.",
@@ -25,9 +25,9 @@
     ru: { hp: "Гарри Поттер", fb: "Фантастические твари", qism: "-я часть", watch: "Смотреть здесь", resume: "Продолжить · %s",
           pause: "Пауза", left: "Осталось %s", seen: "Просмотрено %s", av: "Звук и качество", rail: "Коллекция", now: "Сейчас",
           lang: "Язык", dub: "Дубляж", q: "Качество", chLang: "На каком языке смотреть?", chDub: "Какой дубляж?", chQ: "Какое качество?",
-          soon: "Скоро", bad: "Не открылось на этом устройстве", band: "Сейчас слишком много зрителей — попробуйте чуть позже или получите фильм в Telegram кнопкой ниже.",
+          soon: "Скоро", bad: "Не открылось на этом устройстве", band: "Сейчас слишком много зрителей — попробуйте чуть позже или скачайте фильм.",
           note: "Если интернет медленный, выберите HD или SD. Скачанный фильм можно смотреть без интернета.",
-          kor: "Смотрят сейчас: %s", qayta: "Попробовать снова", bot: "Смотреть в Telegram", sent: "Фильм отправлен в чат с ботом", openChat: "Открыть чат", soat: "ч", daq: "мин", til: "языка", dubl: "дубляжа",
+          kor: "Смотрят сейчас: %s", qayta: "Попробовать снова", bot: "Скачать", sent: "Фильм отправлен в чат с ботом", openChat: "Открыть чат", soat: "ч", daq: "мин", til: "языка", dubl: "дубляжа",
           err: "Фильм не открылся. Выберите другое качество или скачайте через бота.", wait: "Подключение…",
           alt: "Это качество не открылось на вашем устройстве — переключили на %s.", cant: "Может не открыться на этом устройстве",
           noLang: "Это устройство не может воспроизвести версию «%s» (формат файла). Выберите другой язык или скачайте через бота.",
@@ -35,9 +35,9 @@
     en: { hp: "Harry Potter", fb: "Fantastic Beasts", qism: "", part: "Part ", watch: "Watch here", resume: "Resume · %s",
           pause: "Pause", left: "%s left", seen: "%s watched", av: "Audio & quality", rail: "Collection", now: "Now",
           lang: "Language", dub: "Dubbing", q: "Quality", chLang: "Which language?", chDub: "Which dubbing?", chQ: "Which quality?",
-          soon: "Coming soon", bad: "Didn't open on this device", band: "Too many viewers right now — try again a bit later or get the film in Telegram with the button below.",
+          soon: "Coming soon", bad: "Didn't open on this device", band: "Too many viewers right now — try again a bit later or download the film.",
           note: "If your internet is slow, pick HD or SD. Download the film to watch it offline.",
-          kor: "%s watching now", qayta: "Try again", bot: "Watch in Telegram", sent: "The film is in your bot chat", openChat: "Open chat", soat: "h", daq: "min", til: "languages", dubl: "dubs",
+          kor: "%s watching now", qayta: "Try again", bot: "Download", sent: "The film is in your bot chat", openChat: "Open chat", soat: "h", daq: "min", til: "languages", dubl: "dubs",
           err: "The film didn't open. Pick another quality or download it via the bot.", wait: "Connecting…",
           alt: "This quality didn't open on your device — switched to %s.", cant: "May not open on this device",
           noLang: "This device can't play the %s version (file format). Pick another language or download it via the bot.",
@@ -700,7 +700,7 @@
     });
   }
 
-  /* «Telegram'da ko'rish» (egasi, 2026-10-17/18): sifat so'ralmaydi - «Ovoz va sifat»da tanlangan nusxa bot chatiga
+  /* «Yuklab olish» (egasi, 2026-12-22; ilgari «Telegram'da ko'rish»): sifat so'ralmaydi - «Ovoz va sifat»da tanlangan nusxa bot chatiga
      yuboriladi. Pleyer yopilmaydi. Yuborilgach xabarda «Chatni ochish» - bot chatiga o'tadi. Xatolar - js/05 playSend. */
   function plYukla() {
     var b = $("pl-bot"), v = plVer(pl.lang, pl.dub, pl.q);
