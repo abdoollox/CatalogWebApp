@@ -173,7 +173,7 @@
       if (bu) { b.setAttribute("aria-current", "true"); } else { b.removeAttribute("aria-current"); }
     });
   }
-  ["touchmove", "wheel"].forEach(function (ev) { window.addEventListener(ev, function () { kvBosildi = null; }, { passive: true }); });
+  ["touchmove", "wheel", "pointerdown", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { kvBosildi = null; }, { passive: true }); });
   var kvKut = 0;
   window.addEventListener("scroll", function () {
     if (kvKut) { return; }
