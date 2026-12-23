@@ -118,7 +118,8 @@
   function srSana(iso) { var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function srRasm(id) {
     var v = srData && srData.covers && srData.covers[id];
-    return v ? API_SERIAL + "/cover/" + id + ".jpg?v=" + v : "";
+    if (v) { return API_SERIAL + "/cover/" + id + ".jpg?v=" + v; }                     // egasi guruhga tashlagan rasm - ustun
+    return /^s1e[1-8]$/.test(id) ? IMG_DIR + "serial/" + id + ".jpg?v=1" : "";        // qahramon posterlari (tools/serialgen.py)
   }
   function srArt(id) { return srRasm(id) || IMG_DIR + "serial/bg.jpg"; }
   function srEl(tag, cls, text) {
