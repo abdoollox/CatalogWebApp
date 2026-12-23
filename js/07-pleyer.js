@@ -14,7 +14,7 @@
   var PL_TX = {
     uz: { hp: "Garri Potter", fb: "Fantastik maxluqlar", qism: "-qism", watch: "Ko'rish", resume: "Davom etish",
           pause: "Pauza", left: "%s qoldi", av: "Ovoz va sifat", rail: "Kolleksiya", now: "Hozir",
-          lang: "Til", dub: "Dublyaj", q: "Sifat", chLang: "Qaysi tilda ko'rasiz?", chDub: "Qaysi dublyaj?", chQ: "Qaysi sifatda?",
+          lang: "Til", dub: "Dublyaj", q: "Sifat", chLang: "Qaysi tilda ko'rasiz?", chDub: "Qaysi dublyaj?", chQ: "Qaysi sifatda?", tayyor: "Tayyor", cantQ: "Ochilmasligi mumkin", badQ: "Ochilmadi",
           soon: "Tez orada", bad: "Bu qurilmada ochilmadi", band: "Hozir ko'ruvchilar juda ko'p — birozdan keyin urinib ko'ring yoki filmni yuklab oling.",
           note: "Internet sekin bo'lsa, HD yoki SD sifatni tanlang. Filmni yuklab olsangiz, internetsiz ham ko'rasiz.",
           kor: "%s kishi ko'ryapti", qayta: "Qayta urinish", bot: "Yuklab olish", sent: "Film bot chatiga yuborildi", openChat: "Chatni ochish", soat: "soat", daq: "daqiqa", til: "til", dubl: "dublyaj",
@@ -24,7 +24,7 @@
           notReady: "Pleyer hali Telegram'ga ulanmagan: botga ilova kaliti berilishi kerak (/pleyer)." },
     ru: { hp: "Гарри Поттер", fb: "Фантастические твари", qism: "-я часть", watch: "Смотреть", resume: "Продолжить",
           pause: "Пауза", left: "Осталось %s", av: "Звук и качество", rail: "Коллекция", now: "Сейчас",
-          lang: "Язык", dub: "Дубляж", q: "Качество", chLang: "На каком языке смотреть?", chDub: "Какой дубляж?", chQ: "Какое качество?",
+          lang: "Язык", dub: "Дубляж", q: "Качество", chLang: "На каком языке смотреть?", chDub: "Какой дубляж?", chQ: "Какое качество?", tayyor: "Готово", cantQ: "Может не открыться", badQ: "Не открылось",
           soon: "Скоро", bad: "Не открылось на этом устройстве", band: "Сейчас слишком много зрителей — попробуйте чуть позже или скачайте фильм.",
           note: "Если интернет медленный, выберите HD или SD. Скачанный фильм можно смотреть без интернета.",
           kor: "Смотрят сейчас: %s", qayta: "Попробовать снова", bot: "Скачать", sent: "Фильм отправлен в чат с ботом", openChat: "Открыть чат", soat: "ч", daq: "мин", til: "языка", dubl: "дубляжа",
@@ -34,7 +34,7 @@
           notReady: "Плеер ещё не подключён к Telegram: боту нужен ключ приложения (/pleyer)." },
     en: { hp: "Harry Potter", fb: "Fantastic Beasts", qism: "", part: "Part ", watch: "Watch", resume: "Continue",
           pause: "Pause", left: "%s left", av: "Audio & quality", rail: "Collection", now: "Now",
-          lang: "Language", dub: "Dubbing", q: "Quality", chLang: "Which language?", chDub: "Which dubbing?", chQ: "Which quality?",
+          lang: "Language", dub: "Dubbing", q: "Quality", chLang: "Which language?", chDub: "Which dubbing?", chQ: "Which quality?", tayyor: "Done", cantQ: "May not open", badQ: "Didn't open",
           soon: "Coming soon", bad: "Didn't open on this device", band: "Too many viewers right now — try again a bit later or download the film.",
           note: "If your internet is slow, pick HD or SD. Download the film to watch it offline.",
           kor: "%s watching now", qayta: "Try again", bot: "Download", sent: "The film is in your bot chat", openChat: "Open chat", soat: "h", daq: "min", til: "languages", dubl: "dubs",
@@ -253,8 +253,54 @@
     $("pl-bot-t").textContent = x.bot;
     $("pl-bot").disabled = !v;
     plMeta();
+    if (pl.sh === "hamma" && !$("pl-sheet").classList.contains("hidden")) { plHamma(); }
   }
 
+  // Bitta tanlov ro'yxati: kind = lang | dub | q; q1 - katakdagi qisqa izoh (uchalasi birga chiqadigan oynada)
+  function plVariant(kind) {
+    var x = plTx();
+    if (kind === "lang") {
+      return ["uz", "ru", "en"].map(function (l) {
+        var bor = plHasLang(l), qs = PL_Q.filter(function (q) {
+          return l === "uz" ? PL_DUBS.some(function (d) { return plVer("uz", d[0], q[0]); }) : plVer(l, "", q[0]);
+        }).map(function (q) { return q[1]; });
+        return { key: l, label: PL_LANG[l], sub: bor ? qs.join(" · ") : x.soon, q1: bor ? "" : x.soon, ok: bor, on: l === pl.lang };
+      });
+    }
+    if (kind === "dub") {
+      return PL_DUBS.map(function (d) {
+        var bor = plHas("uz", d[0]), qs = PL_Q.filter(function (q) { return plVer("uz", d[0], q[0]); }).map(function (q) { return q[1]; });
+        return { key: d[0], label: d[1], sub: bor ? qs.join(" · ") : x.soon, q1: bor ? "" : x.soon, ok: bor, on: d[0] === pl.dub };
+      });
+    }
+    return PL_Q.map(function (q) {
+      var v = plVer(pl.lang, pl.dub, q[0]), bad = v && pl.bad[v.v];
+      return { key: q[0], label: q[1], ok: !!v && !bad, on: q[0] === pl.q,
+               sub: bad ? x.bad : v ? (plCan(v) ? q[2] + (v.size ? " · " + plHajm(v.size) : "") : x.cant) : x.soon,
+               q1: bad ? x.badQ : v ? (plCan(v) ? plHajm(v.size) || q[2] : x.cantQ) : x.soon };
+    });
+  }
+
+  function plTanla(kind, it) {
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.selectionChanged(); } } catch (e) {}
+    if (it.on) { return; }
+    if (kind === "lang") {
+      pl.lang = it.key;
+      if (it.key === "uz" && !plHas("uz", pl.dub)) {
+        pl.dub = PL_DUBS.filter(function (d) { return plHas("uz", d[0]); })[0][0];
+      }
+      pl.q = plPickQ(pl.lang, pl.dub, pl.q);
+    } else if (kind === "dub") {
+      pl.dub = it.key;
+      pl.q = plPickQ("uz", it.key, pl.q);
+    } else {
+      pl.q = it.key;
+    }
+    plGo(true);
+  }
+
+  /* kind: lang | dub | q - bitta ro'yxat, tanlangach yopiladi. "hamma" - videodagi sozlama tugmasi (egasi, 2026-12-23):
+     til, dublyaj va sifat bitta oynada, «Tayyor» bosilguncha ochiq turadi. */
   function plSheet(kind) {
     var x = plTx(), el = $("pl-sheet"), box = $("pl-sh-opts");
     if (!pl.res) { return; }
@@ -263,62 +309,63 @@
       el.setAttribute("data-on", "1");
       el.addEventListener("click", function (e) { if (e.target === el) { plSheetClose(); } });
     }
-    $("pl-sh-kick").textContent = x[kind === "lang" ? "lang" : kind === "dub" ? "dub" : "q"];
-    $("pl-sh-title").textContent = kind === "lang" ? x.chLang : kind === "dub" ? x.chDub : x.chQ;
-    var items = [];
-    if (kind === "lang") {
-      items = ["uz", "ru", "en"].map(function (l) {
-        var bor = plHasLang(l), qs = PL_Q.filter(function (q) {
-          return l === "uz" ? PL_DUBS.some(function (d) { return plVer("uz", d[0], q[0]); }) : plVer(l, "", q[0]);
-        }).map(function (q) { return q[1]; });
-        return { key: l, label: PL_LANG[l], sub: bor ? qs.join(" · ") : x.soon, ok: bor, on: l === pl.lang };
-      });
-    } else if (kind === "dub") {
-      items = PL_DUBS.map(function (d) {
-        var bor = plHas("uz", d[0]), qs = PL_Q.filter(function (q) { return plVer("uz", d[0], q[0]); }).map(function (q) { return q[1]; });
-        return { key: d[0], label: d[1], sub: bor ? qs.join(" · ") : x.soon, ok: bor, on: d[0] === pl.dub };
-      });
-    } else {
-      items = PL_Q.map(function (q) {
-        var v = plVer(pl.lang, pl.dub, q[0]), bad = v && pl.bad[v.v];
-        return { key: q[0], label: q[1], ok: !!v && !bad, on: q[0] === pl.q,
-                 sub: bad ? x.bad : v ? (plCan(v) ? q[2] + (v.size ? " · " + plHajm(v.size) : "") : x.cant) : x.soon };
+    pl.sh = kind;
+    el.classList.toggle("hamma", kind === "hamma");
+    $("pl-sh-kick").textContent = kind === "hamma" ? "" : x[kind];
+    $("pl-sh-title").textContent = kind === "hamma" ? x.av : kind === "lang" ? x.chLang : kind === "dub" ? x.chDub : x.chQ;
+    if (kind === "hamma") { plHamma(); } else {
+      box.innerHTML = "";
+      plVariant(kind).forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "pl-opt" + (it.on ? " on" : "");
+        b.disabled = !it.ok;
+        b.innerHTML = "<span><b></b><small></small></span>" + plSvg(it.ok ? PL_IC.ok : PL_IC.lock);
+        b.querySelector("b").textContent = it.label;
+        b.querySelector("small").textContent = it.sub;
+        if (!it.on && it.ok) { b.querySelector("svg").style.visibility = "hidden"; }
+        if (it.ok) { b.onclick = function () { plSheetClose(); plTanla(kind, it); }; }
+        box.appendChild(b);
       });
     }
-    box.innerHTML = "";
-    items.forEach(function (it) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "pl-opt" + (it.on ? " on" : "");
-      b.disabled = !it.ok;
-      b.innerHTML = "<span><b></b><small></small></span>" + plSvg(it.ok ? PL_IC.ok : PL_IC.lock);
-      b.querySelector("b").textContent = it.label;
-      b.querySelector("small").textContent = it.sub;
-      if (!it.on && it.ok) { b.querySelector("svg").style.visibility = "hidden"; }
-      if (it.ok) {
-        b.onclick = function () {
-          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.selectionChanged(); } } catch (e) {}
-          plSheetClose();
-          if (it.on) { return; }
-          if (kind === "lang") {
-            pl.lang = it.key;
-            if (it.key === "uz" && !plHas("uz", pl.dub)) {
-              pl.dub = PL_DUBS.filter(function (d) { return plHas("uz", d[0]); })[0][0];
-            }
-            pl.q = plPickQ(pl.lang, pl.dub, pl.q);
-          } else if (kind === "dub") {
-            pl.dub = it.key;
-            pl.q = plPickQ("uz", it.key, pl.q);
-          } else {
-            pl.q = it.key;
-          }
-          plGo(true);
-        };
-      }
-      box.appendChild(b);
-    });
     el.classList.remove("hidden");
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.selectionChanged(); } } catch (e) {}
+  }
+
+  // Uchala tanlov kataklarda; tanlov o'zgarganda plRender qayta chizadi (sifat o'zi almashsa ham)
+  function plHamma() {
+    var x = plTx(), box = $("pl-sh-opts");
+    box.innerHTML = "";
+    (pl.lang === "uz" ? ["lang", "dub", "q"] : ["lang", "q"]).forEach(function (kind) {
+      var g = document.createElement("div"), h = document.createElement("span"), r = document.createElement("div");
+      g.className = "pl-gr";
+      g.setAttribute("role", "group");
+      g.setAttribute("aria-label", x[kind]);
+      h.className = "pl-gr-t";
+      h.textContent = x[kind];
+      r.className = "pl-gr-r";
+      plVariant(kind).forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "pl-opt" + (it.on ? " on" : "");
+        b.disabled = !it.ok;
+        b.setAttribute("aria-pressed", it.on ? "true" : "false");
+        b.innerHTML = "<b></b>" + (it.q1 ? "<small></small>" : "");
+        b.querySelector("b").textContent = it.label;
+        if (it.q1) { b.querySelector("small").textContent = it.q1; }
+        if (it.ok) { b.onclick = function () { plTanla(kind, it); }; }
+        r.appendChild(b);
+      });
+      g.appendChild(h);
+      g.appendChild(r);
+      box.appendChild(g);
+    });
+    var t = document.createElement("button");
+    t.type = "button";
+    t.className = "pl-sh-ok";
+    t.textContent = x.tayyor;
+    t.onclick = plSheetClose;
+    box.appendChild(t);
   }
 
   function plSheetClose() { $("pl-sheet").classList.add("hidden"); }
@@ -468,7 +515,7 @@
     $("pl-gear").onclick = function (e) {
       e.stopPropagation();
       if (plFsBor() || pl.tgFs) { plFsChiq(); }
-      plSheet("q");
+      plSheet("hamma");
     };
     $("pl-fs").onclick = function (e) {
       e.stopPropagation();
@@ -575,6 +622,7 @@
     if (pl.v === v.v) { return; }
     var t = davom ? (vid.currentTime || pl.t) : plPosGet(pl.id), edi = davom && (!vid.paused || pl.edi);
     pl.edi = false;
+    pl.t = t || 0;                   // nusxa yuklanmasdan yana almashtirilsa ham joy yo'qolmasin
     pl.v = v.v;
     plMsg("");
     vid.src = pl.res.base + encodeURIComponent(v.v) + "?k=" + encodeURIComponent(pl.res.key);

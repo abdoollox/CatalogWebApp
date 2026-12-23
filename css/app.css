@@ -4789,6 +4789,15 @@ body.ank-ochiq{overflow:hidden}
 .pl-opt{min-height:60px;border-color:transparent;background:rgba(255,255,255,.05)}
 .pl-opt.on{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.09)}
 .pl-opt.on svg{color:#fff}
+/* Videodagi sozlama tugmasi: til, dublyaj va sifat bitta oynada (egasi, 2026-12-23) */
+.pl-sheet.hamma .pl-sheet-box{max-height:100%;overflow-y:auto}
+.hamma .pl-opts{gap:18px}
+.pl-gr-t{display:block;margin-bottom:8px;font:500 13px/1 'Manrope',sans-serif;color:var(--dim)}
+.pl-gr-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hamma .pl-opt{flex-direction:column;justify-content:center;gap:4px;min-height:56px;padding:8px 6px;text-align:center}
+.hamma .pl-opt b{font-size:14px}
+.pl-sh-ok{height:52px;margin-top:4px;border:0;border-radius:14px;background:#f4f6f9;color:#0e1117;font:700 15px/1 'Manrope',sans-serif;cursor:pointer}
+.pl-sh-ok:active{opacity:.78}
 #scr-pleyer button:focus-visible,.pl-sheet button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (max-width:350px){.pl-title{font-size:36px}.pl-cta,.pl-tgbtn b{font-size:14px}.pl-cta,.pl-tgbtn{gap:6px;padding:0 8px}.pl-rowb{padding-left:10px}.pl-rtx b{font-size:13.5px}}
 @media (min-width:480px){.pl-box.bosh .pl-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
