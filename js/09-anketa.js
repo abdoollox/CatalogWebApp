@@ -197,6 +197,7 @@
       if (res && res.ok) {
         ankData = res;
         ankKarta();
+        try { bstLoad(); } catch (e) {}      // boost kartasi shu kartaga qarab chiqadi; adminga Premiumsiz ham (js/09-boost.js)
         // Bot tugmasi yoki startapp=anketa: suhbat o'zi ochiladi. Javob bergan bo'lsa ham ochiladi -
         // «Siz bu savollarga javob bergansiz» deydi (aks holda tugma hech narsa qilmagandek tuyuladi; egasi, 2026-11-07)
         if (ankSp && res.on) { ankSp = false; setTimeout(ankOch, 600); }

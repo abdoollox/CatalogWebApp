@@ -15,7 +15,7 @@
 
   function bstLoad(majbur) {
     bstKarta();
-    if (!bstPremium() || bstKut || (!majbur && (bstYopiq() || Date.now() - bstVaqt < 600000)) || !window.fetch) { return; }
+    if (!(bstPremium() || (ankData && ankData.admin)) || bstKut || (!majbur && (bstYopiq() || Date.now() - bstVaqt < 600000)) || !window.fetch) { return; }
     bstKut = true;
     window.fetch(API_BOOST, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": drInit() }, body: "{}" })
       .then(function (r) { return r.json(); })
