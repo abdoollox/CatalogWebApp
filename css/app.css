@@ -4706,15 +4706,6 @@ body.ank-ochiq{overflow:hidden}
 /* Toq qolgan filmlarda birinchisi butun enli; rasmning yozuvli pastki qismi kesiladi */
 .kv-film.keng{grid-column:1/-1}
 .kv-film.keng .kv-rasm{aspect-ratio:2.6}
-.kv-mar{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 12px;padding:16px;border:0;border-radius:14px;background:var(--card);color:var(--text);text-align:left;cursor:pointer;transition:opacity .15s}
-.kv-mar:active{opacity:.75}
-.kv-mar-t{display:flex;flex-direction:column;gap:5px;min-width:0}
-.kv-mar b{font:600 15px/1.2 'Manrope',sans-serif}
-.kv-mar small{font:500 12.5px/1.2 'Manrope',sans-serif;color:var(--dim)}
-.kv-mar strong{font:700 20px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums}
-.kv-mar-c{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
-.kv-mar-c i{height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
-.kv-mar-c i.on{background:var(--gold)}
 /* Soundtrack va kitoblar */
 #rows .ms-row{gap:12px}
 #rows .ms-name{font:600 14px/1.25 'Manrope',sans-serif;padding-right:8%}

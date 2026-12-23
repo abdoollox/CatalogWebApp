@@ -5,13 +5,13 @@
 "use strict";
   var KV_TX = {
     uz: { davom: "To'xtagan joyingizdan", keyingi: "Keyingi film", bosh: "Shu yerdan boshlang", qayta: "Yana bir bor", kor: "Ko'rish", davB: "Davom etish",
-          yuk: "Yuklab olish", qoldi: "%s qoldi", soat: "soat", daq: "daqiqa", qism: "-qism", marafon: "Marafon", mQol: "%s film qoldi", mTam: "Hammasi ko'rildi",
+          yuk: "Yuklab olish", qoldi: "%s qoldi", soat: "soat", daq: "daqiqa", qism: "-qism",
           nav: ["Filmlar", "Soundtrack", "Kitoblar"] },
     ru: { davom: "Вы остановились здесь", keyingi: "Следующий фильм", bosh: "Начните отсюда", qayta: "Ещё раз", kor: "Смотреть", davB: "Продолжить",
-          yuk: "Скачать", qoldi: "Осталось %s", soat: "ч", daq: "мин", qism: "-я часть", marafon: "Марафон", mQol: "Осталось: %s", mTam: "Всё просмотрено",
+          yuk: "Скачать", qoldi: "Осталось %s", soat: "ч", daq: "мин", qism: "-я часть",
           nav: ["Фильмы", "Саундтрек", "Книги"] },
     en: { davom: "Pick up where you left off", keyingi: "Next film", bosh: "Start here", qayta: "Once more", kor: "Watch", davB: "Continue",
-          yuk: "Download", qoldi: "%s left", soat: "h", daq: "min", qism: "", part: "Part ", marafon: "Marathon", mQol: "%s to go", mTam: "All watched",
+          yuk: "Download", qoldi: "%s left", soat: "h", daq: "min", qism: "", part: "Part ",
           nav: ["Films", "Soundtrack", "Books"] }
   };
   var KV_DAQ = { hp1: 152, hp2: 161, hp3: 142, hp4: 157, hp5: 138, hp6: 153, hp7: 146, hp8: 130, fb1: 133, fb2: 134, fb3: 142 };
@@ -99,21 +99,6 @@
     return b;
   }
 
-  // Filmlar ostidagi keng qator: sakkiz filmdan nechtasi ko'rilgan. Bosilsa navbatdagi film.
-  function kvMarafon() {
-    var x = kvT(), n = MOVIES.filter(function (m) { return watched[key(m.id)]; }).length, j = MOVIES.length, i = nextIndex();
-    var b = kvEl("button", "kv-mar"), tx = kvEl("span", "kv-mar-t"), ch = kvEl("span", "kv-mar-c");
-    b.type = "button";
-    tx.appendChild(kvEl("b", "", x.marafon));
-    tx.appendChild(kvEl("small", "", n >= j ? x.mTam : x.mQol.replace("%s", j - n)));
-    b.appendChild(tx);
-    b.appendChild(kvEl("strong", "", n + " / " + j));
-    MOVIES.forEach(function (m) { ch.appendChild(kvEl("i", watched[key(m.id)] ? "on" : "")); });
-    b.appendChild(ch);
-    b.onclick = function () { filmOch(MOVIES[i < 0 ? 0 : i].id); };
-    return b;
-  }
-
   function kvBolim(sec, kod) { if (sec) { sec.setAttribute("data-kv", kod); } return sec; }
 
   function renderCards() {
@@ -122,7 +107,6 @@
     hp = kvBolim(rowSection(SERIES_TITLE.hp[lang], MOVIES.length + " " + FILM_WORD[lang]), "0");
     hp.scroller.className = "kv-grid";
     MOVIES.forEach(function (m, i) { hp.scroller.appendChild(kvKarta(m, i + 1)); });
-    hp.scroller.appendChild(kvMarafon());
     rows.appendChild(hp);
     if (MOVIES_FB.length) {
       fb = rowSection(SERIES_TITLE.fb[lang], MOVIES_FB.length + " " + FILM_WORD[lang]);
