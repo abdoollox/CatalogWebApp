@@ -4727,7 +4727,7 @@ body.ank-ochiq{overflow:hidden}
 .pl-box.kadr .pl-art{opacity:0;pointer-events:none}
 .pl-box.bosh{aspect-ratio:auto;height:440px;cursor:pointer}
 .pl-box:not(.bosh) .pl-art img{object-position:50% 14%}
-.pl-box.bosh::after{z-index:1;height:100%;background:linear-gradient(180deg,rgba(12,15,20,.55) 0,rgba(12,15,20,.06) 24%,rgba(12,15,20,0) 42%,rgba(12,15,20,.74) 76%,var(--bg) 99%)}
+.pl-box.bosh::after{z-index:1;height:auto;top:0;background:linear-gradient(180deg,rgba(12,15,20,.55) 0,rgba(12,15,20,.06) 24%,rgba(12,15,20,0) 42%,rgba(12,15,20,.74) 76%,var(--bg) 99%)}
 .pl-box.bosh .pl-ui{background:none}
 .pl-box.bosh .pl-mid,.pl-box.bosh #pl-gear{visibility:hidden}
 .pl-box.bosh .pl-toptt{opacity:0}
