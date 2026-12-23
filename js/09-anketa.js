@@ -218,7 +218,7 @@
       c.onclick = ankOch;
       c.onkeydown = function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ankOch(); } };
     }
-    var kor = !!(d && d.on && (!d.done || d.admin));      // adminga javob bergach ham turadi - «Qaytadan sinash» uchun
+    var kor = !!(d && d.on && !d.done);      // javob bergan odamga (adminga ham) qayta chiqmaydi (egasi, 2026-12-23); qayta sinash - startapp=anketa
     c.classList.toggle("hidden", !kor);
     if (!kor) { return; }
     c.innerHTML = "";

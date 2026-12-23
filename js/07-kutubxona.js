@@ -201,7 +201,11 @@
     var b = $("srb");
     if (!b) { return; }
     var tree = srTree(), ss = Object.keys(tree).map(Number).sort(function (a, c) { return a - c; });
-    if (!ss.length) { b.classList.add("hidden"); return; }
+    if (!ss.length) {
+      b.classList.add("hidden");
+      if ($("srl").classList.contains("hidden")) { renderSerial(); }     // qism olib tashlansa sanoq joyiga qaytadi
+      return;
+    }
     var x = SR_TX[lang] || SR_TX.uz;
     var s = ss[ss.length - 1];
     var es = Object.keys(tree[s]).map(Number).sort(function (a, c) { return a - c; });
