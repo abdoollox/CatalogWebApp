@@ -275,7 +275,7 @@
   var API_NISHON = "https://bot.tizimshunos.uz/api/nishon";
   var NSH_ORDER = ["film_1", "film_8", "fb_3", "poliglot", "oquvchi", "tayoqcha", "patronus", "ball_1", "streak_7",
                    "perfect_week", "kubok_golib", "top_3", "sardor", "sandiq_1", "sandiq_7", "dost_1", "dost_5", "shaxmat", "albom", "serial_1",
-                   "maxluq_1", "maxluq_katta", "maxluq_12", "issiq_1", "issiq_yetilgan", "issiq_hosil", "issiq_12", "kitob_1", "kitob_7", "duel_golib", "rekord_top", "shogird", "kurs_5", "kurs_6", "kurs_7", "homiy"];
+                   "maxluq_1", "maxluq_katta", "maxluq_12", "issiq_1", "issiq_yetilgan", "issiq_hosil", "issiq_12", "kitob_1", "kitob_7", "duel_golib", "rekord_top", "shogird", "kurs_5", "kurs_6", "kurs_7", "homiy", "boost"];
   var NSH_TX = {
     uz: { sec: "Nishonlar", got: "Olingan", lock: "Hali olinmagan", close: "Yopish", fresh: "Yangi nishon",
           freshN: function (n) { return n + " ta yangi nishon"; }, freshP: "Hammasi profilingizda turadi.",
@@ -300,6 +300,7 @@
                kurs_6: ["6-kurs", "Haftalik turnirlarda 3 marta g'alaba qozoning"],
                kurs_7: ["7-kurs", "Hamma darslarni tugating"],
                homiy: ["Xogvarts homiysi", "Direktor xonasida g'oyalarni amalga oshirishga hissa qo'shing"],
+               boost: ["Chaqmoq", "Kanalimizga boost bering (Telegram Premium kerak)"],
                sardor: ["Hafta sardori", "Bir hafta fakultetingizda eng ko'p ball to'plang — keyingi haftaga sardor bo'lasiz"],
                dost_1: ["Birinchi do'st", "Taklifingiz bilan 1 do'st qo'shilsin"],
                dost_5: ["Do'stlar davrasi", "Taklifingiz bilan 5 do'st qo'shilsin"],
@@ -335,6 +336,7 @@
                kurs_6: ["6-й курс", "Победите в недельных турнирах 3 раза"],
                kurs_7: ["7-й курс", "Завершите все уроки"],
                homiy: ["Покровитель Хогвартса", "Помогите воплотить идеи в кабинете директора"],
+               boost: ["Молния", "Поддержите наш канал бустом (нужен Telegram Premium)"],
                sardor: ["Старшина недели", "Наберите больше всех очков на своём факультете за неделю — станете старшиной на следующую"],
                dost_1: ["Первый друг", "По вашему приглашению пришёл 1 друг"],
                dost_5: ["Круг друзей", "По вашему приглашению пришли 5 друзей"],
@@ -370,6 +372,7 @@
                kurs_6: ["Year 6", "Win 3 times in weekly tournaments"],
                kurs_7: ["Year 7", "Finish every lesson"],
                homiy: ["Patron of Hogwarts", "Help bring ideas to life in the Headmaster's office"],
+               boost: ["Lightning", "Boost our channel (Telegram Premium needed)"],
                sardor: ["Prefect of the Week", "Score the most points in your house in a week — you become prefect for the next one"],
                dost_1: ["First Friend", "1 friend joins by your invitation"],
                dost_5: ["Circle of Friends", "5 friends join by your invitation"],
@@ -397,7 +400,7 @@
     ["maydon", ["duel_golib", "rekord_top"], { uz: "Duel va rekordlar", ru: "Дуэль и рекорды", en: "Duel and records" }],
     ["kurslar", ["kurs_5", "kurs_6", "kurs_7"], { uz: "Yuqori kurslar", ru: "Старшие курсы", en: "Senior years" }],
     // Donat (2026-11-08): olinmaganlarda qulflangan nishon bo'lib turadi (egasi)
-    ["homiy", ["homiy"], { uz: "Homiylar", ru: "Покровители", en: "Patrons" }]
+    ["homiy", ["homiy", "boost"], { uz: "Homiylar", ru: "Покровители", en: "Patrons" }]
   ];
   var NSH_SUM = { uz: "nishon olingan", ru: "значков получено", en: "badges earned" };
   var nshData = null, nshAsked = false, nshSampleSeen = false;
@@ -1170,6 +1173,7 @@
     btn.setAttribute("aria-label", "Xogvarts");
     renderHogCard(stage);
     try { ankLoad(); } catch (e) {}      // so'rovnoma kartasi (js/09-anketa.js)
+    try { bstLoad(); } catch (e) {}      // kanalga boost kartasi, faqat Premium egalariga (js/09-boost.js)
     try { goyStart(); } catch (e) {}     // startapp=goya - Direktor xonasi (js/09-goya.js)
     try { if (typeof owlBadge === "function") { owlBadge(); } } catch (e) {}
   }
