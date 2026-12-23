@@ -4003,14 +4003,14 @@ body #scr-poyga .tp-qoida .vk-q u{background:rgba(126,200,160,.16);color:#9fe0bd
 .pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-glass{width:36px;height:36px}
 .pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-glass svg{width:21px;height:21px}
 .pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-mid{gap:28px}
-.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-big{width:54px;height:54px;box-shadow:0 0 0 6px rgba(var(--gold-rgb),.16),0 10px 26px -12px rgba(0,0,0,.8)}
+.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen){--pl-b:56px}
 .pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-big svg{width:28px;height:28px}
-.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-skip{width:38px;height:38px}
-.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-skip svg{width:24px;height:24px}
-.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-bar{padding-bottom:0}
+.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-skip{width:44px;height:44px}
+.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-skip svg{width:28px;height:28px}
+.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-bar{padding:0 10px 6px 14px}
 .pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-prog{height:24px}
-.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-fs{width:34px;height:34px}
-.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-fs svg{width:22px;height:22px}
+.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-fs{width:36px;height:36px}
+.pl-box.tor:not(.bosh):not(.tolik):not(:fullscreen) .pl-fs svg{width:19px;height:19px}
 .pl-box::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46%;background:linear-gradient(rgba(12,15,20,0),var(--bg));
   pointer-events:none;opacity:0;transition:opacity .4s}
 .pl-box.bosh::after{opacity:1}
@@ -4021,13 +4021,13 @@ body #scr-poyga .tp-qoida .vk-q u{background:rgba(126,200,160,.16);color:#9fe0bd
 /* To'liq ekranda tugmalar kattaroq (katta ekran) */
 .pl-box.tolik .pl-topbar,.pl-box:fullscreen .pl-topbar{padding:18px 20px 0}
 .pl-box.tolik .pl-mid,.pl-box:fullscreen .pl-mid{gap:48px}
-.pl-box.tolik .pl-big,.pl-box:fullscreen .pl-big{width:84px;height:84px}
+.pl-box.tolik,.pl-box:fullscreen{--pl-b:84px}
 .pl-box.tolik .pl-big svg,.pl-box:fullscreen .pl-big svg{width:40px;height:40px}
-.pl-box.tolik .pl-skip,.pl-box:fullscreen .pl-skip{width:56px;height:56px}
-.pl-box.tolik .pl-skip svg,.pl-box:fullscreen .pl-skip svg{width:34px;height:34px}
-.pl-box.tolik .pl-bar,.pl-box:fullscreen .pl-bar{gap:14px;padding:0 18px 14px 24px}
+.pl-box.tolik .pl-skip,.pl-box:fullscreen .pl-skip{width:60px;height:60px}
+.pl-box.tolik .pl-skip svg,.pl-box:fullscreen .pl-skip svg{width:38px;height:38px}
+.pl-box.tolik .pl-bar,.pl-box:fullscreen .pl-bar{gap:14px;padding:0 21px 16px 24px}
 .pl-box.tolik .pl-t,.pl-box:fullscreen .pl-t{font-size:13px;min-width:44px}
-.pl-box.tolik .pl-fs svg,.pl-box:fullscreen .pl-fs svg{width:30px;height:30px}
+.pl-box.tolik .pl-fs svg,.pl-box:fullscreen .pl-fs svg{width:24px;height:24px}
 .pl-ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;
   background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 62%,rgba(0,0,0,.72));transition:opacity .25s}
 .pl-box.bosh .pl-ui{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 30%)}
@@ -4080,10 +4080,6 @@ body #scr-poyga .tp-qoida .vk-q u{background:rgba(126,200,160,.16);color:#9fe0bd
 .pl-tap svg{width:34px;height:34px}
 .pl-tap.on{animation:plTap .55s ease}
 @keyframes plTap{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
-.pl-spin{display:none;position:absolute;z-index:3;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;
-  border:3px solid rgba(255,255,255,.16);border-top-color:var(--gold-hi);animation:plAyl .8s linear infinite;pointer-events:none}
-.pl-box.kut .pl-spin{display:block}
-.pl-box.kut .pl-big{opacity:0}
 @keyframes plAyl{to{transform:rotate(360deg)}}
 /* --- Film haqida --- */
 .pl-info{position:relative;z-index:1;margin-top:-10px;transition:margin .3s}
@@ -4759,6 +4755,28 @@ body.ank-ochiq{overflow:hidden}
 .pl-tgbtn.yuk .pl-tg-ic::after{inset:1px;border-color:rgba(255,255,255,.25);border-top-color:#fff}
 .pl-cta:active,.pl-tgbtn:active{transform:none;opacity:.78}
 #scr-pleyer.pl-yuk .pl-cta{opacity:.6}
+/* Boshqaruv tugmalari (egasi, 2026-12-23): o'rtadagi uchlik va yuklanish halqasi kadrning aniq o'rtasida; halqa tugmani
+   aylanib turadi (tugma yo'qolmaydi), hamma kichik tugma bir xil shaffof doirada. Belgilar: Material Symbols, Fluent. */
+.pl-box{--pl-b:72px}
+.pl-mid{position:absolute;inset:0;pointer-events:none}
+.pl-mid button{pointer-events:auto}
+.pl-box.ui-yoq .pl-mid button{pointer-events:none}
+.pl-big{width:var(--pl-b);height:var(--pl-b);transition:background .2s,color .2s,box-shadow .2s}
+.pl-skip,.pl-fs{border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(10,13,18,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .15s,transform .15s}
+.pl-skip{width:50px;height:50px}
+.pl-skip svg{width:32px;height:32px}
+.pl-fs{width:42px;height:42px}
+.pl-fs svg{width:21px;height:21px}
+.pl-skip:active,.pl-fs:active{transform:scale(.92);opacity:.8}
+.pl-box.kut .pl-big{background:rgba(10,13,18,.5);color:#fff;box-shadow:none}
+.pl-spin{position:absolute;z-index:3;left:50%;top:50%;width:calc(var(--pl-b) + 16px);height:calc(var(--pl-b) + 16px);transform:translate(-50%,-50%);
+  border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.14);opacity:0;transition:opacity .2s;pointer-events:none}
+.pl-box.kut .pl-spin{opacity:1;transition-delay:.2s}
+.pl-spin::before,.pl-spin::after{content:"";position:absolute;inset:0;border-radius:50%;animation:plAyl 1s linear infinite;animation-play-state:paused}
+.pl-spin::before{background:conic-gradient(rgba(255,255,255,0) 25%,#fff);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
+.pl-spin::after{background:radial-gradient(circle at 50% 1.5px,#fff 1.4px,transparent 1.9px)}
+.pl-box.kut .pl-spin::before,.pl-box.kut .pl-spin::after{animation-play-state:running}
 /* Bo'lim sarlavhasi: kutubxonadagidek */
 .pl-sech{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 0 14px}
 .pl-sech .pl-sec{margin:0;font:700 19px/1.2 'Manrope',sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--text)}
