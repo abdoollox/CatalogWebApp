@@ -109,7 +109,7 @@
       // Har doim ixcham qator bo'lib ochiladi (egasi, 2026-10-03: yangi odamga katta karta
       // shovqin). Qiziqqan odam bosib o'zi ochadi.
       srlSetMini(true);
-      box.addEventListener("click", function () { srlSetMini(!srlMini); });
+      box.addEventListener("click", srOpen);      // chiqish jadvali - serial sahifasida (egasi, 2026-12-23)
     }
     box.classList.remove("hidden");
     srlTick();

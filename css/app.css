@@ -4842,3 +4842,18 @@ body.ank-ochiq{overflow:hidden}
 .bstc-ic svg{width:24px;height:24px}
 .bstc-b{font:500 12.5px/1.3 'Manrope',sans-serif;color:var(--dim)}
 .bstc .ankc-tx{gap:1px}
+
+/* Serial: qism chiqmaguncha sanoq va chiqish jadvali (js/07-serial.js srKutish) */
+.srl.mini .srl-mini svg{transform:rotate(-90deg)}
+.sr-kut{display:flex;flex-direction:column;gap:9px;width:100%;margin-top:10px}
+.sr-kut.hidden{display:none}
+.sr-kut-k{font:600 13px/1.2 'Manrope',sans-serif;color:#dfe4ec}
+.sr-kut-b{font:600 17px/1.35 'Manrope',sans-serif;color:#fff}
+.sr-cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sr-cd span{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px 10px;border-radius:14px;background:rgba(255,255,255,.1)}
+.sr-cd b{font:700 23px/1 'Manrope',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.sr-cd small{font:500 12px/1 'Manrope',sans-serif;color:#b9c1cd}
+.sr-kl b small{display:block;margin-top:3px;font:500 12.5px/1.3 'Manrope',sans-serif;color:var(--dim)}
+.sr-kl{padding:7px 0;box-sizing:border-box}
+.sr-izoh{margin:14px 2px 0;font:500 13px/1.5 'Manrope',sans-serif;color:var(--dim)}
+.sr-izoh.hidden{display:none}
