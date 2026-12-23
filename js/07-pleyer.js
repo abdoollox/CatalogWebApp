@@ -176,7 +176,7 @@
     try {
       var d = JSON.parse(window.localStorage.getItem("hp_pl_pos") || "{}");
       d[id] = Math.floor(t);
-      window.localStorage.setItem("hp_pl_ox", id);      // oxirgi ko'rilgani - kutubxonadagi «Davom etish»
+      window.localStorage.setItem(srEp(id) ? "hp_sr_ox" : "hp_pl_ox", id);      // oxirgi ko'rilgani - kutubxona yoki serial sahifasidagi «Davom etish»
       window.localStorage.setItem("hp_pl_pos", JSON.stringify(d));
     } catch (e) {}
   }
@@ -196,7 +196,13 @@
 
   /* ---------- FILM HAQIDA: yorliq, ma'lumot, asosiy tugma ---------- */
 
+  // Film yoki serial qismining nomi va rasmi (qism id si "s1e2" - js/07-serial.js)
+  function plNom(id) { var p = srEp(id); return p ? srT().ep(p.e) : qsFilmName(id); }
+  function plRasmlar(id) { return srEp(id) ? [srArt(id), IMG_DIR + "serial/bg.jpg"] : [poster(id), "img/" + id + "_uz.jpg?v=3"]; }
+
   function plYorliq(id) {
+    var p = srEp(id);
+    if (p) { return srT().nom + ", " + (lang === "uz" ? srT().season(p.s) : srT().season(p.s).toLowerCase()); }
     var x = plTx(), fb = id.indexOf("fb") === 0, n = parseInt(id.replace(/\D/g, ""), 10) || 1;
     var q = x.part ? x.part + n : n + x.qism;
     return fb ? q.charAt(0).toUpperCase() + q.slice(1) : x.hp + ", " + (x.part ? q.toLowerCase() : q);      // «Fantastik maxluqlar» filmning o'z nomida bor
@@ -206,7 +212,7 @@
   function plMeta() {
     var x = plTx(), box = $("pl-meta"), vs = (pl.res && pl.res.versions) || [], qism = [];
     box.innerHTML = "";
-    if (PL_YIL[pl.id]) { qism.push(document.createTextNode(String(PL_YIL[pl.id]))); }
+    if (PL_YIL[pl.id] || srEp(pl.id)) { qism.push(document.createTextNode(String(PL_YIL[pl.id] || 2026))); }
     var dur = plDur();
     if (dur) { qism.push(document.createTextNode(plUzun(dur))); }
     if (pl.q) { var u = document.createElement("u"); u.textContent = plQNom(pl.q); qism.push(u); }
@@ -244,7 +250,7 @@
     $("pl-l-dub").textContent = x.dub;
     $("pl-l-q").textContent = x.q;
     $("pl-v-lang").textContent = PL_LANG[pl.lang] || "—";
-    $("pl-r-dub").classList.toggle("hidden", pl.lang !== "uz");
+    $("pl-r-dub").classList.toggle("hidden", pl.lang !== "uz" || !!srEp(pl.id));        // serialda bitta dublyaj
     var d = PL_DUBS.filter(function (r) { return r[0] === pl.dub; })[0];
     $("pl-v-dub").textContent = d ? d[1] : "—";
     var vq = $("pl-v-q");
@@ -273,7 +279,8 @@
         return { key: d[0], label: d[1], sub: bor ? qs.join(" · ") : x.soon, q1: bor ? "" : x.soon, ok: bor, on: d[0] === pl.dub };
       });
     }
-    return PL_Q.map(function (q) {
+    // Serialda faqat bor sifatlar ko'rsatiladi («Tez orada» - filmlarda)
+    return PL_Q.filter(function (q) { return !srEp(pl.id) || plVer(pl.lang, pl.dub, q[0]); }).map(function (q) {
       var v = plVer(pl.lang, pl.dub, q[0]), bad = v && pl.bad[v.v];
       return { key: q[0], label: q[1], ok: !!v && !bad, on: q[0] === pl.q,
                sub: bad ? x.bad : v ? (plCan(v) ? q[2] + (v.size ? " · " + plHajm(v.size) : "") : x.cant) : x.soon,
@@ -336,7 +343,7 @@
   function plHamma() {
     var x = plTx(), box = $("pl-sh-opts");
     box.innerHTML = "";
-    (pl.lang === "uz" ? ["lang", "dub", "q"] : ["lang", "q"]).forEach(function (kind) {
+    (pl.lang === "uz" && !srEp(pl.id) ? ["lang", "dub", "q"] : ["lang", "q"]).forEach(function (kind) {
       var g = document.createElement("div"), h = document.createElement("span"), r = document.createElement("div");
       g.className = "pl-gr";
       g.setAttribute("role", "group");
@@ -374,6 +381,8 @@
 
   function plRail() {
     var box = $("pl-rail"), x = plTx();
+    box.classList.toggle("keng", !!srEp(pl.id));
+    if (srEp(pl.id)) { plRailQism(box, x); return; }
     $("pl-l-rail").textContent = x.rail;
     $("pl-n-rail").textContent = MOVIES.concat(MOVIES_FB).length + " " + FILM_WORD[lang];
     box.innerHTML = "";
@@ -399,10 +408,37 @@
       };
       box.appendChild(b);
     });
-    // Hozirgi film ko'rinib tursin (qatorni o'zining ichida suramiz - sahifa qimirlamaydi)
+    plRailJoy(box);
+  }
+  // Hozirgi film ko'rinib tursin (qatorni o'zining ichida suramiz - sahifa qimirlamaydi)
+  function plRailJoy(box) {
     var on = box.querySelector(".on");
     box.scrollLeft = 0;
     if (on) { box.scrollLeft = Math.max(0, on.getBoundingClientRect().left - box.getBoundingClientRect().left - 18); }
+  }
+
+  // Serial: kolleksiya o'rnida chiqqan qismlar
+  function plRailQism(box, x) {
+    var h = srHammasi(), sx = srT();
+    $("pl-l-rail").textContent = sx.eps;
+    $("pl-n-rail").textContent = "";
+    box.innerHTML = "";
+    h.forEach(function (it) {
+      var id = srId(it), b = srEl("button", "pl-pos" + (id === pl.id ? " on" : "")), rs = srRasm(id), th = srEl("span", "sr-th" + (rs ? "" : " raqam"));
+      b.type = "button";
+      if (rs) { var img = srEl("img"); img.alt = ""; img.src = rs; th.appendChild(img); } else { th.appendChild(srEl("em", "", it.e)); }
+      b.appendChild(th);
+      b.appendChild(srEl("b", "", sx.ep(it.e)));
+      b.appendChild(srEl("small", "", id === pl.id ? x.now : it.dur ? Math.round(it.dur / 60) + " " + sx.min : ""));
+      b.onclick = function () {
+        if (id === pl.id) { return; }
+        var vid = $("pl-video");
+        if (vid.currentTime > 5) { plPosSet(pl.id, vid.currentTime); }
+        plOpen(id, null);
+      };
+      box.appendChild(b);
+    });
+    plRailJoy(box);
   }
 
   /* ---------- BOSHQARUV TUGMALARI ---------- */
@@ -647,6 +683,7 @@
     pl.bad = {};
     pl.lang = lang;
     pl.dub = dub || (typeof qsMain === "string" ? qsMain : "my5");
+    if (srEp(id)) { pl.lang = (srTop(id) || {}).lang || lang; pl.dub = "my5"; }
     pl.q = null;
     pl.drag = null;
     if (birinchi) { pl.scroll = window.scrollY || 0; }
@@ -684,15 +721,16 @@
     box.classList.remove("oyn", "ui-yoq", "kut", "tor", "kadr");
     box.style.removeProperty("--pl-ar");
     $("pl-kick").textContent = plYorliq(id);
-    $("pl-title").textContent = qsFilmName(id);
-    $("pl-toptt").textContent = qsFilmName(id);
+    $("pl-title").textContent = plNom(id);
+    $("pl-toptt").textContent = plNom(id);
     $("pl-note").textContent = x.note;
     var art = document.createElement("img");
     art.alt = "";
     $("pl-art").innerHTML = "";
     $("pl-art").appendChild(art);
-    imgTry(art, [poster(id), "img/" + id + "_uz.jpg?v=3"]);
+    imgTry(art, plRasmlar(id));
     $("scr-cat").classList.add("hidden");
+    $("scr-serial").classList.add("hidden");
     $("scr-pleyer").classList.remove("hidden");
     $("scr-pleyer").classList.add("pl-yuk");
     try { window.scrollTo(0, 0); } catch (e) {}
@@ -719,6 +757,7 @@
       if (band && !(res.versions && res.versions.length)) { plMsg(plTx().band); return; }
       if (res && res.error === "not_subscribed") {
         plClose();
+        if (srEp(id)) { srObuna(); return; }
         showToast(T[lang].notSubscribed, "err");
         openInBot(id, false);
         return;
@@ -727,10 +766,15 @@
         // Pleyer yopiq (sinov rejimi) yoki server javob bermadi - film avvalgidek bot orqali
         if (res && res.error === "yopiq") { try { window.localStorage.setItem(PL_YOPIQ_KEY, String(Date.now())); } catch (e) {} }
         plClose();
-        play(id);
+        if (srEp(id)) { srSend(srTop(id)); } else { play(id); }
         return;
       }
       if (!res.ready && !band) { plMsg(plTx().notReady); return; }
+      if (srEp(id)) {
+        // Qism qo'lda bog'langan (hajmi noma'lum) - pleyerda ko'rib bo'lmaydi, chatga yuboriladi
+        if (!res.versions.length) { plClose(); srSend(srTop(id)); return; }
+        res.versions.forEach(function (v) { if (v.lang === "uz") { v.dub = "my5"; } });      // serialda dublyaj bitta
+      }
       pl.res = res;
       plKorQoy(res.kor);
       plPingBosh();
@@ -755,6 +799,8 @@
     b.classList.add("yuk");
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
     try { $("pl-video").pause(); } catch (e) {}          // Telegram'da ko'rmoqchi - bu yerdagisi to'xtab tursin
+    var p = srEp(pl.id);
+    if (p) { srSend({ s: p.s, e: p.e, lang: pl.lang }, pl.q, function () { b.classList.remove("yuk"); }); return; }
     playSend(pl.id, pl.q, pl.lang === "uz" ? pl.dub : null, pl.lang, function (ok) {
       b.classList.remove("yuk");
       if (!ok) { return; }
@@ -763,10 +809,10 @@
     });
   }
 
-  function plChatXabar() {
+  function plChatXabar(matn) {
     var x = plTx(), el = document.createElement("div"), sp = document.createElement("span"), bt = document.createElement("button");
     el.className = "note ok note-act";
-    sp.textContent = "✅ " + x.sent;
+    sp.textContent = "✅ " + (matn || x.sent);
     bt.type = "button";
     bt.textContent = x.openChat;
     bt.onclick = function () {
@@ -853,12 +899,15 @@
     try { vid.load(); } catch (e) {}
     plFsChiq();
     plSheetClose();
+    var qism = srEp(pl.id);
     pl.id = null;
     pl.v = null;
     try { if (tg && tg.enableVerticalSwipes) { tg.enableVerticalSwipes(); } } catch (e) {}
     $("scr-pleyer").classList.add("hidden");
     $("scr-pleyer").classList.remove("oyn");
-    $("scr-cat").classList.remove("hidden");
-    try { renderCatalog(); } catch (e) {}
+    if (qism) { $("scr-serial").classList.remove("hidden"); srRender(); } else {
+      $("scr-cat").classList.remove("hidden");
+      try { renderCatalog(); } catch (e) {}
+    }
     try { window.scrollTo(0, pl.scroll); } catch (e) {}
   }
