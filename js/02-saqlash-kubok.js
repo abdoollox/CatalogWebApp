@@ -40,6 +40,17 @@
     } catch (e) { return null; }
   }
 
+  // Botda til ATAYLAB almashtirilgan bo'lsa manzilda "til" belgisi (vaqti) bor - har biri bir marta qabul qilinadi.
+  // Belgisiz til (film ostidagi tugma) saqlangan tildan ustun EMAS (egasi, 2026-12-23: ruscha film interfeysni ruscha qilardi).
+  function urlLangYangi() {
+    try {
+      var m = /[?&]til=(\d+)/.exec(window.location.search || ""), old = parseInt(window.localStorage.getItem("hp_til") || "0", 10) || 0;
+      if (!m || !urlLang() || +m[1] <= old) { return null; }
+      window.localStorage.setItem("hp_til", m[1]);
+      return urlLang();
+    } catch (e) { return null; }
+  }
+
   function saveLang(code) {
     try { window.localStorage.setItem(LANG_KEY, code); } catch (e) {}
     if (!cloudOk) { return; }

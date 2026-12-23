@@ -142,8 +142,8 @@
 
     // Lokal ma'lumot sinxron o'qiladi — kutish shart emas
     absorb(readLocal());
-    // Tartib: botdan kelgan til -> ilovada saqlangani -> so'rash.
-    var fromBot = urlLang();
+    // Tartib: botda hozirgina tanlangan til -> ilovada saqlangani (qurilma, keyin bulut) -> manzildagi til -> so'rash.
+    var fromBot = urlLangYangi();
     var quick = fromBot || readLocalLang();
     if (fromBot) { saveLang(fromBot); }
     var localHouse = readLocalHouse();
@@ -166,9 +166,11 @@
     if (quick) { migrate(quick); show(quick); }
 
     load(function (saved, houseChanged) {
-      // Botdan kelgan til bulutdagi eski tanlovdan ustun turadi.
-      migrate(fromBot || saved || quick || "uz");
-      show(fromBot || saved);
+      // Botda tanlangan til bulutdagi eski tanlovdan ustun; manzildagi til - faqat hech qayerda saqlanmagan bo'lsa
+      var til = fromBot || saved || urlLang();
+      if (!fromBot && !saved && til) { saveLang(til); }
+      migrate(til || quick || "uz");
+      show(til);
       if (!$("scr-cat").classList.contains("hidden")) { renderCatalog(); }
       if (houseChanged) { refreshHouseView(); jrRecheck(); }
     });

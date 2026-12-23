@@ -474,7 +474,7 @@
     window.fetch(API_SEND, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": init },
-      body: JSON.stringify({ movie_id: id, lang: til || lang, q: q, dub: dub || undefined })
+      body: JSON.stringify({ movie_id: id, lang: til || lang, q: q, dub: dub || undefined, ui: lang })
     }).then(function (r) { return r.json(); }).then(function (res) {
       sending = false;
       dismissNote(pending);
