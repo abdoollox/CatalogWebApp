@@ -762,6 +762,7 @@
         openInBot(id, false);
         return;
       }
+      if (res && res.error === "bad_auth") { plClose(); sesEski(true); return; }      // ilova bir kundan ortiq ochiq (js/05)
       if (!res || (!res.ok && !band)) {
         // Pleyer yopiq (sinov rejimi) yoki server javob bermadi - film avvalgidek bot orqali
         if (res && res.error === "yopiq") { try { window.localStorage.setItem(PL_YOPIQ_KEY, String(Date.now())); } catch (e) {} }

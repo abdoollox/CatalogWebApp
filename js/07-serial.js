@@ -376,6 +376,7 @@
       }
       tamom(false);
       var err = res && res.error;
+      if (err === "bad_auth") { sesEski(true); return; }
       if (err === "slow") { showToast(x.slow); return; }
       if (err === "film_missing") { showToast(t.filmMissing, "err"); return; }
       if (err === "not_subscribed") { srObuna(); return; }

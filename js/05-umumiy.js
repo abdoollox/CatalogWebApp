@@ -27,8 +27,24 @@
         headers: { "Content-Type": "text/plain" },
         body: JSON.stringify({ initData: initData, off: off ? 1 : 0 }),
         keepalive: true
-      })["catch"](function () {});
+      }).then(function (r) { if (r.status === 403 && !off) { sesEski(false); } })["catch"](function () {});
     } catch (e) {}
+  }
+
+  /* Telegram ruxsatnomasi 24 soat yashaydi. Ilova bir kundan ortiq ochiq tursa server hamma so'rovni rad etadi (bad_auth):
+     film sahifasi ochilmay, yuklab olish taklif qilinardi (egasi, 2026-12-25). Yangilashning yagona yo'li - yopib qayta ochish.
+     majbur - odam biror narsa bosgan; aks holda bir marta eslatiladi. */
+  var SES_TX = {
+    uz: ["Ilovani qayta oching", "Ilova bir kundan beri ochiq turgani uchun aloqa uzilgan. Yopib, qayta ochsangiz, hammasi ishlaydi.", "Yopish", "Keyinroq"],
+    ru: ["Откройте приложение заново", "Приложение открыто больше суток, и связь прервалась. Закройте его и откройте снова, всё заработает.", "Закрыть", "Позже"],
+    en: ["Reopen the app", "The app has been open for more than a day, so the connection expired. Close it and open it again, and everything will work.", "Close", "Later"]
+  };
+  var sesAytildi = false;
+  function sesEski(majbur) {
+    if (sesAytildi && !majbur) { return; }
+    sesAytildi = true;
+    var x = SES_TX[lang] || SES_TX.uz;
+    testAsk(x[1], function () { try { tg.close(); } catch (e) {} }, { title: x[0], ok: x[2], no: x[3] });
   }
 
   function presenceStart() {
@@ -493,6 +509,7 @@
       fin(false, res);
       kqFilmXato();
       var err = res && res.error;
+      if (err === "bad_auth") { sesEski(true); return; }
       if (err === "not_ready") { showToast(t.notReadyMsg, "err"); return; }
       // Film manbada topilmadi: botga o'tish ham yordam bermaydi, adminlar xabardor
       if (err === "film_missing") { showToast(t.filmMissing, "err"); return; }
