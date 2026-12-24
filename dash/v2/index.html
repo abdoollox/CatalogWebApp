@@ -6680,10 +6680,14 @@ function arxivKarta(){
       ["Umumiy hajm", arxHajm(jm.size), "arxivdagi hamma fayl"]].map(function(x){
         return '<div class="tk"><span class="k-lab">' + x[0] + '</span><span class="tk-val">' + x[1] + '</span><span class="tk-sub">' + x[2] + '</span></div>'; }).join("");
     seg.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-f") === hol.f)); });
-    var ochiq = ild.filter(function(t){ return hol.och[t.id]; })[0], toliq = !!ochiq;
-    if(ochiq) hammasi(ochiq.bolalar, function(t){ if(t.bolalar.length && !hol.och[t.id]) toliq = false; });
-    yoy.textContent = toliq ? "Hammasini yig'ish" : "Hammasini yoyish"; yoy.disabled = !ochiq;
-    yoy.onclick = function(){ hammasi(ochiq.bolalar, function(t){ if(toliq) delete hol.och[t.id]; else if(t.bolalar.length) hol.och[t.id] = 1; }); saqla(); c._chiz(ochiq.id); };
+    // Shoxlar bir-birini yopmaydi (egasi, 2026-12-25). Tugma ochiq turgan turlarga, hech biri ochiq bo'lmasa hammasiga ta'sir qiladi
+    var ochiq = ild.filter(function(t){ return hol.och[t.id] && t.bolalar.length; }), toliq = ochiq.length > 0;
+    hammasi(ochiq, function(t){ if(t.bolalar.length && !hol.och[t.id]) toliq = false; });
+    yoy.textContent = toliq ? "Hammasini yig'ish" : "Hammasini yoyish";
+    yoy.onclick = function(){
+      hammasi(ochiq.length ? ochiq : ild, function(t){ if(toliq) delete hol.och[t.id]; else if(t.bolalar.length) hol.och[t.id] = 1; });
+      saqla(); c._chiz(ochiq.length ? ochiq[0].id : null);
+    };
 
     // Joylashuv: ota birinchi bolasi bilan bir qatorda, keyingilari pastga. x — tugunning o'lchamidan
     var X = [], x0 = 21; ARX_UST.forEach(function(u){ X.push(x0); x0 += u[1] + ARX_YOL; });
@@ -6693,15 +6697,15 @@ function arxivKarta(){
       yollar.push('<path class="' + (bor ? "b" : "") + '" d="' + (y1 === y2 ? "M" + x1 + " " + y1 + "H" + x2 :
         "M" + x1 + " " + y1 + "H" + (m - r) + "Q" + m + " " + y1 + " " + m + " " + (y1 + r) + "V" + (y2 - r) + "Q" + m + " " + y2 + " " + (m + r) + " " + y2 + "H" + x2) + '"></path>');
     }
-    function qoy(t, aka){
+    function qoy(t){
       var top = y, orta = top + ARX_BOY / 2, bolalar = t.bolalar.filter(korinadi), och = !!hol.och[t.id] && bolalar.length > 0;
       var fay = t.fayllar.filter(faylKor), w = ARX_UST[t.ust][1], x = X[t.ust];
-      qutilar.push({t:t, x:x, y:top, w:w, och:och, bola:bolalar.length > 0, fay:fay, aka:aka});
+      qutilar.push({t:t, x:x, y:top, w:w, och:och, bola:bolalar.length > 0, fay:fay});
       if(fay.length) yol(x + w, orta, FX, orta, t.bor + t.qism > 0);
       if(och) bolalar.forEach(function(b, i){
         if(i) y += ARX_BOY + ARX_ORA;
         yol(x + w, orta, X[b.ust], y + ARX_BOY / 2, b.bor + b.qism > 0);
-        qoy(b, bolalar);
+        qoy(b);
       });
     }
     var kor = ild.filter(korinadi), oxirgi = 0;
@@ -6709,7 +6713,7 @@ function arxivKarta(){
       if(i) y += ARX_BOY + ARX_ORA + 6;
       oxirgi = y + ARX_BOY / 2;
       yollar.push('<path class="' + (t.bor + t.qism ? "b" : "") + '" d="M6 ' + (oxirgi - 8) + "Q6 " + oxirgi + " 14 " + oxirgi + "H" + X[0] + '"></path>');
-      qoy(t, kor);
+      qoy(t);
     });
     var baland = y + ARX_BOY + 4;
     if(kor.length) yollar.unshift('<path d="M6 ' + ARX_SAR + "V" + (oxirgi - 8) + '"></path>');
@@ -6729,7 +6733,6 @@ function arxivKarta(){
       b.title = t.nom + (t.jami ? ": " + (t.bor + t.qism) + " ta bor, " + (t.jami - t.bor - t.qism) + " ta yetishmaydi" : "");
       if(q.bola) b.addEventListener("click", function(){
         var o = hol.och[t.id];
-        if(!o && (!toliq || !t.ust)) q.aka.forEach(function(a){ delete hol.och[a.id]; });     // bir darajada bittasi ochiq
         if(o) delete hol.och[t.id]; else hol.och[t.id] = 1;
         saqla(); c._chiz(t.id);
         if(!o) requestAnimationFrame(function(){                                  // yangi ustun ko'rinsin
