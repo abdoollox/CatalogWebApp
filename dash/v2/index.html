@@ -6549,7 +6549,9 @@ var ARX_FILM = {
   fb1:["Fantastik Maxluqlar",2016], fb2:["Grindelvald jinoyatlari",2018], fb3:["Dambldor sirlari",2022]};
 // Rasman chiqqan uzaytirilgan nusxalar: necha daqiqa qo'shilgan. Director's cut hech bir filmda chiqmagan.
 var ARX_EXT = {hp1:7, hp2:13, fb2:7};
-var ARX_QISM = [["Tirik qolgan bola","2026-12-25"],["Saralovchi qalpoq","2026-12-25"],["","2027-01-04"],["","2027-01-11"],
+// Teatr nusxasining rasmiy davomiyligi, daqiqa (arxivda fayl bo'lsa — faylnikidan olinadi)
+var ARX_DAQ = {hp1:152, hp2:161, hp3:142, hp4:157, hp5:138, hp6:153, hp7:146, hp8:130, fb1:133, fb2:134, fb3:142};
+var ARX_QISM = [["Tirik qolgan bola","2026-12-25",62],["Saralovchi qalpoq","2026-12-25",66],["","2027-01-04"],["","2027-01-11"],
                 ["","2027-01-18"],["","2027-01-25"],["","2027-02-01"],["","2027-02-08"]];
 var ARX_OYLAR = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
 var ARX_XK = [["fm","Fantastik maxluqlar"],["kv","Kviddich asrlar osha"],["bd","Bidl ertaklari"]];      // Xogvarts kutubxonasi
@@ -6559,14 +6561,18 @@ function arxHajm(b){
   if(!b) return "";
   return (b >= 1e9 ? (b/1e9).toFixed(1).replace(".", ",") + " GB" : Math.max(1, Math.round(b/1e6)) + " MB");
 }
+function arxVaqt(sek){                                      // 9141 → «2 soat 32 daqiqa 21 soniya» (nol bo'lgani yozilmaydi)
+  return [[Math.floor(sek / 3600), "soat"], [Math.floor(sek / 60) % 60, "daqiqa"], [Math.round(sek) % 60, "soniya"]]
+    .filter(function(x){ return x[0]; }).map(function(x){ return x[0] + " " + x[1]; }).join(" ");
+}
 /* Barg: fayl f bo'lsa — bor/qism; bo'lmasa chiqqan (yoq) yoki chiqmagan */
 function arxFayl(nom, f, chiqqan){
-  if(f) return {nom:nom, h:f.parts > 1 ? "qism" : "bor", ost:f.ost || (f.parts > 1 ? f.parts + " qismda" : arxHajm(f.size)), size:f.size || 0};
+  if(f) return {nom:nom, h:f.parts > 1 ? "qism" : "bor", ost:f.ost || (f.parts > 1 ? f.parts + " qismda" : arxHajm(f.size)), size:f.size || 0, dur:f.parts > 1 ? 0 : f.dur || 0};
   return {nom:nom, h:chiqqan ? "yoq" : "chiqmagan", ost:chiqqan ? "yo'q" : "", size:0};
 }
 /* Tugun: ust — qaysi o'lcham (ARX_UST dagi ustun); ichi — bolalar yoki fayllar; sanoq pastdan yuqoriga yig'iladi. izoh — kulrang tushuntirish. */
 function arxTugun(ust, id, nom, ichi, o){
-  var t = {ust:ust, id:id, nom:nom, bor:0, jami:0, qism:0, size:0, bolalar:[], fayllar:[], izoh:(o && o.izoh) || "", ost:(o && o.ost) || ""};
+  var t = {ust:ust, id:id, nom:nom, bor:0, jami:0, qism:0, size:0, bolalar:[], fayllar:[], izoh:(o && o.izoh) || "", ost:(o && o.ost) || "", daq:(o && o.daq) || 0};
   (ichi || []).forEach(function(x){
     if(x.h){
       t.fayllar.push(x); t.size += x.size;
@@ -6595,7 +6601,8 @@ function arxRoyxat(d){
     var hp = id.slice(0,2) === "hp", tk = hp ? GP : FM, asar = id.slice(2) + ". " + ARX_FILM[id][0], q = ARX_EXT[id];
     [["teatr","Teatr"],["ext","Uzaytirilgan"],["imax","IMAX"]].forEach(function(v){
       var ost = {1:hp ? "8 film" : "3 film", 2:String(ARX_FILM[id][1])}, bor = false;
-      if(v[0] === "ext" && q) ost[3] = "+" + q + " daq";
+      var butun = d.films.filter(function(f){ return f.film === id && f.v === v[0] && f.dur && f.parts === 1; })[0];
+      ost.daq = butun ? Math.round(butun.dur / 60) : v[0] === "teatr" ? ARX_DAQ[id] : v[0] === "ext" && q ? ARX_DAQ[id] + q : 0;
       ["uz","ru","en"].forEach(function(til){
         (til === "uz" ? ARX_DUB : [["", null]]).forEach(function(dub){
           ARX_SIF.forEach(function(s){
@@ -6609,7 +6616,7 @@ function arxRoyxat(d){
     });
   });
   ARX_QISM.forEach(function(x, i){
-    var n = i + 1, s = x[1].split("-"), asar = x[0] ? n + ". " + x[0] : n + "-qism", ost = {1:"HBO, 1-fasl"}, bor = false;
+    var n = i + 1, s = x[1].split("-"), asar = x[0] ? n + ". " + x[0] : n + "-qism", ost = {1:"HBO, 1-fasl", daq:x[2] || 0}, bor = false;
     var chiqdi = Date.now() >= new Date(x[1] + (i < 2 ? "T13:00:00+05:00" : "T06:00:00+05:00")).getTime();
     ["uz","ru","en"].forEach(function(til){ ARX_SIF.slice(1).forEach(function(q){
       if(qosh(["Serial", GP, asar, null, ARX_TIL[til], null], q[1], ep[[1, n, til, q[0]].join("|")], chiqdi, ost)) bor = true;
@@ -6662,7 +6669,12 @@ function arxDaraxt(d, tartib, qator){
     var chiq = kalitlar.map(function(v){
       var g = guruh[v], id = ota + "/" + u + "=" + v, ichi = qur(g, k + 1, id), ost = g[0].ost[u] || "";
       if(g.some(function(y){ return (y.ost[u] || "") !== ost; })) ost = "";
-      return arxTugun(u, id, v, ichi, {ost:ost, izoh:ichi.length ? "" : arxIzoh(g)});
+      // Davomiylik: asarda — birinchi (teatr) nusxasiniki, versiyada — hammasida bir xil bo'lsa. Turlar aralash bo'lsa yozilmaydi
+      var daq = 0, vaqtli = u === 2 || u === 3 ? g.filter(function(y){ return y.ost.daq; }) : [];
+      if(vaqtli.length && g.every(function(y){ return y.d[0] === g[0].d[0]; }) &&
+         (u === 2 || g.every(function(y){ return y.ost.daq === g[0].ost.daq; }))) daq = vaqtli[0].ost.daq;
+      if(daq) ost += (ost ? " · " : "") + daq + " daq";
+      return arxTugun(u, id, v, ichi, {ost:ost, daq:daq, izoh:ichi.length ? "" : arxIzoh(g)});
     });
     return bosh.length ? chiq.concat(qur(bosh, k + 1, ota)) : chiq;
   }
@@ -6855,7 +6867,8 @@ function arxivKarta(){
       var quti = document.createElement("div"); quti.className = "arx-q"; quti.style.cssText = "left:" + q.x + "px;top:" + q.y + "px;width:" + q.w + "px";
       b.innerHTML = (barg ? "" : arxHalqa(t)) + '<span class="arx-nm"><b>' + esc(t.nom) + "</b>" + (barg ? "<small>" + esc(barg.ost) + "</small>" : t.ost || q.bola && t.jami ? "<small>" + esc(t.ost) + (t.ost && q.bola && t.jami ? " · " : "") +
           (q.bola && t.jami ? "<em>" + (t.bor + t.qism) + "</em> / " + t.jami : "") + "</small>" : "") + "</span>";
-      b.title = t.nom + (t.jami ? ": " + (t.bor + t.qism) + " ta bor, " + (t.jami - t.bor - t.qism) + " ta yetishmaydi" : "");
+      b.title = t.nom + (t.jami ? ": " + (t.bor + t.qism) + " ta bor, " + (t.jami - t.bor - t.qism) + " ta yetishmaydi" : "") + (t.daq ? "\nDavomiyligi: " + arxVaqt(t.daq * 60) : "") +
+        (barg && barg.dur ? "\nDavomiyligi: " + arxVaqt(barg.dur) : "");
       if(q.bola) b.addEventListener("click", function(){
         var o = hol.och[t.id];
         if(o) delete hol.och[t.id]; else hol.och[t.id] = 1;
@@ -6888,7 +6901,7 @@ function arxivKarta(){
       if(q.fay.length || (t.izoh && !q.bola)){
         var f = document.createElement("div"); f.className = "arx-f"; f.style.cssText = "left:" + (q.fay.length ? FX : q.x + q.w + 10) + "px;top:" + q.y + "px";
         f.innerHTML = q.fay.length ? q.fay.map(function(z){
-          return '<span class="arx-c ' + z.h + '" style="width:' + ARX_CH + 'px"><b>' + esc(z.nom) + "</b><small>" + esc(z.ost) + "</small></span>"; }).join("")
+          return '<span class="arx-c ' + z.h + '"' + (z.dur ? ' title="Davomiyligi: ' + arxVaqt(z.dur) + '"' : "") + ' style="width:' + ARX_CH + 'px"><b>' + esc(z.nom) + "</b><small>" + esc(z.ost) + "</small></span>"; }).join("")
           : '<span class="arx-iz">' + esc(t.izoh) + "</span>";
         if(q.fay.length > 1) [].forEach.call(f.children, function(kat, i){
           kat.classList.add("surilar");
