@@ -9,7 +9,8 @@ NATIJA (img/serial/):
     s1e<N>_<til>.jpg  - 1280x720, nomi va raqami bilan: Telegram'dagi video muqovasi va xabar rasmi
 
 Qism nomi e'lon qilingach NOM ga yozib, qayta ishga tushiring (hozir faqat 1 va 2 ma'lum).
-Egasi hamma qism chiqqach rasmlarni almashtirishi mumkin.
+1- va 2-qism rasmlari bu yerda YASALMAYDI (egasi, 2026-12-25): ular Gemini chizgan sahnalar, Telegram muqovasi 1280x582
+(video nisbatida). Yangi qismga ham shunday sahna tayyorlansa SAHNA ga qo'shing.
 """
 import os
 import sys
@@ -19,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import widegen as w
 
 OUT = os.path.join(w.ROOT, "img", "serial")
+SAHNA = (1, 2)
 QAHRAMON = ["harry", "hermione", "ron", "snape", "draco", "mcgonagall", "hagrid", "dumbledore"]
 RANG = (227, 196, 138)
 BREND = {"uz": "Garri Potter", "ru": "Гарри Поттер", "en": "Harry Potter"}
@@ -59,6 +61,8 @@ def keng(p):
 def main():
     papka = os.path.expanduser(sys.argv[1])
     for n, q in enumerate(QAHRAMON, 1):
+        if n in SAHNA:
+            continue
         p = Image.open(os.path.join(papka, q + ".jpg")).convert("RGB")
         k = p.width / 1080
         p.crop((0, round(75 * k), p.width, round(1035 * k))).resize((900, 800), Image.LANCZOS).save(

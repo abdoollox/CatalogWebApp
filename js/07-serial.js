@@ -131,7 +131,7 @@
   function srRasm(id) {
     var v = srData && srData.covers && srData.covers[id];
     if (v) { return API_SERIAL + "/cover/" + id + ".jpg?v=" + v; }                     // egasi guruhga tashlagan rasm - ustun
-    return /^s1e[1-8]$/.test(id) ? IMG_DIR + "serial/" + id + ".jpg?v=1" : "";        // qahramon posterlari (tools/serialgen.py)
+    return /^s1e[1-8]$/.test(id) ? IMG_DIR + "serial/" + id + ".jpg?v=2" : "";        // 1-2: sahna (Gemini), 3-8: qahramon posterlari (tools/serialgen.py)
   }
   function srArt(id) { return srRasm(id) || IMG_DIR + "serial/bg.jpg"; }
   function srEl(tag, cls, text) {
