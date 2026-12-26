@@ -3510,7 +3510,7 @@ function kanalKunOxiri(kh, dk){
    Kalit — karta sarlavhasi. Matn: nima ko'rsatiladi va qanday sanaladi. */
 var KARTA_INFO = {
   "Arxiv xaritasi": "Mezon — rasman chiqqan kolleksiya: qaysi versiya, til, sifat va nashr borligi rasmiy manbalardan olingan, arxivingiz shunga solishtiriladi. " +
-    "Yashil — sizda bor; sariq — bor, lekin bo'laklangan yoki chala; uzuq chiziqli — rasman bor, sizda yo'q; ko'k — sizda bor, lekin rasmiy ro'yxatda yo'q " +
+    "Yashil — sizda bor; sariq — bor, lekin bo'laklangan yoki chala; uzuq chiziqli — sizda hali yo'q (ruscha va o'zbekcha 4K rasman chiqmagan, kolleksiyaga siz qo'shgansiz); ko'k — sizda bor, lekin rasmiy ro'yxatda yo'q " +
     "(sanoqqa kirmaydi); kulrang — rasman chiqmagan. Nom ostidagi daqiqa — rasmiy davomiylik, faylingiz unga mosligini katakcha ustiga borib bilasiz. " +
     "Ustun nomini yoki qatorni sursangiz tartib o'zgaradi. Uzaytirilgan, 3D yoki IMAX nusxa nomida «Extended», «3D» yoki «IMAX» yozilgan bo'lsin.",
   "G'oyalar": "Direktor xonasidagi «G'oyalar kosasi»ga yozilgan g'oyalar. Holatni tanlab, ixtiyoriy javob yozing va «Saqlash» ni bosing — " +
@@ -6583,20 +6583,21 @@ function arxSolishtir(f, rasmiy){
 }
 /* Barg: rasman chiqqan nusxa — bor / qism (bo'laklangan yoki chala) / yoq; rasmiy ro'yxatda yo'q, lekin arxivda bor fayl — qosh */
 function arxFayl(nom, f, chiqqan){
-  if(!f) return {nom:nom, h:chiqqan ? "yoq" : "chiqmagan", ost:chiqqan ? "yo'q" : "", size:0};
+  var reja = chiqqan === "reja" ? 1 : 0, ri = reja ? "Rasman chiqmagan, kolleksiyaga siz qo'shgansiz" : "";      // reja — egasi qo'shgan maqsad
+  if(!f) return {nom:nom, h:chiqqan ? "yoq" : "chiqmagan", ost:chiqqan ? "yo'q" : "", size:0, reja:reja, izoh:ri};
   var h = !chiqqan ? "qosh" : f.parts > 1 || f.chala ? "qism" : "bor";
-  return {nom:nom, h:h, ost:f.ost || (f.parts > 1 ? f.parts + " qismda" : arxHajm(f.size)), size:f.size || 0, izoh:f.izoh || ""};
+  return {nom:nom, h:h, ost:f.ost || (f.parts > 1 ? f.parts + " qismda" : arxHajm(f.size)), size:f.size || 0, reja:reja, izoh:[ri, f.izoh].filter(Boolean).join("\n")};
 }
 /* Tugun: ust — qaysi o'lcham (ARX_UST dagi ustun); ichi — bolalar yoki fayllar; sanoq pastdan yuqoriga yig'iladi. izoh — kulrang tushuntirish. */
 function arxTugun(ust, id, nom, ichi, o){
-  var t = {ust:ust, id:id, nom:nom, bor:0, jami:0, qism:0, qosh:0, size:0, bolalar:[], fayllar:[], izoh:(o && o.izoh) || "", ost:(o && o.ost) || "", daq:(o && o.daq) || 0};
+  var t = {ust:ust, id:id, nom:nom, bor:0, jami:0, qism:0, qosh:0, reja:0, size:0, bolalar:[], fayllar:[], izoh:(o && o.izoh) || "", ost:(o && o.ost) || "", daq:(o && o.daq) || 0};
   (ichi || []).forEach(function(x){
     if(x.h){
-      t.fayllar.push(x); t.size += x.size;
+      t.fayllar.push(x); t.size += x.size; t.reja += x.reja;
       if(x.h === "qosh") t.qosh++; else if(x.h !== "chiqmagan") t.jami++;
       if(x.h === "bor") t.bor++;
       if(x.h === "qism") t.qism++;
-    } else { t.bolalar.push(x); t.bor += x.bor; t.jami += x.jami; t.qism += x.qism; t.qosh += x.qosh; t.size += x.size; }
+    } else { t.bolalar.push(x); t.bor += x.bor; t.jami += x.jami; t.qism += x.qism; t.qosh += x.qosh; t.reja += x.reja; t.size += x.size; }
   });
   return t;
 }
@@ -6617,9 +6618,10 @@ function arxRoyxat(d){
   Object.keys(ARX_FILM).forEach(function(id){
     var hp = id.slice(0,2) === "hp", tk = hp ? GP : FM, asar = id.slice(2) + ". " + ARX_FILM[id][0], ext = ARX_EXT[id];
     // Rasman qaysi til va sifatda chiqqan: 4K disklarda ruscha ovoz yo'q; fb3 ruscha rasmiy dublyaj qilinmagan;
-    // o'zbekcha — telekanallar dublyaji (4K bo'lmaydi); uzaytirilgani 4K diskda yo'q; 3D — faqat Blu-ray (Full HD)
+    // o'zbekcha — telekanallar dublyaji; uzaytirilgani 4K diskda yo'q; 3D — faqat Blu-ray (Full HD).
+    // Ruscha va o'zbekcha 4K rasman yo'q, egasi so'rab qo'shtirgan (2026-12-26) — "reja": sanoqqa kiradi, izohi bilan
     var RASMIY = {
-      teatr:function(til, sif){ return til === "en" || sif !== "4k" && !(til === "ru" && id === "fb3"); },
+      teatr:function(til, sif){ return til === "en" || !(til === "ru" && id === "fb3") && (sif !== "4k" || "reja"); },
       ext:function(til, sif){ return !!ext && til === "en" && sif !== "4k"; },
       "3d":function(til, sif){ return !!ARX_3D[id] && til === "en" && sif === "fhd"; }
     };
@@ -6632,7 +6634,7 @@ function arxRoyxat(d){
           ARX_SIF.forEach(function(s){
             var f = fl[[id, v[0], til, dub[0], s[0]].join("|")];
             if(f) f.izoh = arxSolishtir(f, aniq);
-            if(qosh(["Filmlar", tk, asar, v[1], ARX_TIL[til], dub[1]], s[1], f, !!RASMIY[v[0]] && RASMIY[v[0]](til, s[0]), ost)) bor = tilBor = true;
+            if(qosh(["Filmlar", tk, asar, v[1], ARX_TIL[til], dub[1]], s[1], f, RASMIY[v[0]] ? RASMIY[v[0]](til, s[0]) : false, ost)) bor = tilBor = true;
           });
         });
         if(!tilBor && v[0] === "teatr") izoh(["Filmlar", tk, asar, v[1], ARX_TIL[til]], "rasmiy dublyaji qilinmagan", ost);
@@ -6768,7 +6770,7 @@ function arxivKarta(){
   mn.innerHTML = "Rasmiy ro'yxat 25-dekabr 2026 da tekshirilgan. Davomiylik: " + [["BBFC","https://www.bbfc.co.uk"],["IFCO","https://www.ifco.ie"],["Box Office Mojo","https://www.boxofficemojo.com"]]
     .concat([["Warner Bros.","https://www.warnerbros.com/movies"],["MusicBrainz","https://musicbrainz.org"],["Audible","https://www.audible.com/series/B0FJMLG5DN"]]).map(function(x, i){
       return (i === 3 ? "disklar: " : i === 4 ? "albomlar: " : i === 5 ? "audiokitoblar: " : "") + '<a href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + "</a>"; }).join(", ") +
-    ". O'zbekcha dublyajlar — telekanallarniki, ularni rasmiy manba tasdiqlamaydi, ro'yxati sizdan olingan.";
+    ". O'zbekcha dublyajlar — telekanallarniki, ularni rasmiy manba tasdiqlamaydi, ro'yxati sizdan olingan. Ruscha va o'zbekcha 4K rasman chiqmagan, siz so'raganingiz uchun qo'shilgan.";
   var chapda = 0; ek.addEventListener("scroll", function(){ if(ek.isConnected) chapda = ek.scrollLeft; });
 
   // Ustunlar tartibi: har tartibning o'z ochiq shoxlari esda qoladi, yangi tartibda birinchi shox ochiladi
@@ -6843,9 +6845,9 @@ function arxivKarta(){
     if(!d){ kp.hidden = qt.hidden = true; ek.className = "arx-ek bosh"; ek.innerHTML = ""; ek.appendChild(emptyNote("Arxiv ma'lumoti bot serveridan keladi — jonli ulanishda ko'rinadi.")); return; }
     kp.hidden = qt.hidden = false; ek.className = "arx-ek";
     var ild = arxDaraxt(d, hol.t, hol.q), chip = hol.t[6] === 6, jm = arxTugun(0, "0", "", ild);
-    kp.innerHTML = [["Rasmiy kolleksiya", fmtNum(jm.jami), "rasman chiqqan nusxalar"],
+    kp.innerHTML = [["To'liq kolleksiya", fmtNum(jm.jami), fmtNum(jm.jami - jm.reja) + " ta rasmiy" + (jm.reja ? ", " + fmtNum(jm.reja) + " ta siz qo'shgan 4K" : "")],
       ["Arxivda bor", fmtNum(jm.bor), (jm.qism ? "yana " + fmtNum(jm.qism) + " tasi bo'laklangan" : "butun fayllar") + (jm.qosh ? ", " + fmtNum(jm.qosh) + " ta qo'shimcha" : "")],
-      ["Yetishmaydi", fmtNum(jm.jami - jm.bor - jm.qism), "rasman bor, sizda yo'q"],
+      ["Yetishmaydi", fmtNum(jm.jami - jm.bor - jm.qism), "arxivda hali yo'q"],
       ["Umumiy hajm", arxHajm(jm.size), "arxivdagi hamma fayl"]].map(function(x){
         return '<div class="tk"><span class="k-lab">' + x[0] + '</span><span class="tk-val">' + x[1] + '</span><span class="tk-sub">' + x[2] + '</span></div>'; }).join("");
     seg.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-f") === hol.f)); });
