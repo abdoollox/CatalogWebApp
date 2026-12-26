@@ -797,6 +797,9 @@
     nxWand: { uz: "Olivander do'koniga", ru: "В лавку Олливандера", en: "To Ollivanders" },
     nxTrain: { uz: "9¾ platformaga", ru: "На платформу 9¾", en: "To Platform 9¾" },
     nxSort: { uz: "Katta zalga", ru: "В Большой зал", en: "To the Great Hall" },
+    walNet: { uz: "Internet uzildi. Yana bir marta bosing", ru: "Связь прервалась. Нажмите ещё раз", en: "Connection lost. Please tap again" },
+    walErr: { uz: "Hozir bo'lmadi. Birozdan keyin yana bosing", ru: "Сейчас не получилось. Нажмите чуть позже", en: "That didn't work. Please try again in a moment" },
+    walQad: { uz: "Avval oldingi qadamni tugating", ru: "Сначала завершите предыдущий шаг", en: "Finish the previous step first" },
     trTake: { uz: "Biletni olib, devorga yurish", ru: "Взять билет и шагнуть в стену", en: "Take the ticket and walk into the wall" },
     mins: { uz: "Bu bor-yo'g'i 5 daqiqa oladi.", ru: "Это займёт всего 5 минут.", en: "It only takes 5 minutes." },
 
@@ -1532,6 +1535,20 @@
       })["catch"](function () { done && done(null); });
   }
 
+  // Yo'ldagi tugma jim qolmasin: amal o'tmasa sababi aytiladi. "tez" (ustma-ust bosilgan) - o'zi bir marta qayta uradi.
+  // true qaytsa - hammasi joyida, davom etsa bo'ladi.
+  function walOtdi(res) {
+    if (res && res.ok) { return true; }
+    showToast(al(!res ? "walNet" : (res.error === "tayoqcha" || res.error === "vault") ? "walQad" : "walErr"), "err");
+    return false;
+  }
+  function walSorov(action, item, done) {
+    walApi(action, item, function (res) {
+      if (!(res && res.error === "tez")) { done(res); return; }
+      setTimeout(function () { walApi(action, item, done); }, 1200);
+    });
+  }
+
   function walLoad(done) { walApi("get", null, function () { done && done(); }); }
 
   /* ---------- Gringotts: komiks kabi - rasmli sahnalar birin-ketin ochiladi ---------- */
@@ -1564,7 +1581,8 @@
           b.disabled = true;
           try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
           if (jrQayta) { grVault(true); return; }
-          walApi("vault", null, function () {
+          walSorov("vault", null, function (res) {
+            if (!walOtdi(res)) { b.disabled = false; return; }
             onbStep("gringotts");
             grVault(true);
           });
@@ -1704,9 +1722,13 @@
     trBtn(bilet ? al("trGo") : al("trTake"), function (b) {
       if (bilet || jrQayta) { poyezd(); return; }
       b.disabled = true;
-      walApi("ticket", null, function (res) {
+      // "wand" - tayoqcha qo'lda: xarid so'rovi yo'lda yo'qolgan bo'lsa, server uni shu yerda yozib qo'yadi
+      walSorov("ticket", "wand", function (res) {
         b.disabled = false;
-        if (!(res && res.ok)) { return; }
+        if (!walOtdi(res)) {
+          if (res && (res.error === "tayoqcha" || res.error === "vault")) { jrHome(); }
+          return;
+        }
         onbStep("ticket");
         renderWorldBtn();
         poyezd();
