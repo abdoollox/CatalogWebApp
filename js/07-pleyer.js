@@ -124,7 +124,8 @@
 
   // Tanlangan til/dublyajda eng mos sifat: avvalgisi, bo'lmasa navbat bo'yicha; qurilma o'ynata oladiganlari birinchi
   function plPickQ(l, d, avval) {
-    var tartib = (avval ? [avval] : []).concat(PL_BOSH_Q), i;
+    // Serverda to'liq tayyor nusxa (v.disk) birinchi: yangi qismning Full HD si hali Telegram'dan sekin kelayotganda qotmasin
+    var tartib = (avval ? [avval] : []).concat(PL_BOSH_Q.filter(function (q) { return (plVer(l, d, q) || {}).disk; }), PL_BOSH_Q), i;
     for (i = 0; i < tartib.length; i++) { if (plOk(l, d, tartib[i]) && plCan(plVer(l, d, tartib[i]))) { return tartib[i]; } }
     for (i = 0; i < tartib.length; i++) { if (plOk(l, d, tartib[i])) { return tartib[i]; } }
     return null;
