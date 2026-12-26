@@ -16,7 +16,7 @@
           season: function (s) { return s + "-fasl"; }, ep: function (e) { return e + "-qism"; }, eps: "Qismlar", kel: "Keyingi qismlar",
           cnt: function (n, all) { return n + " / " + all; }, qoldi: "%s qoldi",
           soon: "Tez orada", min: "daqiqa", hoz: { uz: "hozircha o'zbekcha", ru: "hozircha ruscha", en: "hozircha inglizcha" },
-          gacha: "Premyeragacha", jad: "Qachon chiqadi", qism: "8 qism", br: ["kun", "soat", "daqiqa", "soniya"],
+          dub: "%s dublyaji", gacha: "Premyeragacha", jad: "Qachon chiqadi", qism: "8 qism", br: ["kun", "soat", "daqiqa", "soniya"],
           izoh: "Qismlar avval ingliz tilida chiqadi. Ruschasi va o'zbekchasi tayyor bo'lishi bilan shu sahifaga qo'shamiz.",
           bordi: "Premyera bo'lib o'tdi", bordiI: "Ilk qismlar tez orada shu yerda chiqadi", tilI: "O'zbekchasi tayyor bo'lishi bilan shu sahifaga qo'shamiz.",
           sent: "Qism bot chatiga yuborildi", slow: "Biroz kuting…",
@@ -28,7 +28,7 @@
           season: function (s) { return "Сезон " + s; }, ep: function (e) { return "Серия " + e; }, eps: "Серии", kel: "Следующие серии",
           cnt: function (n, all) { return n + " / " + all; }, qoldi: "Осталось %s",
           soon: "Скоро", min: "мин", hoz: { uz: "пока на узбекском", ru: "пока на русском", en: "пока на английском" },
-          gacha: "До премьеры", jad: "Когда выйдут серии", qism: "8 серий", br: ["дн.", "ч.", "мин.", "сек."],
+          dub: "Озвучка %s", gacha: "До премьеры", jad: "Когда выйдут серии", qism: "8 серий", br: ["дн.", "ч.", "мин.", "сек."],
           izoh: "Сначала серии выходят на английском. Русскую и узбекскую озвучку добавим сюда, как только она будет готова.",
           bordi: "Премьера состоялась", bordiI: "Первые серии скоро появятся здесь", tilI: "Русскую озвучку добавим сюда, как только она будет готова.",
           sent: "Серия отправлена в чат с ботом", slow: "Подождите немного…",
@@ -40,7 +40,7 @@
           season: function (s) { return "Season " + s; }, ep: function (e) { return "Episode " + e; }, eps: "Episodes", kel: "Coming up",
           cnt: function (n, all) { return n + " / " + all; }, qoldi: "%s left",
           soon: "Coming soon", min: "min", hoz: { uz: "in Uzbek for now", ru: "in Russian for now", en: "in English for now" },
-          gacha: "Premieres in", jad: "Release dates", qism: "8 episodes", br: ["days", "hours", "min", "sec"],
+          dub: "%s dub", gacha: "Premieres in", jad: "Release dates", qism: "8 episodes", br: ["days", "hours", "min", "sec"],
           izoh: "Episodes come out in English first. Russian and Uzbek dubs will be added here as soon as they are ready.",
           bordi: "It has premiered", bordiI: "The first episodes will be here soon", tilI: "",
           sent: "The episode is in your bot chat", slow: "One moment…",
@@ -103,6 +103,11 @@
     return m ? { s: +m[1], e: +m[2] } : null;
   }
   function srId(it) { return "s" + it.s + "e" + it.e; }
+  // Shu tildagi ovoz kimniki («AlfaPlay») - serverdan; bo'lmasa bo'sh
+  function srDub(til) {
+    var v = ((srData && srData.eps) || []).filter(function (e) { return e.lang === til && e.dub; })[0];
+    return v ? v.dub : "";
+  }
   function srTop(id) { var p = srEp(id), t = srTree(); return p && t[p.s] ? srPick(t[p.s][p.e]) : null; }
   // Hamma chiqqan qismlar, tartib bilan
   function srHammasi() {
@@ -218,7 +223,7 @@
     var meta = $("sr-meta"), joy = srJoy(it), q = [x.season(it.s), x.ep(it.e)];
     if (srData.test) { q.unshift(x.sinov); }
     if (it.dur) { q.push(plUzun(it.dur)); }
-    if (it.lang !== lang) { q.push(x.hoz[it.lang]); }
+    if (it.lang !== lang) { q.push(x.hoz[it.lang]); } else if (it.dub) { q.push(x.dub.replace("%s", it.dub)); }
     meta.innerHTML = "";
     q.forEach(function (t, k) { if (k) { meta.appendChild(srEl("i")); } meta.appendChild(srEl("span", "", t)); });
     $("sr-joy").classList.toggle("hidden", !(joy && it.dur));
@@ -331,6 +336,7 @@
     if ((SR_NOM[id] || {})[lang]) { tx.appendChild(srEl("small", "sr-hoz", SR_NOM[id][lang])); }
     tx.appendChild(srEl("small", "", sub.join(" · ")));
     if (it.lang !== lang) { tx.appendChild(srEl("small", "sr-hoz", x.hoz[it.lang].charAt(0).toUpperCase() + x.hoz[it.lang].slice(1))); }
+    else if (it.dub) { tx.appendChild(srEl("small", "sr-hoz", x.dub.replace("%s", it.dub))); }
     b.appendChild(tx);
     b.onclick = function () { srKor(it); };
     row.appendChild(b);

@@ -51,6 +51,9 @@
   var PL_BOSH_Q = ["hd", "fhd", "sd"];            // sinovda HD dan boshlanadi - trafik kamroq
   var PL_IC = { ok: "M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z", lock: "M12 17a2 2 0 0 0 2-2a2 2 0 0 0-2-2a2 2 0 0 0-2 2a2 2 0 0 0 2 2m6-9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h1V6a5 5 0 0 1 5-5a5 5 0 0 1 5 5v2zm-6-5a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3" };
   var plInfo = {};                                // film -> {res, t}
+  // Serialda dublyaj bitta - nomi serverdan (hpserial.DUBLYAJ; egasi, 2026-12-26: AlfaPlay). Nomi kelmasa qator ko'rinmaydi
+  function plDubs() { return srEp(pl.id) ? [["my5", srDub("uz")]] : PL_DUBS; }
+
   var pl = { id: null, res: null, lang: null, dub: null, q: null, v: null, scroll: 0, saqT: 0, t: 0, bad: {}, drag: null };
 
   function plTx() { return PL_TX[lang] || PL_TX.uz; }
@@ -97,8 +100,10 @@
     return null;
   }
 
+  function plDubBor() { return pl.lang === "uz" && !!plDubs()[0][1]; }
+
   function plHas(l, d) { return PL_Q.some(function (q) { return !!plVer(l, d, q[0]); }); }
-  function plHasLang(l) { return l === "uz" ? PL_DUBS.some(function (d) { return plHas("uz", d[0]); }) : plHas(l, ""); }
+  function plHasLang(l) { return l === "uz" ? plDubs().some(function (d) { return plHas("uz", d[0]); }) : plHas(l, ""); }
 
   // Shu qurilmada ochilmagan nusxa (brauzer o'ynata olmagan) - tanlovda tashlab o'tiladi
   function plOk(l, d, q) { var v = plVer(l, d, q); return !!v && !pl.bad[v.v]; }
@@ -250,8 +255,8 @@
     $("pl-l-dub").textContent = x.dub;
     $("pl-l-q").textContent = x.q;
     $("pl-v-lang").textContent = PL_LANG[pl.lang] || "—";
-    $("pl-r-dub").classList.toggle("hidden", pl.lang !== "uz" || !!srEp(pl.id));        // serialda bitta dublyaj
-    var d = PL_DUBS.filter(function (r) { return r[0] === pl.dub; })[0];
+    $("pl-r-dub").classList.toggle("hidden", !plDubBor());
+    var d = plDubs().filter(function (r) { return r[0] === pl.dub; })[0];
     $("pl-v-dub").textContent = d ? d[1] : "—";
     var vq = $("pl-v-q");
     vq.textContent = pl.q ? plQNom(pl.q) : "—";
@@ -268,13 +273,13 @@
     if (kind === "lang") {
       return ["uz", "ru", "en"].map(function (l) {
         var bor = plHasLang(l), qs = PL_Q.filter(function (q) {
-          return l === "uz" ? PL_DUBS.some(function (d) { return plVer("uz", d[0], q[0]); }) : plVer(l, "", q[0]);
+          return l === "uz" ? plDubs().some(function (d) { return plVer("uz", d[0], q[0]); }) : plVer(l, "", q[0]);
         }).map(function (q) { return q[1]; });
         return { key: l, label: PL_LANG[l], sub: bor ? qs.join(" · ") : x.soon, q1: bor ? "" : x.soon, ok: bor, on: l === pl.lang };
       });
     }
     if (kind === "dub") {
-      return PL_DUBS.map(function (d) {
+      return plDubs().map(function (d) {
         var bor = plHas("uz", d[0]), qs = PL_Q.filter(function (q) { return plVer("uz", d[0], q[0]); }).map(function (q) { return q[1]; });
         return { key: d[0], label: d[1], sub: bor ? qs.join(" · ") : x.soon, q1: bor ? "" : x.soon, ok: bor, on: d[0] === pl.dub };
       });
@@ -294,7 +299,7 @@
     if (kind === "lang") {
       pl.lang = it.key;
       if (it.key === "uz" && !plHas("uz", pl.dub)) {
-        pl.dub = PL_DUBS.filter(function (d) { return plHas("uz", d[0]); })[0][0];
+        pl.dub = plDubs().filter(function (d) { return plHas("uz", d[0]); })[0][0];
       }
       pl.q = plPickQ(pl.lang, pl.dub, pl.q);
     } else if (kind === "dub") {
@@ -343,7 +348,7 @@
   function plHamma() {
     var x = plTx(), box = $("pl-sh-opts");
     box.innerHTML = "";
-    (pl.lang === "uz" && !srEp(pl.id) ? ["lang", "dub", "q"] : ["lang", "q"]).forEach(function (kind) {
+    (plDubBor() ? ["lang", "dub", "q"] : ["lang", "q"]).forEach(function (kind) {
       var g = document.createElement("div"), h = document.createElement("span"), r = document.createElement("div");
       g.className = "pl-gr";
       g.setAttribute("role", "group");
