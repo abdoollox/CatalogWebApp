@@ -1826,7 +1826,7 @@ function stats(rows, first, w){
       for(var i=0; i<24; i++) a.push({h:i, ev:0, u:{}, movie:0, start:0, sub:0, left:0, blocked:0});
       return a;
     })(),
-    houses:{}, srcs:{}, invited:0, refwin:0, shares:0, undo:0, sortStart:0, origin:{web:0,bot:0,"?":0}, sifat:{fhd:0,hd:0,sd:0,"?":0}, dub:{my5:0,zor:0,yoshlar:0},
+    houses:{}, srcs:{}, invited:0, refwin:0, shares:0, undo:0, sortStart:0, origin:{web:0,bot:0,"?":0}, sifat:{fhd:0,hd:0,sd:0,"?":0}, dub:{my5:0,zor:0},
     perUser:{}, byFilmLang:{}, seriya:{hp:0, fb:0},
     set:{start:{}, sub:{}, film:{}, sortst:{}, house:{}, "new":{}}
   };
@@ -3540,7 +3540,7 @@ function kanalKunOxiri(kh, dk){
    Kalit — karta sarlavhasi. Matn: nima ko'rsatiladi va qanday sanaladi. */
 var KARTA_INFO = {
   "Kolleksiya xaritasi": "Mezon — rasman chiqqan kolleksiya: qaysi versiya, til, sifat va nashr borligi rasmiy manbalardan olingan, sizdagi fayllar shunga solishtiriladi. " +
-    "Yashil — sizda bor; ko'k — hali yo'q, lekin sizda yuqoriroq sifati bor, shundan kichraytirib tayyorlasa bo'ladi (sonlarda yetishmaydigan bo'lib turadi); uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K hamda uzaytirilgan nusxalarning bir qismi rasman chiqmagan, kolleksiyaga siz qo'shgansiz); " +
+    "Yashil — sizda bor; ko'k — hali yo'q, lekin sizda yuqoriroq sifati bor, shundan kichraytirib tayyorlasa bo'ladi (sonlarda yetishmaydigan bo'lib turadi); uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K hamda 3–8-filmlarning uzaytirilgani diskda chiqmagan, kolleksiyaga siz qo'shgansiz); " +
     "kulrang — rasman chiqmagan. Tepadagi rang belgisini bossangiz shu xildagi kataklar bo'yaladi yoki bo'yalmaydi, ikki marta bossangiz faqat o'zi qoladi. Nom ostidagi vaqt — rasmiy davomiylik, faylingiz unga mosligini katakcha ustiga borib bilasiz. " +
     "Ustun nomini yoki qatorni sursangiz tartib o'zgaradi. Uzaytirilgan yoki IMAX nusxa nomida «Extended» yoki «IMAX» yozilgan bo'lsin.",
   "G'oyalar": "Direktor xonasidagi «G'oyalar kosasi»ga yozilgan g'oyalar. Holatni tanlab, ixtiyoriy javob yozing va «Saqlash» ni bosing — " +
@@ -4098,10 +4098,9 @@ function render(){
   var cDub = card("Qaysi dublyajda", "o'zbekcha filmlar, telekanal bo'yicha", "half");
   var dItems = [
     {k:"my5", lab:"MY5 TV",  n:"MY5 TV",  val:s.dub.my5 || 0, hex:"#c98500"},
-    {k:"zor", lab:"ZO'R TV", n:"ZO'R TV", val:s.dub.zor || 0, hex:"#d1495b"},
-    {k:"yoshlar", lab:"Yoshlar TV", n:"Yoshlar TV", val:s.dub.yoshlar || 0, hex:"#3987e5"}
+    {k:"zor", lab:"ZO'R TV", n:"ZO'R TV", val:s.dub.zor || 0, hex:"#d1495b"}
   ];
-  if(s.dub.my5 + s.dub.zor + s.dub.yoshlar) cDub.appendChild(donut(dItems, "hp_dash_dubdonut", "film"));
+  if(s.dub.my5 + s.dub.zor) cDub.appendChild(donut(dItems, "hp_dash_dubdonut", "film"));
   else cDub.appendChild(emptyNote("Bu davrda o'zbekcha film yuborilmagan."));
   put("kino", cDub);
 
@@ -6629,7 +6628,7 @@ function loadGoyaAI(yangila){
    ARX_* — dunyoda NIMA BOR (qo'lda yozilgan ro'yxat); ST.arxiv — arxivda nima bor (bot: hparxiv.py).
    Fayl holati: bor · yoq (chiqqan, bizda yo'q yoki faqat bo'laklangani bor) · chiqmagan (sanoqqa kirmaydi). */
 var ARX_TIL = {uz:"O'zbekcha", ru:"Ruscha", en:"Inglizcha"};
-var ARX_DUB = [["yoshlar","Yoshlar TV"],["my5","MY5 TV"],["zor","ZO'R TV"]];      // egasi aytgan tartib; NTT TV faqat 1–2-qismni qilgan — ro'yxatda yo'q (2026-12-27)
+var ARX_DUB = [["my5","MY5 TV"],["zor","ZO'R TV"]];      // Yoshlar TV va NTT TV hamma qismni qilmagan — ro'yxatda yo'q (egasi, 2026-12-27)
 var ARX_SIF = [["4k","4K"],["fhd","Full HD"],["hd","HD"],["sd","SD"]], ARX_P = {"4k":"4K", fhd:"1080", hd:"720"};
 var ARX_FILM = {
   hp1:["Hikmatlar Toshi",2001], hp2:["Maxfiy Hujra",2002], hp3:["Azkaban Mahbusi",2004], hp4:["Alanga Kubogi",2005],
@@ -6672,8 +6671,7 @@ function arxSolishtir(f, rasmiy){
 /* Ko'k — hali yo'q, lekin shu nusxaning yuqoriroq sifati bor: kichraytirib tayyorlasa bo'ladi (egasi, 2026-12-27).
    Sanoqda «yetishmaydi» bo'lib turadi. manba — o'sha yuqori sifat (ARX_SIF qatori) */
 function arxFayl(nom, f, chiqqan, manba){
-  var reja = chiqqan === "reja" ? 1 : 0, ri = reja ? "Rasman chiqmagan, kolleksiyaga siz qo'shgansiz" : chiqqan === "tv" ? "Diskda chiqmagan, faqat telekanalda ko'rsatilgan" :
-    chiqqan === "egasi" ? "Rasman chiqqani tasdiqlanmagan, kolleksiyaga siz qo'shgansiz" : "";      // reja — egasi qo'shgan maqsad
+  var reja = chiqqan === "reja" ? 1 : 0, ri = reja ? "Rasman chiqmagan, kolleksiyaga siz qo'shgansiz" : chiqqan === "tv" ? "Diskda chiqmagan, faqat telekanalda ko'rsatilgan" : "";      // reja — egasi qo'shgan maqsad
   // Qismlarga bo'lingan fayl «yo'q» hisoblanadi (egasi, 2026-12-27: inglizcha 4K); butun fayl tashlansa katak o'zi yashil bo'ladi
   if(f && f.parts > 1){ ri = [ri, "Guruhda faqat " + f.parts + " qismga bo'lingani bor, butun fayli yo'q"].filter(Boolean).join("\n"); f = null; }
   if(!f && chiqqan && manba) return {nom:nom, h:"kich", ost:ARX_P[manba[0]] + " dan", size:0, reja:reja,
@@ -6716,8 +6714,7 @@ function arxRoyxat(d){
     // Ruscha va o'zbekcha 4K rasman yo'q, egasi so'rab qo'shtirgan (2026-12-26) — "reja": sanoqqa kiradi, izohi bilan
     var RASMIY = {
       teatr:function(til, sif){ return til === "en" || !(til === "ru" && id === "fb3") && (sif !== "4k" || "reja"); },
-      ext:function(til, sif){ return sif !== "4k" && (!!ext || !!ARX_EXT_TV[id]) &&       // ruscha va o'zbekchani egasi qo'shtirdi (2026-12-27)
-        (til !== "en" ? "egasi" : !!ext || "tv"); }
+      ext:function(til, sif){ return til === "en" && sif !== "4k" && (!!ext || !!ARX_EXT_TV[id] && "tv"); }      // ruscha va o'zbekchasi yo'q (egasi, 2026-12-27)
     };
     [["teatr","Teatr"],["ext","Uzaytirilgan"],["imax","IMAX"],["ochiq","To'liq kadr"]].forEach(function(v){
       var daq = v[0] === "teatr" ? ARX_DAQ[id] : v[0] === "ext" ? ext || 0 : 0;
