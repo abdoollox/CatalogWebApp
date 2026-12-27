@@ -696,7 +696,6 @@ button.arx-t:hover, .arx-t.och{background:#28303b}
 .arx.yo-bor .arx-hq .b, .arx.yo-qism .arx-hq .q{display:none}
 .arx-t.xira > *{opacity:.4}
 .arx.yo-chiqmagan .arx-iz{opacity:.4}
-.arx-mn{margin-top:14px; line-height:1.6} .arx-mn a{color:var(--ink-2)}
 
 /* ═════════ YANGI KO'RINISH (v2, 2026-11-07) ═════════
    Ish vositasi: chapda bo'limlar, o'ngda ish maydoni. Bitta shrift (Manrope),
@@ -6842,11 +6841,6 @@ function arxivKarta(){
     });
   }
   var ek = document.createElement("div"); ek.className = "arx-ek"; ek.tabIndex = 0; ek.setAttribute("role", "region"); ek.setAttribute("aria-label", "Kolleksiya xaritasi"); c.appendChild(ek);
-  var mn = document.createElement("div"); mn.className = "note arx-mn"; c.appendChild(mn);
-  mn.innerHTML = "Rasmiy ro'yxat 25-dekabr 2026 da tekshirilgan. Davomiylik: " + [["BBFC","https://www.bbfc.co.uk"],["IFCO","https://www.ifco.ie"],["Box Office Mojo","https://www.boxofficemojo.com"]]
-    .concat([["Warner Bros.","https://www.warnerbros.com/movies"],["MusicBrainz","https://musicbrainz.org"],["Audible","https://www.audible.com/series/B0FJMLG5DN"]]).map(function(x, i){
-      return (i === 3 ? "disklar: " : i === 4 ? "albomlar: " : i === 5 ? "audiokitoblar: " : "") + '<a href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + "</a>"; }).join(", ") +
-    ". O'zbekcha dublyajlar — telekanallarniki, ularni rasmiy manba tasdiqlamaydi, ro'yxati sizdan olingan. Ruscha va o'zbekcha 4K rasman chiqmagan, siz so'raganingiz uchun qo'shilgan.";
   var chapda = 0; ek.addEventListener("scroll", function(){ if(ek.isConnected) chapda = ek.scrollLeft; });
 
   // Ustunlar tartibi: har tartibning o'z ochiq shoxlari esda qoladi, yangi tartibda birinchi shox ochiladi
