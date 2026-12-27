@@ -6826,7 +6826,7 @@ function arxHalqa(t){
 var ARX_UST = [["Tur",114],["Turkum",177],["Asar",190],["Versiya",130],["Til",105],["Ovoz",106],["Sifat yoki format",112]];
 var ARX_TARTIB = [0, 1, 2, 3, 4, 5, 6], ARX_CHIP = 220;          // boshlang'ich tartib; sifat oxirida bo'lsa ustun kengligi
 var ARX_RANG = [["bor","Bor","Fayl sizda bor"],["yoq","Yetishmaydi","Rasman chiqqan, lekin sizda hali yo'q"]];
-var ARX_BOY = 40, ARX_ORA = 6, ARX_YOL = 16, ARX_CH = 52, ARX_SAR = 34;
+var ARX_BOY = 40, ARX_ORA = 6, ARX_YOL = 16, ARX_SAR = 34;
 
 function arxivKarta(){
   var c = card("Kolleksiya xaritasi", "rasman chiqqanlari va sizda bori", "wide");
@@ -6891,6 +6891,7 @@ function arxivKarta(){
       parseFloat(getComputedStyle(c).paddingBottom) - 20)) + "px";
   }
   window.addEventListener("resize", boyla);
+  if(window.ResizeObserver) new ResizeObserver(function(){ if(ek.clientWidth && Math.abs(ek.clientWidth - (c._eni || 0)) > 1) c._chiz(); }).observe(ek);
   if(window.ResizeObserver && document.querySelector(".top")) new ResizeObserver(boyla).observe(document.querySelector(".top"));
 
   // Ustunlar tartibi: har tartibning o'z ochiq shoxlari esda qoladi, yangi tartibda birinchi shox ochiladi
@@ -6982,7 +6983,11 @@ function arxivKarta(){
     }
     // Joylashuv: ota birinchi bolasi bilan bir qatorda, keyingilari pastga. x — tugunning o'lchamidan
     var X = [], W = [], x0 = 21;
-    hol.t.forEach(function(u){ X[u] = x0; W[u] = u === 6 && chip ? ARX_CHIP : ARX_UST[u][1]; x0 += W[u] + ARX_YOL; });
+    // Ustunlar bor kenglikni to'ldiradi (egasi, 2026-12-27): joy ortsa hammasi bir xil nisbatda kengayadi, yetmasa yonga suriladi
+    var asl = hol.t.reduce(function(n, u){ return n + (u === 6 && chip ? ARX_CHIP : ARX_UST[u][1]); }, 0);
+    c._eni = ek.clientWidth;
+    var kop = Math.max(1, (c._eni - 14 - x0 - 6 * ARX_YOL) / asl), CH = Math.floor((ARX_CHIP * kop - 12) / 4);
+    hol.t.forEach(function(u){ X[u] = x0; W[u] = u === 6 && chip ? CH * 4 + 12 : Math.floor(ARX_UST[u][1] * kop); x0 += W[u] + ARX_YOL; });
     // Film sifatlari o'z joyida turadi: 4K rasman bo'lmagan qatorda uning o'rni bo'sh qoladi
     var sifT = arxQator(arxRoyxat(d), 6, hol.q[6]).filter(function(v){ return ARX_SIF.some(function(z){ return z[1] === v; }); });
     function orinlar(fay){
@@ -7009,7 +7014,7 @@ function arxivKarta(){
       qutilar.push(quti); aka.push(quti);
       if(fay.length){
         var fo = orinlar(fay);
-        yol(x + w, orta, FX + fo[0] * (ARX_CH + 4), orta, ichi(t), fay.map(function(z, i){ return z.h + ":" + (FX + fo[i] * (ARX_CH + 4)); }).join(" "));
+        yol(x + w, orta, FX + fo[0] * (CH + 4), orta, ichi(t), fay.map(function(z, i){ return z.h + ":" + (FX + fo[i] * (CH + 4)); }).join(" "));
       }
       var yon = {};                                                             // yonma-yon turganlar (o'lchami bir xil) — surish uchun
       if(och) bolalar.forEach(function(b, i){
@@ -7084,15 +7089,15 @@ function arxivKarta(){
         var f = document.createElement("div"); f.className = "arx-f"; f.style.cssText = "left:" + (q.fay.length ? FX : q.x + q.w + 10) + "px;top:" + q.y + "px";
         var orin = orinlar(q.fay);
         f.innerHTML = q.fay.length ? q.fay.map(function(z, i){
-          return '<span class="arx-c ' + z.h + '"' + (z.izoh ? ' title="' + esc(z.izoh) + '"' : "") + ' style="width:' + ARX_CH + "px;margin-left:" + (orin[i] - (i ? orin[i - 1] + 1 : 0)) * (ARX_CH + 4) + 'px"><b>' + esc(z.nom) + "</b><small>" + esc(z.ost) + "</small></span>"; }).join("")
+          return '<span class="arx-c ' + z.h + '"' + (z.izoh ? ' title="' + esc(z.izoh) + '"' : "") + ' style="width:' + CH + "px;margin-left:" + (orin[i] - (i ? orin[i - 1] + 1 : 0)) * (CH + 4) + 'px"><b>' + esc(z.nom) + "</b><small>" + esc(z.ost) + "</small></span>"; }).join("")
           : '<span class="arx-iz">' + esc(t.izoh) + "</span>";
         if(q.fay.length > 1) [].forEach.call(f.children, function(kat, i){
           kat.classList.add("surilar");
           kat.addEventListener("pointerdown", function(e){
             if(e.button || e.pointerType !== "mouse") return;
             e.preventDefault();
-            surish(kat, e, tx, false, i, orin.map(function(k){ return FX + k * (ARX_CH + 4) + ARX_CH / 2; }), function(n){
-              return "width:2px;height:" + ARX_BOY + "px;top:" + q.y + "px;left:" + (FX + (n < orin.length ? orin[n] : orin[n - 1] + 1) * (ARX_CH + 4) - 3) + "px";
+            surish(kat, e, tx, false, i, orin.map(function(k){ return FX + k * (CH + 4) + CH / 2; }), function(n){
+              return "width:2px;height:" + ARX_BOY + "px;top:" + q.y + "px;left:" + (FX + (n < orin.length ? orin[n] : orin[n - 1] + 1) * (CH + 4) - 3) + "px";
             }, function(yangi){ qatorla(6, q.fay.map(function(z){ return z.nom; }), i, yangi); });
           });
         });
