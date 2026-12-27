@@ -6104,7 +6104,7 @@ function arxRoyxat(d){
     var RASMIY = {
       teatr:function(til, sif){ return til === "en" || !(til === "ru" && id === "fb3") && (sif !== "4k" || "reja"); },
       ext:function(til, sif){ return til === "en" && sif !== "4k" && (!!ext || !!ARX_EXT_TV[id] && "tv"); },     // ruscha va o'zbekchasi yo'q (egasi, 2026-12-27)
-      imax:function(til, sif){ return hp && sif !== "4k" && "imax"; }          // uy nashri yo'q; Garri Potterning 8 filmiga egasi qo'shtirdi (2026-12-28)
+      imax:function(){ return hp && "imax"; }          // uy nashri yo'q; Garri Potterning 8 filmiga (4K bilan) egasi qo'shtirdi (2026-12-28)
     };
     [["teatr","Teatr"],["ext","Uzaytirilgan"],["imax","IMAX"],["ochiq","To'liq kadr"]].forEach(function(v){
       var daq = v[0] === "teatr" ? ARX_DAQ[id] : v[0] === "ext" ? ext || 0 : 0;
