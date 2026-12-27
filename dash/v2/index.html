@@ -700,8 +700,7 @@ button.arx-t:hover, .arx-t.och{background:#28303b}
 .arx-q.surilmoqda .arx-t{background:#323c49; cursor:grabbing}
 /* o'chirilgan xil: katak joyida qoladi, faqat bo'yalmaydi */
 .arx.yo-bor .arx-c.bor, .arx.yo-yoq .arx-c.yoq,
-.arx.yo-bor .arx-t.f-bor, .arx.yo-yoq .arx-t.f-yoq{background:rgba(255,255,255,.025); border-color:transparent}
-.arx.yo-bor .arx-c.bor *, .arx.yo-yoq .arx-c.yoq *{color:var(--ink-3); opacity:.55}
+.arx.yo-bor .arx-t.f-bor, .arx.yo-yoq .arx-t.f-yoq{visibility:hidden}     /* o'chirilgan katak o'rni bo'sh qoladi (egasi, 2026-12-27) */
 .arx.yo-bor .arx-hq .b{display:none}
 .arx-t.xira > *{opacity:.4}
 .arx.yo-kam .arx-iz{opacity:.4}
@@ -6852,7 +6851,15 @@ function arxivKarta(){
     c.classList.toggle("yo-kam", kam);                                          // rasman chiqmagan (kulrang) joylar birortasi o'chsa xiralashadi
     [].forEach.call(ek.querySelectorAll("[data-ich]"), function(e){
       var l = e.getAttribute("data-ich").split(" ").filter(function(h){ return h !== "chiqmagan" && yoniq(h); });
-      if(e.tagName === "path") e.setAttribute("class", l.indexOf("bor") >= 0 ? "b" : "");
+      if(e.tagName === "path"){
+        e.setAttribute("class", l.indexOf("bor") >= 0 ? "b" : "");
+        // Katakka boradigan chiziq birinchi ko'rinib turgan katakda tugaydi; hammasi o'chgan bo'lsa chiziq ham yo'q
+        var kat = (e.getAttribute("data-kat") || "").split(" ").filter(function(z){ return z && yoniq(z.split(":")[0]); })[0];
+        if(e.hasAttribute("data-kat")){
+          e.style.display = kat ? "" : "none";
+          if(kat && kat.split(":")[1]) e.setAttribute("d", e.getAttribute("d").replace(/H[\d.]+$/, "H" + kat.split(":")[1]));
+        }
+      }
       else e.classList.toggle("xira", kam && !l.length);
     });
   }
@@ -6970,9 +6977,9 @@ function arxivKarta(){
       return o.indexOf(-1) < 0 ? o : fay.map(function(_, i){ return i; });
     }
     var qutilar = [], yollar = [], y = ARX_SAR, kenglik = x0 - ARX_YOL, FX = X[6];
-    function yol(x1, y1, x2, y2, xil){
+    function yol(x1, y1, x2, y2, xil, kat){
       var m = x1 + ARX_YOL / 2, r = Math.min(8, Math.abs(y2 - y1) / 2);
-      yollar.push('<path data-ich="' + xil + '" d="' + (y1 === y2 ? "M" + x1 + " " + y1 + "H" + x2 :
+      yollar.push('<path data-ich="' + xil + '"' + (kat ? ' data-kat="' + kat + '"' : "") + ' d="' + (y1 === y2 ? "M" + x1 + " " + y1 + "H" + x2 :
         "M" + x1 + " " + y1 + "H" + (m - r) + "Q" + m + " " + y1 + " " + m + " " + (y1 + r) + "V" + (y2 - r) + "Q" + m + " " + y2 + " " + (m + r) + " " + y2 + "H" + x2) + '"></path>');
     }
     function qoy(t, aka, chap){
@@ -6980,11 +6987,14 @@ function arxivKarta(){
       var fay = chip ? t.fayllar : [], w = W[t.ust], x = X[t.ust];
       var quti = {t:t, x:x, y:top, w:w, och:och, bola:bolalar.length > 0, fay:fay, aka:aka, chap:x - chap};
       qutilar.push(quti); aka.push(quti);
-      if(fay.length) yol(x + w, orta, FX + orinlar(fay)[0] * (ARX_CH + 4), orta, ichi(t));
+      if(fay.length){
+        var fo = orinlar(fay);
+        yol(x + w, orta, FX + fo[0] * (ARX_CH + 4), orta, ichi(t), fay.map(function(z, i){ return z.h + ":" + (FX + fo[i] * (ARX_CH + 4)); }).join(" "));
+      }
       var yon = {};                                                             // yonma-yon turganlar (o'lchami bir xil) — surish uchun
       if(och) bolalar.forEach(function(b, i){
         if(i) y += ARX_BOY + ARX_ORA;
-        yol(x + w, orta, X[b.ust], y + ARX_BOY / 2, ichi(b));
+        yol(x + w, orta, X[b.ust], y + ARX_BOY / 2, ichi(b), !chip && !b.bolalar.length && b.fayllar[0] ? b.fayllar[0].h + ":" : "");
         qoy(b, yon[b.ust] = yon[b.ust] || [], x + w + ARX_YOL / 2);
       });
       quti.oxir = y + ARX_BOY;
