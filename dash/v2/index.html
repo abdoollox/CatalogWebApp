@@ -644,7 +644,7 @@ body.arx-bet .wrap{padding-bottom:0}
 .arx-tx{position:relative}
 .arx-yl{position:absolute; inset:0; pointer-events:none}
 .arx-yl path{fill:none; stroke:#303743; stroke-width:1.5}
-.arx-yl path.b{stroke:#2f7f4b}
+.arx-yl path.b{stroke:#2f7f4b} .arx-yl path.k{stroke:#2f6096}
 .arx-u{
   position:absolute; top:0; height:26px; display:flex; align-items:center; font-size:11.5px; font-weight:600; color:var(--ink-3);
   border-bottom:1px solid var(--line-2); white-space:nowrap; cursor:grab; user-select:none; touch-action:none; z-index:1;
@@ -678,7 +678,8 @@ button.arx-t:hover, .arx-t.och{background:#28303b}
 .arx-c small{font-size:10.5px; white-space:nowrap; font-variant-numeric:tabular-nums}
 .arx-c.bor, .arx-n.bor{background:rgba(63,191,106,.2)} .arx-c.bor{color:#c9f0d5} .arx-c.bor small{color:#8fd3a6}
 .arx-c.yoq, .arx-n.yoq{border:1.5px dashed rgba(255,255,255,.22)} .arx-c.yoq{color:var(--ink-2)} .arx-c.yoq small{color:var(--ink-3)}
-.arx-n.bor{background:#3fbf6a} .arx-af .arx-n.yoq{border-color:rgba(255,255,255,.45)}
+.arx-c.kich, .arx-t.f-kich{background:rgba(73,147,240,.2); color:#cfe2fb} .arx-c.kich small, .arx-t.f-kich .arx-nm small{color:#8fb8ee}
+.arx-n.bor{background:#3fbf6a} .arx-n.kich{background:#4993f0} .arx-af .arx-n.yoq{border-color:rgba(255,255,255,.45)}
 .arx-iz{font-size:12px; color:var(--ink-3); white-space:nowrap}
 .arx-t.f-bor{background:rgba(63,191,106,.2); color:#c9f0d5} .arx-t.f-bor .arx-nm small{color:#8fd3a6}
 .arx-t.f-yoq{background:none; border:1.5px dashed rgba(255,255,255,.22); color:var(--ink-2)} .arx-t.f-yoq .arx-nm small{color:var(--ink-3)}
@@ -689,7 +690,7 @@ button.arx-t:hover, .arx-t.och{background:#28303b}
 .arx-ni{position:absolute; top:0; width:4px; height:19px; background:var(--panel); pointer-events:none; display:none}
 .berk > .arx-ni{display:block}                                      /* tepada turganda tikka chiziqning ortiqcha uchi ko'rinmasin */
 .arx-ul path{fill:none; stroke:#303743; stroke-width:1.5}
-.arx-ul path.b{stroke:#2f7f4b}
+.arx-ul path.b{stroke:#2f7f4b} .arx-ul path.k{stroke:#2f6096}
 .arx-yq{position:absolute; right:2px; top:2px; bottom:2px; width:22px; display:flex; flex-direction:column; border-radius:7px; background:#28303b; opacity:0; pointer-events:none}
 .arx-q:hover > .arx-yq, .arx-q:focus-within > .arx-yq{opacity:1; pointer-events:auto}
 .arx-yq button{flex:1; padding:0; border:0; border-radius:6px; background:none; color:var(--ink-2); cursor:pointer; display:grid; place-items:center}
@@ -701,12 +702,12 @@ button.arx-t:hover, .arx-t.och{background:#28303b}
 .arx-q.surilmoqda, .arx-c.surilmoqda{z-index:3; cursor:grabbing; opacity:.92; border-radius:9px; box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .arx-q.surilmoqda .arx-t{background:#323c49; cursor:grabbing}
 /* o'chirilgan xil: katak joyida qoladi, faqat bo'yalmaydi */
-/* «Bor» o'chsa yashil kataklar «yetishmaydi» ko'rinishiga o'tadi; «Yetishmaydi» o'chsa uning o'rni bo'sh qoladi (egasi, 2026-12-27) */
-.arx.yo-bor .arx-c.bor, .arx.yo-bor .arx-t.f-bor{background:none; border:1.5px dashed rgba(255,255,255,.22); color:var(--ink-2)}
-.arx.yo-bor .arx-c.bor small, .arx.yo-bor .arx-t.f-bor .arx-nm small{font-size:0; color:var(--ink-3)}
-.arx.yo-bor .arx-c.bor small::after{content:"yo'q"; font-size:10.5px}
-.arx.yo-bor .arx-t.f-bor .arx-nm small::after{content:"yo'q"; font-size:11px}
-.arx.yo-yoq .arx-c.yoq, .arx.yo-yoq .arx-t.f-yoq, .arx.yo-bor.yo-yoq .arx-c.bor, .arx.yo-bor.yo-yoq .arx-t.f-bor{visibility:hidden}
+/* «Bor» yoki ko'k belgi o'chsa kataklari «yetishmaydi» ko'rinishiga o'tadi; «Yetishmaydi» o'chsa uning o'rni bo'sh qoladi (egasi, 2026-12-27) */
+.arx.yo-bor .arx-c.bor, .arx.yo-bor .arx-t.f-bor, .arx.yo-kich .arx-c.kich, .arx.yo-kich .arx-t.f-kich{background:none; border:1.5px dashed rgba(255,255,255,.22); color:var(--ink-2)}
+.arx.yo-bor .arx-c.bor small, .arx.yo-bor .arx-t.f-bor .arx-nm small, .arx.yo-kich .arx-c.kich small, .arx.yo-kich .arx-t.f-kich .arx-nm small{font-size:0; color:var(--ink-3)}
+.arx.yo-bor .arx-c.bor small::after, .arx.yo-kich .arx-c.kich small::after{content:"yo'q"; font-size:10.5px}
+.arx.yo-bor .arx-t.f-bor .arx-nm small::after, .arx.yo-kich .arx-t.f-kich .arx-nm small::after{content:"yo'q"; font-size:11px}
+.arx.yo-yoq .arx-c.yoq, .arx.yo-yoq .arx-t.f-yoq, .arx.yo-bor.yo-yoq .arx-c.bor, .arx.yo-bor.yo-yoq .arx-t.f-bor, .arx.yo-kich.yo-yoq .arx-c.kich, .arx.yo-kich.yo-yoq .arx-t.f-kich{visibility:hidden}
 .arx.yo-bor .arx-hq .b{display:none}
 .arx-t.xira > *{opacity:.4}
 .arx.yo-kam .arx-iz{opacity:.4}
@@ -3539,7 +3540,7 @@ function kanalKunOxiri(kh, dk){
    Kalit — karta sarlavhasi. Matn: nima ko'rsatiladi va qanday sanaladi. */
 var KARTA_INFO = {
   "Kolleksiya xaritasi": "Mezon — rasman chiqqan kolleksiya: qaysi versiya, til, sifat va nashr borligi rasmiy manbalardan olingan, sizdagi fayllar shunga solishtiriladi. " +
-    "Yashil — sizda bor; uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K hamda uzaytirilgan nusxalarning bir qismi rasman chiqmagan, kolleksiyaga siz qo'shgansiz); " +
+    "Yashil — sizda bor; ko'k — hali yo'q, lekin sizda yuqoriroq sifati bor, shundan kichraytirib tayyorlasa bo'ladi (sonlarda yetishmaydigan bo'lib turadi); uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K hamda uzaytirilgan nusxalarning bir qismi rasman chiqmagan, kolleksiyaga siz qo'shgansiz); " +
     "kulrang — rasman chiqmagan. Tepadagi rang belgisini bossangiz shu xildagi kataklar bo'yaladi yoki bo'yalmaydi, ikki marta bossangiz faqat o'zi qoladi. Nom ostidagi vaqt — rasmiy davomiylik, faylingiz unga mosligini katakcha ustiga borib bilasiz. " +
     "Ustun nomini yoki qatorni sursangiz tartib o'zgaradi. Uzaytirilgan yoki IMAX nusxa nomida «Extended» yoki «IMAX» yozilgan bo'lsin.",
   "G'oyalar": "Direktor xonasidagi «G'oyalar kosasi»ga yozilgan g'oyalar. Holatni tanlab, ixtiyoriy javob yozing va «Saqlash» ni bosing — " +
@@ -6630,7 +6631,7 @@ function loadGoyaAI(yangila){
    Fayl holati: bor · yoq (chiqqan, bizda yo'q yoki faqat bo'laklangani bor) · chiqmagan (sanoqqa kirmaydi). */
 var ARX_TIL = {uz:"O'zbekcha", ru:"Ruscha", en:"Inglizcha"};
 var ARX_DUB = [["ntt","NTT TV"],["yoshlar","Yoshlar TV"],["my5","MY5 TV"],["zor","ZO'R TV"]];      // egasi aytgan tartib (2026-12-27)
-var ARX_SIF = [["4k","4K"],["fhd","Full HD"],["hd","HD"],["sd","SD"]];
+var ARX_SIF = [["4k","4K"],["fhd","Full HD"],["hd","HD"],["sd","SD"]], ARX_P = {"4k":"4K", fhd:"1080", hd:"720"};
 var ARX_FILM = {
   hp1:["Hikmatlar Toshi",2001], hp2:["Maxfiy Hujra",2002], hp3:["Azkaban Mahbusi",2004], hp4:["Alanga Kubogi",2005],
   hp5:["Feniks Jamiyati",2007], hp6:["Tilsim Shaxzodasi",2009], hp7:["Ajal Tuhfasi 1",2010], hp8:["Ajal Tuhfasi 2",2011],
@@ -6669,24 +6670,29 @@ function arxSolishtir(f, rasmiy){
   return !rasmiy ? m : Math.abs(f.dur - rasmiy) <= 120 ? m + " — rasmiy davomiylikka mos" : m + " — rasmiydan " + farq + " daqiqa farq qiladi, tekshiring";
 }
 /* Barg: bor / yoq. Rasman chiqmagan, lekin arxivda bor fayl ham «bor» va sanoqqa kiradi (egasi, 2026-12-27) */
-function arxFayl(nom, f, chiqqan){
+/* Ko'k — hali yo'q, lekin shu nusxaning yuqoriroq sifati bor: kichraytirib tayyorlasa bo'ladi (egasi, 2026-12-27).
+   Sanoqda «yetishmaydi» bo'lib turadi. manba — o'sha yuqori sifat (ARX_SIF qatori) */
+function arxFayl(nom, f, chiqqan, manba){
   var reja = chiqqan === "reja" ? 1 : 0, ri = reja ? "Rasman chiqmagan, kolleksiyaga siz qo'shgansiz" : chiqqan === "tv" ? "Diskda chiqmagan, faqat telekanalda ko'rsatilgan" :
     chiqqan === "egasi" ? "Rasman chiqqani tasdiqlanmagan, kolleksiyaga siz qo'shgansiz" : "";      // reja — egasi qo'shgan maqsad
   // Qismlarga bo'lingan fayl «yo'q» hisoblanadi (egasi, 2026-12-27: inglizcha 4K); butun fayl tashlansa katak o'zi yashil bo'ladi
   if(f && f.parts > 1){ ri = [ri, "Guruhda faqat " + f.parts + " qismga bo'lingani bor, butun fayli yo'q"].filter(Boolean).join("\n"); f = null; }
+  if(!f && chiqqan && manba) return {nom:nom, h:"kich", ost:ARX_P[manba[0]] + " dan", size:0, reja:reja,
+    izoh:["Sizda " + manba[1] + " bor — shundan kichraytirib tayyorlasa bo'ladi", ri].filter(Boolean).join("\n")};
   if(!f) return {nom:nom, h:chiqqan ? "yoq" : "chiqmagan", ost:chiqqan ? "yo'q" : "", size:0, reja:reja, izoh:ri};
   if(!chiqqan) ri = "Rasmiy ro'yxatda yo'q nusxa";
   return {nom:nom, h:"bor", ost:f.ost || arxHajm(f.size), size:f.size || 0, reja:reja, izoh:[ri, f.izoh].filter(Boolean).join("\n")};
 }
 /* Tugun: ust — qaysi o'lcham (ARX_UST dagi ustun); ichi — bolalar yoki fayllar; sanoq pastdan yuqoriga yig'iladi. izoh — kulrang tushuntirish. */
 function arxTugun(ust, id, nom, ichi, o){
-  var t = {ust:ust, id:id, nom:nom, bor:0, jami:0, reja:0, size:0, bolalar:[], fayllar:[], izoh:(o && o.izoh) || "", ost:(o && o.ost) || "", daq:(o && o.daq) || ""};
+  var t = {ust:ust, id:id, nom:nom, bor:0, kich:0, jami:0, reja:0, size:0, bolalar:[], fayllar:[], izoh:(o && o.izoh) || "", ost:(o && o.ost) || "", daq:(o && o.daq) || ""};
   (ichi || []).forEach(function(x){
     if(x.h){
       t.fayllar.push(x); t.size += x.size; t.reja += x.reja;
       if(x.h !== "chiqmagan") t.jami++;
       if(x.h === "bor") t.bor++;
-    } else { t.bolalar.push(x); t.bor += x.bor; t.jami += x.jami; t.reja += x.reja; t.size += x.size; }
+      if(x.h === "kich") t.kich++;
+    } else { t.bolalar.push(x); t.bor += x.bor; t.kich += x.kich; t.jami += x.jami; t.reja += x.reja; t.size += x.size; }
   });
   return t;
 }
@@ -6698,9 +6704,9 @@ function arxRoyxat(d){
   d.eps.forEach(function(e){ ep[[e.s, e.e, e.lang, e.q].join("|")] = e; });
   d.albums.forEach(function(a){ al[a.id] = a; });
   d.books.forEach(function(b){ kt[[b.id, b.lang, b.fmt].join("|")] = b; });
-  function qosh(olcham, nom, fayl, chiqqan, ost){          // faylni qo'shadi; chiqmagan va yo'q bo'lsa — false
+  function qosh(olcham, nom, fayl, chiqqan, ost, manba){          // faylni qo'shadi; chiqmagan va yo'q bo'lsa — false
     if(!fayl && !chiqqan) return false;
-    R.push({d:olcham.concat(nom), f:arxFayl(nom, fayl, chiqqan), ost:ost || {}}); return true;
+    R.push({d:olcham.concat(nom), f:arxFayl(nom, fayl, chiqqan, manba), ost:ost || {}}); return true;
   }
   function izoh(olcham, matn, ost){ while(olcham.length < 7) olcham.push(null); R.push({d:olcham, f:null, izoh:matn, ost:ost || {}}); }
 
@@ -6720,10 +6726,12 @@ function arxRoyxat(d){
       ["uz","ru","en"].forEach(function(til){
         var tilBor = false;
         (til === "uz" ? ARX_DUB : [["", null]]).forEach(function(dub){
+          var manba = null;                                     // shu tartibda birinchi (eng yuqori) butun fayl
           ARX_SIF.forEach(function(s){
             var f = fl[[id, v[0], til, dub[0], s[0]].join("|")];
             if(f) f.izoh = arxSolishtir(f, daq);
-            if(qosh(["Filmlar", tk, asar, v[1], ARX_TIL[til], dub[1]], s[1], f, RASMIY[v[0]] ? RASMIY[v[0]](til, s[0]) : false, ost)) bor = tilBor = true;
+            if(qosh(["Filmlar", tk, asar, v[1], ARX_TIL[til], dub[1]], s[1], f, RASMIY[v[0]] ? RASMIY[v[0]](til, s[0]) : false, ost, manba)) bor = tilBor = true;
+            if(f && !(f.parts > 1) && !manba) manba = s;
           });
         });
         if(!tilBor && v[0] === "teatr") izoh(["Filmlar", tk, asar, v[1], ARX_TIL[til]], "rasmiy dublyaji qilinmagan", ost);
@@ -6735,8 +6743,10 @@ function arxRoyxat(d){
   ARX_QISM.forEach(function(x, i){
     var n = i + 1, s = x[1].split("-"), asar = x[0] ? n + ". " + x[0] : n + "-qism", ost = {1:"HBO, 1-fasl", daq:(x[2] || 0) * 60, taxm:1}, bor = false;            // matbuotda faqat daqiqasi bor
     var chiqdi = Date.now() >= new Date(x[1] + (i < 2 ? "T13:00:00+05:00" : "T06:00:00+05:00")).getTime();
-    ["uz","ru","en"].forEach(function(til){ ARX_SIF.slice(1).forEach(function(q){
-      if(qosh(["Serial", GP, asar, null, ARX_TIL[til], null], q[1], ep[[1, n, til, q[0]].join("|")], chiqdi && til === "en", ost)) bor = true;
+    ["uz","ru","en"].forEach(function(til){ var manba = null; ARX_SIF.slice(1).forEach(function(q){
+      var e = ep[[1, n, til, q[0]].join("|")];
+      if(qosh(["Serial", GP, asar, null, ARX_TIL[til], null], q[1], e, chiqdi && til === "en", ost, manba)) bor = true;
+      if(e && !manba) manba = q;
     }); });
     if(!bor) izoh(["Serial", GP, asar], Number(s[2]) + "-" + ARX_OYLAR[Number(s[1]) - 1] + "da chiqadi", ost);
   });
@@ -6831,7 +6841,7 @@ function arxHalqa(t){
 /* O'lchamlar: nomi va ustun kengligi (raqami — arxRoyxat dagi d ning o'rni) */
 var ARX_UST = [["Tur",114],["Turkum",177],["Asar",190],["Versiya",130],["Til",105],["Ovoz",106],["Sifat yoki format",112]];
 var ARX_TARTIB = [0, 1, 2, 3, 4, 5, 6], ARX_CHIP = 220;          // boshlang'ich tartib; sifat oxirida bo'lsa ustun kengligi
-var ARX_RANG = [["bor","Bor","Fayl sizda bor"],["yoq","Yetishmaydi","Rasman chiqqan, lekin sizda hali yo'q"]];
+var ARX_RANG = [["bor","Bor","Fayl sizda bor"],["kich","Tayyorlasa bo'ladi","Sizda yuqoriroq sifati bor, shundan kichraytirib tayyorlasa bo'ladi"],["yoq","Yetishmaydi","Rasman chiqqan, lekin sizda hali yo'q"]];
 var ARX_BOY = 40, ARX_ORA = 6, ARX_YOL = 16, ARX_SAR = 34;
 
 function arxivKarta(){
@@ -6844,7 +6854,7 @@ function arxivKarta(){
   // Rang belgilari (egasi, 2026-12-27): bosilsa shu xildagi kataklar bo'yaladi yoki bo'yalmaydi; ikki marta bosilsa faqat o'zi qoladi
   var af = document.createElement("div"); af.className = "arx-af"; af.setAttribute("role", "group"); af.setAttribute("aria-label", "Qaysi kataklar bo'yalsin"); c._head.parentNode.insertBefore(af, c._head);
   function yoniq(h){ return !hol.r[h]; }
-  function korinar(h){ return yoniq("yoq") || h === "bor" && yoniq(h); }          // «Bor» o'chganda uning kataklari «yetishmaydi» bo'lib turadi
+  function korinar(h){ return yoniq("yoq") || h !== "chiqmagan" && yoniq(h); }          // «Bor» yoki ko'k o'chganda uning kataklari «yetishmaydi» bo'lib turadi
   ARX_RANG.forEach(function(x){
     var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-h", x[0]);
     b.innerHTML = '<i class="arx-n ' + x[0] + '"></i>' + x[1]; b.title = x[2] + ".\nBosing: yoqish yoki o'chirish. Ikki marta bosing: faqat shu qoladi";
@@ -6865,7 +6875,7 @@ function arxivKarta(){
     [].forEach.call(ek.querySelectorAll("[data-ich]"), function(e){
       var l = e.getAttribute("data-ich").split(" ").filter(function(h){ return h !== "chiqmagan" && korinar(h); });
       if(e.tagName === "path"){
-        e.setAttribute("class", l.indexOf("bor") >= 0 && yoniq("bor") ? "b" : "");
+        e.setAttribute("class", l.indexOf("bor") >= 0 && yoniq("bor") ? "b" : l.indexOf("kich") >= 0 && yoniq("kich") ? "k" : "");
         // Katakka boradigan chiziq birinchi ko'rinib turgan katakda tugaydi; hammasi o'chgan bo'lsa chiziq ham yo'q
         var kat = (e.getAttribute("data-kat") || "").split(" ").filter(function(z){ return z && korinar(z.split(":")[0]); })[0];
         if(e.hasAttribute("data-kat")){
@@ -7054,7 +7064,7 @@ function arxivKarta(){
       izi.className = "arx-izi"; izi.style.cssText = "left:" + q.x + "px;top:" + q.y + "px;width:" + q.w + "px;height:" + (q.oxir - q.y) + "px";
       b.innerHTML = (barg ? "" : arxHalqa(t)) + '<span class="arx-nm"><b>' + esc(t.nom) + "</b>" + (barg ? "<small>" + esc(barg.ost) + "</small>" : t.ost || q.bola && t.jami ? "<small>" + esc(t.ost) + (t.ost && q.bola && t.jami ? " · " : "") +
           (q.bola && t.jami ? "<em>" + t.bor + "</em> / " + t.jami : "") + "</small>" : "") + "</span>";
-      b.title = t.nom + (t.jami ? ": " + t.bor + " ta bor, " + (t.jami - t.bor) + " ta yetishmaydi" : "") + (t.daq ? "\nRasmiy davomiyligi: " + t.daq + (t.daq.charAt(0) === "≈" ? " (soniyasi e'lon qilinmagan)" : "") : "") +
+      b.title = t.nom + (t.jami ? ": " + t.bor + " ta bor, " + (t.jami - t.bor) + " ta yetishmaydi" + (t.kich ? ", shundan " + t.kich + " tasini o'zingiz tayyorlasangiz bo'ladi" : "") : "") + (t.daq ? "\nRasmiy davomiyligi: " + t.daq + (t.daq.charAt(0) === "≈" ? " (soniyasi e'lon qilinmagan)" : "") : "") +
         (barg && barg.izoh ? "\n" + barg.izoh : "");
       if(q.bola) b.addEventListener("click", function(){
         var o = hol.och[t.id];
