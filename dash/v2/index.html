@@ -622,7 +622,9 @@ td.tar-td{width:1%; padding-block:4px}
 .pf-xat-p{margin:6px 0 0; font-size:13px; line-height:1.5; color:#98a2b3; white-space:pre-line; overflow-wrap:anywhere}
 .pf-bosh{color:#5a6472; font-style:italic}
 /* ————— Arxiv xaritasi ————— */
-.arx-af{display:flex; gap:6px; flex-wrap:wrap; margin:12px 0 14px}
+.arx .c-head{align-items:center; margin-bottom:14px}
+.arx .c-head .hint{flex:0 1 auto}
+.arx-af{display:flex; gap:6px; flex-wrap:wrap}
 .arx-af button{
   display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px; border:0; border-radius:8px; background:var(--panel-2);
   font-family:inherit; font-size:12.5px; font-weight:500; color:var(--ink); cursor:pointer; user-select:none; transition:background-color .18s, color .18s;
@@ -632,7 +634,13 @@ td.tar-td{width:1%; padding-block:4px}
 .arx-af button[aria-pressed="false"]:hover{background:var(--panel-2)}
 .arx-af button[aria-pressed="false"] .arx-n{background:none; border:1.5px solid rgba(255,255,255,.14)}
 .arx-n{width:12px; height:12px; border-radius:4px; flex:none; box-sizing:border-box}
-.arx-ek{overflow-x:auto; overflow-y:hidden; padding-bottom:10px}
+/* Xarita o'z ichida suriladi (egasi, 2026-12-27): ustun nomlari va ochiq shoxlar tepada turib qoladi */
+.arx-ek{overflow:auto; scroll-padding-top:80px; margin-right:-14px}         /* surish chizig'i kataklar ustiga tushmasin */
+.arx.katta{overflow:hidden; display:flex; flex-direction:column}
+.arx.katta .c-head{flex:none}
+.arx.katta .arx-ek{flex:0 1 auto; min-height:0; max-height:none!important}
+body.arx-bet .wrap{padding-bottom:0}
+.arx-ust{position:sticky; top:0; height:34px; z-index:5; background:var(--panel)}
 .arx-tx{position:relative}
 .arx-yl{position:absolute; inset:0; pointer-events:none}
 .arx-yl path{fill:none; stroke:#303743; stroke-width:1.5}
@@ -674,7 +682,12 @@ button.arx-t:hover, .arx-t.och{background:#28303b}
 .arx-iz{font-size:12px; color:var(--ink-3); white-space:nowrap}
 .arx-t.f-bor{background:rgba(63,191,106,.2); color:#c9f0d5} .arx-t.f-bor .arx-nm small{color:#8fd3a6}
 .arx-t.f-yoq{background:none; border:1.5px dashed rgba(255,255,255,.22); color:var(--ink-2)} .arx-t.f-yoq .arx-nm small{color:var(--ink-3)}
-.arx-q{position:absolute; height:40px}
+.arx-izi{position:absolute; pointer-events:none}                 /* shoxning butun bo'yi: tugun shu oraliqda tepada turadi */
+.arx-q{position:sticky; top:34px; height:40px; pointer-events:auto}
+.arx-ul{position:absolute; top:0; height:40px; overflow:visible; pointer-events:none; display:none}
+.arx-q.turgun > .arx-ul{display:block}
+.arx-ul path{fill:none; stroke:#303743; stroke-width:1.5}
+.arx-ul path.b{stroke:#2f7f4b}
 .arx-yq{position:absolute; right:2px; top:2px; bottom:2px; width:22px; display:flex; flex-direction:column; border-radius:7px; background:#28303b; opacity:0; pointer-events:none}
 .arx-q:hover > .arx-yq, .arx-q:focus-within > .arx-yq{opacity:1; pointer-events:auto}
 .arx-yq button{flex:1; padding:0; border:0; border-radius:6px; background:none; color:var(--ink-2); cursor:pointer; display:grid; place-items:center}
@@ -772,6 +785,7 @@ h1,h2,h3{font-family:'Manrope',system-ui,sans-serif; letter-spacing:-.01em}
 .grid{gap:16px; margin-top:16px}
 .card{border:0; background:var(--panel); border-radius:var(--r); padding:20px 22px 18px}
 .card.katta{border:0}
+.grid > .card.katta{align-self:stretch!important; margin:0}   /* zich joylashuv qo'ygan "start" kartani ekrandan uzun qilib qo'yardi */
 .c-head{margin-bottom:6px}
 .c-head h2{font-size:15px; font-weight:700; color:var(--ink)}
 .c-head .hint{font-size:12.5px}
@@ -906,6 +920,9 @@ button.ozg-q:hover{background:var(--ich-2)}
 .ozg-ch{flex:none; color:var(--ink-3); font-size:16px}
 .ozg-oddiy{margin:12px 0 0; font-size:12.5px; color:var(--ink-3); line-height:1.6}
 .ozg-oddiy span{color:var(--ink-2); font-weight:600}
+
+/* Kolleksiya: sahifa sarlavhasi bor, kartada takrorlanmaydi; kattalashganda (sahifa sarlavhasi yopiladi) karta nomi chiqadi */
+.arx:not(.katta) .c-head h2, .arx:not(.katta) .c-head .hint{display:none}
 
 </style>
 </head>
@@ -6263,7 +6280,9 @@ function selectTab(id, joyida){
   var kp = document.querySelector(".kpis");
   if(kp) kp.hidden = (id !== "asosiy");
   if(!joyida) window.scrollTo({top:0, behavior:"instant"});
+  document.body.classList.toggle("arx-bet", id === "arxiv");
   if(ST.arxOldin !== (id === "arxiv")){ ST.arxOldin = id === "arxiv"; srcLine(); }
+  if(id === "arxiv" && ST.arxK) ST.arxK._joy();
   if(id === "arxiv" || joyida) return;
   if(ST.eskirgan) render();                              // Kolleksiya ochiq turganda kelgan yangiliklar
   if(ST.src && ST.src.kind !== "file" && ST.loadedAt && Date.now() - ST.loadedAt > 120000) loadData(true);
@@ -6812,7 +6831,7 @@ function arxivKarta(){
   function saqla(){ try{ localStorage.setItem(LS_A, JSON.stringify(hol)); }catch(e){} }
 
   // Rang belgilari (egasi, 2026-12-27): bosilsa shu xildagi kataklar bo'yaladi yoki bo'yalmaydi; ikki marta bosilsa faqat o'zi qoladi
-  var af = document.createElement("div"); af.className = "arx-af"; af.setAttribute("role", "group"); af.setAttribute("aria-label", "Qaysi kataklar bo'yalsin"); c.appendChild(af);
+  var af = document.createElement("div"); af.className = "arx-af"; af.setAttribute("role", "group"); af.setAttribute("aria-label", "Qaysi kataklar bo'yalsin"); c._head.parentNode.insertBefore(af, c._head);
   function yoniq(h){ return !hol.r[h]; }
   ARX_RANG.forEach(function(x){
     var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-h", x[0]);
@@ -6838,7 +6857,21 @@ function arxivKarta(){
     });
   }
   var ek = document.createElement("div"); ek.className = "arx-ek"; ek.tabIndex = 0; ek.setAttribute("role", "region"); ek.setAttribute("aria-label", "Kolleksiya xaritasi"); c.appendChild(ek);
-  var chapda = 0; ek.addEventListener("scroll", function(){ if(ek.isConnected) chapda = ek.scrollLeft; });
+  var chapda = 0, tepada = 0, ochiqlar = [];
+  ek.addEventListener("scroll", function(){ if(ek.isConnected && ek.clientHeight){ chapda = ek.scrollLeft; tepada = ek.scrollTop; turgun(); } });
+  // Tepada turib qolgan ochiq shoxlar: chizig'i o'z joyida qolib ketadi, shuning uchun yoniga kichik chiziqcha chiqadi
+  function turgun(){
+    var chegara = ek.scrollTop + ARX_SAR + .5;
+    ochiqlar.forEach(function(o){ o.el.classList.toggle("turgun", o.y < chegara); });
+  }
+  // Xarita ekranning qolgan bo'yini egallaydi, shunda sahifaning o'zi surilmaydi
+  function boyla(){
+    if(!ek.isConnected || !ek.offsetParent || c.classList.contains("katta")) return;
+    ek.style.maxHeight = Math.max(320, Math.floor(window.innerHeight - ek.getBoundingClientRect().top - window.scrollY -
+      parseFloat(getComputedStyle(c).paddingBottom) - 20)) + "px";
+  }
+  window.addEventListener("resize", boyla);
+  if(window.ResizeObserver && document.querySelector(".top")) new ResizeObserver(boyla).observe(document.querySelector(".top"));
 
   // Ustunlar tartibi: har tartibning o'z ochiq shoxlari esda qoladi, yangi tartibda birinchi shox ochiladi
   function tartibla(t){ hol.t = t; hol.yangi = 1; saqla(); c._chiz(); }
@@ -6870,7 +6903,7 @@ function arxivKarta(){
       el.style.transform = y ? "translateY(" + (p - p1) + "px)" : "translateX(" + (p - p1) + "px)";
       orta.forEach(function(o){ if(p > o) n++; });
       joy = n > joy0 ? n - 1 : n; chiziq.style.cssText = chiziqJoy(n);
-      if(y) window.scrollBy(0, m.clientY > window.innerHeight - 40 ? 14 : m.clientY < 120 ? -14 : 0);
+      if(y){ var er = ek.getBoundingClientRect(); ek.scrollTop += m.clientY > er.bottom - 30 ? 14 : m.clientY < er.top + ARX_SAR + 20 ? -14 : 0; }
     }
     function tugat(m){
       window.removeEventListener("pointermove", sur); window.removeEventListener("pointerup", tugat); window.removeEventListener("pointercancel", tugat);
@@ -6881,6 +6914,7 @@ function arxivKarta(){
     window.addEventListener("pointermove", sur); window.addEventListener("pointerup", tugat); window.addEventListener("pointercancel", tugat);
   }
   function sarlavha(tx, X, W, baland){
+    var ust = document.createElement("div"); ust.className = "arx-ust"; tx.appendChild(ust);
     hol.t.forEach(function(u, k){
       var nom = u === 6 && k < 6 ? "Sifat" : ARX_UST[u][0], h = document.createElement("div");
       h.className = "arx-u"; h.style.cssText = "left:" + X[u] + "px;width:" + W[u] + "px"; h.title = "Suring: ustun joyi o'zgaradi";
@@ -6898,7 +6932,7 @@ function arxivKarta(){
           return "top:0;width:2px;height:" + baland + "px;left:" + ((n < 7 ? X[hol.t[n]] - ARX_YOL / 2 : X[hol.t[6]] + W[hol.t[6]] + 2) - 1) + "px";
         }, function(joy){ kochir(k, joy); });
       });
-      tx.appendChild(h);
+      ust.appendChild(h);
     });
   }
 
@@ -6941,17 +6975,17 @@ function arxivKarta(){
       yollar.push('<path data-ich="' + xil + '" d="' + (y1 === y2 ? "M" + x1 + " " + y1 + "H" + x2 :
         "M" + x1 + " " + y1 + "H" + (m - r) + "Q" + m + " " + y1 + " " + m + " " + (y1 + r) + "V" + (y2 - r) + "Q" + m + " " + y2 + " " + (m + r) + " " + y2 + "H" + x2) + '"></path>');
     }
-    function qoy(t, aka){
+    function qoy(t, aka, chap){
       var top = y, orta = top + ARX_BOY / 2, bolalar = t.bolalar, och = !!hol.och[t.id] && bolalar.length > 0;
       var fay = chip ? t.fayllar : [], w = W[t.ust], x = X[t.ust];
-      var quti = {t:t, x:x, y:top, w:w, och:och, bola:bolalar.length > 0, fay:fay, aka:aka};
+      var quti = {t:t, x:x, y:top, w:w, och:och, bola:bolalar.length > 0, fay:fay, aka:aka, chap:x - chap};
       qutilar.push(quti); aka.push(quti);
       if(fay.length) yol(x + w, orta, FX + orinlar(fay)[0] * (ARX_CH + 4), orta, ichi(t));
       var yon = {};                                                             // yonma-yon turganlar (o'lchami bir xil) — surish uchun
       if(och) bolalar.forEach(function(b, i){
         if(i) y += ARX_BOY + ARX_ORA;
         yol(x + w, orta, X[b.ust], y + ARX_BOY / 2, ichi(b));
-        qoy(b, yon[b.ust] = yon[b.ust] || []);
+        qoy(b, yon[b.ust] = yon[b.ust] || [], x + w + ARX_YOL / 2);
       });
       quti.oxir = y + ARX_BOY;
     }
@@ -6960,22 +6994,23 @@ function arxivKarta(){
       if(i) y += ARX_BOY + ARX_ORA + 6;
       oxirgi = y + ARX_BOY / 2;
       yollar.push('<path data-ich="' + ichi(t) + '" d="M6 ' + (oxirgi - 8) + "Q6 " + oxirgi + " 14 " + oxirgi + "H" + X[t.ust] + '"></path>');
-      qoy(t, yonB[t.ust] = yonB[t.ust] || []);
+      qoy(t, yonB[t.ust] = yonB[t.ust] || [], 6);
     });
     var baland = y + ARX_BOY + 4;
     if(ild.length) yollar.unshift('<path d="M6 ' + ARX_SAR + "V" + (oxirgi - 8) + '"></path>');
 
-    var eski = bosilgan && ek.querySelector('[data-id="' + bosilgan + '"]'), eskiY = eski ? eski.getBoundingClientRect().top : null;
+    var eski = bosilgan && ek.querySelector('[data-id="' + bosilgan + '"]'), eskiY = eski ? eski.getBoundingClientRect().top - ek.getBoundingClientRect().top : null;
     var mf = document.activeElement && ek.contains(document.activeElement) ? document.activeElement.getAttribute("data-id") : null;
     var tx = document.createElement("div"); tx.className = "arx-tx"; tx.style.width = kenglik + "px"; tx.style.height = baland + "px";
     tx.innerHTML = '<svg class="arx-yl" width="' + kenglik + '" height="' + baland + '" aria-hidden="true">' + yollar.join("") + "</svg>";
-    sarlavha(tx, X, W, baland);
+    sarlavha(tx, X, W, baland); ochiqlar = [];
     qutilar.forEach(function(q){
       var t = q.t, barg = !chip && !t.bolalar.length && t.fayllar[0], b = document.createElement(q.bola ? "button" : "div");
       if(q.bola){ b.type = "button"; b.setAttribute("aria-expanded", String(q.och)); }
       b.className = "arx-t" + (q.och ? " och" : "") + (t.jami ? "" : " kul") + (barg ? " f-" + barg.h : "");
       b.setAttribute("data-id", t.id); b.setAttribute("data-ich", ichi(t));
-      var quti = document.createElement("div"); quti.className = "arx-q"; quti.style.cssText = "left:" + q.x + "px;top:" + q.y + "px;width:" + q.w + "px";
+      var quti = document.createElement("div"); izi = document.createElement("div"); quti.className = "arx-q";
+      izi.className = "arx-izi"; izi.style.cssText = "left:" + q.x + "px;top:" + q.y + "px;width:" + q.w + "px;height:" + (q.oxir - q.y) + "px";
       b.innerHTML = (barg ? "" : arxHalqa(t)) + '<span class="arx-nm"><b>' + esc(t.nom) + "</b>" + (barg ? "<small>" + esc(barg.ost) + "</small>" : t.ost || q.bola && t.jami ? "<small>" + esc(t.ost) + (t.ost && q.bola && t.jami ? " · " : "") +
           (q.bola && t.jami ? "<em>" + t.bor + "</em> / " + t.jami : "") + "</small>" : "") + "</span>";
       b.title = t.nom + (t.jami ? ": " + t.bor + " ta bor, " + (t.jami - t.bor) + " ta yetishmaydi" : "") + (t.daq ? "\nRasmiy davomiyligi: " + t.daq + (t.daq.charAt(0) === "≈" ? " (soniyasi e'lon qilinmagan)" : "") : "") +
@@ -6989,7 +7024,12 @@ function arxivKarta(){
           if(kerak > ek.scrollLeft && ek.scrollWidth > ek.clientWidth) ek.scrollTo({left:kerak, behavior:"smooth"});
         });
       });
-      quti.appendChild(b); tx.appendChild(quti);
+      quti.appendChild(b); izi.appendChild(quti); tx.appendChild(izi);
+      if(q.och){
+        ochiqlar.push({el:quti, y:q.y});
+        quti.insertAdjacentHTML("beforeend", [[-q.chap, q.chap], [q.w, ARX_YOL / 2]].map(function(z){
+          return '<svg class="arx-ul" width="' + z[1] + '" height="40" style="left:' + z[0] + 'px" aria-hidden="true"><path data-ich="' + ichi(t) + '" d="M0 20H' + z[1] + '"></path></svg>'; }).join(""));
+      }
       if(q.aka.length > 1){
         var joy = q.aka.indexOf(q), nomlar = q.aka.map(function(z){ return z.t.nom; }), yq = document.createElement("div"); yq.className = "arx-yq";
         [[-1, "yuqoriga", "M4 10l4-4 4 4"], [1, "pastga", "M4 6l4 4 4-4"]].forEach(function(z){
@@ -7030,11 +7070,13 @@ function arxivKarta(){
     });
     ek.innerHTML = "";
     ek.appendChild(tx); boya();
-    ek.scrollLeft = chapda;
+    boyla(); ek.scrollLeft = chapda; ek.scrollTop = tepada;
     if(mf){ var m2 = ek.querySelector('[data-id="' + mf + '"]'); if(m2) m2.focus({preventScroll:true}); }
-    if(eskiY !== null){ var yn = ek.querySelector('[data-id="' + bosilgan + '"]'); if(yn) window.scrollBy(0, yn.getBoundingClientRect().top - eskiY); }
+    if(eskiY !== null) qutilar.some(function(q){ if(q.t.id === bosilgan) ek.scrollTop = q.y - eskiY; return q.t.id === bosilgan; });   // bosilgan tugun joyidan qimirlamaydi
+    if(ek.clientHeight) tepada = ek.scrollTop;                                  // bo'lim yopiq turganda chizilsa eski joy saqlanadi
+    turgun();
   };
-  c._joy = function(){ ek.scrollLeft = chapda; };
+  c._joy = function(){ boyla(); ek.scrollLeft = chapda; ek.scrollTop = tepada; turgun(); };
   return c;
 }
 /* Kolleksiya umumiy yozuvlarni (40 MB) KUTMAYDI (egasi, 2026-12-27): oxirgi nusxa shu brauzerda saqlanadi va darhol
