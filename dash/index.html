@@ -683,8 +683,10 @@ button.arx-t:hover, .arx-t.och{background:#28303b}
 .arx-t.f-yoq{background:none; border:1.5px dashed rgba(255,255,255,.22); color:var(--ink-2)} .arx-t.f-yoq .arx-nm small{color:var(--ink-3)}
 .arx-izi{position:absolute; pointer-events:none}                 /* shoxning butun bo'yi: tugun shu oraliqda tepada turadi */
 .arx-q{position:sticky; top:34px; height:40px; pointer-events:auto}
-.arx-ul{position:absolute; top:0; height:40px; overflow:visible; pointer-events:none; display:none}
-.arx-q.turgun > .arx-ul{display:block}
+.arx-ul{position:absolute; top:0; height:40px; overflow:visible; pointer-events:none}
+.arx-ul .teks, .tekis > .arx-ul .egri{display:none} .tekis > .arx-ul .teks{display:inline}      /* ota shox bilan bir qatorda — tekis, pastda — egri */
+.arx-ni{position:absolute; top:0; width:4px; height:19px; background:var(--panel); pointer-events:none; display:none}
+.berk > .arx-ni{display:block}                                      /* tepada turganda tikka chiziqning ortiqcha uchi ko'rinmasin */
 .arx-ul path{fill:none; stroke:#303743; stroke-width:1.5}
 .arx-ul path.b{stroke:#2f7f4b}
 .arx-yq{position:absolute; right:2px; top:2px; bottom:2px; width:22px; display:flex; flex-direction:column; border-radius:7px; background:#28303b; opacity:0; pointer-events:none}
@@ -698,8 +700,12 @@ button.arx-t:hover, .arx-t.och{background:#28303b}
 .arx-q.surilmoqda, .arx-c.surilmoqda{z-index:3; cursor:grabbing; opacity:.92; border-radius:9px; box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .arx-q.surilmoqda .arx-t{background:#323c49; cursor:grabbing}
 /* o'chirilgan xil: katak joyida qoladi, faqat bo'yalmaydi */
-.arx.yo-bor .arx-c.bor, .arx.yo-yoq .arx-c.yoq,
-.arx.yo-bor .arx-t.f-bor, .arx.yo-yoq .arx-t.f-yoq{visibility:hidden}     /* o'chirilgan katak o'rni bo'sh qoladi (egasi, 2026-12-27) */
+/* «Bor» o'chsa yashil kataklar «yetishmaydi» ko'rinishiga o'tadi; «Yetishmaydi» o'chsa uning o'rni bo'sh qoladi (egasi, 2026-12-27) */
+.arx.yo-bor .arx-c.bor, .arx.yo-bor .arx-t.f-bor{background:none; border:1.5px dashed rgba(255,255,255,.22); color:var(--ink-2)}
+.arx.yo-bor .arx-c.bor small, .arx.yo-bor .arx-t.f-bor .arx-nm small{font-size:0; color:var(--ink-3)}
+.arx.yo-bor .arx-c.bor small::after{content:"yo'q"; font-size:10.5px}
+.arx.yo-bor .arx-t.f-bor .arx-nm small::after{content:"yo'q"; font-size:11px}
+.arx.yo-yoq .arx-c.yoq, .arx.yo-yoq .arx-t.f-yoq, .arx.yo-bor.yo-yoq .arx-c.bor, .arx.yo-bor.yo-yoq .arx-t.f-bor{visibility:hidden}
 .arx.yo-bor .arx-hq .b{display:none}
 .arx-t.xira > *{opacity:.4}
 .arx.yo-kam .arx-iz{opacity:.4}
@@ -6220,6 +6226,7 @@ function arxivKarta(){
   // Rang belgilari (egasi, 2026-12-27): bosilsa shu xildagi kataklar bo'yaladi yoki bo'yalmaydi; ikki marta bosilsa faqat o'zi qoladi
   var af = document.createElement("div"); af.className = "arx-af"; af.setAttribute("role", "group"); af.setAttribute("aria-label", "Qaysi kataklar bo'yalsin"); c._head.parentNode.insertBefore(af, c._head);
   function yoniq(h){ return !hol.r[h]; }
+  function korinar(h){ return yoniq("yoq") || h === "bor" && yoniq(h); }          // «Bor» o'chganda uning kataklari «yetishmaydi» bo'lib turadi
   ARX_RANG.forEach(function(x){
     var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-h", x[0]);
     b.innerHTML = '<i class="arx-n ' + x[0] + '"></i>' + x[1]; b.title = x[2] + ".\nBosing: yoqish yoki o'chirish. Ikki marta bosing: faqat shu qoladi";
@@ -6238,11 +6245,11 @@ function arxivKarta(){
     ARX_RANG.forEach(function(x){ c.classList.toggle("yo-" + x[0], !yoniq(x[0])); });
     c.classList.toggle("yo-kam", kam);                                          // rasman chiqmagan (kulrang) joylar birortasi o'chsa xiralashadi
     [].forEach.call(ek.querySelectorAll("[data-ich]"), function(e){
-      var l = e.getAttribute("data-ich").split(" ").filter(function(h){ return h !== "chiqmagan" && yoniq(h); });
+      var l = e.getAttribute("data-ich").split(" ").filter(function(h){ return h !== "chiqmagan" && korinar(h); });
       if(e.tagName === "path"){
-        e.setAttribute("class", l.indexOf("bor") >= 0 ? "b" : "");
+        e.setAttribute("class", l.indexOf("bor") >= 0 && yoniq("bor") ? "b" : "");
         // Katakka boradigan chiziq birinchi ko'rinib turgan katakda tugaydi; hammasi o'chgan bo'lsa chiziq ham yo'q
-        var kat = (e.getAttribute("data-kat") || "").split(" ").filter(function(z){ return z && yoniq(z.split(":")[0]); })[0];
+        var kat = (e.getAttribute("data-kat") || "").split(" ").filter(function(z){ return z && korinar(z.split(":")[0]); })[0];
         if(e.hasAttribute("data-kat")){
           e.style.display = kat ? "" : "none";
           if(kat && kat.split(":")[1]) e.setAttribute("d", e.getAttribute("d").replace(/H[\d.]+$/, "H" + kat.split(":")[1]));
@@ -6254,10 +6261,16 @@ function arxivKarta(){
   var ek = document.createElement("div"); ek.className = "arx-ek"; ek.tabIndex = 0; ek.setAttribute("role", "region"); ek.setAttribute("aria-label", "Kolleksiya xaritasi"); c.appendChild(ek);
   var chapda = 0, tepada = 0, ochiqlar = [];
   ek.addEventListener("scroll", function(){ if(ek.isConnected && ek.clientHeight){ chapda = ek.scrollLeft; tepada = ek.scrollTop; turgun(); } });
-  // Tepada turib qolgan ochiq shoxlar: chizig'i o'z joyida qolib ketadi, shuning uchun yoniga kichik chiziqcha chiqadi
+  // Ochiq shoxning yon chiziqlari o'zi bilan yuradi (tepada turib qolganda ham); shakli ota shoxi bilan bir qatordaligiga qarab
   function turgun(){
-    var chegara = ek.scrollTop + ARX_SAR + .5;
-    ochiqlar.forEach(function(o){ o.el.classList.toggle("turgun", o.y < chegara); });
+    var c0 = ek.scrollTop + ARX_SAR;
+    ochiqlar.forEach(function(o){ o.hoz = Math.max(o.y, Math.min(c0, o.oxir - ARX_BOY)); o.berk = false; });
+    ochiqlar.forEach(function(o){
+      var tek = !!o.ota && Math.abs(o.hoz - o.ota.hoz) < 1;
+      if(tek) o.ota.berk = true;
+      o.el.classList.toggle("tekis", tek);
+    });
+    ochiqlar.forEach(function(o){ o.el.classList.toggle("berk", o.berk); });
   }
   // Xarita ekranning qolgan bo'yini egallaydi, shunda sahifaning o'zi surilmaydi
   function boyla(){
@@ -6370,10 +6383,17 @@ function arxivKarta(){
       yollar.push('<path data-ich="' + xil + '"' + (kat ? ' data-kat="' + kat + '"' : "") + ' d="' + (y1 === y2 ? "M" + x1 + " " + y1 + "H" + x2 :
         "M" + x1 + " " + y1 + "H" + (m - r) + "Q" + m + " " + y1 + " " + m + " " + (y1 + r) + "V" + (y2 - r) + "Q" + m + " " + y2 + " " + (m + r) + " " + y2 + "H" + x2) + '"></path>');
     }
-    function qoy(t, aka, chap){
-      var top = y, orta = top + ARX_BOY / 2, bolalar = t.bolalar, och = !!hol.och[t.id] && bolalar.length > 0;
+    // Ota shoxdan bolaga: tikka chiziq m da, bola yopiq bo'lsa uchi ham shu yerda; ochiq bolaning uchi o'zida (turgun)
+    function shoxcha(m, y1, x2, y2, xil, kat, ochiq){
+      if(y1 === y2 && ochiq) return;
+      yollar.push('<path data-ich="' + xil + '"' + (kat ? ' data-kat="' + kat + '"' : "") + ' d="M' + m + " " + y1 +
+        (y1 === y2 ? "H" + x2 : "V" + (y2 - 8) + (ochiq ? "" : "Q" + m + " " + y2 + " " + (m + 8) + " " + y2 + "H" + x2)) + '"></path>');
+    }
+    function ochiqmi(b){ return !!hol.och[b.id] && b.bolalar.length > 0; }
+    function qoy(t, aka, chap, ota){
+      var top = y, orta = top + ARX_BOY / 2, bolalar = t.bolalar, och = ochiqmi(t);
       var fay = chip ? t.fayllar : [], w = W[t.ust], x = X[t.ust];
-      var quti = {t:t, x:x, y:top, w:w, och:och, bola:bolalar.length > 0, fay:fay, aka:aka, chap:x - chap};
+      var quti = {t:t, x:x, y:top, w:w, och:och, bola:bolalar.length > 0, fay:fay, aka:aka, chap:x - chap, ota:ota};
       qutilar.push(quti); aka.push(quti);
       if(fay.length){
         var fo = orinlar(fay);
@@ -6382,8 +6402,8 @@ function arxivKarta(){
       var yon = {};                                                             // yonma-yon turganlar (o'lchami bir xil) — surish uchun
       if(och) bolalar.forEach(function(b, i){
         if(i) y += ARX_BOY + ARX_ORA;
-        yol(x + w, orta, X[b.ust], y + ARX_BOY / 2, ichi(b), !chip && !b.bolalar.length && b.fayllar[0] ? b.fayllar[0].h + ":" : "");
-        qoy(b, yon[b.ust] = yon[b.ust] || [], x + w + ARX_YOL / 2);
+        shoxcha(x + w + ARX_YOL / 2, orta, X[b.ust], y + ARX_BOY / 2, ichi(b), !chip && !b.bolalar.length && b.fayllar[0] ? b.fayllar[0].h + ":" : "", ochiqmi(b));
+        qoy(b, yon[b.ust] = yon[b.ust] || [], x + w + ARX_YOL / 2, quti);
       });
       quti.oxir = y + ARX_BOY;
     }
@@ -6391,7 +6411,7 @@ function arxivKarta(){
     ild.forEach(function(t, i){
       if(i) y += ARX_BOY + ARX_ORA + 6;
       oxirgi = y + ARX_BOY / 2;
-      yollar.push('<path data-ich="' + ichi(t) + '" d="M6 ' + (oxirgi - 8) + "Q6 " + oxirgi + " 14 " + oxirgi + "H" + X[t.ust] + '"></path>');
+      if(!ochiqmi(t)) yollar.push('<path data-ich="' + ichi(t) + '" d="M6 ' + (oxirgi - 8) + "Q6 " + oxirgi + " 14 " + oxirgi + "H" + X[t.ust] + '"></path>');
       qoy(t, yonB[t.ust] = yonB[t.ust] || [], 6);
     });
     var baland = y + ARX_BOY + 4;
@@ -6424,9 +6444,10 @@ function arxivKarta(){
       });
       quti.appendChild(b); izi.appendChild(quti); tx.appendChild(izi);
       if(q.och){
-        ochiqlar.push({el:quti, y:q.y});
-        quti.insertAdjacentHTML("beforeend", [[-q.chap, q.chap], [q.w, ARX_YOL / 2]].map(function(z){
-          return '<svg class="arx-ul" width="' + z[1] + '" height="40" style="left:' + z[0] + 'px" aria-hidden="true"><path data-ich="' + ichi(t) + '" d="M0 20H' + z[1] + '"></path></svg>'; }).join(""));
+        q.belgi = {el:quti, y:q.y, oxir:q.oxir, ota:q.ota && q.ota.belgi}; ochiqlar.push(q.belgi);
+        var pe = '<path data-ich="' + ichi(t) + '" class="" ', ul = '<svg class="arx-ul" height="40" aria-hidden="true" width="';
+        quti.insertAdjacentHTML("beforeend", ul + q.chap + '" style="left:' + -q.chap + 'px"><g class="egri">' + pe + 'd="M0 12Q0 20 8 20H' + q.chap + '"></path></g><g class="teks">' + pe + 'd="M0 20H' + q.chap + '"></path></g></svg>' +
+          ul + ARX_YOL / 2 + '" style="left:' + q.w + 'px">' + pe + 'd="M0 20H' + ARX_YOL / 2 + '"></path></svg><i class="arx-ni" style="left:' + (q.w + ARX_YOL / 2 - 2) + 'px"></i>');
       }
       if(q.aka.length > 1){
         var joy = q.aka.indexOf(q), nomlar = q.aka.map(function(z){ return z.t.nom; }), yq = document.createElement("div"); yq.className = "arx-yq";
