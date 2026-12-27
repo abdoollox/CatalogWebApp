@@ -3539,7 +3539,7 @@ function kanalKunOxiri(kh, dk){
    Kalit — karta sarlavhasi. Matn: nima ko'rsatiladi va qanday sanaladi. */
 var KARTA_INFO = {
   "Kolleksiya xaritasi": "Mezon — rasman chiqqan kolleksiya: qaysi versiya, til, sifat va nashr borligi rasmiy manbalardan olingan, sizdagi fayllar shunga solishtiriladi. " +
-    "Yashil — sizda bor (bo'laklangan bo'lsa katakda «2 qismda» deb yoziladi); uzuq chiziqli — sizda hali yo'q (ruscha va o'zbekcha 4K rasman chiqmagan, kolleksiyaga siz qo'shgansiz); " +
+    "Yashil — sizda bor; uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K rasman chiqmagan, kolleksiyaga siz qo'shgansiz); " +
     "kulrang — rasman chiqmagan. Tepadagi rang belgisini bossangiz shu xildagi kataklar bo'yaladi yoki bo'yalmaydi, ikki marta bossangiz faqat o'zi qoladi. Nom ostidagi vaqt — rasmiy davomiylik, faylingiz unga mosligini katakcha ustiga borib bilasiz. " +
     "Ustun nomini yoki qatorni sursangiz tartib o'zgaradi. Uzaytirilgan, 3D yoki IMAX nusxa nomida «Extended», «3D» yoki «IMAX» yozilgan bo'lsin.",
   "G'oyalar": "Direktor xonasidagi «G'oyalar kosasi»ga yozilgan g'oyalar. Holatni tanlab, ixtiyoriy javob yozing va «Saqlash» ni bosing — " +
@@ -6626,7 +6626,7 @@ function loadGoyaAI(yangila){
    yetti o'lchami bilan tekis ro'yxat qilib beradi, arxDaraxt(d, tartib) uni tanlangan tartibda guruhlaydi.
    O'lchami yo'q fayl (masalan, albomda til yo'q) shu ustunni tashlab, keyingisiga ulanadi.
    ARX_* — dunyoda NIMA BOR (qo'lda yozilgan ro'yxat); ST.arxiv — arxivda nima bor (bot: hparxiv.py).
-   Fayl holati: bor (bo'laklangani ham) · yoq (chiqqan, bizda yo'q) · chiqmagan (sanoqqa kirmaydi). */
+   Fayl holati: bor · yoq (chiqqan, bizda yo'q yoki faqat bo'laklangani bor) · chiqmagan (sanoqqa kirmaydi). */
 var ARX_TIL = {uz:"O'zbekcha", ru:"Ruscha", en:"Inglizcha"};
 var ARX_DUB = [["my5","MY5 TV"],["zor","ZO'R TV"],["yoshlar","Yoshlar TV"]];
 var ARX_SIF = [["4k","4K"],["fhd","Full HD"],["hd","HD"],["sd","SD"]];
@@ -6660,17 +6660,18 @@ function arxVaqt(sek){                                      // 9133 → «02:32:
 }
 /* Arxivdagi faylning uzunligi rasmiysiga mosmi (2 daqiqagacha farq — titrlar va kadr tezligi hisobiga) */
 function arxSolishtir(f, rasmiy){
-  if(!f.dur || f.parts > 1) return "";
+  if(!f.dur) return "";
   var m = "Sizdagi fayl: " + arxVaqt(f.dur), farq = Math.round(Math.abs(f.dur - rasmiy) / 60);
   return !rasmiy ? m : Math.abs(f.dur - rasmiy) <= 120 ? m + " — rasmiy davomiylikka mos" : m + " — rasmiydan " + farq + " daqiqa farq qiladi, tekshiring";
 }
 /* Barg: bor / yoq. Rasman chiqmagan, lekin arxivda bor fayl ham «bor» va sanoqqa kiradi (egasi, 2026-12-27) */
 function arxFayl(nom, f, chiqqan){
   var reja = chiqqan === "reja" ? 1 : 0, ri = reja ? "Rasman chiqmagan, kolleksiyaga siz qo'shgansiz" : "";      // reja — egasi qo'shgan maqsad
+  // Qismlarga bo'lingan fayl «yo'q» hisoblanadi (egasi, 2026-12-27: inglizcha 4K); butun fayl tashlansa katak o'zi yashil bo'ladi
+  if(f && f.parts > 1){ ri = [ri, "Guruhda faqat " + f.parts + " qismga bo'lingani bor, butun fayli yo'q"].filter(Boolean).join("\n"); f = null; }
   if(!f) return {nom:nom, h:chiqqan ? "yoq" : "chiqmagan", ost:chiqqan ? "yo'q" : "", size:0, reja:reja, izoh:ri};
   if(!chiqqan) ri = "Rasmiy ro'yxatda yo'q nusxa";
-  var h = "bor";                       // bo'laklangan yoki chala fayl ham «bor» (egasi, 2026-12-27) — qanchasi borligi ostida yoziladi
-  return {nom:nom, h:h, ost:f.ost || (f.parts > 1 ? f.parts + " qismda" : arxHajm(f.size)), size:f.size || 0, reja:reja, izoh:[ri, f.izoh].filter(Boolean).join("\n")};
+  return {nom:nom, h:"bor", ost:f.ost || arxHajm(f.size), size:f.size || 0, reja:reja, izoh:[ri, f.izoh].filter(Boolean).join("\n")};
 }
 /* Tugun: ust — qaysi o'lcham (ARX_UST dagi ustun); ichi — bolalar yoki fayllar; sanoq pastdan yuqoriga yig'iladi. izoh — kulrang tushuntirish. */
 function arxTugun(ust, id, nom, ichi, o){
