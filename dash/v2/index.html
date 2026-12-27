@@ -6637,16 +6637,16 @@ var ARX_FILM = {
 /* RASMIY RO'YXAT (egasi, 2026-12-25): mezon — rasman chiqqan kolleksiya, arxiv shunga solishtiriladi. Raqam va nashrlar
    faqat manbadan yoziladi, arxivdagi fayldan EMAS. Tekshirilgan 2026-12-25; manbalar: dizayn-tizimi/arxiv-xaritasi/manbalar.md */
 // Davomiylik soniyada. Teatr: bbfc.co.uk dagi kinoteatr nusxasi (fb3: IFCO). Uzaytirilgan: hp1, hp2 — BBFC'dagi DVD vaqti
-// kino tezligiga o'girilgan (x 25/24), fb2 — Blu-ray diskdan o'lchangan.
+// kino tezligiga o'girilgan (x 25/24).
 // 3D nusxalar ro'yxatdan olingan (egasi, 2026-12-27) — qayta qo'shmang
 var ARX_DAQ = {hp1:9133, hp2:9639, hp3:8491, hp4:9413, hp5:8283, hp6:9199, hp7:8752, hp8:7816, fb1:7960, fb2:8019, fb3:8549};
-var ARX_EXT = {hp1:9517, hp2:10451, fb2:8459};                // Ultimate Edition (2009), Crimes of Grindelwald (2019)
+var ARX_EXT = {hp1:9517, hp2:10451};                          // Ultimate Edition (2009)
+// Fantastik Maxluqlarda uzaytirilgan (fb2, 2019) va IMAX ko'rsatilmaydi — egasi oldirgan (2026-12-28)
 // 3–8-filmlarning uzaytirilgani diskda chiqmagan, faqat telekanalda (ABC Family va keyingilari) ko'rsatilgan; davomiyligi noma'lum.
 // Egasi rasmiylari bilan bitta «Uzaytirilgan» shoxiga qo'shtirdi (2026-12-27)
 var ARX_EXT_TV = {hp3:1, hp4:1, hp5:1, hp6:1, hp7:1, hp8:1};
 // «IMAX» deb yuradigan 16:9 nusxalar (teleefir va HBO Max): mazmuni teatrniki bilan bir xil. RASMIY EMAS — fanrestore.com o'lchovi
 var ARX_IMAX_V = {hp1:9142, hp2:9656, hp3:8502, hp4:9426, hp5:8294, hp6:9225, hp7:8765, hp8:7827};
-var ARX_IMAX = {hp3:1, hp4:1, hp5:1, hp6:1, hp7:1, hp8:1, fb1:1};     // IMAX kinoteatrlarida chiqqani tasdiqlangan
 var ARX_OST = {hp1:19, hp2:20, hp3:21, hp4:24, hp5:18, hp6:28, hp7:26, hp8:25, fb1:17, fb2:25, fb3:39};     // rasmiy albomdagi treklar
 var ARX_OST2 = {hp1:["To'ldirilgan","2018"], hp2:["To'ldirilgan","2018"], hp3:["To'ldirilgan","2018"], hp7:["Deluxe","2010"], fb1:["Deluxe","2016"]};
 var ARX_QISM = [["Tirik qolgan bola","2026-12-25",62],["Saralovchi qalpoq","2026-12-25",66],["","2027-01-04",54],["","2027-01-11"],
@@ -6674,6 +6674,7 @@ function arxSolishtir(f, rasmiy, soz){
    Sanoqda «yetishmaydi» bo'lib turadi. manba — o'sha yuqori sifat (ARX_SIF qatori) */
 function arxFayl(nom, f, chiqqan, manba){
   var reja = chiqqan === "reja" ? 1 : 0, ri = reja ? "Rasman chiqmagan, kolleksiyaga siz qo'shgansiz" : chiqqan === "tv" ? "Diskda chiqmagan, faqat telekanalda ko'rsatilgan" :
+    chiqqan === "dub" ? "Ruscha rasmiy dublyaji qilinmagan, kolleksiyaga siz qo'shgansiz" :
     chiqqan === "imax" ? "IMAX nusxasining rasmiy uy nashri yo'q, kolleksiyaga siz qo'shgansiz" : "";      // reja — egasi qo'shgan maqsad
   // Qismlarga bo'lingan fayl «yo'q» hisoblanadi (egasi, 2026-12-27: inglizcha 4K); butun fayl tashlansa katak o'zi yashil bo'ladi
   if(f && f.parts > 1){ ri = [ri, "Guruhda faqat " + f.parts + " qismga bo'lingani bor, butun fayli yo'q"].filter(Boolean).join("\n"); f = null; }
@@ -6712,32 +6713,28 @@ function arxRoyxat(d){
 
   Object.keys(ARX_FILM).forEach(function(id){
     var hp = id.slice(0,2) === "hp", tk = hp ? GP : FM, asar = id.slice(2) + ". " + ARX_FILM[id][0], ext = ARX_EXT[id];
-    // Rasman qaysi til va sifatda chiqqan: 4K disklarda ruscha ovoz yo'q; fb3 ruscha rasmiy dublyaj qilinmagan;
+    // Rasman qaysi til va sifatda chiqqan: 4K disklarda ruscha ovoz yo'q; fb3 ruscha rasmiy dublyaj qilinmagan (egasi qo'shtirgan);
     // o'zbekcha — telekanallar dublyaji; uzaytirilgani 4K diskda yo'q.
     // Ruscha va o'zbekcha 4K rasman yo'q, egasi so'rab qo'shtirgan (2026-12-26) — "reja": sanoqqa kiradi, izohi bilan
     var RASMIY = {
-      teatr:function(til, sif){ return til === "en" || !(til === "ru" && id === "fb3") && (sif !== "4k" || "reja"); },
+      teatr:function(til, sif){ return til === "en" || (til === "ru" && id === "fb3" ? "dub" : sif !== "4k" || "reja"); },
       ext:function(til, sif){ return til === "en" && sif !== "4k" && (!!ext || !!ARX_EXT_TV[id] && "tv"); },     // ruscha va o'zbekchasi yo'q (egasi, 2026-12-27)
       imax:function(){ return hp && "imax"; }          // uy nashri yo'q; Garri Potterning 8 filmiga (4K bilan) egasi qo'shtirdi (2026-12-28)
     };
     [["teatr","Teatr"],["ext","Uzaytirilgan"],["imax","IMAX"],["ochiq","To'liq kadr"]].forEach(function(v){
       var daq = v[0] === "teatr" ? ARX_DAQ[id] : v[0] === "ext" ? ext || 0 : v[0] === "imax" ? ARX_IMAX_V[id] || 0 : 0;
-      var ost = {1:hp ? "8 film" : "3 film", 2:String(ARX_FILM[id][1]), daq:daq, nor:v[0] === "imax"}, bor = false;
+      var ost = {1:hp ? "8 film" : "3 film", 2:String(ARX_FILM[id][1]), daq:daq, nor:v[0] === "imax"};
       ["uz","ru","en"].forEach(function(til){
-        var tilBor = false;
         (til === "uz" ? ARX_DUB : [["", null]]).forEach(function(dub){
           var manba = null;                                     // shu tartibda birinchi (eng yuqori) butun fayl
           ARX_SIF.forEach(function(s){
             var f = fl[[id, v[0], til, dub[0], s[0]].join("|")];
             if(f) f.izoh = arxSolishtir(f, daq, v[0] === "imax" ? "kutilgan" : "rasmiy");
-            if(qosh(["Filmlar", tk, asar, v[1], ARX_TIL[til], dub[1]], s[1], f, RASMIY[v[0]] ? RASMIY[v[0]](til, s[0]) : false, ost, manba)) bor = tilBor = true;
+            qosh(["Filmlar", tk, asar, v[1], ARX_TIL[til], dub[1]], s[1], f, RASMIY[v[0]] ? RASMIY[v[0]](til, s[0]) : false, ost, manba);
             if(f && !(f.parts > 1) && !manba) manba = s;
           });
         });
-        if(!tilBor && v[0] === "teatr") izoh(["Filmlar", tk, asar, v[1], ARX_TIL[til]], "rasmiy dublyaji qilinmagan", ost);
       });
-      if(!bor && v[0] === "ext") izoh(["Filmlar", tk, asar, v[1]], "rasman chiqmagan", ost);
-      if(!bor && v[0] === "imax") izoh(["Filmlar", tk, asar, v[1]], ARX_IMAX[id] ? "faqat kinoteatrda ko'rsatilgan, uy nashri yo'q" : "IMAX'da chiqqani tasdiqlanmagan", ost);
     });
   });
   ARX_QISM.forEach(function(x, i){
