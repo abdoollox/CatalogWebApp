@@ -2954,7 +2954,7 @@ function kanalKunOxiri(kh, dk){
 var KARTA_INFO = {
   "Kolleksiya xaritasi": "Mezon — rasman chiqqan kolleksiya: qaysi versiya, til, sifat va nashr borligi rasmiy manbalardan olingan, sizdagi fayllar shunga solishtiriladi. " +
     "Yashil — sizda bor; ko'k — hali yo'q, lekin sizda yuqoriroq sifati bor, shundan kichraytirib tayyorlasa bo'ladi (sonlarda yetishmaydigan bo'lib turadi); uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K, 3–8-filmlarning uzaytirilgani va IMAX nusxalar diskda chiqmagan, kolleksiyaga siz qo'shgansiz); " +
-    "kulrang — rasman chiqmagan. Tepadagi rang belgisini bossangiz shu xildagi kataklar bo'yaladi yoki bo'yalmaydi, ikki marta bossangiz faqat o'zi qoladi. Nom ostidagi vaqt — rasmiy davomiylik, faylingiz unga mosligini katakcha ustiga borib bilasiz. " +
+    "kulrang — rasman chiqmagan. Tepadagi rang belgisini bossangiz shu xildagi kataklar bo'yaladi yoki bo'yalmaydi, ikki marta bossangiz faqat o'zi qoladi. Nom ostidagi vaqt — rasmiy davomiylik (IMAX'da muxlislar o'lchagani), faylingiz unga mosligini katakcha ustiga borib bilasiz. " +
     "Ustun nomini yoki qatorni sursangiz tartib o'zgaradi. Uzaytirilgan yoki IMAX nusxa nomida «Extended» yoki «IMAX» yozilgan bo'lsin.",
   "G'oyalar": "Direktor xonasidagi «G'oyalar kosasi»ga yozilgan g'oyalar. Holatni tanlab, ixtiyoriy javob yozing va «Saqlash» ni bosing — " +
     "muallifga boyo'g'li pochtasida Foks xati boradi. «Qabul qilindi» va «Bajarildi» g'oyalar Direktor xonasida hammaga ko'rinadi " +
@@ -6032,6 +6032,8 @@ var ARX_EXT = {hp1:9517, hp2:10451, fb2:8459};                // Ultimate Editio
 // 3–8-filmlarning uzaytirilgani diskda chiqmagan, faqat telekanalda (ABC Family va keyingilari) ko'rsatilgan; davomiyligi noma'lum.
 // Egasi rasmiylari bilan bitta «Uzaytirilgan» shoxiga qo'shtirdi (2026-12-27)
 var ARX_EXT_TV = {hp3:1, hp4:1, hp5:1, hp6:1, hp7:1, hp8:1};
+// «IMAX» deb yuradigan 16:9 nusxalar (teleefir va HBO Max): mazmuni teatrniki bilan bir xil. RASMIY EMAS — fanrestore.com o'lchovi
+var ARX_IMAX_V = {hp1:9142, hp2:9656, hp3:8502, hp4:9426, hp5:8294, hp6:9225, hp7:8765, hp8:7827};
 var ARX_IMAX = {hp3:1, hp4:1, hp5:1, hp6:1, hp7:1, hp8:1, fb1:1};     // IMAX kinoteatrlarida chiqqani tasdiqlangan
 var ARX_OST = {hp1:19, hp2:20, hp3:21, hp4:24, hp5:18, hp6:28, hp7:26, hp8:25, fb1:17, fb2:25, fb3:39};     // rasmiy albomdagi treklar
 var ARX_OST2 = {hp1:["To'ldirilgan","2018"], hp2:["To'ldirilgan","2018"], hp3:["To'ldirilgan","2018"], hp7:["Deluxe","2010"], fb1:["Deluxe","2016"]};
@@ -6050,10 +6052,10 @@ function arxVaqt(sek){                                      // 9133 → «02:32:
   return [Math.floor(sek / 3600), Math.floor(sek / 60) % 60, sek % 60].map(function(x){ return String(x).padStart(2, "0"); }).join(":");
 }
 /* Arxivdagi faylning uzunligi rasmiysiga mosmi (2 daqiqagacha farq — titrlar va kadr tezligi hisobiga) */
-function arxSolishtir(f, rasmiy){
+function arxSolishtir(f, rasmiy, soz){
   if(!f.dur) return "";
   var m = "Sizdagi fayl: " + arxVaqt(f.dur), farq = Math.round(Math.abs(f.dur - rasmiy) / 60);
-  return !rasmiy ? m : Math.abs(f.dur - rasmiy) <= 120 ? m + " — rasmiy davomiylikka mos" : m + " — rasmiydan " + farq + " daqiqa farq qiladi, tekshiring";
+  return !rasmiy ? m : Math.abs(f.dur - rasmiy) <= 120 ? m + " — " + soz + " davomiylikka mos" : m + " — " + soz + "dan " + farq + " daqiqa farq qiladi, tekshiring";
 }
 /* Barg: bor / yoq. Rasman chiqmagan, lekin arxivda bor fayl ham «bor» va sanoqqa kiradi (egasi, 2026-12-27) */
 /* Ko'k — hali yo'q, lekin shu nusxaning yuqoriroq sifati bor: kichraytirib tayyorlasa bo'ladi (egasi, 2026-12-27).
@@ -6071,7 +6073,7 @@ function arxFayl(nom, f, chiqqan, manba){
 }
 /* Tugun: ust — qaysi o'lcham (ARX_UST dagi ustun); ichi — bolalar yoki fayllar; sanoq pastdan yuqoriga yig'iladi. izoh — kulrang tushuntirish. */
 function arxTugun(ust, id, nom, ichi, o){
-  var t = {ust:ust, id:id, nom:nom, bor:0, kich:0, jami:0, reja:0, size:0, bolalar:[], fayllar:[], izoh:(o && o.izoh) || "", ost:(o && o.ost) || "", daq:(o && o.daq) || ""};
+  var t = {ust:ust, id:id, nom:nom, bor:0, kich:0, jami:0, reja:0, size:0, bolalar:[], fayllar:[], izoh:(o && o.izoh) || "", ost:(o && o.ost) || "", daq:(o && o.daq) || "", nor:!!(o && o.nor)};
   (ichi || []).forEach(function(x){
     if(x.h){
       t.fayllar.push(x); t.size += x.size; t.reja += x.reja;
@@ -6107,15 +6109,15 @@ function arxRoyxat(d){
       imax:function(){ return hp && "imax"; }          // uy nashri yo'q; Garri Potterning 8 filmiga (4K bilan) egasi qo'shtirdi (2026-12-28)
     };
     [["teatr","Teatr"],["ext","Uzaytirilgan"],["imax","IMAX"],["ochiq","To'liq kadr"]].forEach(function(v){
-      var daq = v[0] === "teatr" ? ARX_DAQ[id] : v[0] === "ext" ? ext || 0 : 0;
-      var ost = {1:hp ? "8 film" : "3 film", 2:String(ARX_FILM[id][1]), daq:daq}, bor = false;
+      var daq = v[0] === "teatr" ? ARX_DAQ[id] : v[0] === "ext" ? ext || 0 : v[0] === "imax" ? ARX_IMAX_V[id] || 0 : 0;
+      var ost = {1:hp ? "8 film" : "3 film", 2:String(ARX_FILM[id][1]), daq:daq, nor:v[0] === "imax"}, bor = false;
       ["uz","ru","en"].forEach(function(til){
         var tilBor = false;
         (til === "uz" ? ARX_DUB : [["", null]]).forEach(function(dub){
           var manba = null;                                     // shu tartibda birinchi (eng yuqori) butun fayl
           ARX_SIF.forEach(function(s){
             var f = fl[[id, v[0], til, dub[0], s[0]].join("|")];
-            if(f) f.izoh = arxSolishtir(f, daq);
+            if(f) f.izoh = arxSolishtir(f, daq, v[0] === "imax" ? "kutilgan" : "rasmiy");
             if(qosh(["Filmlar", tk, asar, v[1], ARX_TIL[til], dub[1]], s[1], f, RASMIY[v[0]] ? RASMIY[v[0]](til, s[0]) : false, ost, manba)) bor = tilBor = true;
             if(f && !(f.parts > 1) && !manba) manba = s;
           });
@@ -6196,7 +6198,7 @@ function arxDaraxt(d, tartib, qator){
          (u === 2 || g.every(function(y){ return y.ost.daq === g[0].ost.daq; }))) daq = vaqtli[0].ost.daq;
       var vaqt = daq ? (vaqtli[0].ost.taxm ? "≈" : "") + arxVaqt(daq) : "";
       if(daq) ost += (ost ? " · " : "") + vaqt;
-      return arxTugun(u, id, v, ichi, {ost:ost, daq:vaqt, izoh:ichi.length ? "" : arxIzoh(g)});
+      return arxTugun(u, id, v, ichi, {ost:ost, daq:vaqt, nor:!!daq && !!vaqtli[0].ost.nor, izoh:ichi.length ? "" : arxIzoh(g)});
     });
     return bosh.length ? chiq.concat(qur(bosh, k + 1, ota)) : chiq;
   }
@@ -6450,7 +6452,7 @@ function arxivKarta(){
       izi.className = "arx-izi"; izi.style.cssText = "left:" + q.x + "px;top:" + q.y + "px;width:" + q.w + "px;height:" + (q.oxir - q.y) + "px";
       b.innerHTML = (barg ? "" : arxHalqa(t)) + '<span class="arx-nm"><b>' + esc(t.nom) + "</b>" + (barg ? "<small>" + esc(barg.ost) + "</small>" : t.ost || q.bola && t.jami ? "<small>" + esc(t.ost) + (t.ost && q.bola && t.jami ? " · " : "") +
           (q.bola && t.jami ? "<em>" + t.bor + "</em> / " + t.jami : "") + "</small>" : "") + "</span>";
-      b.title = t.nom + (t.jami ? ": " + t.bor + " ta bor, " + (t.jami - t.bor) + " ta yetishmaydi" + (t.kich ? ", shundan " + t.kich + " tasini o'zingiz tayyorlasangiz bo'ladi" : "") : "") + (t.daq ? "\nRasmiy davomiyligi: " + t.daq + (t.daq.charAt(0) === "≈" ? " (soniyasi e'lon qilinmagan)" : "") : "") +
+      b.title = t.nom + (t.jami ? ": " + t.bor + " ta bor, " + (t.jami - t.bor) + " ta yetishmaydi" + (t.kich ? ", shundan " + t.kich + " tasini o'zingiz tayyorlasangiz bo'ladi" : "") : "") + (t.daq ? (t.nor ? "\nDavomiyligi (rasmiy emas, muxlislar o'lchagan): " : "\nRasmiy davomiyligi: ") + t.daq + (t.daq.charAt(0) === "≈" ? " (soniyasi e'lon qilinmagan)" : "") : "") +
         (barg && barg.izoh ? "\n" + barg.izoh : "");
       if(q.bola) b.addEventListener("click", function(){
         var o = hol.och[t.id];
