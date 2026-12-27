@@ -2952,7 +2952,7 @@ function kanalKunOxiri(kh, dk){
    Kalit — karta sarlavhasi. Matn: nima ko'rsatiladi va qanday sanaladi. */
 var KARTA_INFO = {
   "Kolleksiya xaritasi": "Mezon — rasman chiqqan kolleksiya: qaysi versiya, til, sifat va nashr borligi rasmiy manbalardan olingan, sizdagi fayllar shunga solishtiriladi. " +
-    "Yashil — sizda bor; uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K rasman chiqmagan, kolleksiyaga siz qo'shgansiz); " +
+    "Yashil — sizda bor; uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K hamda 3–8-filmlarning uzaytirilgani diskda chiqmagan, kolleksiyaga siz qo'shgansiz); " +
     "kulrang — rasman chiqmagan. Tepadagi rang belgisini bossangiz shu xildagi kataklar bo'yaladi yoki bo'yalmaydi, ikki marta bossangiz faqat o'zi qoladi. Nom ostidagi vaqt — rasmiy davomiylik, faylingiz unga mosligini katakcha ustiga borib bilasiz. " +
     "Ustun nomini yoki qatorni sursangiz tartib o'zgaradi. Uzaytirilgan yoki IMAX nusxa nomida «Extended» yoki «IMAX» yozilgan bo'lsin.",
   "G'oyalar": "Direktor xonasidagi «G'oyalar kosasi»ga yozilgan g'oyalar. Holatni tanlab, ixtiyoriy javob yozing va «Saqlash» ni bosing — " +
@@ -6030,6 +6030,9 @@ var ARX_FILM = {
 // 3D nusxalar ro'yxatdan olingan (egasi, 2026-12-27) — qayta qo'shmang
 var ARX_DAQ = {hp1:9133, hp2:9639, hp3:8491, hp4:9413, hp5:8283, hp6:9199, hp7:8752, hp8:7816, fb1:7960, fb2:8019, fb3:8549};
 var ARX_EXT = {hp1:9517, hp2:10451, fb2:8459};                // Ultimate Edition (2009), Crimes of Grindelwald (2019)
+// 3–8-filmlarning uzaytirilgani diskda chiqmagan, faqat telekanalda (ABC Family va keyingilari) ko'rsatilgan; davomiyligi noma'lum.
+// Egasi rasmiylari bilan bitta «Uzaytirilgan» shoxiga qo'shtirdi (2026-12-27)
+var ARX_EXT_TV = {hp3:1, hp4:1, hp5:1, hp6:1, hp7:1, hp8:1};
 var ARX_IMAX = {hp3:1, hp4:1, hp5:1, hp6:1, hp7:1, hp8:1, fb1:1};     // IMAX kinoteatrlarida chiqqani tasdiqlangan
 var ARX_OST = {hp1:19, hp2:20, hp3:21, hp4:24, hp5:18, hp6:28, hp7:26, hp8:25, fb1:17, fb2:25, fb3:39};     // rasmiy albomdagi treklar
 var ARX_OST2 = {hp1:["To'ldirilgan","2018"], hp2:["To'ldirilgan","2018"], hp3:["To'ldirilgan","2018"], hp7:["Deluxe","2010"], fb1:["Deluxe","2016"]};
@@ -6055,7 +6058,7 @@ function arxSolishtir(f, rasmiy){
 }
 /* Barg: bor / yoq. Rasman chiqmagan, lekin arxivda bor fayl ham «bor» va sanoqqa kiradi (egasi, 2026-12-27) */
 function arxFayl(nom, f, chiqqan){
-  var reja = chiqqan === "reja" ? 1 : 0, ri = reja ? "Rasman chiqmagan, kolleksiyaga siz qo'shgansiz" : "";      // reja — egasi qo'shgan maqsad
+  var reja = chiqqan === "reja" ? 1 : 0, ri = reja ? "Rasman chiqmagan, kolleksiyaga siz qo'shgansiz" : chiqqan === "tv" ? "Diskda chiqmagan, faqat telekanalda ko'rsatilgan" : "";      // reja — egasi qo'shgan maqsad
   // Qismlarga bo'lingan fayl «yo'q» hisoblanadi (egasi, 2026-12-27: inglizcha 4K); butun fayl tashlansa katak o'zi yashil bo'ladi
   if(f && f.parts > 1){ ri = [ri, "Guruhda faqat " + f.parts + " qismga bo'lingani bor, butun fayli yo'q"].filter(Boolean).join("\n"); f = null; }
   if(!f) return {nom:nom, h:chiqqan ? "yoq" : "chiqmagan", ost:chiqqan ? "yo'q" : "", size:0, reja:reja, izoh:ri};
@@ -6095,7 +6098,7 @@ function arxRoyxat(d){
     // Ruscha va o'zbekcha 4K rasman yo'q, egasi so'rab qo'shtirgan (2026-12-26) — "reja": sanoqqa kiradi, izohi bilan
     var RASMIY = {
       teatr:function(til, sif){ return til === "en" || !(til === "ru" && id === "fb3") && (sif !== "4k" || "reja"); },
-      ext:function(til, sif){ return !!ext && til === "en" && sif !== "4k"; }
+      ext:function(til, sif){ return til === "en" && sif !== "4k" && (!!ext || !!ARX_EXT_TV[id] && "tv"); }
     };
     [["teatr","Teatr"],["ext","Uzaytirilgan"],["imax","IMAX"],["ochiq","To'liq kadr"]].forEach(function(v){
       var daq = v[0] === "teatr" ? ARX_DAQ[id] : v[0] === "ext" ? ext || 0 : 0;
@@ -6111,7 +6114,7 @@ function arxRoyxat(d){
         });
         if(!tilBor && v[0] === "teatr") izoh(["Filmlar", tk, asar, v[1], ARX_TIL[til]], "rasmiy dublyaji qilinmagan", ost);
       });
-      if(!bor && v[0] === "ext") izoh(["Filmlar", tk, asar, v[1]], id === "hp4" ? "diskda chiqmagan, faqat telekanallarda ko'rsatilgan" : "rasman chiqmagan", ost);
+      if(!bor && v[0] === "ext") izoh(["Filmlar", tk, asar, v[1]], "rasman chiqmagan", ost);
       if(!bor && v[0] === "imax") izoh(["Filmlar", tk, asar, v[1]], ARX_IMAX[id] ? "faqat kinoteatrda ko'rsatilgan, uy nashri yo'q" : "IMAX'da chiqqani tasdiqlanmagan", ost);
     });
   });
