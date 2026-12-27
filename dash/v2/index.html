@@ -3539,7 +3539,7 @@ function kanalKunOxiri(kh, dk){
    Kalit — karta sarlavhasi. Matn: nima ko'rsatiladi va qanday sanaladi. */
 var KARTA_INFO = {
   "Kolleksiya xaritasi": "Mezon — rasman chiqqan kolleksiya: qaysi versiya, til, sifat va nashr borligi rasmiy manbalardan olingan, sizdagi fayllar shunga solishtiriladi. " +
-    "Yashil — sizda bor; uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K hamda 3–8-filmlarning uzaytirilgani diskda chiqmagan, kolleksiyaga siz qo'shgansiz); " +
+    "Yashil — sizda bor; uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K hamda uzaytirilgan nusxalarning bir qismi rasman chiqmagan, kolleksiyaga siz qo'shgansiz); " +
     "kulrang — rasman chiqmagan. Tepadagi rang belgisini bossangiz shu xildagi kataklar bo'yaladi yoki bo'yalmaydi, ikki marta bossangiz faqat o'zi qoladi. Nom ostidagi vaqt — rasmiy davomiylik, faylingiz unga mosligini katakcha ustiga borib bilasiz. " +
     "Ustun nomini yoki qatorni sursangiz tartib o'zgaradi. Uzaytirilgan yoki IMAX nusxa nomida «Extended» yoki «IMAX» yozilgan bo'lsin.",
   "G'oyalar": "Direktor xonasidagi «G'oyalar kosasi»ga yozilgan g'oyalar. Holatni tanlab, ixtiyoriy javob yozing va «Saqlash» ni bosing — " +
@@ -6670,7 +6670,8 @@ function arxSolishtir(f, rasmiy){
 }
 /* Barg: bor / yoq. Rasman chiqmagan, lekin arxivda bor fayl ham «bor» va sanoqqa kiradi (egasi, 2026-12-27) */
 function arxFayl(nom, f, chiqqan){
-  var reja = chiqqan === "reja" ? 1 : 0, ri = reja ? "Rasman chiqmagan, kolleksiyaga siz qo'shgansiz" : chiqqan === "tv" ? "Diskda chiqmagan, faqat telekanalda ko'rsatilgan" : "";      // reja — egasi qo'shgan maqsad
+  var reja = chiqqan === "reja" ? 1 : 0, ri = reja ? "Rasman chiqmagan, kolleksiyaga siz qo'shgansiz" : chiqqan === "tv" ? "Diskda chiqmagan, faqat telekanalda ko'rsatilgan" :
+    chiqqan === "egasi" ? "Rasman chiqqani tasdiqlanmagan, kolleksiyaga siz qo'shgansiz" : "";      // reja — egasi qo'shgan maqsad
   // Qismlarga bo'lingan fayl «yo'q» hisoblanadi (egasi, 2026-12-27: inglizcha 4K); butun fayl tashlansa katak o'zi yashil bo'ladi
   if(f && f.parts > 1){ ri = [ri, "Guruhda faqat " + f.parts + " qismga bo'lingani bor, butun fayli yo'q"].filter(Boolean).join("\n"); f = null; }
   if(!f) return {nom:nom, h:chiqqan ? "yoq" : "chiqmagan", ost:chiqqan ? "yo'q" : "", size:0, reja:reja, izoh:ri};
@@ -6710,7 +6711,8 @@ function arxRoyxat(d){
     // Ruscha va o'zbekcha 4K rasman yo'q, egasi so'rab qo'shtirgan (2026-12-26) — "reja": sanoqqa kiradi, izohi bilan
     var RASMIY = {
       teatr:function(til, sif){ return til === "en" || !(til === "ru" && id === "fb3") && (sif !== "4k" || "reja"); },
-      ext:function(til, sif){ return til === "en" && sif !== "4k" && (!!ext || !!ARX_EXT_TV[id] && "tv"); }
+      ext:function(til, sif){ return sif !== "4k" && (!!ext || !!ARX_EXT_TV[id]) &&       // ruscha va o'zbekchani egasi qo'shtirdi (2026-12-27)
+        (til !== "en" ? "egasi" : !!ext || "tv"); }
     };
     [["teatr","Teatr"],["ext","Uzaytirilgan"],["imax","IMAX"],["ochiq","To'liq kadr"]].forEach(function(v){
       var daq = v[0] === "teatr" ? ARX_DAQ[id] : v[0] === "ext" ? ext || 0 : 0;
