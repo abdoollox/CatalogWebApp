@@ -2954,7 +2954,7 @@ var KARTA_INFO = {
   "Kolleksiya xaritasi": "Mezon — rasman chiqqan kolleksiya: qaysi versiya, til, sifat va nashr borligi rasmiy manbalardan olingan, sizdagi fayllar shunga solishtiriladi. " +
     "Yashil — sizda bor; uzuq chiziqli — sizda hali yo'q yoki faqat qismlarga bo'lingani bor (ruscha va o'zbekcha 4K rasman chiqmagan, kolleksiyaga siz qo'shgansiz); " +
     "kulrang — rasman chiqmagan. Tepadagi rang belgisini bossangiz shu xildagi kataklar bo'yaladi yoki bo'yalmaydi, ikki marta bossangiz faqat o'zi qoladi. Nom ostidagi vaqt — rasmiy davomiylik, faylingiz unga mosligini katakcha ustiga borib bilasiz. " +
-    "Ustun nomini yoki qatorni sursangiz tartib o'zgaradi. Uzaytirilgan, 3D yoki IMAX nusxa nomida «Extended», «3D» yoki «IMAX» yozilgan bo'lsin.",
+    "Ustun nomini yoki qatorni sursangiz tartib o'zgaradi. Uzaytirilgan yoki IMAX nusxa nomida «Extended» yoki «IMAX» yozilgan bo'lsin.",
   "G'oyalar": "Direktor xonasidagi «G'oyalar kosasi»ga yozilgan g'oyalar. Holatni tanlab, ixtiyoriy javob yozing va «Saqlash» ni bosing — " +
     "muallifga boyo'g'li pochtasida Foks xati boradi. «Qabul qilindi» va «Bajarildi» g'oyalar Direktor xonasida hammaga ko'rinadi " +
     "(nomi, muallif ismi, batafsil va javob); «Yangi», «Ko'rib chiqilmoqda» va «Rad etildi» — faqat muallifga.",
@@ -6026,10 +6026,10 @@ var ARX_FILM = {
 /* RASMIY RO'YXAT (egasi, 2026-12-25): mezon — rasman chiqqan kolleksiya, arxiv shunga solishtiriladi. Raqam va nashrlar
    faqat manbadan yoziladi, arxivdagi fayldan EMAS. Tekshirilgan 2026-12-25; manbalar: dizayn-tizimi/arxiv-xaritasi/manbalar.md */
 // Davomiylik soniyada. Teatr: bbfc.co.uk dagi kinoteatr nusxasi (fb3: IFCO). Uzaytirilgan: hp1, hp2 — BBFC'dagi DVD vaqti
-// kino tezligiga o'girilgan (x 25/24), fb2 — Blu-ray diskdan o'lchangan. 3D: BBFC'dagi 3D nusxa
+// kino tezligiga o'girilgan (x 25/24), fb2 — Blu-ray diskdan o'lchangan.
+// 3D nusxalar ro'yxatdan olingan (egasi, 2026-12-27) — qayta qo'shmang
 var ARX_DAQ = {hp1:9133, hp2:9639, hp3:8491, hp4:9413, hp5:8283, hp6:9199, hp7:8752, hp8:7816, fb1:7960, fb2:8019, fb3:8549};
 var ARX_EXT = {hp1:9517, hp2:10451, fb2:8459};                // Ultimate Edition (2009), Crimes of Grindelwald (2019)
-var ARX_3D = {hp7:8765, hp8:7816, fb1:7960, fb2:8019};        // rasmiy Blu-ray 3D
 var ARX_IMAX = {hp3:1, hp4:1, hp5:1, hp6:1, hp7:1, hp8:1, fb1:1};     // IMAX kinoteatrlarida chiqqani tasdiqlangan
 var ARX_OST = {hp1:19, hp2:20, hp3:21, hp4:24, hp5:18, hp6:28, hp7:26, hp8:25, fb1:17, fb2:25, fb3:39};     // rasmiy albomdagi treklar
 var ARX_OST2 = {hp1:["To'ldirilgan","2018"], hp2:["To'ldirilgan","2018"], hp3:["To'ldirilgan","2018"], hp7:["Deluxe","2010"], fb1:["Deluxe","2016"]};
@@ -6091,15 +6091,14 @@ function arxRoyxat(d){
   Object.keys(ARX_FILM).forEach(function(id){
     var hp = id.slice(0,2) === "hp", tk = hp ? GP : FM, asar = id.slice(2) + ". " + ARX_FILM[id][0], ext = ARX_EXT[id];
     // Rasman qaysi til va sifatda chiqqan: 4K disklarda ruscha ovoz yo'q; fb3 ruscha rasmiy dublyaj qilinmagan;
-    // o'zbekcha — telekanallar dublyaji; uzaytirilgani 4K diskda yo'q; 3D — faqat Blu-ray (Full HD).
+    // o'zbekcha — telekanallar dublyaji; uzaytirilgani 4K diskda yo'q.
     // Ruscha va o'zbekcha 4K rasman yo'q, egasi so'rab qo'shtirgan (2026-12-26) — "reja": sanoqqa kiradi, izohi bilan
     var RASMIY = {
       teatr:function(til, sif){ return til === "en" || !(til === "ru" && id === "fb3") && (sif !== "4k" || "reja"); },
-      ext:function(til, sif){ return !!ext && til === "en" && sif !== "4k"; },
-      "3d":function(til, sif){ return !!ARX_3D[id] && til === "en" && sif === "fhd"; }
+      ext:function(til, sif){ return !!ext && til === "en" && sif !== "4k"; }
     };
-    [["teatr","Teatr"],["ext","Uzaytirilgan"],["3d","3D"],["imax","IMAX"],["ochiq","To'liq kadr"]].forEach(function(v){
-      var daq = v[0] === "3d" ? ARX_3D[id] || 0 : v[0] === "teatr" ? ARX_DAQ[id] : v[0] === "ext" ? ext || 0 : 0;
+    [["teatr","Teatr"],["ext","Uzaytirilgan"],["imax","IMAX"],["ochiq","To'liq kadr"]].forEach(function(v){
+      var daq = v[0] === "teatr" ? ARX_DAQ[id] : v[0] === "ext" ? ext || 0 : 0;
       var ost = {1:hp ? "8 film" : "3 film", 2:String(ARX_FILM[id][1]), daq:daq}, bor = false;
       ["uz","ru","en"].forEach(function(til){
         var tilBor = false;
@@ -6192,7 +6191,7 @@ function arxDaraxt(d, tartib, qator){
 }
 /* O'lcham ichidagi qiymatlarning to'liq tartibi (egasi, 2026-12-25: «birinchi ingliz tili tursin»). saqlangan — egasi surgan
    tartib; unda yo'q yangi qiymat (masalan, serialning yangi qismi) asl ro'yxatdagi oldingisidan keyin qo'yiladi. */
-var ARX_ASL = {3:["Teatr","Uzaytirilgan","3D","IMAX","To'liq kadr","Matn","Audiokitob","Asl nashr","To'ldirilgan","Deluxe"],
+var ARX_ASL = {3:["Teatr","Uzaytirilgan","IMAX","To'liq kadr","Matn","Audiokitob","Asl nashr","To'ldirilgan","Deluxe"],
                4:["O'zbekcha","Ruscha","Inglizcha"], 6:["4K","Full HD","HD","SD","EPUB","PDF","FB2","Audio"]};      // qat'iy asl tartib
 function arxQator(R, u, saqlangan){
   var asl = [], bor = {};
