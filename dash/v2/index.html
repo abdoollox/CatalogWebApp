@@ -561,7 +561,7 @@ td.tar-td{width:1%; padding-block:4px}
 .sheet ol{color:var(--ink-2); font-size:13px; padding-left:18px; margin:6px 0 14px}
 .sheet li{margin-bottom:5px}
 .sheet label{display:block; font-size:12px; color:var(--ink-3); font-weight:600; margin:12px 0 5px; text-transform:uppercase; letter-spacing:.04em}
-.sheet input[type=url],.sheet input[type=number]{
+.sheet input[type=url],.sheet input[type=password],.sheet input[type=number]{
   width:100%; background:var(--bg); border:1px solid var(--line-2); border-radius:9px;
   padding:10px 12px; color:var(--ink); font-family:inherit; font-size:13px;
 }
@@ -6327,6 +6327,8 @@ function openSheet(){
       '<input type="url" id="api" placeholder="' + API_DEFAULT + '" spellcheck="false">' +
       '<input type="password" id="tok" placeholder="maxfiy kalit" spellcheck="false" style="margin-top:7px">' +
       '<div class="note">Kalit faqat shu brauzerda saqlanadi va manzilga emas, xabar sarlavhasiga qo\'yiladi.</div>' +
+      (api.token ? '<div class="row" style="margin-top:8px"><button class="btn ghost" id="nusxa" type="button">Sozlamalarni nusxalash</button></div>' +
+        '<div class="note" id="nusxa-iz">Kalit va ko\'rinish sozlamalari birga nusxalanadi. Shu kompyuterdagi lokal panelda kalit o\'rniga qo\'ying. Boshqalarga yubormang.</div>' : "") +
 
       '<div class="divider"></div>' +
       '<label>2 · CSV faylni tashlang</label>' +
@@ -6365,6 +6367,25 @@ function openSheet(){
   urlIn.value = (ST.src && ST.src.kind === "url") ? ST.src.url : "";
   var serr = sh.querySelector("#serr");
   function fail(m){ serr.hidden = false; serr.textContent = m; }
+  // Sozlamalarni boshqa nusxaga (lokal panel) ko'chirish: "hp-panel:" + JSON, kalit maydoniga qo'yiladi
+  var nus = sh.querySelector("#nusxa");
+  if(nus) nus.addEventListener("click", function(){
+    var o = {};
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(/^hp_dash/.test(k) && k !== "hp_dash_koll" && k !== "hp_dash_goy_qoralama") o[k] = localStorage.getItem(k);
+    }
+    navigator.clipboard.writeText("hp-panel:" + JSON.stringify(o)).then(function(){ nus.textContent = "Nusxalandi"; }, function(){ fail("Nusxalab bo'lmadi: brauzer ruxsat bermadi."); });
+  });
+  function kochir(t){
+    try{
+      var o = JSON.parse(t.slice(9)), c = JSON.parse(o.hp_dash_v1);
+      if(!c.src || c.src.kind !== "api" || !c.src.token) return false;
+      c.src.url = API_DEFAULT; o.hp_dash_v1 = JSON.stringify(c);
+      Object.keys(o).forEach(function(k){ if(/^hp_dash/.test(k)) localStorage.setItem(k, String(o[k])); });
+      return true;
+    }catch(e){ return false; }
+  }
   function tz(){ return parseInt(sh.querySelector("#tz").value, 10) || 0; }
 
   drop.addEventListener("click", function(){ file.click(); });
@@ -6397,6 +6418,7 @@ function openSheet(){
   sh.querySelector("#ok").addEventListener("click", function(){
     ST.tz = tz();
     var t = tokIn.value.trim(), u = urlIn.value.trim();
+    if(t.indexOf("hp-panel:") === 0){ if(kochir(t)) location.reload(); else fail("Nusxa to'liq emas. Jonli panelda qaytadan nusxalang."); return; }
     if(t){
       ST.src = {kind:"api", url: apiIn.value.trim() || API_DEFAULT, token:t};
     } else if(u){
