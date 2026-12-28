@@ -57,7 +57,8 @@
     "John Williams": { uz: "Jon Uilyams", ru: "Джон Уильямс" },
     "Patrick Doyle": { uz: "Patrik Doyl", ru: "Патрик Дойл" },
     "Nicholas Hooper": { uz: "Nikolas Xuper", ru: "Николас Хупер" },
-    "Alexandre Desplat": { uz: "Aleksandr Despla", ru: "Александр Деспла" }
+    "Alexandre Desplat": { uz: "Aleksandr Despla", ru: "Александр Деспла" },
+    "James Newton Howard": { uz: "Jeyms Nyuton Xovard", ru: "Джеймс Ньютон Ховард" }
   };
 
   var MS_ICON = {
@@ -93,11 +94,13 @@
   }
   function msTracks(id) { return (msData && msData[id] && msData[id].tracks) || []; }
   function msName(id) {
-    for (var i = 0; i < MOVIES.length; i++) { if (MOVIES[i].id === id) { return MOVIES[i][lang]; } }
+    var f = MOVIES.concat(MOVIES_FB);
+    for (var i = 0; i < f.length; i++) { if (f[i].id === id) { return f[i][lang]; } }
     return id;
   }
   function msNumeral(id) {
     for (var i = 0; i < MOVIES.length; i++) { if (MOVIES[i].id === id) { return NUMERALS[i]; } }
+    for (i = 0; i < MOVIES_FB.length; i++) { if (MOVIES_FB[i].id === id) { return MOVIES_FB[i].num; } }
     return "";
   }
   function msComposer(id) {
@@ -106,7 +109,7 @@
   }
   function msAlbums() {
     var out = [];
-    MOVIES.forEach(function (m) { if (msTracks(m.id).length) { out.push(m.id); } });
+    MOVIES.concat(MOVIES_FB).forEach(function (m) { if (msTracks(m.id).length) { out.push(m.id); } });
     return out;
   }
   function msDur(sec) {
@@ -648,7 +651,7 @@
       var msSpm = /[?&#]tgWebAppStartParam=([^&#]+)/.exec((window.location.search || "") + (window.location.hash || ""));
       if (msSpm) { msSp = decodeURIComponent(msSpm[1]); }
     }
-    var msOm = /^ost_(hp[1-8])$/i.exec(msSp);
+    var msOm = /^ost_(hp[1-8]|fb[1-3])$/i.exec(msSp);
     if (msOm) { msPendingOst = msOm[1].toLowerCase(); }
   } catch (e) { msPendingOst = null; }
 
