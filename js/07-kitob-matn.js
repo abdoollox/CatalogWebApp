@@ -3,11 +3,12 @@
    va index.html dagi TARTIBDA yuklanadi. Yuklanish paytida keyingi fayldagi
    narsani chaqirmang - tekshiruv: tools/tartib.js */
 "use strict";
-  /* PDF ning ichidagi MATN pdf.js bilan olinadi va qaytadan teriladi (kitob o'qish dasturlaridagi kabi):
-     - bob (PDF mundarijasidan) bitta oqim bo'lib yig'iladi: satrlar xatboshilarga birlashtiriladi;
-     - oqim ekran kengligidagi ustunlarga bo'linadi (CSS columns) - har ustun bitta "bet", surilsa keyingisi;
-     - har xatboshi qaysi PDF betidan olingani yozib boriladi (data-p) - joy, surgich va xatcho'p shu bet bilan.
-     Matni yo'q (skaner) PDF da bu rejim yo'q - faqat asl sahifa (varaqlash). Sozlamalar: hp_kt_pref. */
+  /* PDF va EPUB uchun yagona matn dvigateli:
+     - EPUB bo'lsa (07-kitob-epub.js) boblar va bloklar to'g'ridan-to'g'ri XHTML'dan olinadi;
+     - PDF bo'lsa ichidagi matn pdf.js bilan olinib qaytadan teriladi (zaxira shriftdagi ў қ ғ ҳ joyiga qo'yiladi);
+     - mundarijasi yo'q PDF'larda bob sarlavhalari («I БОБ…», «1-bob…», «CHAPTER ONE…») avtomatik topiladi;
+     - qidiruv ham lotinda, ham kirillda (apostrof farqlaridan qat'i nazar) ishlaydi;
+     - to'xtagan joy bet va bob ichidagi aniq xatboshi ulushi (u) bilan bazada saqlanadi. */
   var KM_TX = {
     uz: { yz: "Yozuv", yzLot: "Lotin", yzKir: "Кирилл", set: "O'qish sozlamalari", mode: "Ko'rinish", mText: "Matn", mFlip: "Asl sahifa", mScroll: "Surib o'qish",
           size: "Harf kattaligi", theme: "Fon", font: "Shrift", fSerif: "Kitobiy", fSans: "Sodda", gap: "Qator oralig'i",
@@ -17,7 +18,7 @@
           markOn: "Xatcho'p qo'yildi", markOff: "Xatcho'p olib tashlandi", pg: function (n) { return n + "-bet"; },
           findPh: "So'z yoki ibora", findGo: "Qidirish", finding: function (a, b) { return "Qidirilmoqda… " + a + " / " + b; },
           found: function (n) { return n ? n + " ta joy topildi" : "Hech narsa topilmadi"; }, more: "Faqat birinchi 60 tasi ko'rsatildi",
-          wait: "Bob ochilmoqda…", del: "O'chirish" },
+          wait: "Bob ochilmoqda…", del: "O'chirish", prevCh: "‹ Oldingi bob", nextCh: "Keyingi bob ›" },
     ru: { yz: "Письменность", yzLot: "Латиница", yzKir: "Кириллица", set: "Настройки чтения", mode: "Вид", mText: "Текст", mFlip: "Оригинал", mScroll: "Прокрутка",
           size: "Размер букв", theme: "Фон", font: "Шрифт", fSerif: "Книжный", fSans: "Простой", gap: "Интервал",
           thTun: "Ночь", thSepia: "Сепия", thKun: "День", close: "Закрыть",
@@ -26,7 +27,7 @@
           markOn: "Закладка добавлена", markOff: "Закладка удалена", pg: function (n) { return "стр. " + n; },
           findPh: "Слово или фраза", findGo: "Найти", finding: function (a, b) { return "Ищем… " + a + " / " + b; },
           found: function (n) { return n ? "Найдено мест: " + n : "Ничего не найдено"; }, more: "Показаны только первые 60",
-          wait: "Глава открывается…", del: "Удалить" },
+          wait: "Глава открывается…", del: "Удалить", prevCh: "‹ Предыдущая глава", nextCh: "Следующая глава ›" },
     en: { yz: "Script", yzLot: "Latin", yzKir: "Cyrillic", set: "Reading settings", mode: "View", mText: "Text", mFlip: "Original", mScroll: "Scroll",
           size: "Text size", theme: "Background", font: "Font", fSerif: "Bookish", fSans: "Plain", gap: "Line spacing",
           thTun: "Night", thSepia: "Sepia", thKun: "Day", close: "Close",
@@ -35,7 +36,7 @@
           markOn: "Bookmark added", markOff: "Bookmark removed", pg: function (n) { return "page " + n; },
           findPh: "Word or phrase", findGo: "Search", finding: function (a, b) { return "Searching… " + a + " / " + b; },
           found: function (n) { return n ? n + " places found" : "Nothing found"; }, more: "Only the first 60 are shown",
-          wait: "Opening the chapter…", del: "Delete" }
+          wait: "Opening the chapter…", del: "Delete", prevCh: "‹ Previous chapter", nextCh: "Next chapter ›" }
   };
   var KM_ICON = {
     aa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 5.5h1.9l4.3 13h-2l-1-3.2H5.9l-1 3.2h-2zm.95 2.6L6.5 13.5h3.3zM17.3 9.3c2 0 3.2 1.1 3.2 3.1v6.1h-1.7v-1c-.6.8-1.5 1.2-2.6 1.2-1.7 0-2.8-1-2.8-2.5 0-1.7 1.3-2.5 3.7-2.7l1.7-.1v-.6c0-1.1-.6-1.7-1.7-1.7-.9 0-1.5.4-1.8 1.1l-1.5-.5c.5-1.5 1.8-2.4 3.5-2.4zm1.5 5.4-1.5.1c-1.4.1-2.1.6-2.1 1.4 0 .7.6 1.2 1.5 1.2 1.2 0 2.1-.8 2.1-2z"/></svg>',
@@ -59,14 +60,12 @@
 
   var kmToc = [];            // bo'limlar: [{t, p (birinchi bet), e (oxirgi bet), real}]
   var kmHasText = false, kmBody = 1, kmL = 28, kmR = 337, kmSz = 11;
-  var kmCache = {};          // bet -> {rows, img}
-  var kmSec = -1, kmScreens = 1, kmScr = 0, kmMarks = [], kmBusy = false, kmDrag = null, kmGenLocal = 0;
+  var kmCache = {}, kmRawCache = {}, kmPlainCache = {};
+  var kmSec = -1, kmScreens = 1, kmScr = 0, kmMarks = [];
+  var kmBusy = false, kmDrag = null, kmGenLocal = 0, kmTocGen = 0;
   var kmNavTab = "toc", kmFindGen = 0;
 
-  /* LOTINGA O'GIRIB KO'RSATISH (egasi, 2026-10-09): o'zbekcha kitoblar kirill yozuvida, ilova esa lotinda. Fayl
-     o'zgarmaydi - matn rejimida harflar EKRANDA o'zbek lotin alifbosiga o'giriladi (kmPref.yz: "lot" | "kir";
-     sozlamada «Yozuv» qatori faqat kirill kitobda ko'rinadi). Qoidalar: е - so'z boshida va unlidan keyin «ye»,
-     ц - unlidan keyin «ts», aks holda «s»; ў - o‘, ғ - g‘, ъ - ’, ь - tashlanadi. */
+  /* LOTINGA O'GIRIB KO'RSATISH (egasi, 2026-10-09) */
   var kmKirill = false;
   var KM_LOT = { "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "ж": "j", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m",
                  "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "x", "ч": "ch", "ш": "sh", "щ": "sh",
@@ -82,7 +81,6 @@
       else if (kich === "ц") { l = (oldin && KM_UNLI.test(oldin)) ? "ts" : "s"; }
       if (l === undefined) { out += ch; continue; }
       if (ch !== kich && l) {
-        // bosh harf: so'z to'liq bosh harflarda bo'lsa «CH», aks holda «Ch»
         var hammasi = keyin && keyin !== keyin.toLowerCase() && /[\u0400-\u04ff]/.test(keyin) || (!keyin || !/[\u0400-\u04ff]/.test(keyin)) && oldin && oldin !== oldin.toLowerCase() && /[\u0400-\u04ff]/.test(oldin);
         l = hammasi ? l.toUpperCase() : l.charAt(0).toUpperCase() + l.slice(1);
       }
@@ -90,17 +88,44 @@
     }
     return out;
   }
-  // Yozuv almashganda: o'qilgan betlar qaytadan o'giriladi, o'quvchi turgan betida qoladi
+
+  function kmTire(t) {
+    return t.replace(/(^|\s)[-\u2013](?=\s)/g, "$1\u2014");
+  }
+
+  var KM_KICHIK = /^(va|ва|bob|боб|bir|бир|uchun|учун|bilan|билан|and|of|the|a|in|on|to|from|и|в|на|с|у|о|из|за)$/;
+  // To'liq BOSH HARFLARDAGI bob sarlavhasini o'qishga yoqimli shaklga keltiradi (rim raqamlari saqlanadi)
+  function kmPrettyTitle(s) {
+    if (!s) { return ""; }
+    var letters = s.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ]/g, "");
+    if (letters.length < 4 || letters !== letters.toUpperCase()) { return s; }
+    return s.split(/(\s+|[·.—–:-])/).map(function (tok, idx) {
+      if (!tok || /^(\s+|[·.—–:-])$/.test(tok)) { return tok; }
+      if (/^[IVXLCDM]+$/.test(tok)) { return tok; }
+      var low = tok.toLowerCase();
+      if (idx && KM_KICHIK.test(low)) { return low; }
+      return low.replace(/^([^a-zа-яёўқғҳ]*)([a-zа-яёўқғҳ])/, function (m, a, b) { return a + b.toUpperCase(); });
+    }).join("").replace(/^\s*([a-zа-яёўқғҳ])/, function (m) { return m.toUpperCase(); });
+  }
+
+  function kmTocTitle(sec) {
+    if (!sec) { return ""; }
+    if (!sec.real) { return sec.t; }
+    var raw = (kmKirill && kmPref.yz !== "kir") ? kmLotin(sec.t) : sec.t;
+    return kmPrettyTitle(raw);
+  }
+
   function kmYozuv(yz) {
     if (kmPref.yz === yz) { return; }
     kmPref.yz = yz;
     kmSave();
     kmCache = {};
     kmPlainCache = {};
-    if (krMode === "text" && kmSec >= 0) {
-      var joy = kmHere(), sec = kmSec;
+    var epubScroll = !!(krDoc && krDoc.isEpub && krMode === "scroll");
+    if ((krMode === "text" || epubScroll) && kmSec >= 0) {
+      var joy = kmHere(), sec = kmSec, u = krCurU;
       kmSec = -1;
-      kmOpenSec(sec, joy ? { p: joy.p } : undefined);
+      kmOpenSec(sec, joy ? { p: joy.p, u: u } : undefined);
     }
     kmSetRender();
   }
@@ -108,10 +133,11 @@
   function kmX() { return KM_TX[lang] || KM_TX.uz; }
   function kmSave() { try { window.localStorage.setItem("hp_kt_pref", JSON.stringify(kmPref)); } catch (e) {} }
 
-  /* --- kitob ochilganda: mundarija va matn bor-yo'qligi --- */
   function kmReset() {
     kmToc = [];
     kmCache = {};
+    kmRawCache = {};
+    kmPlainCache = {};
     kmSec = -1;
     kmMarks = [];
     kmBusy = false;
@@ -119,30 +145,277 @@
     kmHasText = false;
     kmKirill = false;
     kmGenLocal++;
+    kmTocGen++;
     kmFindGen++;
-    kmPlainCache = {};
     var fl = $("km-flow");
     if (fl) { fl.innerHTML = ""; }
   }
 
+  // topilgan: mundarija matndan topilgan (kitobda muqova va kirish betlari yo'q) - bet raqamlari hamma betda tozalanadi
+  function kmBuildToc(list, topilgan) {
+    var x = kmX(), out = [];
+    list = (list || []).filter(function (a) { return a && a.t && a.p >= krFirst && a.p <= krN; })
+                       .sort(function (a, b) { return a.p - b.p; });
+    list = list.filter(function (a, i) { return !i || a.p !== list[i - 1].p; });
+    if (!list.length) {
+      for (var s = krFirst; s <= krN; s += 12) {
+        out.push({ t: x.pages(s, Math.min(krN, s + 11)), p: s, e: Math.min(krN, s + 11), real: false });
+      }
+      kmBody = krFirst;
+    } else {
+      if (list[0].p > krFirst) { out.push({ t: x.front, p: krFirst, e: list[0].p - 1, real: false }); }
+      list.forEach(function (a, i) {
+        out.push({ t: a.t, p: a.p, e: (i + 1 < list.length ? list[i + 1].p - 1 : krN), real: true });
+      });
+      kmBody = list.length > 1 && !topilgan ? list[1].p : list[0].p;
+    }
+    kmToc = out;
+  }
+
+  // Topilgan mundarija shu qurilmada saqlanadi; bo'sh ro'yxat ham - bob topilmagan kitob har ochilganda qaytadan qidirilmasin
+  function kmTocCacheGet(id, lg) {
+    try {
+      var all = JSON.parse(window.localStorage.getItem("hp_kt_toc_v2") || "{}") || {};
+      return all[id + "_" + lg + "_" + krN] || null;
+    } catch (e) { return null; }
+  }
+
+  function kmTocCacheSet(id, lg, list) {
+    try {
+      var all = JSON.parse(window.localStorage.getItem("hp_kt_toc_v2") || "{}") || {};
+      all[id + "_" + lg + "_" + krN] = list;
+      window.localStorage.setItem("hp_kt_toc_v2", JSON.stringify(all));
+    } catch (e) {}
+  }
+
+  /* --- PDF satrlarini ajratish va zaxira shriftdagi ў қ ғ ҳ ni o'z joyiga qo'yish --- */
+  function kmExtractRows(tc, H, italMap, filterBody) {
+    var rows = [];
+    (tc.items || []).forEach(function (it) {
+      if (!it.str) { return; }
+      var x = it.transform[4], y = H - it.transform[5], sz = Math.abs(it.transform[3]) || it.height || 10;
+      var isIt = !!(italMap && italMap[it.fontName]);
+      var r = null;
+      for (var i = rows.length - 1; i >= 0 && i >= rows.length - 5; i--) {
+        if (Math.abs(rows[i].y - y) <= 3.2) { r = rows[i]; break; }
+      }
+      if (!r) { r = { y: y, x: 1e9, r: 0, sz: 0, len: 0, segs: [] }; rows.push(r); }
+      if (it.str.trim()) {
+        r.x = Math.min(r.x, x);
+        r.r = Math.max(r.r, x + (it.width || 0));
+        r.sz = Math.max(r.sz, sz);
+        r.len += it.str.trim().length;
+      }
+      r.segs.push({ x: x, w: it.width || 0, s: it.str, i: isIt, f: it.fontName });
+    });
+    rows = rows.filter(function (r) { return r.len > 0; });
+    rows.sort(function (a, b) { return a.y - b.y; });
+    if (filterBody) {
+      rows = rows.filter(function (r) { return r.y > H * 0.078 && r.y < H * 0.95; });
+      var past = rows[rows.length - 1];                           // bet raqami ba'zi fayllarda biroz yuqoriroqda turadi
+      if (past && past.y > H * 0.88 && past.len < 4 && past.segs.every(function (g) { return /^[\s\d]*$/.test(g.s); })) { rows.pop(); }
+    }
+    rows.forEach(function (r) {
+      r.segs.sort(function (a, b) { return a.x - b.x; });
+      var sanoq = {}, asosiy = null;
+      r.segs.forEach(function (sg) { var k = sg.s.replace(/\s+/g, "").length; if (k) { sanoq[sg.f] = (sanoq[sg.f] || 0) + k; } });
+      Object.keys(sanoq).forEach(function (f) { if (asosiy === null || sanoq[f] > sanoq[asosiy]) { asosiy = f; } });
+      var zaxira = {};
+      r.segs.forEach(function (sg) {
+        if (sg.f === asosiy) { return; }
+        var k = sg.s.replace(/\s+/g, "");
+        if (!k) { if (zaxira[sg.f] === undefined) { zaxira[sg.f] = true; } return; }
+        zaxira[sg.f] = zaxira[sg.f] !== false && /^[\u045e\u049b\u0493\u04b3\u040e\u049a\u0492\u04b2]+$/.test(k);
+      });
+      if (!Object.keys(zaxira).some(function (f) { return zaxira[f] && sanoq[f]; })) { zaxira = {}; }
+      r.segs = r.segs.filter(function (sg) { return sg.s.trim() || !zaxira[sg.f]; });
+      var yoyilgan = [];
+      r.segs.forEach(function (sg) {
+        if (!zaxira[sg.f] || sg.s.length < 2 || !sg.w) { yoyilgan.push(sg); return; }
+        for (var ci = 0; ci < sg.s.length; ci++) {
+          if (/\s/.test(sg.s.charAt(ci))) { continue; }
+          yoyilgan.push({ x: sg.x + sg.w * ci / sg.s.length, w: sg.w / sg.s.length, s: sg.s.charAt(ci), i: sg.i, f: sg.f });
+        }
+      });
+      r.segs = yoyilgan;
+      r.segs.sort(function (a, b) { return a.x - b.x; });
+      var ustida = function (harf, joy) {
+        return joy.w >= r.sz * 0.4 && harf.x >= joy.x - 0.6 && harf.x + harf.w * 0.5 <= joy.x + joy.w + 0.6;
+      };
+      var qoshil = function (harf, joy, q) {
+        var old = harf.x - joy.x > r.sz * 0.2, key = (joy.x + joy.w) - (harf.x + harf.w) > r.sz * 0.2;
+        return { x: joy.x, w: joy.w, s: (old ? " " : "") + q + (key ? " " : ""), i: harf.i, f: harf.f, bir: true };
+      };
+      var en = function (ch) {
+        if (/\s/.test(ch)) { return 0.25; }
+        if (/[.,;:!'\u2019\-\u2013()"\u00ab\u00bb]/.test(ch)) { return 0.3; }
+        if (/[\u0448\u0449\u0436\u043c\u044e\u044b\u0444]/.test(ch)) { return 0.74; }
+        if (/[\u0433\u0442\u0441\u0435\u044d\u0437\u043a\u043b\u0451]/.test(ch)) { return 0.45; }
+        if (ch !== ch.toLowerCase()) { return 0.7; }
+        return 0.52;
+      };
+      var joyTop = function (uyB, mx) {
+        var jami = 0, k2, eng = -1, engD = 1e9, yig = 0, m2;
+        for (k2 = 0; k2 < uyB.s.length; k2++) { jami += en(uyB.s.charAt(k2)); }
+        if (!jami) { return -1; }
+        m2 = uyB.w / jami;
+        for (k2 = 0; k2 < uyB.s.length; k2++) {
+          var e2 = en(uyB.s.charAt(k2));
+          if (/\s/.test(uyB.s.charAt(k2))) {
+            var d2 = Math.abs(uyB.x + m2 * (yig + e2 / 2) - mx);
+            if (d2 < engD) { engD = d2; eng = k2; }
+          }
+          yig += e2;
+        }
+        return engD <= r.sz * 0.9 ? eng : -1;
+      };
+      var toza = [], uy = null, kut = null;
+      r.segs.forEach(function (sg) {
+        var q = sg.s.replace(/\s+/g, "");
+        var oxt = toza.length ? toza[toza.length - 1] : null;
+        if (oxt && q && zaxira[sg.f] && !oxt.s.trim() && !zaxira[oxt.f] && ustida(sg, oxt)) {
+          toza.pop();
+          toza.push(qoshil(sg, oxt, q)); kut = null;
+          return;
+        }
+        if (oxt && !q && zaxira[oxt.f] && oxt.s.trim() && !oxt.bir && !zaxira[sg.f] && ustida(oxt, sg)) {
+          toza.pop();
+          toza.push(qoshil(oxt, sg, oxt.s.replace(/\s+/g, ""))); kut = null;
+          return;
+        }
+        if (uy && q && zaxira[sg.f] && !zaxira[uy.f] && uy.w > 0 && sg.x >= uy.x - 0.5 && sg.x < uy.x + uy.w - r.sz * 0.12) {
+          var joy = joyTop(uy, sg.x + sg.w / 2);
+          if (joy >= 0) { uy.s = uy.s.slice(0, joy) + q + uy.s.slice(joy + 1); return; }
+        }
+        if (kut && !zaxira[sg.f] && /^\s/.test(sg.s) && sg.s.trim() && Math.abs(sg.x - kut.x) <= r.sz * 0.35) {
+          toza.splice(toza.indexOf(kut), 1);
+          sg.s = kut.s.replace(/\s+/g, "") + sg.s.replace(/^\s/, "");
+          sg.x = Math.min(sg.x, kut.x);
+        }
+        kut = (q && zaxira[sg.f]) ? sg : null;
+        toza.push(sg);
+        if (sg.s.trim() && sg.w > 0 && !zaxira[sg.f]) { uy = sg; }
+      });
+      r.segs = toza;
+      var parts = [], oxir = null;
+      r.segs.forEach(function (sg) {
+        var s = sg.s;
+        if (oxir && sg.x - (oxir.x + oxir.w) > r.sz * 0.22 && !/\s$/.test(oxir.s) && !/^\s/.test(s)) { s = " " + s; }
+        if (parts.length && parts[parts.length - 1].i === sg.i) { parts[parts.length - 1].s += s; }
+        else { parts.push({ s: s, i: sg.i }); }
+        oxir = sg;
+      });
+      r.parts = parts;
+      r.text = parts.map(function (p) { return p.s; }).join("").replace(/\s+/g, " ").trim();
+      delete r.segs;
+    });
+    return rows;
+  }
+
+  // Qidiruv va avtomatik mundarija uchun yengil satrlar (operatorList yuklanmaydi, lekin ў қ ғ ҳ to'g'rilanadi)
+  function kmRawRows(n) {
+    if (kmRawCache[n]) { return Promise.resolve(kmRawCache[n]); }
+    return krDoc.getPage(n).then(function (pg) {
+      var H = pg.getViewport({ scale: 1 }).height;
+      return pg.getTextContent().then(function (tc) {
+        var rows = kmExtractRows(tc, H, null, n > 2);
+        rows.forEach(function (r) { delete r.parts; });          // butun kitob xotirada turadi - faqat keraklisi
+        var obj = { H: H, rows: rows };
+        kmRawCache[n] = obj;
+        try { pg.cleanup(); } catch (e) {}
+        return obj;
+      });
+    });
+  }
+
+  /* --- Mundarijasi yo'q PDF'larda matn ichidan bob sarlavhalarini avtomatik topish --- */
+  var KM_BOB_RX = new RegExp(
+    "^(?:" +
+      "(?:[IVXLCDM]{1,7}|\\d{1,2})\\s*[-–—.]?\\s*(?:боб|bob|глава)(?=$|[\\s.:—–-])" +
+      "|(?:боб|bob|глава|chapter)\\s+(?:[IVXLCDM]{1,7}|\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:[-\\s][a-z]+)?|thirty(?:[-\\s][a-z]+)?)(?=$|[\\s.:—–-])" +
+      "|(?:биринчи|иккинчи|учинчи|тўртинчи|бешинчи|олтинчи|еттинчи|саккизинчи|тўққизинчи|ўнинчи|ўн\\s+[а-яўқғҳ]+|йигирма(?:нчи|\\s+[а-яўқғҳ]+)?|ўттиз(?:инчи|\\s+[а-яўқғҳ]+)?|birinchi|ikkinchi|uchinchi|to['‘’ʻ]rtinchi|beshinchi|oltinchi|yettinchi|sakkizinchi|to['‘’ʻ]qqizinchi|o['‘’ʻ]ninchi|o['‘’ʻ]n\\s+[a-z'‘’ʻ]+|yigirma(?:nchi|\\s+[a-z'‘’ʻ]+)?|o['‘’ʻ]ttiz(?:inchi|\\s+[a-z'‘’ʻ]+)?)\\s+(?:боб|bob)(?=$|[\\s.:—–-])" +
+      "|(?:хотима|эпилог|epilogue|ўн\\s+тўққиз\\s+йилдан\\s+сўнг|nineteen\\s+years\\s+later)\\s*$" +
+    ")", "i"
+  );
+
+  function kmBoshHarfda(s) {
+    var h = (s || "").replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ]/g, "");
+    return h.length > 2 && h === h.toUpperCase();
+  }
+
+  /* Betdagi bob sarlavhalari. O'zbekcha kitoblarda bob bet O'RTASIDA ham boshlanadi («XII БОБ. …», shrifti matnniki bilan
+     bir xil) - shuning uchun hamma satr qaraladi. Gap ichidagi «боб» so'zi sarlavha emas: satr shu so'z bilan boshlanishi va
+     to'liq bosh harfda, kattaroq shriftda yoki bet tepasida faqat «1-боб» bo'lib turishi kerak.
+     Sarlavha satrlari belgilanadi (r.bob: 1 - o'zi, 2 - davomi) - matn rejimida ham sarlavha bo'lib ko'rinadi. */
+  function kmBoblar(rows, H) {
+    var out = [], i;
+    for (i = 0; i < rows.length; i++) {
+      var r = rows[i], tx = r.text.replace(/^[\s—–*-]+|[\s—–*-]+$/g, "").trim(), m = tx.length <= 120 && KM_BOB_RX.exec(tx);
+      if (!m) { continue; }
+      var qol = tx.slice(m[0].length).replace(/^[\s.:—–-]+/, ""), katta = r.sz >= kmSz * 1.15;
+      if (!(kmBoshHarfda(tx) || katta || (!qol && i < 6 && r.y < H * 0.56))) { continue; }
+      r.bob = 1;
+      var bir = r, soni = 0;
+      while (i + 1 < rows.length && soni < 2) {                   // sarlavhaning davomi: shu ko'rinishdagi yaqin satr
+        var k = rows[i + 1], kt = k.text.trim();
+        if (kt.length > 80 || k.y - bir.y > Math.max(bir.sz, k.sz) * (qol ? 2.4 : 4.5) || KM_BOB_RX.test(kt)) { break; }
+        if (!(kmBoshHarfda(kt) || (katta && k.sz >= kmSz * 1.15) || (!qol && k.x - kmL > 14 && kt.length < 60 && !/[.,!?]/.test(kt)))) { break; }
+        k.bob = 2; qol += (qol ? " " : "") + kt; bir = k; soni++; i++;
+      }
+      out.push(m[0].replace(/[\s.:—–-]+$/, "") + (qol ? " · " + qol.replace(/[.]+$/, "") : ""));
+    }
+    return out;
+  }
+
+  function kmScanToc() {
+    if (!krDoc || krDoc.isEpub || !kmHasText) { return; }
+    var gen = krGen, my = ++kmTocGen, id = krId, lg = krLang, found = [], p = krFirst;
+    var eski = function () { return gen !== krGen || my !== kmTocGen; };
+    // Bo'limlar chegarasi almashadi - ekrandagi matn ham YANGI bo'limdan qayta teriladi (aks holda varaqlaganda betlar tushib qolardi)
+    var qoy = function () {
+      if (eski()) { return; }
+      if (kmBusy || kmDrag) { setTimeout(qoy, 250); return; }
+      kmBuildToc(found, true);
+      kmCache = {};
+      if (kmSec >= 0 && krMode === "text") { kmSec = -1; kmOpenSec(kmSecOf(krCur), { p: krCur, u: krCurU }); } else { kmSec = -1; }
+      if (!$("km-nav").classList.contains("hidden") && kmNavTab === "toc") { kmNavRender(); }
+    };
+    var batch = function () {
+      if (eski()) { return; }
+      if (p > krN) {
+        if (found.length < 3) { found = []; }
+        kmTocCacheSet(id, lg, found);
+        if (found.length) { qoy(); }
+        return;
+      }
+      var ps = [], k;
+      for (k = 0; k < 10 && p <= krN; k++, p++) { ps.push(p); }
+      Promise.all(ps.map(function (pn) {
+        return kmRawRows(pn).then(function (obj) {
+          return kmBoblar(obj.rows, obj.H).map(function (h) { return { t: h, p: pn }; });
+        });
+      })).then(function (res) {
+        if (eski()) { return; }
+        res.forEach(function (l) {
+          l.forEach(function (it) {                               // har betda takrorlanadigan sarlavha (kolontitul) bob emas
+            if (!found.length || found[found.length - 1].t !== it.t) { found.push(it); }
+          });
+        });
+        setTimeout(batch, 12);
+      })["catch"](function () {});                                // internet uzildi - keyingi ochilishda qaytadan
+    };
+    setTimeout(batch, 1200);                                      // avval kitobning o'zi ochilsin
+  }
+
   function kmPrep() {
     var doc = krDoc, gen = krGen;
-    var tugat = function (list) {
-      if (gen !== krGen) { return; }
-      var x = kmX(), out = [];
-      list = list.filter(function (a) { return a.p >= krFirst && a.p <= krN; }).sort(function (a, b) { return a.p - b.p; });
-      list = list.filter(function (a, i) { return !i || a.p !== list[i - 1].p; });
-      if (!list.length) {
-        // Mundarijasi yo'q fayl: 12 betdan bo'laklar
-        for (var s = krFirst; s <= krN; s += 12) { out.push({ t: x.pages(s, Math.min(krN, s + 11)), p: s, e: Math.min(krN, s + 11), real: false }); }
-        kmBody = krFirst;
-      } else {
-        if (list[0].p > krFirst) { out.push({ t: x.front, p: krFirst, e: list[0].p - 1, real: false }); }
-        list.forEach(function (a, i) { out.push({ t: a.t, p: a.p, e: (i + 1 < list.length ? list[i + 1].p - 1 : krN), real: true }); });
-        kmBody = list.length > 1 ? list[1].p : list[0].p;
-      }
-      kmToc = out;
-    };
+    if (doc && doc.isEpub) {
+      kmHasText = !!doc.hasText;
+      kmKirill = !!doc.kirill;
+      kmBuildToc(doc.outline || []);
+      return Promise.resolve();
+    }
+    var gotOutline = false, topilgan = false;
     var olish = doc.getOutline().then(function (ol) {
       ol = (ol || []).slice(0, 400);
       return Promise.all(ol.map(function (it) {
@@ -154,9 +427,18 @@
           });
         })["catch"](function () { return null; });
       }));
-    })["catch"](function () { return []; }).then(function (l) { tugat((l || []).filter(function (a) { return a && a.t; })); });
+    })["catch"](function () { return []; }).then(function (l) {
+      if (gen !== krGen) { return; }
+      // Buzuq mundarija (4-kitobda bitta band, sarlavhasi - butun bir bob matni) hisobga olinmaydi
+      var valid = (l || []).filter(function (a) { return a && a.t && a.t.length <= 160; });
+      gotOutline = valid.length > 2 || (valid.length > 0 && krN < 60);
+      if (!gotOutline) {
+        valid = kmTocCacheGet(krId, krLang);
+        gotOutline = !!valid; topilgan = true;
+      }
+      kmBuildToc(valid, topilgan);
+    });
 
-    // Matn bormi va asosiy matnning chegaralari (chap/o'ng chet, harf o'lchami) - o'rtadagi bir necha betdan
     return olish.then(function () {
       if (gen !== krGen) { return; }
       var nam = [], o = Math.min(krN, Math.max(kmBody + 2, krFirst));
@@ -174,12 +456,13 @@
         kmHasText = harf > 400;
         var eng = function (m) { var k = null; Object.keys(m).forEach(function (q) { if (k === null || m[q] > m[k]) { k = q; } }); return k === null ? null : parseFloat(k); };
         if (kmHasText) { kmL = eng(xs); kmR = eng(rs); kmSz = eng(szs) || 11; }
-        kmCache = {};                    // namuna betlar chegarasiz o'qilgan edi - endi qaytadan
+        kmCache = {};
+        if (kmHasText && !gotOutline) { kmScanToc(); }
       });
     });
   }
 
-  /* --- bitta betning satrlari --- */
+  /* --- bitta PDF betining satrlari --- */
   function kmLines(n, xom) {
     if (!xom && kmCache[n]) { return Promise.resolve(kmCache[n]); }
     var doc = krDoc;
@@ -187,7 +470,6 @@
       var vp = pg.getViewport({ scale: 1 }), H = vp.height;
       var rasmBor = false;
       var shrift = function (ol) {
-        // Betda rasm bormi (muqova) yoki u shunchaki bo'sh oq betmi - bo'sh bet matn rejimida ko'rsatilmaydi
         try {
           var OPS = (window.pdfjsLib || window["pdfjs-dist/build/pdf"] || {}).OPS || {};
           var rasm = [OPS.paintImageXObject || 85, OPS.paintJpegXObject || 82, OPS.paintInlineImageXObject || 86,
@@ -196,159 +478,26 @@
         } catch (e) { rasmBor = false; }
         return pg.getTextContent();
       };
-      // getOperatorList shriftlarning haqiqiy nomini ham yuklaydi (kursivni bilish uchun)
       return pg.getOperatorList().then(shrift, function () { return shrift(null); }).then(function (tc) {
-        var rows = [], ital = {};
+        var ital = {};
         (tc.items || []).forEach(function (it) {
-          if (!it.str) { return; }
-          var x = it.transform[4], y = H - it.transform[5], sz = Math.abs(it.transform[3]) || it.height || 10;
-          if (ital[it.fontName] === undefined) {
-            var nom = "";
-            try { nom = (pg.commonObjs.get(it.fontName) || {}).name || ""; } catch (e) { nom = ""; }
-            ital[it.fontName] = /ital|oblique/i.test(nom);
-          }
-          var r = null;
-          for (var i = rows.length - 1; i >= 0 && i >= rows.length - 5; i--) {
-            if (Math.abs(rows[i].y - y) <= 3.2) { r = rows[i]; break; }
-          }
-          if (!r) { r = { y: y, x: 1e9, r: 0, sz: 0, len: 0, segs: [] }; rows.push(r); }
-          if (it.str.trim()) {
-            r.x = Math.min(r.x, x);
-            r.r = Math.max(r.r, x + (it.width || 0));
-            r.sz = Math.max(r.sz, sz);
-            r.len += it.str.trim().length;
-          }
-          r.segs.push({ x: x, w: it.width || 0, s: it.str, i: ital[it.fontName], f: it.fontName });
+          if (!it.str || ital[it.fontName] !== undefined) { return; }
+          var nom = "";
+          try { nom = (pg.commonObjs.get(it.fontName) || {}).name || ""; } catch (e) { nom = ""; }
+          ital[it.fontName] = /ital|oblique/i.test(nom);
         });
-        rows = rows.filter(function (r) { return r.len > 0; });
-        rows.sort(function (a, b) { return a.y - b.y; });
-        if (!xom && n >= kmBody) {
-          // Betning tepasidagi takror sarlavha va bet raqami matnga kirmaydi
-          rows = rows.filter(function (r) { return r.y > H * 0.078 && r.y < H * 0.95; });
-        }
-        rows.forEach(function (r) {
-          r.segs.sort(function (a, b) { return a.x - b.x; });
-          /* ZAXIRA SHRIFT HARFLARI (2026-10-09, o'zbekcha kirill kitoblar): LibreOffice asosiy shriftda yo'q harfni
-             (ў, қ, ғ, ҳ) boshqa shriftda ALOHIDA bo'lak qilib, asosiy matndagi bo'sh joy USTIGA chizadi. Shunchaki
-             ketma-ket qo'shilsa so'z bo'linib qoladi («Ни оят» + «ҳ»). Shuning uchun boshqa shriftdagi qisqa bo'lak
-             oldingi bo'lakning ichiga tushsa, u o'sha joydagi bo'shliq O'RNIGA qo'yiladi. */
-          // Zaxira shrift o'z harflari orasiga bo'shliq ham chizadi (joy surish uchun) - u asosiy matn ustiga tushadi va
-          // so'zni bo'lib yuboradi. Satrning ASOSIY shriftida bo'lmagan, faqat bo'shliqdan iborat bo'laklar tashlanadi.
-          var sanoq = {}, asosiy = null;
-          r.segs.forEach(function (sg) { var k = sg.s.replace(/\s+/g, "").length; if (k) { sanoq[sg.f] = (sanoq[sg.f] || 0) + k; } });
-          Object.keys(sanoq).forEach(function (f) { if (asosiy === null || sanoq[f] > sanoq[asosiy]) { asosiy = f; } });
-          // ZAXIRA shrift - shu satrda FAQAT o'zbekcha maxsus harflarni (ў қ ғ ҳ) chizgan shrift. Qoidalar faqat unga
-          // tegishli: kursiv yoki qalin so'zlar (boshqa shrift, lekin oddiy harflar) bularga tushmaydi.
-          var zaxira = {};
-          r.segs.forEach(function (sg) {
-            if (sg.f === asosiy) { return; }
-            var k = sg.s.replace(/\s+/g, "");
-            if (!k) { if (zaxira[sg.f] === undefined) { zaxira[sg.f] = true; } return; }
-            zaxira[sg.f] = zaxira[sg.f] !== false && /^[\u045e\u049b\u0493\u04b3\u040e\u049a\u0492\u04b2]+$/.test(k);
-          });
-          if (!Object.keys(zaxira).some(function (f) { return zaxira[f] && sanoq[f]; })) { zaxira = {}; }     // bunday shrift yo'q - hech narsa o'zgarmaydi
-          r.segs = r.segs.filter(function (sg) { return sg.s.trim() || !zaxira[sg.f]; });
-          // Zaxira bo'lak bir nechta harfdan iborat bo'lishi mumkin («қ ғ» - har biri o'z bo'sh joyi ustida): har harf ALOHIDA
-          // bo'lak qilinadi, joyi bo'lak ichidagi o'rnidan olinadi (2026-10-10: shu sabab har ~180 so'zdan biri yakka qolardi).
-          var yoyilgan = [];
-          r.segs.forEach(function (sg) {
-            if (!zaxira[sg.f] || sg.s.length < 2 || !sg.w) { yoyilgan.push(sg); return; }
-            for (var ci = 0; ci < sg.s.length; ci++) {
-              if (/\s/.test(sg.s.charAt(ci))) { continue; }
-              yoyilgan.push({ x: sg.x + sg.w * ci / sg.s.length, w: sg.w / sg.s.length, s: sg.s.charAt(ci), i: sg.i, f: sg.f });
-            }
-          });
-          r.segs = yoyilgan;
-          r.segs.sort(function (a, b) { return a.x - b.x; });       // yoyilgan harflar o'z joyiga (ikkinchisi keyingi bo'lak ichida bo'lishi mumkin)
-          // Zaxira harf ALOHIDA bo'sh joy bo'lagi ustida: harf shu bo'lak ichida turadi. Bo'lak harfdan oldin/keyin ham
-          // davom etsa (so'z oralig'i + harf joyi bitta bo'lak bo'lib kelgan: « ҳ») - o'sha tomonda bo'sh joy saqlanadi.
-          var ustida = function (harf, joy) {
-            return joy.w >= r.sz * 0.4 && harf.x >= joy.x - 0.6 && harf.x + harf.w * 0.5 <= joy.x + joy.w + 0.6;
-          };
-          var qoshil = function (harf, joy, q) {
-            var old = harf.x - joy.x > r.sz * 0.2, key = (joy.x + joy.w) - (harf.x + harf.w) > r.sz * 0.2;
-            return { x: joy.x, w: joy.w, s: (old ? " " : "") + q + (key ? " " : ""), i: harf.i, f: harf.f, bir: true };
-          };
-          // Harf enini taxminlash (asosiy shrift - antikva): bo'sh joy va tinish belgilari tor, bosh va keng harflar enli.
-          var en = function (ch) {
-            if (/\s/.test(ch)) { return 0.25; }
-            if (/[.,;:!'\u2019\-\u2013()"\u00ab\u00bb]/.test(ch)) { return 0.3; }
-            if (/[\u0448\u0449\u0436\u043c\u044e\u044b\u0444]/.test(ch)) { return 0.74; }
-            if (/[\u0433\u0442\u0441\u0435\u044d\u0437\u043a\u043b\u0451]/.test(ch)) { return 0.45; }
-            if (ch !== ch.toLowerCase()) { return 0.7; }
-            return 0.52;
-          };
-          // Bo'lak ichida shu x ga ENG YAQIN bo'sh joyni topadi (bir xil enli deb taxmin qilish uzun satrda adashtirardi)
-          var joyTop = function (uyB, mx) {
-            var jami = 0, k2, eng = -1, engD = 1e9, yig = 0, m2;
-            for (k2 = 0; k2 < uyB.s.length; k2++) { jami += en(uyB.s.charAt(k2)); }
-            if (!jami) { return -1; }
-            m2 = uyB.w / jami;
-            for (k2 = 0; k2 < uyB.s.length; k2++) {
-              var e2 = en(uyB.s.charAt(k2));
-              if (/\s/.test(uyB.s.charAt(k2))) {
-                var d2 = Math.abs(uyB.x + m2 * (yig + e2 / 2) - mx);
-                if (d2 < engD) { engD = d2; eng = k2; }
-              }
-              yig += e2;
-            }
-            return engD <= r.sz * 0.9 ? eng : -1;
-          };
-          var toza = [], uy = null, kut = null;
-          r.segs.forEach(function (sg) {
-            var q = sg.s.replace(/\s+/g, "");
-            // Bo'sh joy ALOHIDA bo'lak bo'lib kelgan hol: zaxira harf aynan uning ustida turadi - harf o'sha joyni egallaydi
-            var oxt = toza.length ? toza[toza.length - 1] : null;
-            if (oxt && q && zaxira[sg.f] && !oxt.s.trim() && !zaxira[oxt.f] && ustida(sg, oxt)) {
-              toza.pop();
-              toza.push(qoshil(sg, oxt, q)); kut = null;
-              return;
-            }
-            if (oxt && !q && zaxira[oxt.f] && oxt.s.trim() && !oxt.bir && !zaxira[sg.f] && ustida(oxt, sg)) {
-              toza.pop();
-              toza.push(qoshil(oxt, sg, oxt.s.replace(/\s+/g, ""))); kut = null;
-              return;
-            }
-            if (uy && q && zaxira[sg.f] && !zaxira[uy.f] && uy.w > 0 && sg.x >= uy.x - 0.5 && sg.x < uy.x + uy.w - r.sz * 0.12) {
-              var joy = joyTop(uy, sg.x + sg.w / 2);
-              if (joy >= 0) { uy.s = uy.s.slice(0, joy) + q + uy.s.slice(joy + 1); return; }
-            }
-            // So'z BOSHIDAGI zaxira harf: bo'sh joy keyingi bo'lakning boshida turadi va aynan shu harf o'rnidan boshlanadi
-            if (kut && !zaxira[sg.f] && /^\s/.test(sg.s) && sg.s.trim() && Math.abs(sg.x - kut.x) <= r.sz * 0.35) {
-              toza.splice(toza.indexOf(kut), 1);
-              sg.s = kut.s.replace(/\s+/g, "") + sg.s.replace(/^\s/, "");
-              sg.x = Math.min(sg.x, kut.x);
-            }
-            kut = (q && zaxira[sg.f]) ? sg : null;
-            toza.push(sg);
-            if (sg.s.trim() && sg.w > 0 && !zaxira[sg.f]) { uy = sg; }
-          });
-          r.segs = toza;
-          var parts = [], oxir = null;
-          r.segs.forEach(function (sg) {
-            var s = sg.s;
-            if (oxir && sg.x - (oxir.x + oxir.w) > r.sz * 0.22 && !/\s$/.test(oxir.s) && !/^\s/.test(s)) { s = " " + s; }
-            if (parts.length && parts[parts.length - 1].i === sg.i) { parts[parts.length - 1].s += s; }
-            else { parts.push({ s: s, i: sg.i }); }
-            oxir = sg;
-          });
-          r.parts = parts;
-          r.text = parts.map(function (p) { return p.s; }).join("").replace(/\s+/g, " ").trim();
-          delete r.segs;
-        });
-        // Kirill kitob: lotinga o'girib ko'rsatish (kmLotin)
+        var rows = kmExtractRows(tc, H, ital, !xom && n >= kmBody);
+        if (!xom) { kmBoblar(rows, H); }
         var kirSon = 0;
         rows.forEach(function (r) { kirSon += (r.text.match(/[\u0400-\u04ff]/g) || []).length; });
         if (kirSon > 40 && !kmKirill) { kmKirill = true; }
         if (kmKirill) {
-          // TIRE: bu kitoblarda muloqot va izoh tiresi o'rnida oddiy defis («- ») yozilgan - ekranda uzun tire ko'rsatiladi
-          var tire = function (t) { return t.replace(/(^|\s)[-\u2013](?=\s)/g, "$1\u2014"); };
           rows.forEach(function (r) {
             r.parts.forEach(function (pt, i) {
-              pt.s = tire(pt.s);
+              pt.s = kmTire(pt.s);
               if (i === 0) { pt.s = pt.s.replace(/^(\s*)[-\u2013](?=\s|$)/, "$1\u2014"); }
             });
-            r.text = tire(r.text);
+            r.text = kmTire(r.text);
           });
         }
         if (kmKirill && kmPref.yz !== "kir") {
@@ -364,31 +513,52 @@
     });
   }
 
-  /* --- bob: satrlardan xatboshilar --- */
+  /* --- bob: satrlardan xatboshilar (EPUB va PDF) --- */
   function kmBlocks(sec) {
+    if (krDoc && krDoc.isEpub) {
+      var epOut = [], pn;
+      for (pn = sec.p; pn <= sec.e; pn++) {
+        (krDoc.pageBlocks[pn] || []).forEach(function (b) {
+          if (b.k === "img") {
+            epOut.push({ k: "img", p: b.p, ratio: b.ratio || 0.67, url: b.url });
+            return;
+          }
+          var pts = (b.parts || []).map(function (pt, idx) {
+            var s = pt.s;
+            if (kmKirill) {
+              s = kmTire(s);
+              if (idx === 0) { s = s.replace(/^(\s*)[-\u2013](?=\s|$)/, "$1\u2014"); }
+              if (kmPref.yz !== "kir") { s = kmLotin(s); }
+            }
+            return { s: s, i: pt.i };
+          });
+          epOut.push({ k: b.k, p: b.p, parts: pts });
+        });
+      }
+      return Promise.resolve(epOut);
+    }
     var ps = [], n;
     for (n = sec.p; n <= sec.e; n++) { ps.push(n); }
     var blocks = [], cur = null, oldR = null;
     var chain = Promise.resolve();
-    ps.forEach(function (pn) {
-      chain = chain.then(function () { return kmLines(pn); }).then(function (pg) {
-        if (pg.img) { blocks.push({ k: "img", p: pn, ratio: pg.ratio }); cur = null; return; }
-        if (!pg.rows.length) { return; }                        // bo'sh oq bet - tashlab ketiladi
-        var birinchi = true;
-        // Betdagi eng o'ng chet: satr undan ancha oldin tugasa - «qisqa satr» (xatboshi oxiri bo'lishi mumkin)
-        var betOng = 0;
+    ps.forEach(function (pn2) {
+      chain = chain.then(function () { return kmLines(pn2); }).then(function (pg) {
+        if (pg.img) { blocks.push({ k: "img", p: pn2, ratio: pg.ratio }); cur = null; return; }
+        if (!pg.rows.length) { return; }
+        var birinchi = true, betOng = 0;
         pg.rows.forEach(function (r) { if (r.r > betOng) { betOng = r.r; } });
         pg.rows.forEach(function (r) {
           var chap = r.x - kmL, ong = kmR - r.r;
           var katta = r.sz >= kmSz * 1.3;
           var markaz = chap > 18 && Math.abs(chap - ong) < 16;
           var parts = r.parts.map(function (p) { return { s: p.s, i: p.i }; });
-          if (katta) { blocks.push({ k: "h", p: pn, parts: parts }); cur = null; birinchi = false; return; }
-          if (markaz) { blocks.push({ k: "c", p: pn, parts: parts }); cur = null; birinchi = false; return; }
-          /* XATBOSHI (2026-10-09, egasi so'radi - o'zbekcha kitoblarda butun bet bitta xatboshi bo'lib chiqardi):
-             birinchi satri surilmagan kitoblarda ham xatboshi ajratiladi - (a) satrlar orasida kattaroq bo'shliq bo'lsa,
-             (b) oldingi satr QISQA tugagan va gap tugatuvchi tinish belgisi bilan yakunlangan bo'lsa yoki yangi satr
-             muloqot tiresi bilan boshlansa. Surilgan birinchi satr - avvalgidek. */
+          if (r.bob === 2 && blocks.length && blocks[blocks.length - 1].bob) {
+            blocks[blocks.length - 1].parts.push({ s: " ", i: false });
+            blocks[blocks.length - 1].parts = blocks[blocks.length - 1].parts.concat(parts);
+            return;
+          }
+          if (katta || r.bob) { blocks.push({ k: "h", p: pn2, parts: parts, bob: !!r.bob }); cur = null; birinchi = false; return; }
+          if (markaz) { blocks.push({ k: "c", p: pn2, parts: parts }); cur = null; birinchi = false; return; }
           var yangi = !cur || chap > 6;
           if (!yangi && oldR) {
             var qisqa = (oldR.ong - oldR.r) > Math.max(40, (oldR.ong - kmL) * 0.12);
@@ -397,17 +567,16 @@
           }
           oldR = { y: r.y, r: r.r, sz: r.sz, text: r.text, ong: betOng };
           if (yangi) {
-            cur = { k: chap > 30 ? "q" : "p", p: pn, parts: parts, tekis: chap <= 6 };
+            cur = { k: chap > 30 ? "q" : "p", p: pn2, parts: parts, tekis: chap <= 6 };
             blocks.push(cur);
           } else {
-            // oldingi satr davomi; satr oxiridagi bo'g'in ko'chirish chizig'i olib tashlanadi
             var oxir = cur.parts[cur.parts.length - 1];
             var bosh = parts[0].s.replace(/^\s+/, "");
             oxir.s = oxir.s.replace(/\s+$/, "");
             if (/[A-Za-zА-Яа-яЁёÀ-ɏ'’ʻ\u2018\u045e\u049b\u0493\u04b3\u040e\u049a\u0492\u04b2]-$/.test(oxir.s) && /^[a-zа-яёà-ÿ\u045e\u049b\u0493\u04b3]/.test(bosh)) { oxir.s = oxir.s.slice(0, -1); }
             else { oxir.s += " "; }
             parts[0].s = bosh;
-            if (birinchi) { cur.parts.push({ pm: pn }); }       // shu yerdan yangi PDF beti boshlanadi
+            if (birinchi) { cur.parts.push({ pm: pn2 }); }
             parts.forEach(function (p) {
               var o2 = cur.parts[cur.parts.length - 1];
               if (o2.pm === undefined && o2.i === p.i) { o2.s += p.s; } else { cur.parts.push(p); }
@@ -420,24 +589,55 @@
     return chain.then(function () { return blocks; });
   }
 
+  function kmIsEpubScroll() {
+    return !!(krDoc && krDoc.isEpub && krMode === "scroll");
+  }
+
   function kmStage() {
     var st = $("kr-text");
-    st.style.height = Math.max(260, (window.innerHeight || 640) - 156) + "px";
+    if (kmIsEpubScroll()) {
+      st.style.height = "auto";
+    } else {
+      st.style.height = Math.max(260, (window.innerHeight || 640) - 156) + "px";
+    }
     return st;
   }
 
   function kmStyle() {
-    var st = $("kr-text"), fl = $("km-flow");
+    var st = $("kr-text"), fl = $("km-flow"), scr = $("scr-oqish");
     st.className = "kr-text km-" + kmPref.th + " km-" + kmPref.ff;
     fl.style.fontSize = KM_SIZES[kmPref.fs] + "px";
     fl.style.lineHeight = String(KM_GAPS[kmPref.lh]);
+    if (scr && (krMode === "text" || kmIsEpubScroll())) {
+      scr.classList.remove("km-bg-tun", "km-bg-sepia", "km-bg-kun");
+      scr.classList.add("km-bg-" + kmPref.th);
+      document.body.classList.toggle("kr-sepia", kmPref.th === "sepia");
+      document.body.classList.toggle("kr-kun", kmPref.th === "kun");
+    }
   }
 
-  // Ustunlarga bo'lish va har belgi (data-p) qaysi "ekran"da ekanini hisoblash
   function kmLayout() {
     var st = kmStage(), fl = $("km-flow");
-    var W = st.clientWidth || 320, H = st.clientHeight || 480;
+    var W = st.clientWidth || 320, H = (st.clientHeight - (parseFloat(window.getComputedStyle(st).paddingTop) || 0)) || 480;
     kmStyle();
+    if (kmIsEpubScroll()) {
+      fl.style.width = "100%";
+      fl.style.height = "auto";
+      fl.style.columnWidth = "auto";
+      fl.style.webkitColumnWidth = "auto";
+      fl.style.transform = "none";
+      Array.prototype.forEach.call(fl.querySelectorAll(".km-img"), function (el) {
+        var r = parseFloat(el.getAttribute("data-r")) || 0.65;
+        var w = Math.min(W - 44, 340);
+        el.style.width = w + "px";
+        el.style.height = (w / r) + "px";
+      });
+      kmScreens = 1;
+      kmMarks = Array.prototype.map.call(fl.querySelectorAll("[data-p]"), function (el) {
+        return { p: parseInt(el.getAttribute("data-p"), 10), s: 0, k: el.getAttribute("data-k"), el: el };
+      });
+      return;
+    }
     fl.style.width = W + "px";
     fl.style.height = H + "px";
     fl.style.columnWidth = W + "px";
@@ -450,19 +650,17 @@
     });
     kmScreens = Math.max(1, Math.round(fl.scrollWidth / W));
     kmMarks = Array.prototype.map.call(fl.querySelectorAll("[data-p]"), function (el) {
-      return { p: parseInt(el.getAttribute("data-p"), 10), s: Math.max(0, Math.floor((el.offsetLeft + 1) / W)), k: el.getAttribute("data-k") };
+      return { p: parseInt(el.getAttribute("data-p"), 10), s: Math.max(0, Math.floor((el.offsetLeft + 1) / W)), k: el.getAttribute("data-k"), el: el };
     });
   }
 
   function kmMove(anim) {
+    if (kmIsEpubScroll()) { return; }
     var fl = $("km-flow"), W = $("kr-text").clientWidth || 320;
     fl.style.transition = anim ? "transform .26s cubic-bezier(.3,.7,.3,1)" : "none";
     fl.style.transform = "translate3d(" + (-kmScr * W) + "px,0,0)";
   }
 
-  // Hozirgi ekrandagi joy: PDF beti va blok raqami
-  // oxirgi = true: ekrandagi OXIRGI belgi (bet raqami uchun - surgich bilan kelingan bet aynan ko'rinsin);
-  // aks holda birinchisi (harf o'zgarganda joyni ushlab turish uchun)
   function kmHere(oxirgi) {
     var joy = null;
     for (var i = 0; i < kmMarks.length; i++) {
@@ -473,13 +671,52 @@
     return joy || kmMarks[0] || null;
   }
 
+  /* Joy = bet + shu bet ichidagi ulush (0..1). Bob emas, BET ichida: mundarija keyin topilsa yoki harf kattaligi o'zgarsa ham
+     xuddi shu xatboshini ko'rsatadi. */
+  function kmUlush(m) {
+    var bor = m ? kmMarks.filter(function (q) { return q.p === m.p; }) : [];
+    return bor.length > 1 ? bor.indexOf(m) / bor.length : 0;
+  }
+  function kmTop(p, u, bob) {
+    var bor = kmMarks.filter(function (m) { return m.p === p; }), i;
+    if (!bor.length) {
+      for (i = 0; i < kmMarks.length; i++) { if (kmMarks[i].p > p) { return kmMarks[i]; } }
+      return kmMarks[kmMarks.length - 1] || null;
+    }
+    if (bob) {                                                    // mundarijadan: bob bet o'rtasida boshlansa ham sarlavhaning o'ziga
+      for (i = 0; i < bor.length; i++) { if (bor[i].el.tagName === "H3") { return bor[i]; } }
+    }
+    return bor[Math.min(bor.length - 1, Math.round((u || 0) * bor.length))];
+  }
+  function kmSur(m) {
+    var y = m ? m.el.getBoundingClientRect().top + (window.scrollY || 0) - 70 : 0;
+    try { window.scrollTo(0, Math.max(0, y)); } catch (e) {}
+  }
+
   function kmSync() {
     var joy = kmHere(true), sec = kmToc[kmSec];
     if (!joy || !sec) { return; }
-    krSet(joy.p);
-    ktBet(krId, krLang, joy.p);
-    $("kr-t").textContent = sec.real ? sec.t : ktName(krId);
+    krCurU = kmUlush(joy);
+    krSet(joy.p, krCurU);
+    ktBet(krId, krLang, joy.p, krN, krCurU);
+    $("kr-t").textContent = sec.real ? kmTocTitle(sec) : ktName(krId);
     kmMarkIcon();
+  }
+
+  function kmScrollPos() {
+    if (!kmIsEpubScroll() || kmSec < 0 || kmBusy) { return; }
+    var chiziq = (window.innerHeight || 600) * 0.35, best = null, i;
+    for (i = 0; i < kmMarks.length; i++) {
+      if (kmMarks[i].el.getBoundingClientRect().top <= chiziq) { best = kmMarks[i]; } else { break; }
+    }
+    best = best || kmMarks[0];
+    if (!best) { return; }
+    var u = kmUlush(best);
+    if (best.p !== krCur || Math.abs(u - krCurU) > 0.05) {
+      krCurU = u;
+      krSet(best.p, u);
+      ktBet(krId, krLang, best.p, krN, u);
+    }
   }
 
   function kmRender(blocks) {
@@ -491,19 +728,26 @@
       if (b.k === "img") {
         el = document.createElement("div");
         el.className = "km-img";
-        el.setAttribute("data-r", String(b.ratio));
-        (function (box, pn) {
-          krDoc.getPage(pn).then(function (pg) {
-            if (gen !== krGen) { return; }
-            var base = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: Math.min(2.2, 900 / base.width) });
-            var c = document.createElement("canvas");
-            c.width = Math.floor(vp.width);
-            c.height = Math.floor(vp.height);
-            return pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(function () {
-              if (gen === krGen && box.parentNode) { box.appendChild(c); } else { c.width = 0; c.height = 0; }
-            });
-          })["catch"](function () {});
-        })(el, b.p);
+        el.setAttribute("data-r", String(b.ratio || 0.67));
+        if (b.url) {
+          var im = document.createElement("img");
+          im.alt = "";
+          im.src = b.url;
+          el.appendChild(im);
+        } else {
+          (function (box, pn) {
+            krDoc.getPage(pn).then(function (pg) {
+              if (gen !== krGen) { return; }
+              var base = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: Math.min(2.2, 900 / base.width) });
+              var c = document.createElement("canvas");
+              c.width = Math.floor(vp.width);
+              c.height = Math.floor(vp.height);
+              return pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(function () {
+                if (gen === krGen && box.parentNode) { box.appendChild(c); } else { c.width = 0; c.height = 0; }
+              });
+            })["catch"](function () {});
+          })(el, b.p);
+        }
       } else {
         el = document.createElement(b.k === "h" ? "h3" : "p");
         if (b.k === "h" && oldingi === "h") { el.className = "km-h2"; }
@@ -515,6 +759,7 @@
             var a = document.createElement("a");
             a.className = "km-pm";
             a.setAttribute("data-p", String(p.pm));
+            a.setAttribute("data-k", String(i));
             el.appendChild(a);
           } else if (p.i) {
             var it = document.createElement("i");
@@ -530,9 +775,21 @@
       fl.appendChild(el);
       oldingi = b.k;
     });
+    if (kmIsEpubScroll() && kmToc.length > 1) {
+      var nav = document.createElement("div"), x = kmX();
+      nav.className = "km-sec-nav";
+      var bPrev = document.createElement("button"), bNext = document.createElement("button");
+      bPrev.type = "button"; bPrev.textContent = x.prevCh; bPrev.disabled = kmSec <= 0;
+      bNext.type = "button"; bNext.textContent = x.nextCh; bNext.disabled = kmSec >= kmToc.length - 1;
+      bPrev.addEventListener("click", function () { if (kmSec > 0) { kmOpenSec(kmSec - 1, null); } });
+      bNext.addEventListener("click", function () { if (kmSec < kmToc.length - 1) { kmOpenSec(kmSec + 1, null); } });
+      nav.appendChild(bPrev);
+      nav.appendChild(bNext);
+      fl.appendChild(nav);
+    }
   }
 
-  // Bo'limni ochish. qayer: {p: bet} | {k: blok} | {oxir: true} | bo'sh (boshidan)
+  // Bo'limni ochish. qayer: {p: bet, u: ulush} | {k: blok} | {oxir: true} | bo'sh
   function kmOpenSec(i, qayer) {
     var sec = kmToc[i];
     if (!sec || kmBusy) { return; }
@@ -542,9 +799,8 @@
     kmBlocks(sec).then(function (blocks) {
       clearTimeout(kut);
       kmBusy = false;
-      if (gen !== krGen || my !== kmGenLocal || krMode !== "text") { return; }
+      if (gen !== krGen || my !== kmGenLocal || (krMode !== "text" && !kmIsEpubScroll())) { return; }
       if (!blocks.length) {
-        // Bo'lim butunlay bo'sh betlardan iborat: yo'nalish bo'yicha keyingisiga o'tamiz
         var qoshni = (qayer && qayer.oxir) ? i - 1 : i + 1;
         if (kmToc[qoshni]) { kmOpenSec(qoshni, (qayer && qayer.oxir) ? { oxir: true } : null); return; }
       }
@@ -552,12 +808,20 @@
       kmSec = i;
       kmRender(blocks);
       kmLayout();
+      if (kmIsEpubScroll()) {
+        $("kr-t").textContent = sec.real ? kmTocTitle(sec) : ktName(krId);
+        kmSur(qayer && qayer.p ? kmTop(qayer.p, qayer.u, qayer.bob) : null);
+        kmScrollPos();
+        return;
+      }
       kmScr = 0;
-      if (qayer && qayer.oxir) { kmScr = kmScreens - 1; }
-      else if (qayer && qayer.k != null) {
+      if (qayer && qayer.oxir) {
+        kmScr = kmScreens - 1;
+      } else if (qayer && qayer.k != null) {
         kmMarks.forEach(function (m) { if (m.k === String(qayer.k)) { kmScr = m.s; } });
       } else if (qayer && qayer.p) {
-        for (var j = 0; j < kmMarks.length; j++) { if (kmMarks[j].p >= qayer.p) { kmScr = kmMarks[j].s; break; } }
+        var tm = kmTop(qayer.p, qayer.u, qayer.bob);
+        if (tm) { kmScr = tm.s; }
       }
       kmMove(false);
       kmSync();
@@ -573,26 +837,26 @@
     return 0;
   }
 
-  // Matn rejimini ko'rsatish (rejim almashganda va kitob ochilganda)
   function kmShow() {
     kmStage();
-    kmOpenSec(kmSecOf(krCur), { p: krCur });
+    kmOpenSec(kmSecOf(krCur), { p: krCur, u: krCurU });
   }
 
-  function kmGoPage(p) {
+  function kmGoPage(p, u, bob) {
     var i = kmSecOf(p);
     if (i === kmSec && !kmBusy) {
-      kmScr = 0;
-      for (var j = 0; j < kmMarks.length; j++) { if (kmMarks[j].p >= p) { kmScr = kmMarks[j].s; break; } }
+      var m = kmTop(p, u, bob);
+      if (kmIsEpubScroll()) { kmSur(m); kmScrollPos(); return; }
+      kmScr = m ? m.s : 0;
       kmMove(false);
       kmSync();
     } else {
-      kmOpenSec(i, { p: p });
+      kmOpenSec(i, { p: p, u: u || 0, bob: bob });
     }
   }
 
   function kmTurn(dir) {
-    if (kmBusy || krMode !== "text") { return; }
+    if (kmBusy || krMode !== "text" || kmIsEpubScroll()) { return; }
     var n = kmScr + dir;
     if (n < 0) {
       if (kmSec > 0) { kmOpenSec(kmSec - 1, { oxir: true }); } else { kmMove(true); }
@@ -608,8 +872,8 @@
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.selectionChanged(); } } catch (e) {}
   }
 
-  // Harf/fon o'zgarganda: o'qilayotgan joy saqlanib qoladi
   function kmRelayout() {
+    if (kmIsEpubScroll()) { kmLayout(); kmSur(kmTop(krCur, krCurU)); return; }
     if (krMode !== "text" || kmSec < 0) { kmStyle(); return; }
     var joy = kmHere();
     kmLayout();
@@ -621,12 +885,18 @@
   }
 
   function kmDown(ev) {
-    if (krMode !== "text" || kmBusy) { return; }
+    if (kmBusy) { return; }
+    if (kmIsEpubScroll()) {
+      if (ev.target && ev.target.closest && ev.target.closest("button")) { return; }
+      kmDrag = { x: ev.clientX, y: ev.clientY, dx: 0, yon: false, scrollTap: true };
+      return;
+    }
+    if (krMode !== "text") { return; }
     kmDrag = { x: ev.clientX, y: ev.clientY, dx: 0, yon: false };
   }
   function kmDragMove(ev) {
     var d = kmDrag;
-    if (!d) { return; }
+    if (!d || d.scrollTap) { return; }
     d.dx = ev.clientX - d.x;
     if (!d.yon && Math.abs(d.dx) < 10) { return; }
     d.yon = true;
@@ -638,32 +908,45 @@
     var d = kmDrag;
     kmDrag = null;
     if (!d) { return; }
+    if (d.scrollTap) {
+      if (Math.abs(ev.clientX - d.x) < 10 && Math.abs(ev.clientY - d.y) < 10) { krImmToggle(); }
+      return;
+    }
     var st = $("kr-text").getBoundingClientRect(), W = st.width || 320;
     if (!d.yon) {
       if (Math.abs(ev.clientY - d.y) > 12) { return; }
       var fx = (ev.clientX - st.left) / W;
-      if (fx > 0.66) { kmTurn(1); } else if (fx < 0.34) { kmTurn(-1); }
+      if (fx > 0.66) { kmTurn(1); } else if (fx < 0.34) { kmTurn(-1); } else { krImmToggle(); }
       return;
     }
     if (Math.abs(d.dx) > W * 0.16) { kmTurn(d.dx < 0 ? 1 : -1); } else { kmMove(true); }
   }
 
-  /* --- xatcho'plar --- */
-  function kmMarkAll() {
-    var all = {};
-    try { all = JSON.parse(window.localStorage.getItem("hp_kt_xat") || "{}") || {}; } catch (e) { all = {}; }
-    return all;
+  /* --- xatcho'plar (server bazasi bilan sinxron) --- */
+  function kmMarkList() {
+    // Xatcho'p boshqa bet sonli nusxada qo'yilgan bo'lsa (PDF o'rniga EPUB) - beti mutanosib ko'chiriladi
+    return (krId && krLang) ? ktMarksGet(krId, krLang).map(function (m) {
+      return m.n && krN && m.n !== krN ? { p: krKochir(m.p, m.n), n: krN, u: 0, t: m.t, c: m.c, at: m.at } : m;
+    }) : [];
   }
-  function kmMarkList() { return (kmMarkAll()[krId + "_" + krLang] || []).slice(); }
   function kmMarkSave(list) {
-    var all = kmMarkAll();
-    all[krId + "_" + krLang] = list.slice(0, 60);
-    try { window.localStorage.setItem("hp_kt_xat", JSON.stringify(all)); } catch (e) {}
+    if (krId && krLang) { ktMarksSet(krId, krLang, list); }
   }
   function kmMarkIcon() {
     var bor = kmMarkList().some(function (m) { return m.p === krCur; });
     $("kr-mark").innerHTML = bor ? KM_ICON.markOn : KM_ICON.mark;
     $("kr-mark").classList.toggle("on", bor);
+  }
+  function kmPageSnippet(p) {
+    if (krDoc && krDoc.isEpub) {
+      var blks = krDoc.pageBlocks[p] || [];
+      var raw = blks.map(function (b) { return b.text || ""; }).join(" ").replace(/\s+/g, " ").trim();
+      if (kmKirill && kmPref.yz !== "kir") { raw = kmLotin(raw); }
+      return Promise.resolve(raw.slice(0, 90));
+    }
+    return kmLines(p).then(function (pg) {
+      return (pg.rows || []).slice(0, 3).map(function (r) { return r.text; }).join(" ").slice(0, 90);
+    });
   }
   function kmMarkToggle() {
     if (!krDoc) { return; }
@@ -675,12 +958,11 @@
       kmMarkIcon();
       return;
     }
-    var p = krCur;
-    kmLines(p).then(function (pg) {
-      var matn = (pg.rows || []).slice(0, 3).map(function (r) { return r.text; }).join(" ").slice(0, 90);
+    var p = krCur, u = krCurU || 0;
+    kmPageSnippet(p).then(function (matn) {
       var sec = kmToc[kmSecOf(p)];
-      list.push({ p: p, t: matn, c: sec && sec.real ? sec.t : "", at: Date.now() });
-      list.sort(function (a, b) { return a.p - b.p; });
+      list.push({ p: p, n: krN, u: u, t: matn, c: sec && sec.real ? kmTocTitle(sec) : "", at: Math.floor(Date.now() / 1000) });
+      list.sort(function (a, b) { return a.p - b.p || (a.u || 0) - (b.u || 0); });
       kmMarkSave(list);
       showToast(x.markOn);
       kmMarkIcon();
@@ -696,16 +978,25 @@
     kmNavRender();
   }
   function kmNavClose() { kmFindGen++; $("km-nav").classList.add("hidden"); }
-  function kmNavGo(p) { kmNavClose(); krGo(p); }
+  function kmNavGo(p, u, bob) { kmNavClose(); krGo(p, u || 0, bob); }
 
-  function kmNavRow(title, sub, onGo, onDel) {
+  function kmNavRow(title, sub, onGo, onDel, hlSpan) {
     var row = document.createElement("div");
     row.className = "km-row";
     var b = document.createElement("button");
     b.type = "button";
     b.className = "km-row-b";
     var t = document.createElement("b");
-    t.textContent = title;
+    if (hlSpan) {
+      t.appendChild(document.createTextNode(hlSpan.pre));
+      var mk = document.createElement("mark");
+      mk.className = "km-hl";
+      mk.textContent = hlSpan.hit;
+      t.appendChild(mk);
+      t.appendChild(document.createTextNode(hlSpan.post));
+    } else {
+      t.textContent = title;
+    }
     b.appendChild(t);
     if (sub) { var s = document.createElement("small"); s.textContent = sub; b.appendChild(s); }
     b.addEventListener("click", onGo);
@@ -738,7 +1029,7 @@
     if (kmNavTab === "toc") {
       var hozir = kmSecOf(krCur);
       kmToc.forEach(function (sec, i) {
-        var row = kmNavRow(sec.t, x.pg(sec.p), function () { kmNavGo(sec.p); });
+        var row = kmNavRow(kmTocTitle(sec), x.pg(sec.p), function () { kmNavGo(sec.p, 0, sec.real); });
         if (i === hozir) { row.classList.add("on"); }
         box.appendChild(row);
       });
@@ -753,7 +1044,9 @@
         box.appendChild(p);
       }
       list.forEach(function (m) {
-        box.appendChild(kmNavRow((m.c ? m.c + " · " : "") + x.pg(m.p), m.t ? m.t + "…" : "", function () { kmNavGo(m.p); }, function () {
+        var mTitle = (m.c ? (kmKirill && kmPref.yz !== "kir" ? kmLotin(m.c) : m.c) + " · " : "") + x.pg(m.p);
+        var mSub = m.t ? (kmKirill && kmPref.yz !== "kir" ? kmLotin(m.t) : m.t) + "…" : "";
+        box.appendChild(kmNavRow(mTitle, mSub, function () { kmNavGo(m.p, m.u || 0); }, function () {
           kmMarkSave(kmMarkList().filter(function (q) { return q.p !== m.p; }));
           kmMarkIcon();
           kmNavRender();
@@ -767,22 +1060,48 @@
     }
   }
 
-  // Qidiruv uchun betning oddiy matni: yengil yo'l (shrift nomlari yuklanmaydi), kesh alohida
-  var kmPlainCache = {};
-  function kmPlain(n) {
-    if (kmCache[n]) { return Promise.resolve((kmCache[n].rows || []).map(function (r) { return r.text; }).join(" ")); }
-    if (kmPlainCache[n] !== undefined) { return Promise.resolve(kmPlainCache[n]); }
-    return krDoc.getPage(n).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
-      var t = (tc.items || []).map(function (it) { return it.str + (it.hasEOL ? " " : ""); }).join("").replace(/-\s+(?=[a-zа-яё])/g, "").replace(/\s+/g, " ").trim();
-      kmPlainCache[n] = t;
-      return t;
+  /* --- Lotin va kirillda to'g'ri qidiruv (zaxira shrift harflari va apostroflar bilan) --- */
+  function kmNormSearch(s) {
+    return (s || "").replace(/[\u2018\u2019\u02bb\u02bc`\u00b4]/g, "'").toLowerCase();
+  }
+
+  function kmJoinHyphen(rows) {
+    var out = "";
+    (rows || []).forEach(function (r) {
+      var t = r.text || "";
+      if (!t) { return; }
+      if (!out) { out = t; return; }
+      if (/[A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ'’ʻ\u2018]-$/.test(out) && /^[a-zа-яёўқғҳ]/.test(t)) {
+        out = out.slice(0, -1) + t;
+      } else {
+        out += " " + t;
+      }
+    });
+    return out.replace(/\s+/g, " ").trim();
+  }
+
+  function kmPlainPair(n) {
+    if (kmPlainCache[n]) { return Promise.resolve(kmPlainCache[n]); }
+    if (krDoc && krDoc.isEpub) {
+      var raw = ((krDoc.pageBlocks[n] || []).map(function (b) { return b.text || ""; }).join(" ")).replace(/\s+/g, " ").trim();
+      var objE = { raw: raw, lot: /[\u0400-\u04ff]/.test(raw) ? kmLotin(raw) : raw };
+      kmPlainCache[n] = objE;
+      return Promise.resolve(objE);
+    }
+    return kmRawRows(n).then(function (pg) {
+      var raw2 = kmJoinHyphen(pg.rows);
+      var objP = { raw: raw2, lot: /[\u0400-\u04ff]/.test(raw2) ? kmLotin(raw2) : raw2 };
+      kmPlainCache[n] = objP;
+      return objP;
     });
   }
 
   function kmFind() {
-    var soz = ($("km-find-in").value || "").replace(/\s+/g, " ").trim().toLowerCase();
+    var rawQuery = ($("km-find-in").value || "").replace(/\s+/g, " ").trim();
+    var soz = kmNormSearch(rawQuery);
     if (soz.length < 2 || !krDoc) { return; }
     try { $("km-find-in").blur(); } catch (e) {}
+    var isKirQuery = /[\u0400-\u04ff]/.test(soz);
     var x = kmX(), box = $("km-nav-list"), my = ++kmFindGen, gen = krGen, topildi = 0;
     box.innerHTML = "";
     var st = document.createElement("p");
@@ -797,19 +1116,26 @@
       }
       st.textContent = x.finding(p, krN);
       var bet = p++;
-      kmPlain(bet).then(function (matn) {
+      kmPlainPair(bet).then(function (pair) {
         if (my !== kmFindGen || gen !== krGen) { return; }
-        var past = matn.toLowerCase(), i = past.indexOf(soz), marta = 0;
+        var matn = isKirQuery ? pair.raw : pair.lot;
+        var norm = kmNormSearch(matn), i = norm.indexOf(soz), marta = 0;
         while (i >= 0 && marta < 3 && topildi < 60) {
           var a = Math.max(0, i - 36), b = Math.min(matn.length, i + soz.length + 46);
+          var pre = (a > 0 ? "…" : "") + matn.slice(a, i);
+          var hit = matn.slice(i, i + soz.length);
+          var post = matn.slice(i + soz.length, b) + (b < matn.length ? "…" : "");
+          if (isKirQuery && kmKirill && kmPref.yz !== "kir") {
+            pre = kmLotin(pre); hit = kmLotin(hit); post = kmLotin(post);
+          }
           var sec = kmToc[kmSecOf(bet)];
-          box.appendChild(kmNavRow((a > 0 ? "…" : "") + matn.slice(a, b) + (b < matn.length ? "…" : ""),
-                                   (sec && sec.real ? sec.t + " · " : "") + x.pg(bet), (function (q) { return function () { kmNavGo(q); }; })(bet)));
+          box.appendChild(kmNavRow("", (sec && sec.real ? kmTocTitle(sec) + " · " : "") + x.pg(bet),
+            (function (q, qu) { return function () { kmNavGo(q, qu); }; })(bet, i / matn.length), null,
+            { pre: pre, hit: hit, post: post }));
           topildi++;
           marta++;
-          i = past.indexOf(soz, i + soz.length);
+          i = norm.indexOf(soz, i + soz.length);
         }
-        // har 12 betda brauzerga nafas - oyna qotib qolmasin
         if (bet % 12 === 0) { setTimeout(qadam, 0); } else { qadam(); }
       })["catch"](function () { qadam(); });
     };
@@ -825,7 +1151,7 @@
   function kmSetClose() { $("km-set").classList.add("hidden"); }
 
   function kmSetRender() {
-    var x = kmX();
+    var x = kmX(), isEpub = !!(krDoc && krDoc.isEpub);
     $("km-set-ttl").textContent = x.set;
     $("km-l-mode").textContent = x.mode;
     $("km-l-size").textContent = x.size;
@@ -839,7 +1165,8 @@
       b.classList.toggle("on", krMode === m[0]);
     });
     $("km-m-text").classList.toggle("hidden", !kmHasText);
-    $("km-only-text").classList.toggle("hidden", krMode !== "text");
+    $("km-m-flip").classList.toggle("hidden", isEpub);
+    $("km-only-text").classList.toggle("hidden", krMode !== "text" && !isEpub);
     $("km-size-n").textContent = String(kmPref.fs + 1) + " / " + KM_SIZES.length;
     $("km-size-m").disabled = kmPref.fs <= 0;
     $("km-size-p").disabled = kmPref.fs >= KM_SIZES.length - 1;
@@ -902,11 +1229,16 @@
       st.addEventListener("pointercancel", function () { kmDrag = null; kmMove(true); });
     } else {
       st.addEventListener("click", function (ev) {
+        if (kmIsEpubScroll()) {
+          if (ev.target && ev.target.closest && ev.target.closest("button")) { return; }
+          krImmToggle();
+          return;
+        }
         var r = st.getBoundingClientRect(), fx = (ev.clientX - r.left) / (r.width || 1);
-        if (fx > 0.66) { kmTurn(1); } else if (fx < 0.34) { kmTurn(-1); }
+        if (fx > 0.66) { kmTurn(1); } else if (fx < 0.34) { kmTurn(-1); } else { krImmToggle(); }
       });
     }
-    window.addEventListener("resize", function () { if (krDoc && krMode === "text" && !kmBusy) { kmRelayout(); } });
+    window.addEventListener("resize", function () { if (krDoc && (krMode === "text" || kmIsEpubScroll()) && !kmBusy) { kmRelayout(); } });
   }
 
   kmSetup();

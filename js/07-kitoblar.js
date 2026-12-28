@@ -1,4 +1,4 @@
-/* Kitoblar: kutubxona javoni, kitob sahifasi va ilova ichida o'qish (PDF)
+/* Kitoblar: kutubxona javoni, kitob sahifasi va ilova ichida o'qish (PDF va EPUB)
    Ilova kodi bir necha faylga bo'lingan; hammasi BIR umumiy maydonda ishlaydi
    va index.html dagi TARTIBDA yuklanadi. Yuklanish paytida keyingi fayldagi
    narsani chaqirmang - tekshiruv: tools/tartib.js */
@@ -6,8 +6,8 @@
   /* Fayllar bot tomonda (hpkitob.py): egasi kitobni baza guruhidagi mavzuga tashlaydi, bot o'zi taniydi.
      Ro'yxat /api/books dan keladi; kitob yo'q bo'lsa javon chiqmaydi ("Tez orada: Kitoblar" turadi).
      Birinchi kitob bepul, qolganlari galleonga (albomlar kabi: bir marta, doim ochiq).
-     O'qish: PDF serverdan bo'laklab olinadi va pdf.js (lib/pdfjs, Mozilla) sahifalarni chizadi.
-     Qayerda to'xtagani shu qurilmada eslab qolinadi (hp_kt_bet). */
+     O'qish: EPUB bo'lsa brauzerning o'zida (07-kitob-epub.js), PDF bo'lsa pdf.js (lib/pdfjs, Mozilla) sahifalarni chizadi.
+     Qayerda to'xtagani va xatcho'plari ham qurilmada, ham server bazasida saqlanadi (/api/books/state). */
   var API_BOOKS = "https://bot.tizimshunos.uz/api/books";
   var KT_ORDER = ["kt1", "kt2", "kt3", "kt4", "kt5", "kt6", "kt7"];
   var KT_YEAR = { kt1: 1997, kt2: 1998, kt3: 1999, kt4: 2000, kt5: 2003, kt6: 2005, kt7: 2007 };
@@ -45,7 +45,8 @@
   var KT_TX = {
     uz: { shelf: "Kitoblar", cnt: function (n) { return n + " ta kitob"; }, kick: "Kutubxona", ttl: "Kitob",
           num: function (n) { return n + "-kitob"; }, soon: "Tez orada", test: "Sinov", open: "Ochish",
-          read: "O'qish", cont: function (n) { return "Davom etish · " + n + "-bet"; },
+          read: "O'qish", cont: function (n, f) { return "Davom etish · " + n + "-bet" + (f ? " · " + f + "%" : ""); },
+          readPct: function (n) { return n >= 100 ? "O'qilgan" : n + "% o'qildi"; },
           dl: function (f, s) { return "Yuklab olish · " + f + (s ? " · " + s : ""); },
           hint: "Yuklab olingan fayl bot bilan suhbatingizga tushadi.", big: "Bu nusxa hajmi katta — uni faqat yuklab olish mumkin.",
           nolang: function (l) { return "Bu kitob hozircha faqat " + l + " tilida bor."; },
@@ -54,11 +55,12 @@
           have: function (n) { return "Hamyoningizda " + n + " galleon"; },
           ask: function (nom, n, bor) { return "Kitob ochilsinmi?\n\n«" + nom + "» — " + n + " galleon. Sizda " + bor + " galleon bor. Kitob doim ochiq qoladi."; },
           yes: "Ochish", no: "Hozir emas", done: "Kitob ochildi",
-          swipe: "Varaqlash uchun betni suring yoki chetini bosing", loading: "Kitob ochilmoqda…", rfail: "Kitob ochilmadi. Internetni tekshirib, qayta urinib ko'ring.", retry: "Qayta urinish",
+          swipe: "Varaqlash uchun suring · to'liq ekran uchun o'rtaga bosing", loading: "Kitob ochilmoqda…", rfail: "Kitob ochilmadi. Internetni tekshirib, qayta urinib ko'ring.", retry: "Qayta urinish",
           pg: function (a, b) { return a + " / " + b; } },
     ru: { shelf: "Книги", cnt: function (n) { return n + " книг"; }, kick: "Библиотека", ttl: "Книга",
           num: function (n) { return "Книга " + n; }, soon: "Скоро", test: "Тест", open: "Открыть",
-          read: "Читать", cont: function (n) { return "Продолжить · стр. " + n; },
+          read: "Читать", cont: function (n, f) { return "Продолжить · стр. " + n + (f ? " · " + f + "%" : ""); },
+          readPct: function (n) { return n >= 100 ? "Прочитано" : "прочитано " + n + "%"; },
           dl: function (f, s) { return "Скачать · " + f + (s ? " · " + s : ""); },
           hint: "Скачанный файл придёт в ваш чат с ботом.", big: "Этот файл слишком большой — его можно только скачать.",
           nolang: function (l) { return "Эта книга пока есть только на языке: " + l + "."; },
@@ -67,11 +69,12 @@
           have: function (n) { return "В кошельке " + n + " галлеонов"; },
           ask: function (nom, n, bor) { return "Открыть книгу?\n\n«" + nom + "» — " + n + " галлеонов. У вас " + bor + ". Книга останется открытой навсегда."; },
           yes: "Открыть", no: "Не сейчас", done: "Книга открыта",
-          swipe: "Листайте: проведите по странице или нажмите на её край", loading: "Книга открывается…", rfail: "Книга не открылась. Проверьте интернет и попробуйте ещё раз.", retry: "Повторить",
+          swipe: "Листайте свайпом · нажмите по центру для полного экрана", loading: "Книга открывается…", rfail: "Книга не открылась. Проверьте интернет и попробуйте ещё раз.", retry: "Повторить",
           pg: function (a, b) { return a + " / " + b; } },
     en: { shelf: "Books", cnt: function (n) { return n + " books"; }, kick: "Library", ttl: "Book",
           num: function (n) { return "Book " + n; }, soon: "Coming soon", test: "Test", open: "Open",
-          read: "Read", cont: function (n) { return "Continue · page " + n; },
+          read: "Read", cont: function (n, f) { return "Continue · page " + n + (f ? " · " + f + "%" : ""); },
+          readPct: function (n) { return n >= 100 ? "Finished" : n + "% read"; },
           dl: function (f, s) { return "Download · " + f + (s ? " · " + s : ""); },
           hint: "The downloaded file arrives in your chat with the bot.", big: "This file is too large — it can only be downloaded.",
           nolang: function (l) { return "This book is only available in " + l + " for now."; },
@@ -80,7 +83,7 @@
           have: function (n) { return n + " Galleons in your wallet"; },
           ask: function (nom, n, bor) { return "Unlock this book?\n\n“" + nom + "” — " + n + " Galleons. You have " + bor + ". It stays unlocked forever."; },
           yes: "Unlock", no: "Not now", done: "Book unlocked",
-          swipe: "Swipe the page or tap its edge to turn it", loading: "Opening the book…", rfail: "The book didn't open. Check your connection and try again.", retry: "Try again",
+          swipe: "Swipe to turn pages · tap the middle for full screen", loading: "Opening the book…", rfail: "The book didn't open. Check your connection and try again.", retry: "Try again",
           pg: function (a, b) { return a + " / " + b; } }
   };
   var KT_ICON = {
@@ -90,6 +93,7 @@
   var ktData = null;       // {books:[{id, year, free, open, files:{en:{pdf:{size, read}}}}], test}
   var ktKey = "", ktGal = 0, ktPrice = 3, ktAsked = false, ktBuying = false, ktSending = false;
   var ktOpenId = null, ktLang = null, ktScroll = 0, ktPending = null, ktLogged = {};
+  var ktProg = null, ktMarks = null, ktMarksAt = null, ktDirty = {}, ktSyncTm = null, ktFarq = 0;
   // Bot xabari ostidagi "Ilovada o'qish" tugmasi ilovani ?kitob=kt1 bilan ochadi; havola: startapp=kitob
   try {
     var ktHref = /(?:[?&#]kitob=|tgWebAppStartParam=kitob_?)(kt[1-7])?/.exec(window.location.href);
@@ -102,12 +106,12 @@
   function ktX() { return KT_TX[lang] || KT_TX.uz; }
   function ktNum(id) { return parseInt(id.charAt(2), 10); }
   function ktName(id) { return (KT_NOM[lang] || KT_NOM.uz)[ktNum(id) - 1]; }
-  // Yuklab olish VAQTINCHA YOPIQ (egasi, 2026-10-10: fayllar yuklab olishga tayyor emas). Ochish: true.
-  var KT_YUKLASH = false;
+  // Kitob faylini Telegram orqali bot chatiga yuborish OCHIQ (egasi, 2026-12-28)
+  var KT_YUKLASH = true;
   var KT_RASM_V = "8";      // muqova rasmlari almashganda oshiring (fayl nomi o'sha - brauzer eskisini keshdan bermasin)
-  // Muqova ham ilova tilida (egasi, 2026-10-10): kt1-uz.webp, kt1-ru.webp; inglizchasi - qo'shimchasiz
-  function ktTil() { return lang === "uz" || lang === "ru" ? "-" + lang : ""; }
-  function ktArt(id) { return IMG_DIR + "kitob/" + id + ktTil() + ".webp?v=" + KT_RASM_V; }
+  // Muqova tili: javonda ilova tili, kitob sahifasida esa tanlangan kitob tili (egasi, 2026-12-28)
+  function ktTil(lg) { var l = lg || lang; return l === "uz" || l === "ru" ? "-" + l : ""; }
+  function ktArt(id, lg) { return IMG_DIR + "kitob/" + id + ktTil(lg) + ".webp?v=" + KT_RASM_V; }
   function ktBook(id) {
     var list = (ktData && ktData.books) || [];
     for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
@@ -119,16 +123,194 @@
     return (mb >= 10 ? Math.round(mb) : Math.round(mb * 10) / 10) + " MB";
   }
 
-  // Mahalliy ko'rikda server yo'q - namuna (bitta ochiq, ikkita qulflangan kitob)
+  /* --- o'qilgan joy va xatcho'plarni saqlash (mahalliy + server bazasi) --- */
+  function ktStateInit() {
+    if (ktProg && ktMarks) { return; }
+    ktProg = {};
+    ktMarks = {};
+    ktMarksAt = {};
+    try { ktMarksAt = JSON.parse(window.localStorage.getItem("hp_kt_xat_at") || "{}") || {}; } catch (e) { ktMarksAt = {}; }
+    try { ktFarq = parseInt(window.localStorage.getItem("hp_kt_farq"), 10) || 0; } catch (e) { ktFarq = 0; }
+    try { ktProg = JSON.parse(window.localStorage.getItem("hp_kt_prog") || "{}") || {}; } catch (e) { ktProg = {}; }
+    try { ktMarks = JSON.parse(window.localStorage.getItem("hp_kt_xat") || "{}") || {}; } catch (e) { ktMarks = {}; }
+    // Eski hp_kt_bet yozuvlarini yangi tuzilishga ko'chirish
+    try {
+      var oldBet = JSON.parse(window.localStorage.getItem("hp_kt_bet") || "{}") || {};
+      Object.keys(oldBet).forEach(function (k) {
+        var p = parseInt(oldBet[k], 10) || 0;
+        if (p > 0 && !ktProg[k]) { ktProg[k] = { p: p, n: 0, u: 0, at: 1 }; }
+      });
+    } catch (e) {}
+  }
+
+  // Server soati bo'yicha hozir: telefon soati noto'g'ri bo'lsa ham qaysi qurilmadagi yozuv yangiroqligi to'g'ri bilinsin
+  function ktHozir() { return Math.floor(Date.now() / 1000) + ktFarq; }
+
+  function ktSaveLocal() {
+    ktStateInit();
+    try { window.localStorage.setItem("hp_kt_prog", JSON.stringify(ktProg)); } catch (e) {}
+    try { window.localStorage.setItem("hp_kt_xat", JSON.stringify(ktMarks)); } catch (e) {}
+    try { window.localStorage.setItem("hp_kt_xat_at", JSON.stringify(ktMarksAt)); } catch (e) {}
+    try {
+      var bmap = {};
+      Object.keys(ktProg).forEach(function (k) { if (ktProg[k] && ktProg[k].p) { bmap[k] = ktProg[k].p; } });
+      window.localStorage.setItem("hp_kt_bet", JSON.stringify(bmap));
+    } catch (e) {}
+  }
+
+  function ktPushItems(items) {
+    var init = ktInit();
+    if (!init || !items || !items.length || !window.fetch) { return; }
+    window.fetch(API_BOOKS + "/state", {
+      method: "POST",
+      keepalive: true,                                            // ilova yopilayotganda ham yetib borsin
+      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": init },
+      body: JSON.stringify({ items: items })
+    })["catch"](function () {});
+  }
+
+  function ktSyncFlush() {
+    if (ktSyncTm) { clearTimeout(ktSyncTm); ktSyncTm = null; }
+    var keys = Object.keys(ktDirty);
+    if (!keys.length) { return; }
+    ktStateInit();
+    var items = [];
+    keys.forEach(function (k) {
+      var d = ktDirty[k], sp = k.split("_");
+      if (sp.length !== 2) { return; }
+      var obj = { book: sp[0], lang: sp[1] };
+      if (d.p && ktProg[k]) { obj.prog = { p: ktProg[k].p, n: ktProg[k].n || 0, u: ktProg[k].u || 0 }; }
+      if (d.m) { obj.marks = ktMarks[k] || []; }
+      items.push(obj);
+    });
+    ktDirty = {};
+    ktPushItems(items);
+  }
+
+  function ktQueueSync(id, lg, isProg, isMarks, now) {
+    var k = id + "_" + lg;
+    if (!ktDirty[k]) { ktDirty[k] = {}; }
+    if (isProg) { ktDirty[k].p = true; }
+    if (isMarks) { ktDirty[k].m = true; }
+    if (now) { ktSyncFlush(); return; }
+    // Har varaqlashda emas: 10 soniyada bir, yana kitob yopilganda va ilova yashiringanda
+    if (!ktSyncTm) { ktSyncTm = setTimeout(ktSyncFlush, 10000); }
+  }
+
+  /* Qurilma va serverdagi yozuvlar: qaysi biri YANGIROQ bo'lsa o'sha qoladi. Xatcho'pda ham (bo'sh ro'yxat - hammasi
+     o'chirilgan - ham yozuv), aks holda bir telefonda o'chirilgani boshqasidan qaytib kelardi. */
+  function ktMergeServer(srvProg, srvMarks, srvAt, soat) {
+    ktStateInit();
+    if (soat > 0) {
+      ktFarq = soat - Math.floor(Date.now() / 1000);
+      if (Math.abs(ktFarq) < 5) { ktFarq = 0; }
+      try { window.localStorage.setItem("hp_kt_farq", String(ktFarq)); } catch (e) {}
+    }
+    var sp = srvProg || {}, sm = srvMarks || {}, sa = srvAt || {}, allK = {}, kochir = [], changed = false;
+    Object.keys(ktProg).forEach(function (k) { allK[k] = 1; });
+    Object.keys(sp).forEach(function (k) { allK[k] = 1; });
+    Object.keys(ktMarks).forEach(function (k) { allK[k] = 1; });
+    Object.keys(sm).forEach(function (k) { allK[k] = 1; });
+    Object.keys(ktMarksAt).forEach(function (k) { allK[k] = 1; });
+    Object.keys(sa).forEach(function (k) { allK[k] = 1; });
+    Object.keys(allK).forEach(function (k) {
+      var parts = k.split("_");
+      if (parts.length !== 2) { return; }
+      var lp = ktProg[k], rp = sp[k], lm = ktMarks[k], rm = sm[k], pushObj = null;
+      if (rp && (!lp || (rp.at || 0) >= (lp.at || 0))) {
+        if (JSON.stringify(lp) !== JSON.stringify(rp)) { ktProg[k] = rp; changed = true; }
+      } else if (lp && lp.p > 0 && (!rp || (lp.at || 0) > (rp.at || 0))) {
+        pushObj = { book: parts[0], lang: parts[1], prog: { p: lp.p, n: lp.n || 0, u: lp.u || 0 } };
+      }
+      var la = ktMarksAt[k] || 0, ra = sa[k] || 0;
+      if (!la && lm && lm.length && ra) {                         // sanasi yo'q eski xatcho'plar - serverdagilarga qo'shiladi
+        var bor = {};
+        lm = (rm || []).concat(lm).filter(function (m) { var b = m && m.p && !bor[m.p]; if (b) { bor[m.p] = 1; } return b; })
+                       .sort(function (a, b) { return a.p - b.p; }).slice(0, 60);
+        ktMarks[k] = lm; la = ktHozir(); ktMarksAt[k] = la; changed = true;
+      }
+      if (ra && ra >= la) {
+        if (JSON.stringify(lm || []) !== JSON.stringify(rm || [])) {
+          if (rm && rm.length) { ktMarks[k] = rm; } else { delete ktMarks[k]; }
+          changed = true;
+        }
+        if (la !== ra) { ktMarksAt[k] = ra; changed = true; }
+      } else if (la > ra || (lm && lm.length)) {
+        if (!la) { ktMarksAt[k] = ktHozir(); changed = true; }
+        if (!pushObj) { pushObj = { book: parts[0], lang: parts[1] }; }
+        pushObj.marks = lm || [];
+      }
+      if (pushObj) { kochir.push(pushObj); }
+    });
+    if (changed) { ktSaveLocal(); }
+    if (kochir.length) { ktPushItems(kochir); }
+    return changed;
+  }
+
+  function ktProgGet(id, lg) {
+    ktStateInit();
+    return ktProg[id + "_" + lg] || null;
+  }
+
+  function ktBet(id, lg, n, jami, ulush) {
+    ktStateInit();
+    var k = id + "_" + lg;
+    if (n == null) { return (ktProg[k] && parseInt(ktProg[k].p, 10)) || 0; }
+    var old = ktProg[k] || {};
+    var tot = (jami != null && jami > 0) ? jami : (krN || old.n || 0);
+    var u = ulush != null ? Math.max(0, Math.min(1, Math.round(ulush * 10000) / 10000)) : 0;
+    ktProg[k] = { p: n, n: tot, u: u, at: ktHozir() };
+    ktSaveLocal();
+    ktQueueSync(id, lg, true, false, false);
+    return n;
+  }
+
+  function ktMarksGet(id, lg) {
+    ktStateInit();
+    return (ktMarks[id + "_" + lg] || []).slice();
+  }
+
+  function ktMarksSet(id, lg, list) {
+    ktStateInit();
+    var clean = (list || []).slice(0, 60);
+    if (clean.length) { ktMarks[id + "_" + lg] = clean; } else { delete ktMarks[id + "_" + lg]; }
+    ktMarksAt[id + "_" + lg] = ktHozir();
+    ktSaveLocal();
+    ktQueueSync(id, lg, false, true, true);
+  }
+
+  function ktPct(id, lg) {
+    var pr = ktProgGet(id, lg);
+    if (!pr || !pr.p || !pr.n || pr.n < 2) { return 0; }
+    if (pr.p <= 1 && !(pr.u > 0.04)) { return 0; }
+    if (pr.p >= pr.n) { return 100; }
+    return Math.min(99, Math.max(1, Math.round(((pr.p - 1) + (pr.u || 0)) / Math.max(1, pr.n - 1) * 100)));
+  }
+
+  function ktBestPct(id) {
+    var best = 0, bestAt = -1;
+    ["uz", "ru", "en"].forEach(function (l) {
+      var pc = ktPct(id, l), pr = ktProgGet(id, l), at = (pr && pr.at) || 0;
+      if (pc > 0 && (at > bestAt || (at === bestAt && pc > best))) { best = pc; bestAt = at; }
+    });
+    return best;
+  }
+
+  // Mahalliy ko'rikda server yo'q - namuna (uch tilda, PDF va EPUB bilan)
   function ktSample() {
-    return { ok: true, price: 3, gal: 2, key: "", test: true, books: KT_ORDER.map(function (id, i) {
-      return { id: id, year: KT_YEAR[id], free: i === 0, open: i === 0, files: { en: { pdf: { size: 1100000 + i * 300000, read: true } } } };
+    return { ok: true, price: 3, gal: 5, key: "", test: true, books: KT_ORDER.map(function (id, i) {
+      return { id: id, year: KT_YEAR[id], free: i === 0, open: i === 0, files: {
+        uz: { pdf: { size: 1800000 + i * 250000, read: true } },
+        ru: { epub: { size: 950000 + i * 180000, read: true }, pdf: { size: 6400000 + i * 400000, read: true } },
+        en: { epub: { size: 880000 + i * 160000, read: true }, pdf: { size: 1200000 + i * 300000, read: true } }
+      } };
     }) };
   }
 
   function ktLoad() {
     if (ktAsked || !window.fetch) { return; }
     ktAsked = true;
+    ktStateInit();
     try { ktData = JSON.parse(window.localStorage.getItem("hp_kitob") || "null"); } catch (e) { ktData = null; }
     var done = function (res) {
       var before = JSON.stringify(ktData || {});
@@ -136,8 +318,9 @@
       ktKey = res.key || "";
       if (typeof res.price === "number" && res.price > 0) { ktPrice = res.price; }
       if (typeof res.gal === "number") { ktGal = res.gal; }
+      var synced = ktMergeServer(res.prog, res.marks, res.marks_at, res.now);
       try { window.localStorage.setItem("hp_kitob", JSON.stringify(ktData)); } catch (e) {}
-      if (JSON.stringify(ktData) !== before) {
+      if (JSON.stringify(ktData) !== before || synced) {
         var cat = $("scr-cat");
         if (cat && !cat.classList.contains("hidden")) { renderCatalog(); }
         if (ktOpenId && !$("scr-kitob").classList.contains("hidden")) { ktRender(); }
@@ -150,14 +333,14 @@
       ["catch"](function () { if (MS_LOCAL) { done(ktSample()); } });
   }
 
-  // Muqova: charm jild ko'rinishi (CSS) + o'rtada rasm. Yozuv rasmda emas - shu yerda.
-  function ktCover(id, big) {
+  // Muqova: charm jild ko'rinishi (CSS) + o'rtada rasm
+  function ktCover(id, big, lg) {
     var c = document.createElement("span");
     c.className = "kt-cov" + (big ? " big" : "");
     var im = document.createElement("img");
     im.alt = "";
     im.decoding = "async";
-    im.src = ktArt(id);
+    im.src = ktArt(id, lg);
     c.appendChild(im);
     return c;
   }
@@ -165,8 +348,8 @@
   /* --- kutubxona javoni ---
      Kitoblar javonda TIK turadi (yon tomoni ko'rinadi). Bosilgan kitob javondan chiqib, muqovasi bilan
      buriladi (3D), ostida nomi va tugma chiqadi; yana bosilsa yoki tugma bosilsa - kitob sahifasi. */
-  var KT_LOOK = {            // jild yonining eni (bo'yiga nisbatan) - kitob qalinligi, rasmning o'zidan
-    kt1: 0.19, kt2: 0.19, kt3: 0.19, kt4: 0.19, kt5: 0.19, kt6: 0.19, kt7: 0.19        // egasi (2026-10-09): hammasi bir xil qalinlikda
+  var KT_LOOK = {
+    kt1: 0.19, kt2: 0.19, kt3: 0.19, kt4: 0.19, kt5: 0.19, kt6: 0.19, kt7: 0.19
   };
   var ktSel = null;
 
@@ -174,7 +357,7 @@
 
   function ktPick(id, sec, jim) {
     ktSel = id;
-    var x = ktX(), st = ktState(id);
+    var x = ktX(), st = ktState(id), bp = st === "" ? ktBestPct(id) : 0;
     Array.prototype.forEach.call(sec.querySelectorAll(".kt-bk"), function (b) {
       var on = b.getAttribute("data-id") === id;
       b.classList.toggle("on", on);
@@ -182,13 +365,12 @@
     });
     sec.querySelector(".kt-info-t").textContent = ktName(id);
     sec.querySelector(".kt-info-s").textContent = x.num(ktNum(id)) + " · " + KT_YEAR[id] +
-      (st === "soon" ? " · " + x.soon : st === "lock" ? " · " + x.chip(ktPrice) : "");
+      (st === "soon" ? " · " + x.soon : st === "lock" ? " · " + x.chip(ktPrice) : bp > 0 ? " · " + x.readPct(bp) : "");
     var go = sec.querySelector(".kt-go");
     go.textContent = st === "soon" ? x.soon : x.open;
     go.disabled = st === "soon";
     if (!jim) {
       try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.selectionChanged(); } } catch (e) {}
-      // Tanlangan kitob kengayadi - javon ichida ko'rinib tursin
       var el = sec.querySelector(".kt-bk.on"), row = sec.querySelector(".kt-books");
       setTimeout(function () {
         if (!el || !row) { return; }
@@ -220,7 +402,7 @@
     var row = document.createElement("div");
     row.className = "kt-books";
     KT_ORDER.forEach(function (id) {
-      var st = ktState(id);
+      var st = ktState(id), bp = st === "" ? ktBestPct(id) : 0;
       var bk = document.createElement("button");
       bk.type = "button";
       bk.className = "kt-bk" + (st ? " " + st : "");
@@ -230,9 +412,14 @@
       var sp = document.createElement("span");
       sp.className = "kt-sp";
       sp.innerHTML = '<img alt="" decoding="async"><i class="kt-sp-f"></i>';
-      // jild yonidagi nom ilova tilida (inglizchasi - qo'shimchasiz fayl)
       sp.querySelector("img").src = IMG_DIR + "kitob/" + id + "-yon" + ktTil() + ".webp?v=" + KT_RASM_V;
       if (st === "lock") { sp.querySelector(".kt-sp-f").innerHTML = MS_ICON.lock; }
+      else if (bp > 0) {
+        var pb = document.createElement("b");
+        pb.className = "kt-sp-p";
+        pb.innerHTML = '<i style="width:' + bp + '%"></i>';
+        sp.appendChild(pb);
+      }
       var fc = document.createElement("span");
       fc.className = "kt-fc";
       var cov = ktCover(id, false);
@@ -269,7 +456,6 @@
     info.querySelector(".kt-go").addEventListener("click", function () { if (ktSel && ktBook(ktSel)) { ktOpen(ktSel); } });
     sec.appendChild(info);
 
-    // Boshida: oxirgi tanlangan, bo'lmasa fayli bor birinchi kitob
     ktPick(ktSel && KT_LOOK[ktSel] ? ktSel : list[0].id, sec, true);
     return sec;
   }
@@ -293,7 +479,6 @@
     try { window.scrollTo(0, ktScroll); } catch (e) {}
   }
 
-  // Havoladan kelgan bo'lsa kitob sahifasi o'zi ochiladi
   function ktMaybeOpen() {
     if (!ktPending || !ktData || !ktData.books.length) { return; }
     var cat = $("scr-cat");
@@ -301,15 +486,6 @@
     var id = ktBook(ktPending) ? ktPending : ktData.books[0].id;
     ktPending = null;
     ktOpen(id);
-  }
-
-  function ktBet(id, lg, n) {
-    var all = {};
-    try { all = JSON.parse(window.localStorage.getItem("hp_kt_bet") || "{}") || {}; } catch (e) { all = {}; }
-    if (n == null) { return parseInt(all[id + "_" + lg], 10) || 0; }
-    all[id + "_" + lg] = n;
-    try { window.localStorage.setItem("hp_kt_bet", JSON.stringify(all)); } catch (e) {}
-    return n;
   }
 
   function ktBtn(cls, icon, text, fn) {
@@ -335,21 +511,28 @@
     var varaq = document.createElement("i");
     varaq.className = "kt-varaq";
     hero.appendChild(varaq);
-    hero.appendChild(ktCover(id, true));
+    // Muqova tanlangan kitob tiliga mos (egasi, 2026-12-28)
+    hero.appendChild(ktCover(id, true, ktLang));
     $("kt-num").textContent = x.num(n) + " · " + KT_YEAR[id];
     $("kt-name").textContent = ktName(id);
     $("kt-desc").textContent = (KT_DESC[lang] || KT_DESC.uz)[n - 1];
 
-    // Til tanlovi: bittadan ko'p bo'lsa tugmalar; o'z tilida yo'q bo'lsa - izoh
+    // Til tanlovi: ilova tilidan qat'i nazar barcha mavjud tillar doim ko'rinadi (egasi, 2026-12-28)
     var lb = $("kt-langs");
     lb.innerHTML = "";
-    // Kitob ILOVA TILIDA ochiladi (egasi, 2026-10-10): til tanlovi faqat shu tilda fayl yo'q bo'lsa ko'rinadi
-    if (langs.length > 1 && !bk.files[lang]) {
+    if (langs.length > 1) {
       langs.forEach(function (l) {
-        var t = document.createElement("button");
+        var t = document.createElement("button"), lp = ktPct(id, l);
         t.type = "button";
         t.className = "kt-lang" + (l === ktLang ? " on" : "");
-        t.textContent = KT_LANG[l];
+        var sp = document.createElement("span");
+        sp.textContent = KT_LANG[l];
+        t.appendChild(sp);
+        if (lp > 0) {
+          var badge = document.createElement("i");
+          badge.textContent = lp >= 100 ? "✓" : lp + "%";
+          t.appendChild(badge);
+        }
         t.addEventListener("click", function () { ktLang = l; ktRender(); });
         lb.appendChild(t);
       });
@@ -370,20 +553,30 @@
       $("kt-hint").textContent = "";
       return;
     }
-    if (files.pdf && files.pdf.read) {
-      var bet = ktBet(id, ktLang);
-      acts.appendChild(ktBtn("kt-read", KT_ICON.book, bet > 1 ? x.cont(bet) : x.read, function () {
+    var rfmt = (files.epub && files.epub.read) ? "epub" : (files.pdf && files.pdf.read) ? "pdf" : "";
+    if (rfmt) {
+      var pr = ktProgGet(id, ktLang), bet = pr ? pr.p : 0, pct = ktPct(id, ktLang);
+      if (pct > 0 && pr && pr.n > 1) {
+        var pbox = document.createElement("div");
+        pbox.className = "kt-pbox";
+        pbox.innerHTML = '<div class="kt-pbox-h"><b></b><span></span></div><span class="kt-pbar"><i></i></span>';
+        pbox.querySelector("b").textContent = x.readPct(pct);
+        pbox.querySelector("span").textContent = x.pg(Math.min(bet, pr.n), pr.n);
+        pbox.querySelector(".kt-pbar i").style.width = pct + "%";
+        acts.appendChild(pbox);
+      }
+      acts.appendChild(ktBtn("kt-read", KT_ICON.book, (bet > 1 || pct > 0) ? x.cont(Math.max(1, bet), pct) : x.read, function () {
         var kv = $("kt-cov");
         if (kv.classList.contains("ochil")) { return; }
         kv.classList.add("ochil");
-        setTimeout(function () { kv.classList.remove("ochil"); krOpen(id, ktLang); }, 620);
+        setTimeout(function () { kv.classList.remove("ochil"); krOpen(id, ktLang, rfmt); }, 620);
       }));
     }
-    ["pdf", "epub", "fb2"].forEach(function (f) {
+    ["epub", "pdf", "fb2"].forEach(function (f) {
       if (!files[f] || !KT_YUKLASH) { return; }
       acts.appendChild(ktBtn("kt-dl", MS_ICON.dl, x.dl(f.toUpperCase(), ktSize(files[f].size)), function () { ktSend(id, ktLang, f); }));
     });
-    $("kt-hint").textContent = KT_YUKLASH ? (files.pdf && !files.pdf.read ? x.big + " " : "") + x.hint : "";
+    $("kt-hint").textContent = KT_YUKLASH ? (!rfmt && (files.pdf || files.epub) ? x.big + " " : "") + x.hint : "";
   }
 
   /* --- galleonga ochish --- */
@@ -459,12 +652,19 @@
   }
 
   /* ================= O'QISH OYNASI =================
-     Sahifalar pastga qarab ketma-ket turadi. Faqat ko'rinib turgan va yonidagi sahifalar chiziladi,
-     uzoqlashgani bo'shatiladi - telefonda (ayniqsa iPhone) xotira cheklangan. */
+     PDF va EPUB uchun yagona oyna. Ekran o'rtasiga bir bosilsa tepadagi va pastdagi panellar
+     sakramasdan yashirinib, chalg'itmaydigan to'liq ekran rejimi (.kr-imm) yoqiladi. */
   var KR_LIB = "lib/pdfjs/pdf.min.js?v=3.11.174", KR_WORKER = "lib/pdfjs/pdf.worker.min.js?v=3.11.174";
   var KR_ZOOMS = [1, 1.4, 1.8];
-  var krDoc = null, krTask = null, krIO = null, krId = null, krLang = null, krN = 0, krCur = 1;
-  var krZoom = 0, krQueue = [], krBusy = false, krNear = {}, krTick = null, krLibWait = null, krGen = 0;
+  var krDoc = null, krTask = null, krIO = null, krId = null, krLang = null, krFmt = "pdf", krN = 0, krCur = 1, krCurU = 0;
+  var krZoom = 0, krQueue = [], krBusy = false, krNear = {}, krTick = null, krLibWait = null, krGen = 0, krImm = false;
+
+  function krImmSet(on) {
+    krImm = !!on;
+    $("scr-oqish").classList.toggle("kr-imm", krImm);
+    document.body.classList.toggle("kr-toliq", krImm);
+  }
+  function krImmToggle() { krImmSet(!krImm); }
 
   function krLib(cb) {
     var lib = window.pdfjsLib || window["pdfjs-dist/build/pdf"];
@@ -485,9 +685,13 @@
     document.head.appendChild(s);
   }
 
-  function krUrl(id, lg) {
-    if (MS_LOCAL) { return "sinov-kitob.pdf"; }
-    return API_BOOKS + "/f/" + id + "_" + lg + ".pdf?k=" + encodeURIComponent(ktKey);
+  function krUrl(id, lg, fmt) {
+    var f = fmt || krFmt || "pdf";
+    if (MS_LOCAL) {
+      var map = window.KT_LOCAL_MAP || {};
+      return map[id + "_" + lg + "." + f] || ("sinov-kitob." + f);
+    }
+    return API_BOOKS + "/f/" + id + "_" + lg + "." + f + "?k=" + encodeURIComponent(ktKey);
   }
 
   function krMsg(text, retry) {
@@ -512,21 +716,24 @@
     box.classList.remove("hidden");
   }
 
-  function krOpen(id, lg) {
+  function krOpen(id, lg, fmt) {
+    var bk = ktBook(id), files = (bk && bk.files && bk.files[lg]) || {};
     krId = id;
     krLang = lg;
+    krFmt = fmt || ((files.epub && files.epub.read) ? "epub" : "pdf");
     krZoom = 0;
+    krImmSet(false);
     $("kr-t").textContent = ktName(id);
     $("kr-pg").textContent = "";
+    $("kr-mini-pg").textContent = "";
     $("scr-kitob").classList.add("hidden");
     $("scr-oqish").classList.remove("hidden");
     document.body.classList.add("kr-on");
     try { window.scrollTo(0, 0); } catch (e) {}
     krStart();
-    // Statistikaga va nishonga: shu kitob o'qish uchun ochildi (sessiyada bir marta)
     if (!ktLogged[id + lg] && ktInit()) {
       ktLogged[id + lg] = true;
-      try { sqDone("kitob"); } catch (e) {}                    // Shokolad qurbaqa: «kitob o'qing»
+      try { sqDone("kitob"); } catch (e) {}
       window.fetch(API_BOOKS + "/send", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": ktInit() },
@@ -541,6 +748,7 @@
     krIO = null;
     try { if (krTask) { krTask.destroy(); } } catch (e) {}
     krTask = null;
+    try { if (krDoc && krDoc.isEpub && krDoc.destroy) { krDoc.destroy(); } } catch (e) {}
     krDoc = null;
     krQueue = [];
     krBusy = false;
@@ -557,12 +765,25 @@
     var x = ktX(), gen = krGen;
     krMsg(x.loading, false);
     $("kr-bar").classList.add("hidden");
+    krMode = krModeOqi();                                         // oldingi kitob (skaner, EPUB) rejimni majburan almashtirgan bo'lishi mumkin
+    if (krFmt === "epub") {
+      keLoad(krUrl(krId, krLang, "epub")).then(function (doc) {
+        if (gen !== krGen) { try { doc.destroy(); } catch (e) {} return; }
+        krDoc = doc;
+        krN = doc.numPages;
+        krRatio = 0.67;
+        krFirst = 1;
+        return kmPrep().then(function () { if (gen === krGen) { krReady(); } },
+                             function () { if (gen === krGen) { krReady(); } });
+      })["catch"](function () { if (gen === krGen) { krMsg(x.rfail, true); } });
+      return;
+    }
     krLib(function (lib) {
       if (gen !== krGen) { return; }
       if (!lib) { krMsg(x.rfail, true); return; }
       var task;
       try {
-        task = lib.getDocument({ url: krUrl(krId, krLang), rangeChunkSize: 262144, disableAutoFetch: true, disableStream: true });
+        task = lib.getDocument({ url: krUrl(krId, krLang, "pdf"), rangeChunkSize: 262144, disableAutoFetch: true, disableStream: true });
       } catch (e) { krMsg(x.rfail, true); return; }
       krTask = task;
       task.promise.then(function (doc) {
@@ -576,9 +797,7 @@
           return doc.getPage(1).then(function (p1) {
             if (gen !== krGen) { return; }
             var v1 = p1.getViewport({ scale: 1 });
-            // Ba'zi fayllarda 1-bet - jildning yon tomoni (tor tasma): o'qishda ko'rsatilmaydi
             krFirst = (krN > 2 && v1.width / v1.height < krRatio * 0.6) ? 2 : 1;
-            // Mundarija va matn bor-yo'qligi (js/07-kitob-matn.js); xato bo'lsa ham kitob ochiladi
             return kmPrep().then(function () { if (gen === krGen) { krReady(); } },
                                  function () { if (gen === krGen) { krReady(); } });
           });
@@ -587,14 +806,24 @@
     });
   }
 
+  // n betli nusxadagi p-bet hozirgi nusxada qaysi betga to'g'ri keladi
+  function krKochir(p, n) { return n > 1 ? Math.min(krN, Math.max(1, Math.round((p - 1) / (n - 1) * (krN - 1)) + 1)) : p; }
+
   function krReady() {
     krMsg("", false);
     var rng = $("kr-range");
     rng.min = krFirst;
     rng.max = krN;
     $("kr-bar").classList.remove("hidden");
-    krSet(Math.min(Math.max(ktBet(krId, krLang) || krFirst, krFirst), krN));
-    if (krMode === "text" && !kmHasText) { krMode = "flip"; }       // skaner fayl: matn rejimi yo'q
+    var pr = ktProgGet(krId, krLang);
+    var boshqa = !!(pr && pr.n && pr.n !== krN);                  // fayl almashgan (PDF o'rniga EPUB): bet soni boshqa
+    var startP = Math.min(Math.max(boshqa ? krKochir(pr.p, pr.n) : (pr && pr.p) || krFirst, krFirst), krN);
+    krCurU = (pr && !boshqa && pr.p === startP && pr.u) ? pr.u : 0;
+    krSet(startP, krCurU);
+    // Jami betlar sonini saqlab qo'yamiz (foiz aniq hisoblanishi uchun)
+    if (pr && pr.p && (!pr.n || boshqa)) { ktBet(krId, krLang, startP, krN, krCurU); }
+    if (krDoc && krDoc.isEpub && krMode === "flip") { krMode = "text"; }
+    if (krMode === "text" && !kmHasText) { krMode = "flip"; }
     krModeApply();
     try {
       if (krMode !== "scroll" && !window.localStorage.getItem("hp_kt_hint")) {
@@ -605,9 +834,12 @@
   }
 
   /* --- varaqlash: bitta bet ekranda, barmoq bilan surilsa bet buriladi --- */
-  // Rejimlar: "text" - qayta terilgan matn (asosiy), "flip" - asl sahifa varaqlab, "scroll" - asl sahifa pastga surib
   var krMode = "text", krFirst = 1, krRatio = 0.65, krFp = {}, krAnim = false, krDrag = null;
-  try { var krSaqlangan = window.localStorage.getItem("hp_kt_rejim"); if (/^(text|flip|scroll)$/.test(krSaqlangan || "")) { krMode = krSaqlangan; } } catch (e) {}
+  function krModeOqi() {
+    var m = "";
+    try { m = window.localStorage.getItem("hp_kt_rejim") || ""; } catch (e) {}
+    return /^(text|flip|scroll)$/.test(m) ? m : "text";
+  }
 
   function krFlipBox(el, ratio) {
     var st = $("kr-flip"), W = st.clientWidth || 320, H = st.clientHeight || 480;
@@ -619,7 +851,7 @@
   }
 
   function krFlipEl(n) {
-    if (n < krFirst || n > krN || !krDoc) { return null; }
+    if (n < krFirst || n > krN || !krDoc || krDoc.isEpub) { return null; }
     if (krFp[n]) { return krFp[n]; }
     var el = document.createElement("div");
     el.className = "kr-fp";
@@ -649,7 +881,6 @@
     return el;
   }
 
-  // p: 0 - bet tekis yotibdi, 1 - to'liq burilib ketgan
   function krTurn(el, p, anim) {
     if (!el) { return; }
     el.style.transition = anim ? "transform .42s cubic-bezier(.3,.7,.3,1),opacity .42s" : "none";
@@ -686,13 +917,13 @@
     if (!el) { return; }
     krAnim = true;
     var gen = krGen;
-    // bitta kadr kutamiz: bet hozirgi holatidan silliq harakatlansin
     setTimeout(function () { krTurn(el, dir > 0 ? 1 : 0, true); }, 20);
     setTimeout(function () {
       krAnim = false;
       if (gen !== krGen) { return; }
-      krSet(n);
-      ktBet(krId, krLang, n);
+      krCurU = 0;
+      krSet(n, 0);
+      ktBet(krId, krLang, n, krN, 0);
       krFlipLay();
     }, 470);
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.selectionChanged(); } } catch (e) {}
@@ -711,7 +942,7 @@
       if (Math.abs(dx) < 10) { return; }
       d.dir = dx < 0 ? 1 : -1;
       var n = krCur + d.dir;
-      if (n < krFirst || n > krN) { d.dir = 2; }                 // chetda - burilmaydi
+      if (n < krFirst || n > krN) { d.dir = 2; }
       d.el = d.dir === 1 ? krFp[krCur] : d.dir === -1 ? krFlipEl(krCur - 1) : null;
     }
     if (!d.el) { return; }
@@ -725,10 +956,10 @@
     var d = krDrag;
     krDrag = null;
     if (!d || krAnim) { return; }
-    if (!d.dir) {                                                // bosish: o'ng tomon - keyingi, chap - oldingi
+    if (!d.dir) {
       var st = $("kr-flip").getBoundingClientRect(), fx = (ev.clientX - st.left) / (st.width || 1);
       if (Math.abs(ev.clientY - d.y) > 12) { return; }
-      if (fx > 0.6) { krFlipGo(1); } else if (fx < 0.4) { krFlipGo(-1); }
+      if (fx > 0.6) { krFlipGo(1); } else if (fx < 0.4) { krFlipGo(-1); } else { krImmToggle(); }
       return;
     }
     if (!d.el) { return; }
@@ -742,9 +973,15 @@
   }
 
   function krModeApply() {
-    var scr = $("scr-oqish");
-    scr.classList.toggle("kr-flipm", krMode === "flip");
-    scr.classList.toggle("kr-textm", krMode === "text");
+    var scr = $("scr-oqish"), isEpub = !!(krDoc && krDoc.isEpub);
+    var epubScroll = isEpub && krMode === "scroll";
+    scr.classList.toggle("kr-flipm", !isEpub && krMode === "flip");
+    scr.classList.toggle("kr-textm", krMode === "text" || epubScroll);
+    scr.classList.toggle("kr-epubscroll", epubScroll);
+    if (krMode !== "text" && !epubScroll) {
+      scr.classList.remove("km-bg-tun", "km-bg-sepia", "km-bg-kun");
+      document.body.classList.remove("kr-sepia", "kr-kun");
+    }
     try { if (krIO) { krIO.disconnect(); } } catch (e) {}
     krIO = null;
     krQueue = [];
@@ -755,10 +992,10 @@
     if (!krDoc) { return; }
     $("kr-t").textContent = ktName(krId);
     if (krMode !== "scroll") { try { window.scrollTo(0, 0); } catch (e) {} }
-    if (krMode === "flip") {
+    if (!isEpub && krMode === "flip") {
       krFlipSize();
       krFlipLay();
-    } else if (krMode === "text") {
+    } else if (krMode === "text" || epubScroll) {
       kmShow();
     } else {
       krBuild();
@@ -768,20 +1005,24 @@
   function krModeSet(m) {
     if (krAnim || m === krMode || !krDoc) { return; }
     if (m === "text" && !kmHasText) { return; }
+    if (m === "flip" && krDoc.isEpub) { return; }
     krMode = m;
     try { window.localStorage.setItem("hp_kt_rejim", krMode); } catch (e) {}
     krModeApply();
   }
 
-  // Betga o'tish (surgich): ikkala rejimda
-  function krGo(n) {
+  function krGo(n, u, bob) {
     n = Math.min(Math.max(n, krFirst), krN);
-    krSet(n);
-    ktBet(krId, krLang, n);
-    if (krMode === "flip") { krFlipLay(); } else if (krMode === "text") { kmGoPage(n); } else { krJump(n); }
+    krCurU = u != null ? u : 0;
+    krSet(n, krCurU);
+    ktBet(krId, krLang, n, krN, krCurU);
+    if (krDoc && krDoc.isEpub && krMode === "scroll") { kmGoPage(n, krCurU, bob); }
+    else if (krMode === "flip") { krFlipLay(); }
+    else if (krMode === "text") { kmGoPage(n, krCurU, bob); }
+    else { krJump(n); }
   }
 
-  /* --- pastga surib o'qish (ikkinchi rejim) --- */
+  /* --- pastga surib o'qish (PDF) --- */
   function krBuild() {
     var ratio = krRatio;
     var box = $("kr-pages"), frag = document.createDocumentFragment(), i;
@@ -791,7 +1032,7 @@
       var p = document.createElement("div");
       p.className = "kr-p";
       p.setAttribute("data-n", i);
-      p.style.paddingTop = (100 / ratio) + "%";       // aspect-ratio eski iPhone'da yo'q
+      p.style.paddingTop = (100 / ratio) + "%";
       if (i < krFirst) { p.style.display = "none"; }
       frag.appendChild(p);
     }
@@ -820,16 +1061,20 @@
     try { window.scrollTo(0, Math.max(0, y)); } catch (e) {}
   }
 
-  function krSet(n) {
+  function krSet(n, u) {
     krCur = n;
-    $("kr-pg").textContent = ktX().pg(n, krN);
+    var pgText = ktX().pg(n, krN);
+    $("kr-pg").textContent = pgText;
     $("kr-range").value = n;
+    var fz = krN > 1 && (n > 1 || (u && u > 0.04)) ? Math.min(100, Math.max(1, Math.round(((n - 1) + (u || 0)) / Math.max(1, krN - 1) * 100))) : 0;
+    $("kr-mini-pg").textContent = pgText + (fz > 0 ? " · " + fz + "%" : "");
     kmMarkIcon();
   }
 
-  // Hozir o'qilayotgan sahifa: ekran tepasidan biroz pastdagi chiziqni kesib turgani
   function krPos() {
-    if (!krDoc || krMode !== "scroll") { return; }
+    if (!krDoc) { return; }
+    if (krDoc.isEpub && krMode === "scroll") { kmScrollPos(); return; }
+    if (krMode !== "scroll") { return; }
     var chiziq = (window.innerHeight || 600) * 0.35, best = null, k;
     for (k in krNear) {
       if (!Object.prototype.hasOwnProperty.call(krNear, k)) { continue; }
@@ -837,8 +1082,9 @@
       if (r.top <= chiziq && r.bottom > chiziq) { best = parseInt(k, 10); break; }
     }
     if (best && best !== krCur) {
-      krSet(best);
-      ktBet(krId, krLang, best);
+      krCurU = 0;
+      krSet(best, 0);
+      ktBet(krId, krLang, best, krN, 0);
     }
   }
 
@@ -856,8 +1102,7 @@
   }
 
   function krNext() {
-    if (krBusy || !krDoc || !krQueue.length) { return; }
-    // Avval hozir o'qilayotgan sahifaga eng yaqini
+    if (krBusy || !krDoc || krDoc.isEpub || !krQueue.length) { return; }
     krQueue.sort(function (a, b) { return Math.abs(a - krCur) - Math.abs(b - krCur); });
     var n = krQueue.shift(), el = krPage(n), gen = krGen, z = krZoom;
     if (!el || !krNear[n] || el.getAttribute("data-z") === String(z)) { krNext(); return; }
@@ -870,7 +1115,7 @@
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var scale = (w * dpr) / base.width;
       var px = base.width * scale * base.height * scale;
-      if (px > 5200000) { scale *= Math.sqrt(5200000 / px); }      // iPhone xotirasi uchun chegara
+      if (px > 5200000) { scale *= Math.sqrt(5200000 / px); }
       var vp = pg.getViewport({ scale: scale });
       var c = document.createElement("canvas");
       c.width = Math.floor(vp.width);
@@ -889,7 +1134,7 @@
 
   function krZoomTo(d) {
     var z = Math.min(Math.max(krZoom + d, 0), KR_ZOOMS.length - 1);
-    if (z === krZoom || !krDoc || krMode !== "scroll") { return; }
+    if (z === krZoom || !krDoc || krDoc.isEpub || krMode !== "scroll") { return; }
     var n = krCur;
     krZoom = z;
     $("kr-pages").style.width = (KR_ZOOMS[z] * 100) + "%";
@@ -899,9 +1144,13 @@
   }
 
   function krClose() {
+    ktSyncFlush();
     krStop();
-    document.body.classList.remove("kr-on");
-    $("scr-oqish").classList.add("hidden");
+    krImmSet(false);
+    var scr = $("scr-oqish");
+    scr.classList.remove("km-bg-tun", "km-bg-sepia", "km-bg-kun", "kr-epubscroll");
+    document.body.classList.remove("kr-on", "kr-sepia", "kr-kun");
+    scr.classList.add("hidden");
     $("scr-kitob").classList.remove("hidden");
     if (ktOpenId) { ktRender(); }
     try { window.scrollTo(0, 0); } catch (e) {}
@@ -912,9 +1161,10 @@
     $("kr-back").addEventListener("click", krClose);
     $("kr-minus").addEventListener("click", function () { krZoomTo(-1); });
     $("kr-plus").addEventListener("click", function () { krZoomTo(1); });
+    document.body.appendChild($("kr-mini-pg"));                    // sahifa ichidagi "fixed" ekran animatsiyasi sababli pastga tushib ketadi
     $("kr-range").addEventListener("input", function () { $("kr-pg").textContent = ktX().pg(this.value, krN); });
     $("kr-range").addEventListener("change", function () {
-      krGo(parseInt(this.value, 10) || 1);
+      krGo(parseInt(this.value, 10) || 1, 0);
     });
     var st = $("kr-flip");
     if (window.PointerEvent) {
@@ -925,11 +1175,19 @@
     } else {
       st.addEventListener("click", function (ev) {
         var r = st.getBoundingClientRect(), fx = (ev.clientX - r.left) / (r.width || 1);
-        if (fx > 0.6) { krFlipGo(1); } else if (fx < 0.4) { krFlipGo(-1); }
+        if (fx > 0.6) { krFlipGo(1); } else if (fx < 0.4) { krFlipGo(-1); } else { krImmToggle(); }
       });
     }
+    // PDF surib o'qish rejimida ham sahifa ustiga bosilsa to'liq ekran yoqiladi/o'chadi
+    var pgTap = null;
+    $("kr-pages").addEventListener("pointerdown", function (ev) { pgTap = { x: ev.clientX, y: ev.clientY }; });
+    $("kr-pages").addEventListener("pointerup", function (ev) {
+      if (!pgTap || !krDoc || krMode !== "scroll" || krDoc.isEpub) { pgTap = null; return; }
+      if (Math.abs(ev.clientX - pgTap.x) < 10 && Math.abs(ev.clientY - pgTap.y) < 10) { krImmToggle(); }
+      pgTap = null;
+    });
     window.addEventListener("resize", function () {
-      if (!krDoc || krMode !== "flip" || krAnim) { return; }
+      if (!krDoc || krDoc.isEpub || krMode !== "flip" || krAnim) { return; }
       krFlipSize();
       Object.keys(krFp).forEach(krFlipDrop);
       krFlipLay();
@@ -938,6 +1196,9 @@
       if (!krDoc || krTick) { return; }
       krTick = setTimeout(function () { krTick = null; krPos(); }, 160);
     }, { passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { ktSyncFlush(); }
+    });
   }
 
   ktSetup();
