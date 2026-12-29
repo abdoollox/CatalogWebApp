@@ -410,14 +410,19 @@
     if (yangi) { top.appendChild(owlEl("span", "owl-seal")); }
     top.appendChild(owlDelBtn(x, c));
     c.appendChild(top);
-    c.appendChild(owlEl("b", "owl-h", "«" + (g.nom || "") + "»"));
-    if (ft && ft.h[g.holat]) { c.appendChild(owlEl("span", "goy-hl " + g.holat, ft.h[g.holat])); }
-    if (g.javob) {
-      var j = owlEl("div", "goy-c-j");
-      j.appendChild(owlEl("span", "", ft ? ft.javob : ""));
-      j.appendChild(owlEl("p", "", g.javob));
-      c.appendChild(j);
-    }
+    // Bitta xatda bir nechta g'oyaga javob bo'lishi mumkin (egasi, 2026-12-29: bir odamga bitta xat) - birinchisi g ning o'zi, qolgani g.yana
+    [g].concat(g.yana || []).forEach(function (b, n) {
+      var q = owlEl("div", "foks-b" + (n ? " foks-b2" : ""));
+      q.appendChild(owlEl("b", "owl-h", "«" + (b.nom || "") + "»"));
+      if (ft && ft.h[b.holat]) { q.appendChild(owlEl("span", "goy-hl " + b.holat, ft.h[b.holat])); }
+      if (b.javob) {
+        var j = owlEl("div", "goy-c-j");
+        j.appendChild(owlEl("span", "", ft ? ft.javob : ""));
+        j.appendChild(owlEl("p", "", b.javob));
+        q.appendChild(j);
+      }
+      c.appendChild(q);
+    });
     var b = owlEl("button", "owl-cta", ft ? ft.foksGo : "→");
     b.type = "button";
     b.addEventListener("click", function () { try { goyOch(); } catch (e) {} });

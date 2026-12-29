@@ -4575,6 +4575,8 @@ body.ank-ochiq{overflow:hidden}
 .goy-hl.qabul{background:rgba(90,200,140,.15);color:#8fe0b2}
 .goy-hl.bajarildi{background:rgba(243,213,143,.18);color:#f3d58f}
 .goy-hl.rad{background:rgba(240,120,110,.13);color:#f0a8a0}
+.goy-hl.keyin{background:rgba(227,182,76,.15);color:#ecc978}
+.goy-hl.bor,.goy-hl.javob{background:rgba(120,160,255,.14);color:#a9c1ff}
 .goy-c-j{margin-top:2px;padding:10px 12px;border-radius:12px;background:rgba(var(--gold-rgb),.08);border-left:2px solid rgba(var(--gold-rgb),.5)}
 .goy-c-j span{font:700 10px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .goy-c-j p{margin:5px 0 0;font:500 13px/1.45 'Manrope',sans-serif;white-space:pre-wrap}
@@ -4609,6 +4611,7 @@ body.ank-ochiq{overflow:hidden}
 .foks-ic svg{width:58%;height:58%;display:block}
 .foks-nom{flex:1;min-width:0;color:#f6c27a;font:600 14px/1.1 'Cormorant Garamond',serif;letter-spacing:.06em;text-transform:uppercase}
 .foks-xat .goy-hl{display:inline-block;margin:6px 0 2px}
+.foks-b2{margin-top:16px;padding-top:14px;border-top:1px solid rgba(240,150,80,.2)}
 .foks-xat .goy-c-j{margin-top:10px;background:rgba(240,140,70,.08);border-left-color:rgba(240,150,80,.6)}
 /* xona qolipi: egasi rasm ustida (xonaQur egasi.ustida) - portret rasmning pastki chetiga chiqadi, pufak yonida */
 .xona.ustma .xona-egasi{position:relative;align-items:flex-start;margin:-40px 8px 4px}
