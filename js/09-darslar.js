@@ -1710,7 +1710,7 @@
                     uz: ["Redusio", "Buyumni kichraytiradi."], ru: ["Редуцио", "Уменьшает предмет."], en: ["Reducio", "Makes an object shrink."] },
     colloportus:  { s: afArc(0.5, 0.32, 0.17, Math.PI / 2, Math.PI * 2.5, 24).concat([[0.5, 0.88]]),
                     uz: ["Kolloportus", "Eshikni sehr bilan qulflaydi."], ru: ["Коллопортус", "Запирает дверь волшебством."], en: ["Colloportus", "Magically locks a door."] },
-    obliviate:    { s: afSakkiz(),
+    obliviate:    { s: afSakkiz(), sakkiz: true,
                     uz: ["Obliviate", "Xotiradan voqeani o'chirib tashlaydi."], ru: ["Обливиэйт", "Стирает событие из памяти."], en: ["Obliviate", "Erases a memory."] }
   };
   // Vaziyatlar (25-36-darslar): afsun nomi aytilmaydi - o'quvchi o'zi topadi
@@ -1758,6 +1758,15 @@
     return out;
   }
 
+  /* Shaklni chizishning to'g'ri yo'llari (birinchisi - ekranda ko'rsatiladigani). Odatda bitta. SAKKIZLIK o'zini o'rtada
+     kesib o'tadi va o'sha yerdan boshlanadi: to'rt tomonning istalganiga yurib ham aynan shu shakl chiqadi - to'rttalasi
+     ham to'g'ri (2026-12-29: faqat bittasi qabul qilinib, o'quvchilar 24-darsda tiqilib qolgan edi). */
+  function afYollar(a, n) {
+    var P = afResample(a.s, n);
+    if (!a.sakkiz) { return [P]; }
+    var k = (a.s.length - 1) / 2, T = afResample(a.s.slice(k).concat(a.s.slice(1, k + 1)), n);     // avval ikkinchi halqa
+    return [P, P.slice().reverse(), T, T.slice().reverse()];
+  }
   /* Darslar rejasi (bot: hpdars.AFSUN_DARS = 48):
        1-24  o'rganish: bitta afsun, uch urinish - chiziq ko'rinadi -> xira -> yoddan
        25-36 vaziyat:   ikki vaziyat - afsunni o'zi topadi (4 variant), keyin yoddan chizadi
@@ -1876,7 +1885,8 @@
     c.height = Math.round(w * dpr);
     af.w = w;
     af.dpr = dpr;
-    af.pts = afResample(AF[af.id].s, AF_N).map(function (p) { return [p[0] * w, p[1] * w]; });
+    af.yol = afYollar(AF[af.id], AF_N).map(function (y) { return y.map(function (p) { return [p[0] * w, p[1] * w]; }); });
+    af.pts = af.yol[0];
   }
 
   function afPaint() {
@@ -2030,6 +2040,7 @@
     if (Math.hypot(p[0] - af.pts[0][0], p[1] - af.pts[0][1]) > tol * 1.5) { af.msg = x.afStart; af.bad = true; af.trail = []; afPaint(); return; }
     af.drawing = true;
     af.idx = 0;
+    af.ix = af.yol.map(function () { return 0; });       // har yo'l bo'yicha nechanchi nuqtaga yetgani
     af.msg = "";
     af.trail = [p];
     af.dsum = 0; af.dn = 0; af.off = false;
@@ -2053,7 +2064,10 @@
     af.off = d > tol * 1.15;
     if (af.off && now - af.hz > 160) { af.hz = now; try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("soft"); } } catch (e) {} }
     afLoop();
-    while (af.idx < af.pts.length - 1 && Math.hypot(p[0] - af.pts[af.idx + 1][0], p[1] - af.pts[af.idx + 1][1]) < tol) { af.idx++; }
+    af.yol.forEach(function (y, k) {
+      while (af.ix[k] < y.length - 1 && Math.hypot(p[0] - y[af.ix[k] + 1][0], p[1] - y[af.ix[k] + 1][1]) < tol) { af.ix[k]++; }
+    });
+    af.idx = Math.max.apply(null, af.ix);
     afPaint();
   }
 
@@ -2066,7 +2080,7 @@
     var otgan = af.t0 ? Date.now() - af.t0 : 0;
     // Aniqlik: duel bilan bir xil QATTIQ o'lchov (duAcc, js/09-duel.js - egasi, 2026-10-09); yoddan chizilganda chegaralar kengroq
     var aniq = null, wn = af.w || 1, nm = function (v) { return v.map(function (p) { return [p[0] / wn, p[1] / wn]; }); };
-    try { aniq = duAcc(nm(af.pts), nm(af.trail), afR() === 0 && !af.show); } catch (e) {}
+    try { aniq = duAcc(nm(af.pts), nm(af.trail), afR() === 0 && !af.show, af.yol.map(nm)); } catch (e) {}
     // Rekord va bellashuvda ham aniqlik hisobga olinadi (egasi, 2026-10-09): rekordda 60% dan past afsun urinishni
     // tugatadi; bellashuvda 70% dan past +3 s, 50% dan past +6 s (server har «xato»ga 3 s qo'shadi).
     var jarima = 0;

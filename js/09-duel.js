@@ -849,7 +849,8 @@
   function duDraw(tur) {
     var x = duX(), havza = DU_AF[tur], id = havza[Math.floor(Math.random() * havza.length)], a = AF[id];
     du.tur = tur; du.af = id; du.user = []; du.drawing = false; du.busy = false;
-    du.pts = afResample(a.s, 48);
+    du.yol = afYollar(a, 48);
+    du.pts = du.yol[0];
     $("du-turs").classList.add("hidden");
     $("du-draw").classList.remove("hidden");
     $("du-draw").style.setProperty("--tu", DU_RGB[tur]);
@@ -937,16 +938,20 @@
      qancha qismi chizilgan (yarmi chizilsa ball ham shunga yarasha). Chegaralar: DU_ACC. */
   var DU_ACC = { n: 64, nol: 0.010, toliq: 0.075, qop: 0.055 };
   // yoddan = true: namuna ko'rsatilmagan (Afsunlar darsining «yoddan» urinishlari) - o'lchov shu, chegaralar kengroq
-  function duAcc(pts, user, yoddan) {
+  // yollar: shaklning hamma to'g'ri yo'llari (afYollar) - TARTIB eng mosi bo'yicha olinadi
+  function duAcc(pts, user, yoddan, yollar) {
     if (!user || user.length < 6) { return 0; }
     var toliq = yoddan ? 0.115 : DU_ACC.toliq, qop = yoddan ? 0.085 : DU_ACC.qop;
     var N = DU_ACC.n, P = afResample(pts, N), U = afResample(user, N), i;
     var H = function (p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]); };
     var yaqin = function (a, b) { return a.map(function (p) { var m = 9; b.forEach(function (q) { var d = H(p, q); if (d < m) { m = d; } }); return m; }); };
     var orta = function (v) { var s = 0; v.forEach(function (x) { s += x; }); return s / v.length; };
-    var oldin = 0, orqa = 0;
-    for (i = 0; i < N; i++) { oldin += H(P[i], U[i]); orqa += H(P[i], U[N - 1 - i]); }
-    var tartib = Math.min(oldin, orqa) / N;
+    var tartib = 9;
+    (yollar || [pts]).forEach(function (y) {
+      var Y = afResample(y, N), oldin = 0, orqa = 0;
+      for (i = 0; i < N; i++) { oldin += H(Y[i], U[i]); orqa += H(Y[i], U[N - 1 - i]); }
+      tartib = Math.min(tartib, oldin / N, orqa / N);
+    });
     var a = yaqin(P, U), b = yaqin(U, P), yaq = (orta(a) + orta(b)) / 2;
     var hammasi = a.concat(b).sort(function (x, y) { return y - x; }), yomon = orta(hammasi.slice(0, Math.ceil(hammasi.length / 5)));
     var qoplangan = a.filter(function (x) { return x <= qop; }).length / N;
@@ -966,7 +971,7 @@
   // 3) yurish serverga, natijani ko'rsatish
   function duSend() {
     if (!du || du.busy) { return; }
-    var x = duX(), acc = duAcc(du.pts, du.user);
+    var x = duX(), acc = duAcc(du.pts, du.user, false, du.yol);
     du.busy = true; du.drawing = false;
     clearTimeout(du.tm);
     duPaint();
