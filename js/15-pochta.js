@@ -414,7 +414,7 @@
     [g].concat(g.yana || []).forEach(function (b, n) {
       var q = owlEl("div", "foks-b" + (n ? " foks-b2" : ""));
       q.appendChild(owlEl("b", "owl-h", "«" + (b.nom || "") + "»"));
-      if (ft && ft.h[b.holat]) { q.appendChild(owlEl("span", "goy-hl " + b.holat, ft.h[b.holat])); }
+      if (ft && ft.h[b.holat]) { q.appendChild(owlEl("span", "goy-hl " + b.holat, goyH(ft, b, b.holat))); }
       if (b.javob) {
         var j = owlEl("div", "goy-c-j");
         j.appendChild(owlEl("span", "", ft ? ft.javob : ""));

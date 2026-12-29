@@ -28,7 +28,7 @@
       tabStol: "Jarayonda", tabDevor: "Bajarildi", tabMening: "Mening", yana: function (n) { return "Yana ko'rsatish (" + n + ")"; },
       devor: "Amalga oshgan g'oyalar", devorB: "Hali bajarilgan g'oya yo'q. Birinchisi sizniki bo'lishi mumkin!",
       mening: "Mening g'oyalarim", bosh: "Hali g'oya yubormagansiz",
-      h: { yangi: "Yangi", korildi: "Ko'rib chiqilmoqda", qabul: "Qabul qilindi", rad: "Hozircha qabul qilinmadi", bajarildi: "Bajarildi", keyin: "Keyinroq", bor: "Ilovada bor", javob: "Javob berildi", arxiv: "O'qildi" },
+      h: { yangi: "Yangi", korildi: "Ko'rib chiqilmoqda", qabul: "Qabul qilindi", rad: "Hozircha qabul qilinmadi", bajarildi: "Bajarildi", keyin: "Keyinroq", bor: "Ilovada bor", javob: "Javob berildi", arxiv: "O'qildi", n_qabul: "Tuzatilmoqda", n_bajarildi: "Tuzatildi" },
       javob: "Dambldor javobi", xNom: "Kamida 3 harf yozing", xKop: function (n) { return "Bugun " + n + " ta g'oya yubordingiz — ertaga yana yozing"; },
       xato: "Aloqa yo'q — qayta urinib ko'ring",
       hissa: "G'oyalarni amalga oshirishga hissa", hissaS: "Ixtiyoriy. Hissa qo'shganlarga «Xogvarts homiysi» nishoni va Dambldordan rahmat xati.", hissaIz: "To'lov sahifasidagi «Xabar» qatoriga Telegram nomingizni yozing — nishonni shunga beramiz:", hissaB: "Hissa qo'shish", sumT: "Summani tanlang", sumB: "Boshqa", sumP: "Summa, so'm", sumMin: "Kamida 5 000 so'm", som: "so'm", nusxa: "Nusxa olish", nusxaOk: "Nusxa olindi", hissaNom: "Telegram ID",
@@ -46,7 +46,7 @@
       tabStol: "В работе", tabDevor: "Готово", tabMening: "Мои", yana: function (n) { return "Показать ещё (" + n + ")"; },
       devor: "Воплощённые идеи", devorB: "Пока нет воплощённых идей. Первой может стать ваша!",
       mening: "Мои идеи", bosh: "Вы ещё не отправляли идей",
-      h: { yangi: "Новая", korildi: "На рассмотрении", qabul: "Принята", rad: "Пока не принята", bajarildi: "Реализована", keyin: "Позже", bor: "Уже есть", javob: "Есть ответ", arxiv: "Прочитано" },
+      h: { yangi: "Новая", korildi: "На рассмотрении", qabul: "Принята", rad: "Пока не принята", bajarildi: "Реализована", keyin: "Позже", bor: "Уже есть", javob: "Есть ответ", arxiv: "Прочитано", n_qabul: "Исправляем", n_bajarildi: "Исправлено" },
       javob: "Ответ Дамблдора", xNom: "Напишите хотя бы 3 буквы", xKop: function (n) { return "Сегодня вы отправили " + n + " идей — напишите завтра"; },
       xato: "Нет связи — попробуйте ещё раз",
       hissa: "Помочь воплотить идеи", hissaS: "Добровольно. Помогающим — значок «Покровитель Хогвартса» и письмо с благодарностью от Дамблдора.", hissaIz: "На странице оплаты в поле «Сообщение» укажите свой ник в Telegram — по нему мы выдадим значок:", hissaB: "Поддержать", sumT: "Выберите сумму", sumB: "Другая", sumP: "Сумма, сум", sumMin: "Минимум 5 000 сум", som: "сум", nusxa: "Копировать", nusxaOk: "Скопировано", hissaNom: "Telegram ID",
@@ -64,7 +64,7 @@
       tabStol: "In progress", tabDevor: "Done", tabMening: "Mine", yana: function (n) { return "Show more (" + n + ")"; },
       devor: "Ideas come true", devorB: "No ideas done yet. Yours could be the first!",
       mening: "My ideas", bosh: "You haven't sent any ideas yet",
-      h: { yangi: "New", korildi: "Under review", qabul: "Accepted", rad: "Not accepted for now", bajarildi: "Done", keyin: "Later", bor: "Already in the app", javob: "Answered", arxiv: "Read" },
+      h: { yangi: "New", korildi: "Under review", qabul: "Accepted", rad: "Not accepted for now", bajarildi: "Done", keyin: "Later", bor: "Already in the app", javob: "Answered", arxiv: "Read", n_qabul: "Being fixed", n_bajarildi: "Fixed" },
       javob: "Dumbledore's reply", xNom: "Please write at least 3 letters", xKop: function (n) { return "You sent " + n + " ideas today — write again tomorrow"; },
       xato: "No connection — please try again",
       hissa: "Help bring the ideas to life", hissaS: "Optional. Supporters get the «Patron of Hogwarts» badge and a thank-you letter from Dumbledore.", hissaIz: "On the payment page, put your Telegram username in the «Message» field so we can give you the badge:", hissaB: "Support", sumT: "Choose an amount", sumB: "Other", sumP: "Amount, UZS", sumMin: "At least 5,000 UZS", som: "UZS", nusxa: "Copy", nusxaOk: "Copied", hissaNom: "Telegram ID",
@@ -359,6 +359,9 @@
       bl.appendChild(y);
     }
   }
+  // Holat nomi: nosozlik xabarida «Qabul qilindi / Bajarildi» emas, «Tuzatilmoqda / Tuzatildi» (egasi, 2026-12-29)
+  function goyH(t, g, holat) { return (g.tur === "nosozlik" && t.h["n_" + holat]) || t.h[holat] || holat; }
+
   // Bitta ixcham qator: nomi, ostida muallif (gerb + ism) yoki sana, o'ngda holat. O'z g'oyasi bosilsa ochiladi.
   function goyQator(g, tab) {
     var t = goyT(), holat = tab === "stol" ? "qabul" : tab === "devor" ? "bajarildi" : g.holat;
@@ -371,7 +374,7 @@
     else { var gr = goyGerb(g.house); if (gr) { m.appendChild(gr); } m.appendChild(document.createTextNode(g.ism)); }
     tx.appendChild(m);
     h.appendChild(tx);
-    if (tab === "mening") { h.appendChild(drEl("span", "goy-hl " + holat, t.h[holat] || holat)); }      // umumiy tablarda holat tab nomida
+    if (tab === "mening") { h.appendChild(drEl("span", "goy-hl " + holat, goyH(t, g, holat))); }      // umumiy tablarda holat tab nomida
     c.appendChild(h);
     if (g.batafsil || g.javob) {      // bosilsa batafsil (egasi, 2026-11-05: boshqalarning g'oyasi ham)
       c.classList.add("ochiladi");
