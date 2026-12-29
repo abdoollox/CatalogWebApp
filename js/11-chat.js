@@ -1722,6 +1722,25 @@
     });
     document.addEventListener("keydown", function(e) { if (e.key === "Escape") chatCloseMenu(); });
     $("chat-form").addEventListener("submit", function(e) { e.preventDefault(); chatSend(); });
+    // Eski Telegram'da (Xiaomi, Android 10) yozish joyi bosilsa ham klaviatura chiqmagan, dastur o'zi tanlagan oynada (g'oya) esa
+    // chiqqan (2026-12-29). Shuning uchun bosilganda dastur ham tanlaydi; Android'da baribir chiqmasa - bir marta qayta tanlaydi.
+    // Chatga bir marta bo'lsa ham yoza olgan odamda qayta tanlash ishlamaydi (hp_kl_ok).
+    var klEng = 0, klSinaldi = false;
+    function klBoyi() { return Math.min(window.innerHeight, window.visualViewport ? window.visualViewport.height : 1e5); }
+    function klYozgan() { try { return !!window.localStorage.getItem("hp_kl_ok"); } catch (e) { return true; } }
+    inp.addEventListener("input", function() { klSinaldi = true; try { window.localStorage.setItem("hp_kl_ok", "1"); } catch (e) {} });
+    $("chat-form").addEventListener("pointerdown", function() { if (document.activeElement !== inp) klEng = klBoyi(); }, true);
+    $("chat-form").addEventListener("click", function(e) {
+      if (btn.contains(e.target)) return;
+      if (document.activeElement !== inp) inp.focus();
+      if (klSinaldi || !klEng || !tg || tg.platform !== "android" || klYozgan()) return;
+      klSinaldi = true;
+      setTimeout(function() {
+        if (!chatOpen || inp.value || document.activeElement !== inp || klEng - klBoyi() > 100) return;      // klaviatura chiqqan
+        inp.blur();
+        setTimeout(function() { if (chatOpen) inp.focus(); }, 60);
+      }, 700);
+    });
     // Tugma bosilganda yozish maydoni fokusni yo'qotmaydi - klaviatura yopilib-ochilmaydi.
     btn.addEventListener("mousedown", function(e) { e.preventDefault(); });
     btn.addEventListener("touchend", function(e) { e.preventDefault(); chatSend(); });
