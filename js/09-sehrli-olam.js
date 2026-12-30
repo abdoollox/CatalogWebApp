@@ -423,9 +423,13 @@
     box.classList.toggle("hidden", !kor);
     if (!kor) { return; }
     var list = $("hub-bg-l"), ish = [], p = drPending(), jami = 0, mukofot = 15;
-    [].slice.call(list.querySelectorAll(".bg-r:not(#hub-sq)")).forEach(function (e) { list.removeChild(e); });
+    [].slice.call(list.querySelectorAll(".bg-r:not(#hub-sq),.dr-btn")).forEach(function (e) { list.removeChild(e); });
     DR_FANLAR.forEach(function (f) { var st = f.on && drData && drData[f.id]; if (st && st.contest) { jami++; if (st.contest.prizes && st.contest.prizes.top) { mukofot = st.contest.prizes.top[0]; } } });
     if (jami) { ish.push({ k: "bell", t: drX().blTile, ok: p <= 0, s: p > 0 ? HT("bgBell").replace("%d", p).replace("%p", mukofot) : HT("bgBell0"), a: jami - Math.max(0, p), b: jami, fn: blHomeOpen }); }
+    else if (!drData && drAloqa) {
+      var qy = drEl("button", "dr-btn ikkinchi", { uz: "Aloqa yo'q. Qayta urinish", ru: "Нет связи. Повторить", en: "No connection. Try again" }[lang]);
+      qy.type = "button"; qy.onclick = drQayta; list.appendChild(qy);
+    }
     else if (!drData) { list.appendChild(drEl("span", "bg-r bg-kut")); }      // hali yuklanmagan: joyini egallab turadi
     if (kn >= 3) {
       var o = isSoni(), suv = isKutmoqda(), q = qrSoni(), och = hubOchlar();

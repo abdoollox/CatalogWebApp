@@ -701,7 +701,8 @@
     if (kyTabrikda || $("kbm") || document.querySelector(".kurs-tb")) { return; }      // kurs tabrigi yoki kubok marosimi ustiga chiqmaydi - ular yopilgach
     // Saralanmagan odamga nishonlar hali ko'rinmaydi - tabrik fakultetga tushgach chiqadi
     try { if (!hasHouse()) { return; } } catch (e) { return; }
-    var ochiq = ["scr-cat", "scr-hub", "pm", "scr-nsh"].some(function (id) { return $(id) && !$(id).classList.contains("hidden"); });
+    // Eng ustki ekranga qaraladi: dars yoki o'yin ketayotganda tabrik ustiga chiqmaydi (kutubxona ostida ochiq qolgan bo'lsa ham)
+    var ustki = backTopScreen(), ochiq = !ustki ? !$("scr-cat").classList.contains("hidden") : ["scr-hub", "pm", "scr-nsh"].indexOf(ustki) >= 0;
     if (!ochiq || ($("hpask") && !$("hpask").classList.contains("hidden"))) { return; }
     var x = nshX(), bitta = yangi.length === 1, t = x.n[yangi[0]] || ["", ""];
     nshData["new"] = [];

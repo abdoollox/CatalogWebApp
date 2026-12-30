@@ -631,8 +631,14 @@
     if (!ichkarida) { return; }
     drAt = Date.now();
     drWait = true;
-    drPost({}, function (res) { drWait = false; drApply(res); });
+    drPost({}, function (res) {
+      drWait = false; drApply(res);
+      var x = !drData;      // javob kelmadi: bosh sahifa cheksiz kutmasin, «Qayta urinish» chiqsin
+      if (x !== drAloqa) { drAloqa = x; try { hubSoya(); } catch (e) {} }
+    });
   }
+  var drAloqa = false;
+  function drQayta() { drAt = 0; drLoad(); }      // javob kelgach drLoad bosh sahifani o'zi qayta chizadi
 
   // Bosh sahifadagi «Bellashuv» kartasi uchun: bugun hali qatnashilmagan bellashuvlar. Ma'lumot kelmagan bo'lsa -1.
   function drPending() {
