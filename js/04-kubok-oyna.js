@@ -932,7 +932,6 @@
     if (me && me.house) {
       $("chat-strip").classList.remove("hidden");
       $("chess-strip").classList.remove("hidden");
-      chatRefreshCounts();
     } else {
       $("chat-strip").classList.add("hidden");
       $("chess-strip").classList.add("hidden");

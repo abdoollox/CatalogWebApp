@@ -535,7 +535,7 @@
     // Sonlar va reyting fonda yangilanadi
     fetchCup(hubSoya);          // shu bitta chizish kubok bilan birga kelgan boshqa sonlarni ham (tasma, darslar) yangilaydi
     var refsN = function () { return (refsData && refsData.me && refsData.me.refs) || 0; }, eskiN = refsN();
-    fetchRefs(function () { if (refsN() !== eskiN) { hubSoya(); } });
+    fetchRefsKesh(function () { if (refsN() !== eskiN) { hubSoya(); } });
     try { chatRefreshCounts(); } catch (e) {}
     setTimeout(function () { try { yqBosh(); } catch (e) {} }, 800);     // tugallanmagan bosh sahifa yo'riqnomasi (09-yoriqnoma.js)
     setTimeout(function () { try { yqKursDavom(); } catch (e) {} }, KY_KUT);

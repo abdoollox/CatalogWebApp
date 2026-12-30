@@ -9,6 +9,7 @@
   var API_REFERRALS = "https://bot.tizimshunos.uz/api/referrals";
   var refsData = null;
   var refsBusy = false;
+  var refsVaqt = 0, refsTil = null;      // oxirgi javob qachon va qaysi tilda olingan
 
   var REF_T = {
     uz: {
@@ -109,6 +110,12 @@
 
   function refT() { return REF_T[lang] || REF_T.uz; }
 
+  // Bosh sahifadagi son uchun: 5 daqiqada bir marta (til almashsa - darhol). Do'stlar sahifasi doim yangisini oladi.
+  function fetchRefsKesh(cb) {
+    if (refsData && refsTil === lang && Date.now() - refsVaqt < 300000) { if (cb) { cb(refsData); } return; }
+    fetchRefs(cb);
+  }
+
   function fetchRefs(cb) {
     var initData = "";
     try { initData = (tg && tg.initData) || ""; } catch (e) {}
@@ -140,9 +147,10 @@
     }
     if (!initData || !window.fetch || refsBusy) { if (cb) { cb(refsData); } return; }
     refsBusy = true;
+    var til = lang;
     function done(d) {
       refsBusy = false;
-      if (d && d.ok) { refsData = d; }
+      if (d && d.ok) { refsData = d; refsVaqt = Date.now(); refsTil = til; }
       if (cb) { cb(refsData); }
     }
     try {
