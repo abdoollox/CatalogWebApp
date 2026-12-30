@@ -573,7 +573,7 @@
       var h = $("scr-hub");
       if (h) { h.classList.remove("kut" + n); }
       kyChiq("chiq" + n);
-      setTimeout(function () { kyTabrikda = false; try { yqKurs(n); } catch (e) {} }, 1600);
+      setTimeout(function () { kyTabrikda = false; try { yqKurs(n); } catch (e) {} if (!yq) { try { nshFresh(); } catch (e2) {} } }, 1600);
     }, KY_KUT);
   }
   // 1-qism: kurs tabrigi yopilgach

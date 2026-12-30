@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/y-kutubxona.css?v=928c9fae">
 <link rel="stylesheet" href="css/y-suhbat.css?v=d909ebba">
 <link rel="stylesheet" href="css/y-profil.css?v=ced254af">
-<link rel="stylesheet" href="css/y-xogvarts.css?v=02d22881">
+<link rel="stylesheet" href="css/y-xogvarts.css?v=491b89b9">
 <link rel="stylesheet" href="css/y-xonalar.css?v=7aa91c00">
 <link rel="stylesheet" href="css/y-darslar.css?v=4cebdecb">
 <link rel="stylesheet" href="css/y-oyinlar.css?v=1d06d111">
@@ -342,18 +342,18 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <span class="kb-sp" aria-hidden="true"></span>
     </div>
     <div class="sq-card" id="sq-card">
-      <span class="qb-sir big" id="sq-sir">?</span>
-      <img class="sq-img" id="sq-img" alt="">
-      <span class="sq-card-tx"><small id="sq-card-k"></small><b id="sq-card-n"></b><span id="sq-card-s"></span><em id="sq-n"></em></span>
+      <span class="sq-kr"><span class="qb-sir big" id="sq-sir">?</span><img class="sq-img" id="sq-img" alt=""></span>
+      <span class="sq-card-tx"><small id="sq-card-k"></small><b id="sq-card-n"></b><span id="sq-card-s"></span></span>
+      <div class="sq-prog"><span class="sq-bar" id="sq-fill"></span><em id="sq-n"></em></div>
+      <div class="sq-ladder" id="sq-ladder"></div>
+      <button class="sq-open off" id="sq-open" type="button" disabled></button>
     </div>
-    <div class="sq-prog"><span class="sq-bar"><i id="sq-fill"></i></span><div class="sq-ladder" id="sq-ladder"></div></div>
-    <button class="sq-open off" id="sq-open" type="button" disabled></button>
     <span class="pm-lbl" id="sq-tasks-l"></span>
     <div class="sq-tasks" id="sq-tasks"></div>
     <button class="nsh-go sq-coll" id="sq-coll" type="button"><span class="nsh-go-tx"><b id="sq-coll-t"></b><small id="sq-coll-s"></small></span><i class="pm-chev">›</i></button>
     <div class="sq-str">
       <div class="sq-str-top"><span class="pm-lbl" id="sq-str-l"></span><span class="sq-str-n" id="sq-str-n"></span></div>
-      <div class="sq-str-dots" id="sq-str-dots"></div>
+      <div class="sq-sham" id="sq-str-dots"></div>
       <p id="sq-str-s"></p>
     </div>
   </div>
@@ -961,6 +961,11 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <!-- So'rovnoma (js/09-sorov.js) -->
     <div class="hub-sorov hidden" id="hub-sorov"></div>
     <div class="hub-jd hidden" id="hub-jd"></div>
+    <!-- Bugungi ishlar: Shokolad qurbaqa, bellashuv, issiqxona, qo'riqxona - hubBugun() -->
+    <div class="hub-bugun hidden" id="hub-bugun">
+      <div class="hg-t"><span id="hub-bg-t"></span><small id="hub-bg-n"></small></div>
+      <div class="bg-l" id="hub-bg-l"></div>
+    </div>
     <div class="hub-grid" id="hub-grid"></div>
 
     <button class="hub-row" id="hub-wand" type="button">
@@ -1898,7 +1903,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/05-umumiy.js?v=6393a4d6"></script>
 <script src="js/06-soundtrack.js?v=46a66929"></script>
 <script src="js/07-pleyer.js?v=c60fa49e"></script>
-<script src="js/07-kutubxona.js?v=020e2aba"></script>
+<script src="js/07-kutubxona.js?v=c3b830c9"></script>
 <script src="js/07-serial.js?v=21013e75"></script>
 <script src="js/07-kutubxona-film.js?v=ffacdb68"></script>
 <script src="js/07-kitob-epub.js?v=a204f6af"></script>
@@ -1906,7 +1911,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/07-kitob-matn.js?v=f838df33"></script>
 <script src="js/07-odam.js?v=80456dd6"></script>
 <script src="js/08-saralash.js?v=8e746ca8"></script>
-<script src="js/09-sehrli-olam.js?v=9294309f"></script>
+<script src="js/09-sehrli-olam.js?v=927642eb"></script>
 <script src="js/09-darslar.js?v=ff90ec4a"></script>
 <script src="js/09-issiqxona.js?v=f55af40d"></script>
 <script src="js/09-duel.js?v=9ba7f887"></script>
@@ -1916,7 +1921,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/09-mjang.js?v=e7f9b354"></script>
 <script src="js/09-oyin-taklif.js?v=2746db97"></script>
 <script src="js/09-turnir-qolip.js?v=830ebb86"></script>
-<script src="js/09-kubok-marosim.js?v=2c90cc97"></script>
+<script src="js/09-kubok-marosim.js?v=853fcd89"></script>
 <script src="js/09-dokon.js?v=06b917e8"></script>
 <script src="js/09-sorov.js?v=56de87c5"></script>
 <script src="js/09-anketa.js?v=8761dbef"></script>
@@ -1925,7 +1930,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/09-goya.js?v=e97bd2d6"></script>
 <script src="js/09-gazeta-olam.js?v=bd7408c6"></script>
 <script src="js/09-gazeta.js?v=e7ecf6b4"></script>
-<script src="js/09-yoriqnoma.js?v=ec164cc4"></script>
+<script src="js/09-yoriqnoma.js?v=ad6787ea"></script>
 <script src="js/09-yol-havola.js?v=fd6bf244"></script>
 <script src="js/09-yoriqnoma-kutubxona.js?v=33a7375f"></script>
 <script src="js/09-yoriqnoma-fanlar.js?v=0a7defbe"></script>

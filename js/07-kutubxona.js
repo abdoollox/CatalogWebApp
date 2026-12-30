@@ -529,6 +529,7 @@
     row.className = "nsh-row" + (o.codes.length > 1 ? " many" : "") + (o.off ? " off" : "");
     if (o.icon) { row.className = "nsh-row nsh-ic"; row.innerHTML = o.icon; }
     if (o.card) { row.className = "nsh-row nsh-card"; }
+    box.className = "hpask nsh hidden" + (o.card ? " sovga" : "") + (o.yangi ? " yangi" : "");      // sovga: kartochka ag'darilib ochiladi; yangi: nishon tabrigi
     if (o.crest) { row.className = "nsh-row nsh-crest"; }        // fakultet gerbi: doiraga kesilmaydi          // sehrgar kartochkasi: doira emas, karta shaklida
     o.codes.forEach(function (c) {
       var im = document.createElement("img");
@@ -538,8 +539,20 @@
         s.textContent = (nshX().n[c] || [""])[0];
         w.appendChild(im); w.appendChild(s);
         row.appendChild(w);
+      } else if (o.card) {
+        var ag = document.createElement("span"), or = document.createElement("i");
+        ag.className = "nsh-ag"; or.textContent = "?";
+        ag.appendChild(im); ag.appendChild(or);
+        row.appendChild(ag);
       } else { row.appendChild(im); }
     });
+    [].forEach.call(box.querySelectorAll(".nsh-mk"), function (e) { e.parentNode.removeChild(e); });
+    if (o.mukofot) {                             // «+10 ball» «1 galleon» - matn ostida alohida
+      var mk = document.createElement("div");
+      mk.className = "nsh-mk";
+      o.mukofot.forEach(function (m, i) { var e = document.createElement("span"); e.className = i ? "sq-gal" : ""; e.textContent = m; mk.appendChild(e); });
+      $("nsh-p").parentNode.insertBefore(mk, $("nsh-p").nextSibling);
+    }
     $("nsh-ok").textContent = o.ok || nshX().close;
     function yop() { box.classList.add("hidden"); if (o.done) { o.done(); } }
     // Ikkinchi tugma (masalan "Batafsil"): oyna yopiladi va o'sha joyga o'tiladi
@@ -571,13 +584,14 @@
     var yangi = (nshData && nshData["new"]) || [];
     if (!yangi.length || !$("nsh") || !$("nsh").classList.contains("hidden")) { return; }
     if (yq) { return; }          // yo'riqnoma ketyapti - tabrik u tugagach chiqadi (yqTugat)
+    if (kyTabrikda || $("kbm") || document.querySelector(".kurs-tb")) { return; }      // kurs tabrigi yoki kubok marosimi ustiga chiqmaydi - ular yopilgach
     // Saralanmagan odamga nishonlar hali ko'rinmaydi - tabrik fakultetga tushgach chiqadi
     try { if (!hasHouse()) { return; } } catch (e) { return; }
     var ochiq = ["scr-cat", "scr-hub", "pm", "scr-nsh"].some(function (id) { return $(id) && !$(id).classList.contains("hidden"); });
     if (!ochiq || ($("hpask") && !$("hpask").classList.contains("hidden"))) { return; }
     var x = nshX(), bitta = yangi.length === 1, t = x.n[yangi[0]] || ["", ""];
     nshData["new"] = [];
-    nshBox({ codes: yangi, names: !bitta, kick: x.fresh,
+    nshBox({ codes: yangi, names: !bitta, kick: x.fresh, yangi: true,
              title: bitta ? t[0] : x.freshN(yangi.length), text: bitta ? t[1] : x.freshP,
              done: function () { nshPost({ seen: true }, function () {}); } });
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
@@ -676,9 +690,9 @@
   var SQ_TX = {
     uz: { kick: "Kunlik topshiriqlar", title: "Shokolad qurbaqa", today: "Bugungi kartochka", sir: "Sirli kartochka", sirS: "Kim chiqishini quti ochilganda bilasiz", cardS: function (n, t) { return n + " / " + t + " topshiriq"; },
           ready: "Quti tayyor — oching!", openedC: "Bugungi kartochka sizda", days: function (n) { return n + " kun ketma-ket"; },
-          tasksL: "Bugungi topshiriqlar", open: "Qutini ochish", need: function (n) { return "Yana " + n + " ta topshiriq"; },
+          tasksL: "Bugungi topshiriqlar", open: "Qutini ochish", need: function (n) { return "Quti yana " + n + " ta topshiriqdan keyin ochiladi"; },
           opened: "Kartochka olindi. Ertaga yangi sehrgar keladi.", prize: "Mukofot",
-          prizeS: function (b, g) { return "kartochka · +" + b + " ball · " + g + " galleon"; },
+          prizeS: function (b, g) { return ["Sehrgar kartochkasi", "+" + b + " ball", g + " galleon"]; },
           have: function (n) { return "Sizda bor" + (n > 1 ? " ×" + n : ""); }, miss: "Sizda hali yo'q",
           rwK: "Yangi kartochka", rwKDup: "Kartochka (takror)", rwP: function (b, g) { return "+" + b + " ball va " + g + " galleon"; },
           coll: "Kolleksiyam", collK: "Mashhur sehrgarlar", collS: function (n, t) { return n + " / " + t + " kartochka"; }, unknown: "Hali ochilmagan",
@@ -689,9 +703,9 @@
                share: ["Do'stingizga ulashing", "Taklif havolasi, fakultet yoki Patronus"], house: ["Fakultet sahifasini oching", "Asoschisi, mudiri, a'zolari"] } },
     ru: { kick: "Задания дня", title: "Шоколадная лягушка", today: "Карточка дня", sir: "Тайная карточка", sirS: "Кто внутри — узнаете, когда откроете коробку", cardS: function (n, t) { return "Заданий: " + n + " / " + t; },
           ready: "Коробка готова — откройте!", openedC: "Сегодняшняя карточка у вас", days: function (n) { return "Дней подряд: " + n; },
-          tasksL: "Задания на сегодня", open: "Открыть коробку", need: function (n) { return "Осталось заданий: " + n; },
+          tasksL: "Задания на сегодня", open: "Открыть коробку", need: function (n) { return "До коробки осталось заданий: " + n; },
           opened: "Карточка получена. Завтра придёт новый волшебник.", prize: "Награда",
-          prizeS: function (b, g) { return "карточка · +" + b + " очков · галлеонов: " + g; },
+          prizeS: function (b, g) { return ["Карточка волшебника", "+" + b + " очк.", g + " галл."]; },
           have: function (n) { return "У вас есть" + (n > 1 ? " ×" + n : ""); }, miss: "У вас пока нет",
           rwK: "Новая карточка", rwKDup: "Карточка (повтор)", rwP: function (b, g) { return "+" + b + " очков и галлеонов: " + g; },
           coll: "Моя коллекция", collK: "Знаменитые волшебники", collS: function (n, t) { return "Карточек: " + n + " / " + t; }, unknown: "Ещё не открыта",
@@ -702,9 +716,9 @@
                share: ["Поделитесь с другом", "Приглашение, факультет или Патронус"], house: ["Откройте страницу факультета", "Основатель, декан, участники"] } },
     en: { kick: "Daily tasks", title: "Chocolate Frog", today: "Today's card", sir: "Mystery card", sirS: "You find out who it is when you open the box", cardS: function (n, t) { return n + " / " + t + " tasks"; },
           ready: "The box is ready — open it!", openedC: "You have today's card", days: function (n) { return n + " days in a row"; },
-          tasksL: "Today's tasks", open: "Open the box", need: function (n) { return n + " more tasks"; },
+          tasksL: "Today's tasks", open: "Open the box", need: function (n) { return "The box opens after " + n + (n === 1 ? " more task" : " more tasks"); },
           opened: "Card collected. A new wizard arrives tomorrow.", prize: "Reward",
-          prizeS: function (b, g) { return "card · +" + b + " points · " + g + " Galleon"; },
+          prizeS: function (b, g) { return ["Wizard card", "+" + b + " points", g + (g === 1 ? " Galleon" : " Galleons")]; },
           have: function (n) { return "You have it" + (n > 1 ? " ×" + n : ""); }, miss: "Not in your collection yet",
           rwK: "New card", rwKDup: "Card (duplicate)", rwP: function (b, g) { return "+" + b + " points and " + g + " Galleons"; },
           coll: "My collection", collK: "Famous wizards", collS: function (n, t) { return n + " / " + t + " cards"; }, unknown: "Not opened yet",
@@ -818,8 +832,8 @@
 
   // Xogvarts bosh sahifasidagi karta (kubok blokidan keyin): bugungi kartochka va nechta topshiriq
   function sqCard() {
-    var grid = $("hub-grid");
-    if (!grid) { return; }
+    var list = $("hub-bg-l");
+    if (!list) { return; }
     var card = $("hub-sq");
     var erta = false;
     try { erta = kursN() < 2; } catch (e) {}       // Shokolad qurbaqa 2-kursdan ochiladi
@@ -829,29 +843,25 @@
       card = document.createElement("button");
       card.type = "button";
       card.id = "hub-sq";
-      card.className = "hub-sq";
-      card.innerHTML = '<span class="qb-sir">?</span><img alt=""><span class="hub-sq-tx"><b></b><small></small><span class="hub-sq-dots"></span></span><em></em>';
-      card.onclick = sqOpen;
-      grid.parentNode.insertBefore(card, grid);
+      card.innerHTML = '<span class="bg-im"></span><span class="bg-tx"><b></b><small></small></span>';
+      card.onclick = hubGo(sqOpen);
+      list.insertBefore(card, list.firstChild);
     }
-    card.classList.remove("hidden");
-    card.classList.toggle("ready", !!d.can_open);
-    card.classList.toggle("done", !!d.opened);
+    card.className = "bg-r hub-sq" + (d.can_open ? " ready" : "") + (d.opened ? " done ok" : "");
     // Bugungi kartochka quti ochilmaguncha SIR (server ham aytmaydi)
-    var ochiq = !!(d.opened && d.card);
-    card.querySelector(".qb-sir").classList.toggle("hidden", ochiq);
-    card.querySelector("img").classList.toggle("hidden", !ochiq);
-    if (ochiq) { card.querySelector("img").src = qbImg(d.card); }
-    card.querySelector("b").textContent = x.title + (ochiq ? " · " + qbTx(d.card)[0] : "");
-    card.querySelector("small").textContent = d.opened ? x.openedC : d.can_open ? x.ready : x.cardS(d.n, d.total);
-    var dots = card.querySelector(".hub-sq-dots");
-    dots.innerHTML = "";
-    d.tasks.forEach(function (t) { var i = document.createElement("i"); if (t.done) { i.className = "on"; } dots.appendChild(i); });
-    var em = card.querySelector("em");
-    em.innerHTML = d.streak > 0 ? SQ_FIRE + "<span>" + d.streak + "</span>" : "";
-    em.classList.toggle("hidden", !(d.streak > 0));
+    var ochiq = !!(d.opened && d.card), im = card.querySelector(".bg-im"), eski = card.querySelector(".bg-n");
+    im.style.backgroundImage = "url(" + (ochiq ? qbImg(d.card) : IMG_DIR + "hub/sq.webp") + ")";
+    im.innerHTML = d.opened ? "<i>" + SQ_CHECK + "</i>" : "";
+    card.querySelector("b").textContent = x.title;
+    card.querySelector("small").textContent = ochiq ? qbTx(d.card)[0] + ". " + x.openedC : d.can_open ? x.ready : x.cardS(d.n, d.total) + (d.streak > 0 ? ", " + x.days(d.streak).toLowerCase() : "");
+    if (eski) { card.removeChild(eski); }
+    card.appendChild(hubNuqta(d.n, d.total));
+    try { hubBugunSon(); } catch (e) {}
   }
 
+  // Topshiriq qayerda bajariladi - o'sha xonaning rasmi
+  var SQ_RASM = { daily: "hub/bell", chat: "hub/chat", chess: "hub/chess", parvarish: "hub/issiq", dars: "hub/dars", alo: "hub/dars", bell3: "hub/bell", bell_top: "hub/bell",
+    rek: "hub/rek", rek_yangi: "hub/rek", duel: "hub/duel", duel_yut: "hub/duel", kitob: "sahna/xona", music: "sahna/zal", share: "hub/refs", cup: "sahna/zal", house: "sahna/yolak", owl: "sahna/zina" };
   function sqGo(code) {
     var h = null;
     try { h = validHouse(cupMe().house || house); } catch (e) {}
@@ -910,38 +920,37 @@
     $("sq-card-s").textContent = ochiq ? x.have(bor || 1) : x.sirS;
     $("sq-card-s").classList.toggle("on", !!bor);
     $("sq-n").textContent = d.n + " / " + d.total;
+    $("sq-fill").innerHTML = "";
+    d.tasks.forEach(function (t, i) { var b = document.createElement("i"); if (i < d.n) { b.className = "on"; } $("sq-fill").appendChild(b); });
 
     // Mukofot faqat 6 ta topshiriqning hammasi bajarilganda (oraliq mukofot yo'q)
-    var lad = $("sq-ladder");
+    var lad = $("sq-ladder"), ps = x.prizeS(pz.ball, pz.gal + (d.big ? pz.big_gal : 0));
     lad.innerHTML = "";
-    var pr = document.createElement("span");
-    pr.className = "sq-prize" + (d.n >= d.total ? " on" : "");
-    pr.innerHTML = "<small></small><b></b>";
-    pr.querySelector("small").textContent = x.prize;
-    pr.querySelector("b").textContent = x.prizeS(pz.ball, pz.gal + (d.big ? pz.big_gal : 0));
-    lad.appendChild(pr);
-    $("sq-fill").style.width = Math.round(d.n * 100 / d.total) + "%";
+    if (typeof ps === "string") { ps = [ps]; }
+    ps.forEach(function (m, i) { var pr = document.createElement("span"); pr.className = i === 2 ? "sq-gal" : ""; pr.textContent = m; lad.appendChild(pr); });
 
+    // Topshiriqlar: bajarilmaganlari tepada, yengilidan qiyiniga; bajarilganlari pastda
     $("sq-tasks-l").textContent = x.tasksL;
     var list = $("sq-tasks");
     list.innerHTML = "";
-    d.tasks.forEach(function (t) {
-      var tx = sqMatn(t);
+    d.tasks.map(function (t, i) { return { t: t, i: i }; }).sort(function (a, b) { return (a.t.done ? 1 : 0) - (b.t.done ? 1 : 0) || a.i - b.i; }).forEach(function (q) {
+      var t = q.t, tx = sqMatn(t);
       if (!tx) { return; }
       var row = document.createElement("button");
       row.type = "button";
-      row.className = "sq-task" + (t.done ? " done" : "");
+      row.className = "sq-task bg-r" + (t.done ? " done ok" : "");
       row.setAttribute("data-k", t.code);
-      row.innerHTML = '<span class="sq-ck">' + (t.done ? SQ_CHECK : "") + '</span><span class="sq-task-tx"><b></b><small></small></span><i>›</i>';
+      row.innerHTML = '<span class="bg-im">' + (t.done ? "<i>" + SQ_CHECK + "</i>" : "") + '</span><span class="bg-tx"><b></b><small></small></span>';
+      row.querySelector(".bg-im").style.backgroundImage = "url(" + IMG_DIR + (SQ_RASM[t.code] || "hub/sq") + ".webp)";
       row.querySelector("b").textContent = tx[0];
       row.querySelector("small").textContent = tx[1];
-      if (t.tier) {                             // daraja yorlig'i: yengil / o'rtacha / qiyin
+      if (t.tier) {                             // daraja: yengil / o'rtacha / qiyin
         var dj = document.createElement("u");
         dj.className = "sq-dj d" + t.tier;
         dj.textContent = sqT2().tier[t.tier];
-        row.querySelector(".sq-task-tx").insertBefore(dj, row.querySelector("b"));
+        row.appendChild(dj);
       }
-      if (!t.done) { row.onclick = function () { sqGo(t.code); }; }
+      if (!t.done) { row.onclick = function () { sqGo(t.code); }; } else { row.disabled = true; }
       list.appendChild(row);
     });
 
@@ -956,17 +965,16 @@
     $("sq-coll-s").textContent = x.collS(qbCount(), d.cards_total || QB_ORDER.length);
     $("sq-coll").onclick = function () { qbOpen("sq"); };
 
-    // Ketma-ketlik: 7 ta katak, bugungacha yoqilgan
+    // Ketma-ketlik: yetti sham, har kun bittadan yonadi; yettinchisi - qo'shimcha galleon
     $("sq-str-l").textContent = x.strL;
-    $("sq-str-n").innerHTML = SQ_FIRE + "<span></span>";
-    $("sq-str-n").querySelector("span").textContent = x.days(d.streak);
+    $("sq-str-n").textContent = d.streak > 0 ? x.days(d.streak) : "";
     var dots = $("sq-str-dots"), k = pz.big_every, joy = d.streak % k;
     if (d.opened && joy === 0 && d.streak > 0) { joy = k; }
     dots.innerHTML = "";
     for (var i = 1; i <= k; i++) {
       var o = document.createElement("i");
-      o.className = (i <= joy ? "on" : "") + (i === k ? " big" : "");
-      o.textContent = i;
+      o.className = (i <= joy ? "on" : i === joy + 1 && !d.opened ? "hoz" : "") + (i === k ? " big" : "");
+      o.innerHTML = (i <= joy ? SQ_FIRE : "<svg></svg>") + "<b></b><span>" + (i === k ? "+" + pz.big_gal : i) + "</span>";
       dots.appendChild(o);
     }
     $("sq-str-s").textContent = x.strS(k, pz.big_gal);
@@ -997,7 +1005,7 @@
       try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
       var kt = qbTx(r.card);
       nshBox({ codes: ["x"], srcs: [qbImg(r.card)], card: true, kick: r.card_new === false ? x.rwKDup : x.rwK,
-               title: kt[0], text: kt[1] + "\n\n" + x.rwP(r.ball, r.gal),
+               title: kt[0], text: kt[1], mukofot: x.prizeS(r.ball, r.gal).slice(1),
                done: function () { try { nshLoad(true); } catch (e) {} setTimeout(function () { try { kyVazNavbat(); } catch (e) {} }, 800); } });
       try { walLoad(function () { pmRender(); }); } catch (e) {}
       try { fetchCup(function () {}); } catch (e) {}
