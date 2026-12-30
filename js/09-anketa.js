@@ -188,7 +188,7 @@
   // Kutubxona ochilganda (renderWorldBtn): 10 daqiqada bir martadan ko'p so'ralmaydi
   function ankLoad() {
     ankKarta();
-    if (ankKut || Date.now() - ankVaqt < 600000 || (!ankSp && hpErta(ankLoad))) { return; }
+    if (ankKut || Date.now() - ankVaqt < 600000) { return; }
     ankKut = true;
     // Yangi odamga server birinchi kuni «on: false» deydi; xabardagi tugma bilan kirgan odam kutmaydi (havola)
     ankPost(ankSp ? { havola: 1 } : {}, function (res) {
