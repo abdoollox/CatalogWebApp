@@ -35,6 +35,7 @@
   var chatCountTimer = null;
   var CHAT_HOUSES = ["gryffindor", "slytherin", "ravenclaw", "hufflepuff"];
   var chatReadTimer = null;
+  var chatReadYol = null;     // yo'ldagi "o'qidim" so'rovi
   var chatNewIds = {};
   var chatCompose = null;     // { mode: "reply" | "edit", id }
   var chatPress = null;       // barmoq xabar ustida: uzoq bosish yoki surish
@@ -499,7 +500,8 @@
       var R = chatRooms[room];
       if (R.read <= R.sentRead) return;
       R.sentRead = R.read;
-      chatAct(room, { action: "read", id: R.read }).catch(function() { R.sentRead = 0; });
+      var yol = chatReadYol = chatAct(room, { action: "read", id: R.read }).catch(function() { R.sentRead = 0; })
+        .then(function() { if (chatReadYol === yol) chatReadYol = null; });
     }, 800);
   }
 
@@ -1288,7 +1290,7 @@
     $("scr-chat").querySelector(".chat-foot").classList.toggle("hidden", list);
     if (list) $("chat-down").classList.add("hidden");
     clearInterval(chatDmTimer);
-    if (list) chatDmTimer = setInterval(chatLoadDms, 8000);
+    if (list) chatDmTimer = setInterval(chatTaymer(function() { return chatDmTimer; }, chatLoadDms), 8000);
   }
 
   function chatOpenDm(peer) {
@@ -1626,7 +1628,7 @@
     chatSubUI();
     chatShowView();
     clearInterval(chatCountTimer);
-    chatCountTimer = setInterval(chatRefreshCounts, 20000);
+    chatCountTimer = setInterval(chatTaymer(function() { return chatCountTimer; }, chatRefreshCounts), 20000);
     chatSendState();
     chatPaint("bottom");
     chatPoll();
@@ -1639,21 +1641,39 @@
     if (chatCtl) { try { chatCtl.abort(); } catch (e) {} chatCtl = null; }
   }
 
-  function closeChat() {
+  // Chatdan chiqishning HAMMA yo'llari uchun: kutib turgan so'rov va taymerlar to'xtaydi (aks holda ilova yopilguncha so'rab turardi).
+  // Yozilayotgan javob/tahrir bu yerda bekor qilinmaydi - bosh sahifaga chiqib qaytgan odamda u saqlanib turadi.
+  function chatTozala() {
     chatStop();
     chatCloseMenu();
-    chatCancelCompose();
     chatClosePeople();
     clearInterval(chatDmTimer);
     clearInterval(chatCountTimer);
+    // O'qilgan joylar serverga yetib borgach sonlarni yangilaymiz.
+    clearTimeout(chatReadTimer);
+    var send = chatReadYol ? [chatReadYol] : [];
+    Object.keys(chatRooms).forEach(function(room) {
+      var R = chatRooms[room];
+      if (R.read <= R.sentRead) return;
+      R.sentRead = R.read;
+      send.push(chatAct(room, { action: "read", id: R.read }).catch(function() {}));
+    });
+    Promise.all(send).then(chatRefreshCounts, chatRefreshCounts);
+  }
+
+  function closeChat() {
+    chatCancelCompose();
+    chatTozala();
     $("scr-chat").classList.add("hidden");
     $("scr-cup").classList.remove("hidden");
-    // O'qilgan joy serverga yetib borgach sonlarni yangilaymiz.
-    var room = chatRoom, R = chatRooms[room] || chatNewRoom();
-    clearTimeout(chatReadTimer);
-    var send = R.read > R.sentRead ? chatAct(room, { action: "read", id: R.read }) : Promise.resolve();
-    R.sentRead = R.read;
-    send.then(chatRefreshCounts, chatRefreshCounts);
+  }
+
+  // Taymerlar: ilova yig'ilgan bo'lsa so'ramaydi; chat boshqa yo'l bilan yopilgan bo'lsa o'zini to'xtatadi
+  function chatTaymer(id, fn) {
+    return function() {
+      if ($("scr-chat").classList.contains("hidden")) { clearInterval(id()); return; }
+      if (!document.hidden) fn();
+    };
   }
 
   function chatGrow() {
@@ -1689,7 +1709,7 @@
     // Shaxsiy suhbatdan "Ortga" - suhbatlar ro'yxatiga, qolgan joyda - chatdan chiqish.
     $("chat-back").addEventListener("click", function() {
       if (chatIsDm(chatRoom)) { setChatRoom("dms"); return; }
-      if (worldReturnTo()) { return; }
+      if (worldFrom) { chatTozala(); worldReturnTo(); return; }
       closeChat();
     });
     $("tab-house").addEventListener("click", function() { setChatRoom("house"); });
@@ -1848,8 +1868,17 @@
     }
     window.addEventListener("resize", keepBottom);
     if (tg && tg.onEvent) tg.onEvent("viewportChanged", keepBottom);
-    // Ilova qaytib ochilganda kutib qolmay darhol yangilanadi.
+    // Ilova yig'ilsa kutib turgan so'rov uziladi (aks holda server odamni "onlayn" deb bilardi);
+    // qaytib ochilganda o'sha joydan darhol yangilanadi - oradagi xabarlar yo'qolmaydi (since).
     document.addEventListener("visibilitychange", function() {
-      if (!document.hidden && chatOpen) chatPoll();
+      if (!chatOpen) return;
+      if (document.hidden) {
+        chatSeq++;
+        if (chatCtl) { try { chatCtl.abort(); } catch (e) {} chatCtl = null; }
+        return;
+      }
+      if ($("scr-chat").classList.contains("hidden")) return;
+      if (chatRoom === "dms") chatLoadDms(); else chatPoll();
+      chatRefreshCounts();
     });
   }
