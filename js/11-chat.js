@@ -896,18 +896,13 @@
   // Internet uzilsa o'zi 2 marta qayta urinadi; server cid bo'yicha
   // takrorni taniydi, shuning uchun xabar ikki marta chiqmaydi.
   function chatPost(room, m) {
-    var R = chatRooms[room], d = chatInitData();
+    var R = chatRooms[room];
     if (m.st !== "sending") {
       m.st = "sending";
       m.err = "";
       if (chatRoom === room) chatPaint("keep");
     }
-    fetch(API_CHAT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": d },
-      body: JSON.stringify({ text: m.text, room: room, cid: m.cid, v: 2, initData: d,
-                             reply_to: m.reply ? m.reply.id : undefined })
-    }).then(function(r) { return r.json(); })
+    hpPost(API_CHAT, { text: m.text, room: room, cid: m.cid, v: 2, reply_to: m.reply ? m.reply.id : undefined }).then(function(r) { return r.json(); })
       .then(function(res) {
         m.tries = 0;
         if (res && res.ok && (res.message || res.messages)) {
@@ -950,14 +945,8 @@
 
   // Tahrir, o'chirish, reaksiya - bitta manzil, "action" bilan.
   function chatAct(room, body) {
-    var d = chatInitData();
     body.room = room;
-    body.initData = d;
-    return fetch(API_CHAT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": d },
-      body: JSON.stringify(body)
-    }).then(function(r) { return r.json(); });
+    return hpPost(API_CHAT, body).then(function(r) { return r.json(); });
   }
 
   function chatActFail(res) {
@@ -1658,6 +1647,7 @@
       R.sentRead = R.read;
       send.push(chatAct(room, { action: "read", id: R.read }).catch(function() {}));
     });
+    if (!send.length && worldFrom) return;      // bosh sahifa sonlarni o'zi so'raydi (openHub)
     Promise.all(send).then(chatRefreshCounts, chatRefreshCounts);
   }
 

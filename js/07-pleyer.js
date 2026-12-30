@@ -66,11 +66,7 @@
     var init = "";
     try { init = (tg && tg.initData) || ""; } catch (e) {}
     if (!init || !window.fetch) { cb(null); return; }
-    window.fetch(API_PL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": init },
-      body: JSON.stringify({ film: id })
-    }).then(function (r) { return r.json(); }).then(function (res) {
+    hpPost(API_PL, { film: id }).then(function (r) { return r.json(); }).then(function (res) {
       // Serialda dublyaj bitta: o'zbekcha nusxalar bitta kalit ostida (kalit yangilanganda ham shu yo'ldan o'tadi)
       if (res && res.versions && srEp(id)) { res.versions.forEach(function (v) { if (v.lang === "uz") { v.dub = "my5"; } }); }
       // «Band» eslab qolinmaydi: aks holda joy bo'shasa ham 5 daqiqa «band» deb turardi
@@ -936,11 +932,7 @@
     try { init = (tg && tg.initData) || ""; } catch (e) {}
     if (!id || !init || !window.fetch || document.hidden) { return; }
     var oyn = !!vid.getAttribute("src") && !vid.paused && vid.readyState > 2;
-    window.fetch(API_PL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": init },
-      body: JSON.stringify({ ping: 1, oyn: oyn ? 1 : 0, v: vid.getAttribute("src") ? pl.v : "", n: pl.n || 0 })
-    }).then(function (r) { return r.json(); }).then(function (res) {
+    hpPost(API_PL, { ping: 1, oyn: oyn ? 1 : 0, v: vid.getAttribute("src") ? pl.v : "", n: pl.n || 0 }).then(function (r) { return r.json(); }).then(function (res) {
       if (pl.id === id && res && res.ok) { plKorQoy(res.kor); }
       if (pl.id === id && res && res.almashdi) { plTekshir(function () {}); }      // iPhone xato bermay, eski faylni so'rab turaverardi
     })["catch"](function () {});

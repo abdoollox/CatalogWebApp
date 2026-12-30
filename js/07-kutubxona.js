@@ -776,8 +776,7 @@
     try { init = (tg && tg.initData) || ""; } catch (e) {}
     if (!init) { if (sqLocal()) { done(sqSample(body)); } return; }
     if (!window.fetch) { return; }
-    window.fetch(API_SANDIQ, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": init },
-                               body: JSON.stringify(body || {}) })
+    hpPost(API_SANDIQ, body)
       .then(function (r) { return r.json(); })
       .then(function (res) { if (res && res.ok) { done(res); } })["catch"](function () {});
   }

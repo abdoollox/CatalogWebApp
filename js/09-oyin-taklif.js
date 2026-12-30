@@ -81,10 +81,9 @@
 
   // Chatga taklif: server ochiq o'yin yaratadi va chatga karta qo'yadi; chaqiruvchi o'yin ekranida raqibni kutadi
   function tkInvite(kind, room) {
-    var t = tkT(), d = drInit();
+    var t = tkT();
     if (MS_LOCAL) { showToast(t.yubordi); tkOch(kind, 9); return; }
-    window.fetch(API_CHAT, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": d },
-      body: JSON.stringify({ action: kind, room: room, v: 2, initData: d }) })
+    hpPost(API_CHAT, { action: kind, room: room, v: 2 })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (res && res.ok && res.game_id) { showToast(t.yubordi); tkOch(kind, res.game_id); return; }

@@ -1534,11 +1534,7 @@
     }
     var d = chatInitData();
     if (!d || !window.fetch) { done && done(null); return; }
-    fetch(API_WALLET, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": d },
-      body: JSON.stringify({ action: action, item: item || "" })
-    }).then(function (r) { return r.json(); })
+    hpPost(API_WALLET, { action: action, item: item || "" }).then(function (r) { return r.json(); })
       .then(function (res) {
         if (res && res.wallet) { wal = res.wallet; }
         done && done(res);

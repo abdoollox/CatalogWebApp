@@ -497,8 +497,7 @@
 
   function drPost(body, cb) {
     if (!window.fetch) { return; }
-    window.fetch(API_DARS, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": drInit() },
-                             body: JSON.stringify(body || {}) })
+    hpPost(API_DARS, body)
       .then(function (r) { return r.json(); })
       .then(function (res) { kursOl(res); cb(res && (res.ok || res.error === "no_tries" || res.error === "not_started" || res.error === "locked") ? res : (MS_LOCAL ? drSample(body) : res)); })
       ["catch"](function () { cb(MS_LOCAL ? drSample(body) : null); });

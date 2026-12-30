@@ -183,11 +183,7 @@
     }
     var d = chatInitData();
     if (!d || !window.fetch) { done && done(null); return; }
-    fetch(API_POCHTA, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": d },
-      body: JSON.stringify(body)
-    }).then(function (r) { return r.json(); })
+    hpPost(API_POCHTA, body).then(function (r) { return r.json(); })
       .then(function (res) {
         if (res && res.ok) { owlSet(res); }
         done && done(res);

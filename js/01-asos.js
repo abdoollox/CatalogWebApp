@@ -55,6 +55,15 @@
     };
   }
 
+  /* Serverga POST. Ruxsatnoma sarlavhada emas, tanada va tur text/plain: aks holda brauzer har manzil uchun avval alohida
+     «ruxsat so'rovi» (OPTIONS) yuborib, javobini kutadi. Ruxsatnoma hech qachon MANZILGA yozilmaydi (server jurnaliga tushadi). */
+  function hpPost(url, body, signal) {
+    var b = {}, k;
+    for (k in (body || {})) { b[k] = body[k]; }
+    b.initData = (tg && tg.initData) || "";
+    return window.fetch(url, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(b), signal: signal || undefined });
+  }
+
   var KEY = TK("watched_movies");
   var LANG_KEY = "pref_lang";
   var HOUSE_KEY = TK("house");

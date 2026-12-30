@@ -1922,12 +1922,8 @@
      qabul qilsa yoki o'yin tugasa - karta hamma uchun jonli yangilanadi. */
 
   function chessAnnounce(room) {
-    var tc = chessTc(), d = chatInitData();
-    fetch(API_CHAT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": d },
-      body: JSON.stringify({ action: "chess", room: room, base: tc.base, inc: tc.inc, v: 2, initData: d })
-    }).then(function (r) { return r.json(); }).then(function (res) {
+    var tc = chessTc();
+    hpPost(API_CHAT, { action: "chess", room: room, base: tc.base, inc: tc.inc, v: 2 }).then(function (r) { return r.json(); }).then(function (res) {
       if (res && res.ok && res.game) {
         seekStop(true);
         showToast(L("announced"));

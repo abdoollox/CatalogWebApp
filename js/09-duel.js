@@ -385,10 +385,9 @@
     });
   }
   function duInvite(room) {
-    var t = duT(), d = drInit();
+    var t = duT();
     if (MS_LOCAL) { showToast(t.yubordi); duArOch(1); return; }
-    window.fetch(API_CHAT, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": d },
-      body: JSON.stringify({ action: "duel", room: room, v: 2, initData: d }) })
+    hpPost(API_CHAT, { action: "duel", room: room, v: 2 })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (res && res.ok && res.duel_id) { showToast(t.yubordi); duArOch(res.duel_id); return; }
