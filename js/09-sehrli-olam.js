@@ -264,6 +264,7 @@
         el.type = "button";
         el.className = "hx" + (tile.soon ? " soon" : "") + (qulf ? " qulf" : "");
         el.setAttribute("data-k", tile.key);
+        if (qulf) { el.setAttribute("data-q", "1"); }      // do'kon javobi «N-kursda ochiladi» yozuvini bosib ketmasin (openHub)
         var ph = document.createElement("span");
         ph.className = "hx-ph";
         ph.style.backgroundImage = "url(" + IMG_DIR + "hub/" + tile.key + ".webp" + (tile.key === "poyga" ? "?v=2" : "") + ")";      // rasm almashgan - keshdagi eskisi chiqmasin
@@ -532,7 +533,7 @@
     renderHub();
 
     // Sonlar va reyting fonda yangilanadi
-    cupRefresh(hubSoya);
+    fetchCup(hubSoya);          // shu bitta chizish kubok bilan birga kelgan boshqa sonlarni ham (tasma, darslar) yangilaydi
     var refsN = function () { return (refsData && refsData.me && refsData.me.refs) || 0; }, eskiN = refsN();
     fetchRefs(function () { if (refsN() !== eskiN) { hubSoya(); } });
     try { chatRefreshCounts(); } catch (e) {}

@@ -533,7 +533,7 @@
 
   function drApply(res) {
     if (!res || !res.ok) { return; }
-    var oldin = drPending();
+    var oldin = drPending(), jami = String(drJami());
     drData = res.lessons || {};
     if (!$("scr-dars").classList.contains("hidden")) { drRender(); }
     if (!$("pm").classList.contains("hidden")) { try { pmKursQoy(); } catch (e) {} }
@@ -542,6 +542,7 @@
     // Bosh sahifa FAQAT kartadagi son o'zgargan bo'lsa qayta chiziladi. DIQQAT (2026-10-07 xatosi): renderHub
     // drLoad ni chaqiradi - bu yerda shartsiz renderHub chaqirilsa cheksiz so'rov halqasi bo'ladi va ilova qotadi.
     if (drPending() !== oldin) { try { if (hubVisible()) { renderHub(); } } catch (e) {} }
+    else if (String(drJami()) !== jami) { try { hubSoya(); } catch (e) {} }      // «N / M dars» yozuvi (son o'zgarsagina - halqa yo'q)
   }
 
   // Bosh sahifa har chizilganda chaqiriladi: so'rov eng ko'pi bilan 20 soniyada bir marta ketadi

@@ -73,7 +73,7 @@
   };
   function goyT() { return GOY_T[lang] || GOY_T.uz; }
 
-  var goyData = null, goyVaqt = 0, goyKut = false, goyLocal = null, goyHubOn = false;
+  var goyData = null, goyVaqt = 0, goyKut = false, goyLocal = null, goyHubOn = false, goyHubN = 0;
   var goySp = false;
   try {
     var goyS = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "";
@@ -121,7 +121,8 @@
   // Xogvarts bosh sahifasi (openHub): katak ko'rinishi o'zgarsagina bosh sahifa bir marta qayta chiziladi
   function goyHub() {
     goyLoad(function () {
-      if (goyOn() !== goyHubOn) { goyHubOn = goyOn(); try { if (hubVisible()) { renderHub(); } } catch (e) {} }
+      var n = ((goyData && goyData.devor) || []).length;
+      if (goyOn() !== goyHubOn || n !== goyHubN) { goyHubOn = goyOn(); goyHubN = n; try { hubSoya(); } catch (e) {} }
     });
   }
   function goyTile() {
