@@ -55,12 +55,12 @@
           dostSh: "Kimni duelga chaqirasiz?", dZal: "Katta zalga e'lon", dZalS: "Barcha fakultetlar ko'radi", dUy: "Fakultet xonasiga", dUyS: "Faqat o'z fakultetingiz",
           dShaxsiy: "Bitta do'stingizni chaqirish uchun: u bilan shaxsiy suhbatni oching va tepadagi ismini bosing → «Duelga chaqirish».",
           dTg: "Telegram chatiga yuborish", dTgS: "Do'stingizga yoki guruhga karta — bosishi bilan duel boshlanadi", tgB: "Telegram chatiga yuborish",
-          ochiq: function (v) { return "Taklif yuborildi. Raqib kutilmoqda… " + v; }, bekorB: "Taklifni bekor qilish", eskirdi: "Taklifni hech kim qabul qilmadi.",
+          dostSar: "Do'stingizni kutyapmiz", ochiq: function (v) { return "Taklif yana " + v + " amal qiladi"; }, bekorB: "Taklifni bekor qilish", eskirdi: "Taklifni hech kim qabul qilmadi.",
           dQayt: "Duel sahifasiga", dostQ: "Do'stona duel", botQ: "Kompyuter raqiblar", yubordi: "Taklif chatga yuborildi",
           cT: "Sehrgarlar dueli", cSub: "Do'stona · ballsiz", cMine: "Siz duelga chaqirdingiz — raqib kutilmoqda", cCalls: function (n) { return n + " duelga chaqirmoqda!"; },
           cAccept: "Qabul qilish", cOpen: "Arenaga kirish", cPlaying: "duel ketmoqda", cWon: function (n) { return n + " yutdi"; }, cView: "Duelni ko'rish", cExp: "Taklif muddati tugadi",
           eTaken: "Bu taklifni boshqa sehrgar qabul qilib bo'ldi", eExp: "Taklif muddati tugagan", chatDuel: "Duelga chaqirish",
-          rndN: function (n) { return n + "-raund"; }, yengadi: "yengadi", izT: "Raundlar", jonM: "−1 jon", byeT: "Bu bosqichni o'tkazib yuboradi (reytingi yuqori)", rey: "Reyting", turT: "Duel turniri", raqib: function (n) { return "Raqibingiz: " + n; },
+          rndN: function (n) { return n + "-raund"; }, yengadi: "yengadi", izT: "Raundlar", qayta: "Qayta urinish", kuchT: "kuch", jonM: "−1 jon", byeT: "Bu bosqichni o'tkazib yuboradi (reytingi yuqori)", rey: "Reyting", turT: "Duel turniri", raqib: function (n) { return "Raqibingiz: " + n; },
           kutadi: "kutadi", torT: "Turnir to'ri", surish: "Yonga suring — keyingi bosqichlar", yozS: "Kuchliroq duelchilar birinchi bosqichni o'tkazib yuboradi",
           hist: "Duellar tarixi", histBosh: "Hali tugagan duelingiz yo'q.", rnd: function (n) { return n + " raund"; }, jon: "jon", gal: "G'alaba", mag: "Mag'lubiyat",
           eski: "Bu duelning raundlari saqlanmagan — u yangilanishdan oldin o'ynalgan.", jonli: "JONLI", kelmadiQ: "kelmadi", uchN: "Ustun tur +25 · kuchi baland yutadi", dq1: "Afsunni barmoq bilan chizasiz — aniqlik kuch beradi", dq2: function (b) { return "Ustun tur +" + b + " — kuchi baland raundni yutadi"; }, dq3: function (n) { return n + " tadan jon — joni tugagan yutqazadi"; }, turlarT: "Afsun turlari",
@@ -82,12 +82,12 @@
           dostSh: "Кого вызвать на дуэль?", dZal: "Объявить в Большом зале", dZalS: "Увидят все факультеты", dUy: "В гостиную факультета", dUyS: "Только ваш факультет",
           dTg: "Отправить в чат Telegram", dTgS: "Карточка другу или в группу — нажмёт, и дуэль начнётся", tgB: "Отправить в чат Telegram",
           dShaxsiy: "Чтобы вызвать одного друга: откройте личный чат с ним и нажмите на его имя вверху → «Вызвать на дуэль».",
-          ochiq: function (v) { return "Вызов отправлен. Ждём соперника… " + v; }, bekorB: "Отменить вызов", eskirdi: "Вызов никто не принял.",
+          dostSar: "Ждём вашего друга", ochiq: function (v) { return "Вызов действует ещё " + v; }, bekorB: "Отменить вызов", eskirdi: "Вызов никто не принял.",
           dQayt: "На страницу дуэлей", dostQ: "Дружеская дуэль", botQ: "Компьютерные соперники", yubordi: "Вызов отправлен в чат",
           cT: "Дуэль волшебников", cSub: "Дружеская · без очков", cMine: "Вы вызвали на дуэль — ждём соперника", cCalls: function (n) { return n + " вызывает на дуэль!"; },
           cAccept: "Принять", cOpen: "Войти на арену", cPlaying: "идёт дуэль", cWon: function (n) { return "победа: " + n; }, cView: "Посмотреть дуэль", cExp: "Срок вызова истёк",
           eTaken: "Этот вызов уже принял другой волшебник", eExp: "Срок вызова истёк", chatDuel: "Вызвать на дуэль",
-          rndN: function (n) { return "Раунд " + n; }, yengadi: "бьёт", izT: "Раунды", jonM: "−1 жизнь", byeT: "Пропускают этот круг (высокий рейтинг)", rey: "Рейтинг", turT: "Дуэльный турнир", raqib: function (n) { return "Ваш соперник: " + n; },
+          rndN: function (n) { return "Раунд " + n; }, yengadi: "бьёт", izT: "Раунды", qayta: "Повторить", kuchT: "сила", jonM: "−1 жизнь", byeT: "Пропускают этот круг (высокий рейтинг)", rey: "Рейтинг", turT: "Дуэльный турнир", raqib: function (n) { return "Ваш соперник: " + n; },
           kutadi: "ждёт", torT: "Сетка турнира", surish: "Листайте вбок — следующие круги", yozS: "Более сильные дуэлянты пропускают первый круг",
           hist: "История дуэлей", histBosh: "У вас пока нет завершённых дуэлей.", rnd: function (n) { return "раундов: " + n; }, jon: "жизни", gal: "Победа", mag: "Поражение",
           eski: "Раунды этой дуэли не сохранены — она была сыграна до обновления.", jonli: "ИДЁТ", kelmadiQ: "не пришёл", uchN: "Преимущество типа +25 · побеждает более сильное", dq1: "Рисуете заклинание пальцем — точность даёт силу", dq2: function (b) { return "Сильный тип +" + b + " — раунд выигрывает тот, чья сила выше"; }, dq3: function (n) { return "По " + n + " жизней — у кого кончились, тот проиграл"; }, turlarT: "Типы заклинаний",
@@ -109,12 +109,12 @@
           dostSh: "Who do you challenge?", dZal: "Announce in the Great Hall", dZalS: "All Houses will see it", dUy: "House common room", dUyS: "Your House only",
           dShaxsiy: "To challenge one friend: open your private chat with them and tap their name at the top → “Challenge to a duel”.",
           dTg: "Send to a Telegram chat", dTgS: "A card for a friend or a group — one tap and the duel begins", tgB: "Send to a Telegram chat",
-          ochiq: function (v) { return "Challenge sent. Waiting for an opponent… " + v; }, bekorB: "Cancel the challenge", eskirdi: "Nobody accepted the challenge.",
+          dostSar: "Waiting for your friend", ochiq: function (v) { return "The challenge is valid for " + v + " more"; }, bekorB: "Cancel the challenge", eskirdi: "Nobody accepted the challenge.",
           dQayt: "Back to Duels", dostQ: "Friendly duel", botQ: "Computer opponents", yubordi: "Challenge sent to the chat",
           cT: "Wizards' duel", cSub: "Friendly · no points", cMine: "You sent a challenge — waiting for an opponent", cCalls: function (n) { return n + " challenges you to a duel!"; },
           cAccept: "Accept", cOpen: "Enter the arena", cPlaying: "duel in progress", cWon: function (n) { return n + " won"; }, cView: "Watch the duel", cExp: "The challenge has expired",
           eTaken: "Another wizard has already accepted", eExp: "The challenge has expired", chatDuel: "Challenge to a duel",
-          rndN: function (n) { return "Round " + n; }, yengadi: "beats", izT: "Rounds", jonM: "−1 life", byeT: "Skip this round (higher rating)", rey: "Rating", turT: "Duelling tournament", raqib: function (n) { return "Your opponent: " + n; },
+          rndN: function (n) { return "Round " + n; }, yengadi: "beats", izT: "Rounds", qayta: "Try again", kuchT: "power", jonM: "−1 life", byeT: "Skip this round (higher rating)", rey: "Rating", turT: "Duelling tournament", raqib: function (n) { return "Your opponent: " + n; },
           kutadi: "bye", torT: "Bracket", surish: "Swipe sideways for the next rounds", yozS: "Stronger duellists skip the first round",
           hist: "Duel history", histBosh: "You have no finished duels yet.", rnd: function (n) { return n + " rounds"; }, jon: "lives", gal: "Victory", mag: "Defeat",
           eski: "The rounds of this duel were not saved — it was played before the update.", jonli: "LIVE", kelmadiQ: "no-show", uchN: "Type advantage +25 · the stronger spell wins", dq1: "Draw the spell with your finger — accuracy gives power", dq2: function (b) { return "Stronger type +" + b + " — the higher power wins the round"; }, dq3: function (n) { return n + " lives each — whoever runs out loses"; }, turlarT: "Spell types",
@@ -259,6 +259,7 @@
     var x = duX(), d = duData;
     $("du-kick").textContent = x.kick;
     $("du-ttl").textContent = x.ttl;
+    tpNatijaYop($("du-res"));
     $("du-home").classList.remove("hidden");
     $("du-game").classList.add("hidden");
     $("du-hist").classList.add("hidden");
@@ -269,7 +270,7 @@
     var box = $("du-raq"), tp = tpT();
     box.innerHTML = "";
     // MASHQ - yagona qolip (js/09-turnir-qolip.js): uchta kompyuter raqib + do'st bilan; ball va turnirga ta'sir qilmaydi
-    var kat = [1, 2, 3].map(function (l) { return { av: tpRasm(duRaqImg(l)), nom: x.raq[l - 1], sub: x.lvl[l - 1], fn: function () { duStart(l); } }; });
+    var kat = [1, 2, 3].map(function (l) { return { rasm: duRaqImg(l), nom: x.raq[l - 1], daraja: l, fn: function () { duStart(l); } }; });
     kat.push(tpDost(duDostOyna));
     box.appendChild(tpMashq(tp.ballsiz, kat));
     $("du-info-b").classList.remove("hidden");
@@ -278,16 +279,6 @@
 
   /* ---------- sahifa tepasi (egasi, 2026-10-10): o'rin, saralash bali, holat, «Duellar tarixi» ---------- */
   var duKorinish = "home", duRepDan = "home";
-  function duVaqt(sek) {
-    var t = duT();
-    sek = Math.max(0, Math.round(sek));
-    return sek >= 3600 ? Math.floor(sek / 3600) + t.h + Math.floor(sek % 3600 / 60) + t.m : duMS(sek);
-  }
-  function duQol(sek) {
-    var t = duT();
-    sek = Math.max(0, Math.round(sek));
-    return sek >= 86400 ? Math.floor(sek / 86400) + " " + t.kunQ + " " + Math.floor(sek % 86400 / 3600) + t.h.replace(/\s+$/, "") : duVaqt(sek);
-  }
   function duYozil(on) {
     duPost({ join: on ? 1 : 0 }, function (res) {
       if (res && res.mine) { duData = res; duHome(); if (res.join_ok === false) { showToast(duT().tYopiq, "err"); } }
@@ -308,13 +299,14 @@
     var box = $("du-hero"), d = duData, t = duT(), tp = tpT();
     if (!box) { return; }
     box.innerHTML = "";
-    var c = d && d.cup, tr = d && d.tour, meId = duMen(), o = { lab: tp.keyingi, sar: t.turT, tarix: [t.hist, duHist] };
+    var c = d && d.cup, tr = d && d.tour, meId = duMen(), o = { sar: t.turT, tarix: [t.hist, duHist] };
     if (c && c.size) {
-      o.lab = tp.ketmoqda;
+      o.jonli = true;
       if (c.my) {
         var m = duMeniki(c), raq = m ? ((m.a && m.a.uid === meId) ? m.b : m.a) : null, qol = c.my.ts - c.now;
-        o.sar = duBosq(c.my.stage) + " · " + duSoat(c.my.ts);
-        o.iz = (raq ? t.raqib(raq.name) + " · " : "") + (!c.my.ready ? t.wopp : qol > 0 ? t.in_(duVaqt(qol)) : t.now);
+        o.sar = duBosq(c.my.stage);
+        o.iz = !c.my.ready ? t.wopp : (raq ? t.raqib(raq.name) : "") + (qol > 0 ? "" : (raq ? ". " : "") + t.now);
+        if (c.my.ready && qol > 0) { o.vaqt = qol; }
         if (c.my.ready) { o.holat = { asosiy: [t.go, function () { duArena(c.my.id); }] }; }
       } else {
         var bormi = false;
@@ -326,7 +318,7 @@
     } else if (c && c.size === 0) { o.iz = t.kam; }
     else if (tr) {
       o.sar = tpKun(tr.ts, t.tKunlar);
-      o.iz = duQol(tr.ts - tr.now) + " " + (t.qoldi || "") + " · " + t.tSoni(tr.n);
+      o.vaqt = tr.ts - tr.now; o.players = tr.players; o.n = tr.n;
       o.holat = tpYozHolat(tr, t.tBor, t.tChiq, t.tQat, (c && c.from) ? t.tKeyin : t.tYopiq, duYozil);
     }
     box.appendChild(tpHero(o));
@@ -335,34 +327,8 @@
   /* DO'ST BILAN DUEL (egasi, 2026-10-11; shaxmatdagi kabi): chatga taklif kartasi tushadi, kim qabul qilsa - jonli duel (arena).
      Ball va reytingga ta'sir qilmaydi. Server: chat amali "duel", /api/duel {accept | cancel}. */
   function duDostOyna() {
-    var eski = $("du-info"), t = duT();
-    if (eski) { eski.parentNode.removeChild(eski); }
-    var orqa = drEl("div", "du-info"), oyna = drEl("div", "du-info-p"), yop = function () { if (orqa.parentNode) { orqa.parentNode.removeChild(orqa); } };
-    orqa.id = "du-info";
-    var bosh = drEl("div", "du-info-h");
-    bosh.appendChild(drEl("b", "", t.dostSh));
-    var xb = drEl("button", "", "×");
-    xb.type = "button";
-    xb.addEventListener("click", yop);
-    bosh.appendChild(xb);
-    oyna.appendChild(bosh);
-    var tana = drEl("div", "du-info-b du-dz");
-    [["tg", t.dTg, t.dTgS], ["global", t.dZal, t.dZalS], ["house", t.dUy, t.dUyS]].forEach(function (q) {
-      var b = drEl("button", "du-dz-b");
-      b.type = "button";
-      var s2 = document.createElement("span");
-      s2.appendChild(drEl("b", "", q[1]));
-      s2.appendChild(drEl("small", "", q[2]));
-      b.appendChild(s2);
-      b.appendChild(drEl("i", "", "›"));
-      b.addEventListener("click", function () { yop(); if (q[0] === "tg") { duTgTaklif(); } else { duInvite(q[0]); } });
-      tana.appendChild(b);
-    });
-    tana.appendChild(drEl("p", "du-dz-n", t.dShaxsiy));
-    oyna.appendChild(tana);
-    orqa.appendChild(oyna);
-    orqa.addEventListener("click", function (e) { if (e.target === orqa) { yop(); } });
-    document.body.appendChild(orqa);
+    var t = duT();
+    tpKim(t.dostSh, [["tg", t.dTg, t.dTgS], ["global", t.dZal, t.dZalS], ["house", t.dUy, t.dUyS]], t.dShaxsiy, function (k) { if (k === "tg") { duTgTaklif(); } else { duInvite(k); } });
   }
   // Duel ekranini istalgan joydan (chat, profil) ochib, arenaga kiradi
   function duArOch(id) {
@@ -426,10 +392,10 @@
     if (c.status === "waiting") {
       if (me === c.a.uid) { st = t.cMine; tugma = [t.cOpen, "act", false]; } else { st = t.cCalls(an); tugma = [t.cAccept, "act", true]; }
     } else if (c.status === "active") {
-      st = an + " ⚔ " + bn + " — " + t.cPlaying;
+      st = an + " × " + bn + " — " + t.cPlaying;
       if (menda) { tugma = [t.cOpen, "act", false]; }
     } else if (c.status === "finished" && c.winner) {
-      st = an + " ⚔ " + bn + " — " + t.cWon(c.winner === c.a.uid ? an : bn) + " (" + c.lives[0] + " : " + c.lives[1] + ")";
+      st = an + " × " + bn + " — " + t.cWon(c.winner === c.a.uid ? an : bn) + " (" + c.lives[0] + " : " + c.lives[1] + ")";
       if (c.why === "duel" || c.why === "vaqt") { tugma = [t.cView, "view", false]; }
     } else { st = t.cExp; }
     el.appendChild(drEl("div", "cmc-s", st));
@@ -473,33 +439,7 @@
       ["Kim birinchi bosqichni o'tkazib yuboradi", "Bu duellardagi natijalaringizga qarab aniqlanadi: ko'proq yutgan duelchi kuchliroq hisoblanadi. Mashq duellari (kompyuter raqiblar) ham hisobga olinadi."],
       ["Eslatma", "Turnirga yozilganlarga turnir kuni ertalab va boshlanishiga 10 daqiqa qolganda boyo'g'li xabar olib keladi."]];
   }
-  function duInfo() {
-    var eski = $("du-info");
-    if (eski) { eski.parentNode.removeChild(eski); }
-    var orqa = drEl("div", "du-info"), oyna = drEl("div", "du-info-p"), yop = function () { if (orqa.parentNode) { orqa.parentNode.removeChild(orqa); } };
-    orqa.id = "du-info";
-    var bosh = drEl("div", "du-info-h");
-    bosh.appendChild(drEl("b", "", duT().turT));
-    var xb = drEl("button", "", "×");
-    xb.type = "button";
-    xb.addEventListener("click", yop);
-    bosh.appendChild(xb);
-    oyna.appendChild(bosh);
-    var tana = drEl("div", "du-info-b");
-    duInfoMatn().forEach(function (b, i) {
-      var q = drEl("div", "du-info-q");
-      q.appendChild(drEl("u", "", String(i + 1)));
-      var m = document.createElement("span");
-      m.appendChild(drEl("b", "", b[0]));
-      m.appendChild(drEl("p", "", b[1]));
-      q.appendChild(m);
-      tana.appendChild(q);
-    });
-    oyna.appendChild(tana);
-    orqa.appendChild(oyna);
-    orqa.addEventListener("click", function (e) { if (e.target === orqa) { yop(); } });
-    document.body.appendChild(orqa);
-  }
+  function duInfo() { tpInfo(duT().turT, duInfoMatn()); }
 
   // Uch tur qoidasi - matn o'rniga belgilar: hujum › hiyla › himoya › hujum
   function duUch() {
@@ -507,18 +447,7 @@
     if (!box) { return; }
     box.innerHTML = "";
     box.appendChild(tpQoida([t.dq1, t.dq2(duBonus()), t.dq3(duJonlar())], tpTorSov(d.rules && d.rules.points), tp.torIz));
-    var q = drEl("div", "du-uch-r");
-    ["hujum", "hiyla", "himoya", "hujum"].forEach(function (tur, i) {
-      if (i) { q.appendChild(drEl("i", "", "›")); }
-      var ch = drEl("span", "du-uch-c" + (i === 3 ? " xira" : ""));
-      ch.style.setProperty("--tr", DU_RGB[tur]);
-      ch.innerHTML = DU_IC[tur];
-      ch.appendChild(drEl("b", "", x.tur[tur]));
-      q.appendChild(ch);
-    });
-    var uw = drEl("div", "du-uch");
-    uw.appendChild(q);
-    box.appendChild(tpHaqida(t.turlarT, "", uw));
+    box.appendChild(tpHaqida(t.turlarT, "", tpZanjir(["hujum", "hiyla", "himoya"].map(function (k) { return [DU_IC[k], DU_RGB[k], x.tur[k]]; }), t.uchN)));
     if (c && c.size == null && tr) { box.appendChild(tpYoz(tr.players, tr.n, t.yozS)); }
   }
 
@@ -528,63 +457,21 @@
     box.innerHTML = "";
     golibQoy("du-golib", duData && duData.champs);        // so'nggi turnir g'oliblari (o'rin va ball)
     if (!c) { return; }
-    if (c.from) { box.appendChild(drEl("p", "du-cup-n", t.from)); return; }
+    if (c.from) { box.appendChild(drEl("p", "tp-iz", t.from)); return; }
     if (c.size == null) { return; }                    // to'r hali tuzilmagan - yozilganlar pastda (duUch)
-    if (!c.size) { box.appendChild(drEl("p", "du-cup-n", t.kam)); return; }
+    if (!c.size) { box.appendChild(drEl("p", "tp-iz", t.kam)); return; }
     duTor(box, c);
   }
-  /* TURNIR TO'RI - daraxt (egasi, 2026-10-10: «turnirda muhimi - kim qaysi to'rda va qayerida ekani»).
-     Har bosqich - ustun; uchrashuvlar chiziqlar bilan keyingi bosqichga ulanadi; yonga suriladi. O'quvchining o'z
-     uchrashuvlari oltin hoshiyada, sahifa ochilganda uning hozirgi bosqichi ko'rinadigan qilib suriladi.
-     Birinchi bosqichni o'tkazib yuboradiganlar o'z joyida, bitta qatorli xira katakda («kutadi»). */
+  // Turnir to'ri - umumiy daraxt (tpTor, js/09-turnir-qolip.js); tugagan duel bosilsa - raund-raund ko'riladi
   function duTor(box, c) {
-    var t = duT(), meId = duMen(), birinchi = c.stages[0].matches.length, QATOR = 62;
-    var sar = drEl("span", "du-st-t");
-    sar.appendChild(drEl("b", "", t.torT));
-    sar.appendChild(drEl("em", "", t.surish));
-    box.appendChild(sar);
-    var br = drEl("div", "du-br"), ich = drEl("div", "du-br-i"), menUstun = null;
-    c.stages.forEach(function (s, si) {
-      var col = drEl("div", "du-br-c");
-      var bosh = drEl("div", "du-br-h");
-      bosh.appendChild(drEl("b", "", duBosq(s.stage)));
-      bosh.appendChild(drEl("small", "", duSoat(s.ts) + (s.points ? " · " + t.ball(s.points) : "")));
-      col.appendChild(bosh);
-      var tana = drEl("div", "du-br-b");
-      tana.style.height = (birinchi * QATOR) + "px";
-      s.matches.forEach(function (m) {
-        var tugadi = m.state === "tugadi", kelmadi = m.why === "kelmadi" || m.why === "ikkalasi", bye = m.why === "bye";
-        var meniki = (m.a && m.a.uid === meId) || (m.b && m.b.uid === meId);
-        if (meniki && !tugadi) { menUstun = col; }
-        if (meniki && !menUstun) { menUstun = col; }
-        var joy = drEl("div", "du-br-m" + (si === c.stages.length - 1 ? " oxir" : ""));
-        var ochiladi = tugadi && m.rounds && !bye;
-        var card = drEl(ochiladi ? "button" : "div", "du-bc" + (meniki ? " men" : "") + (m.state === "ketmoqda" ? " jonli" : "") + (bye ? " bye" : ""));
-        if (ochiladi) { card.type = "button"; card.addEventListener("click", function () { duRep("m", m.id, "home"); }); }
-        var yon = function (p, jon) {
-          var e = drEl("span", "du-bc-p" + (p && m.winner === p.uid && !bye ? " g" : "") + (p && m.winner && m.winner !== p.uid ? " y" : "") + (p && p.uid === meId ? " siz" : ""));
-          if (!p) { e.appendChild(drEl("b", "tbd", "—")); return e; }
-          var cr = cupCrestImg(p.house, 14);
-          if (cr) { e.appendChild(cr); }
-          e.appendChild(drEl("b", "", p.name));
-          if (bye) { e.appendChild(drEl("em", "yoq", t.kutadi)); }
-          else if (m.state !== "kutmoqda" && !kelmadi) { e.appendChild(drEl("em", "", String(jon))); }
-          else if (tugadi && kelmadi && m.winner !== p.uid) { e.appendChild(drEl("em", "yoq", t.kelmadiQ)); }
-          return e;
-        };
-        card.appendChild(yon(m.a, m.lives[0]));
-        if (!bye) { card.appendChild(yon(m.b, m.lives[1])); }
-        if (m.state === "ketmoqda") { card.appendChild(drEl("i", "du-bc-j", t.jonli)); }
-        joy.appendChild(card);
-        tana.appendChild(joy);
-      });
-      col.appendChild(tana);
-      ich.appendChild(col);
-    });
-    br.appendChild(ich);
-    box.appendChild(br);
-    // o'quvchining hozirgi bosqichi ko'rinib tursin
-    if (menUstun) { setTimeout(function () { try { br.scrollLeft = Math.max(0, menUstun.offsetLeft - 12); } catch (e) {} }, 60); }
+    var t = duT();
+    box.appendChild(tpTor(c.stages, { men: duMen(), vaqt: function (s) { return duSoat(s.ts); },
+      och: function (m) { return m.state === "tugadi" && m.rounds && m.why !== "bye" ? function () { duRep("m", m.id, "home"); } : null; },
+      belgi: function (m, p, i) {
+        var yoq = m.why === "kelmadi" || m.why === "ikkalasi";
+        if (m.state !== "kutmoqda" && !yoq) { return drEl("em", "", String(m.lives[i])); }
+        return m.state === "tugadi" && yoq && m.winner !== p.uid ? drEl("em", "yoq", t.kelmadiQ) : null;
+      } }));
   }
 
   /* ---------- duellar tarixi va raund-raund qayta ko'rish (server: {history: 1}, {replay: {k, id}}) ---------- */
@@ -597,35 +484,28 @@
     $("du-game").classList.add("hidden");
     try { window.scrollTo(0, 0); } catch (e) {}
   }
-  function duNatijaChip(yutdi) { var t = duT(); return drEl("span", "du-nt " + (yutdi ? "g" : "m"), yutdi ? t.gal : t.mag); }
+  function duNatijaChip(yutdi) { var t = duT(); return drEl("span", "tp-nt " + (yutdi ? "g" : "m"), yutdi ? t.gal : t.mag); }
   function duHist() {
     var t = duT(), x = duX(), box = $("du-h-list");
     duKor("hist");
     $("du-ttl").textContent = t.hist;
     box.innerHTML = "";
-    box.appendChild(drEl("p", "rk-bosh", drX().loading || "…"));
+    box.appendChild(tpKutadi());
     duPost({ history: 1 }, function (res) {
       if (duKorinish !== "hist") { return; }
-      var h = (res && res.history) || [];
+      var h = res && res.history, q = drEl("div", "tp-qts");
       box.innerHTML = "";
-      if (!h.length) { box.appendChild(drEl("p", "rk-bosh", t.histBosh)); return; }
+      if (!h) { box.appendChild(tpBosh(drX().fail, t.qayta, duHist)); return; }
+      if (!h.length) { box.appendChild(tpBosh(t.histBosh, tpT().mashqB, duHome)); return; }
       h.forEach(function (g) {
-        var row = drEl("button", "du-hr"), rasm = drEl("span", "du-hr-im");
-        row.type = "button";
-        if (g.k === "o") { var im = document.createElement("img"); im.alt = ""; im.src = duRaqImg(g.level); rasm.appendChild(im); }
-        else { var cr = g.opp ? cupCrestImg(g.opp.house, 0) : null; if (cr) { rasm.appendChild(cr); } rasm.classList.add("gerb"); }
-        row.appendChild(rasm);
-        var tx = drEl("span", "du-hr-tx");
-        tx.appendChild(drEl("b", "", g.k === "o" ? x.raq[g.level - 1] : ((g.opp && g.opp.name) || "Sehrgar")));
-        var izoh = (g.k === "m" ? (g.friend ? t.dostQ : t.st[g.stage]) + " · " : "") + (g.why === "kelmadi" || g.why === "ikkalasi" ? t.kelmadiQ : t.rnd(g.rounds) + " · " + t.jon + " " + g.lives[0] + " : " + g.lives[1]);
-        var sana = "";
+        var yoq = g.why === "kelmadi" || g.why === "ikkalasi", sana = "";
         try { sana = csDate(g.time); } catch (e) { sana = ""; }
-        tx.appendChild(drEl("small", "", izoh + (sana ? " · " + sana : "")));
-        row.appendChild(tx);
-        row.appendChild(duNatijaChip(g.won));
-        row.addEventListener("click", function () { duRep(g.k, g.id, "hist"); });
-        box.appendChild(row);
+        q.appendChild(tpQator({ rasm: g.k === "o" ? tpRasm(duRaqImg(g.level)) : cupCrestImg((g.opp || {}).house, 0), gerb: g.k !== "o",
+          nom: g.k === "o" ? x.raq[g.level - 1] : (g.opp || {}).name,
+          sub: (g.k === "m" ? (g.friend ? t.dostQ : duBosq(g.stage)) + " · " : "") + (yoq ? t.kelmadiQ : t.rnd(g.rounds)) + (sana ? " · " + sana : ""),
+          hisob: yoq ? "" : g.lives[0] + " : " + g.lives[1], res: g.won ? "g" : "m", fn: function () { duRep(g.k, g.id, "hist"); } }));
       });
+      box.appendChild(q);
     });
   }
   function duTurChip(tur, acc, ustun) {
@@ -634,7 +514,7 @@
     c.innerHTML = DU_IC[tur] || "";
     c.appendChild(drEl("b", "", x.tur[tur] || tur));
     var fail = (duData && duData.rules && duData.rules.fail) || 35;
-    c.appendChild(drEl("em", acc < fail ? "yoq" : "", acc < fail ? t.chiq : acc + (ustun ? " +" + duBonus() : "")));
+    c.appendChild(drEl("em", acc < fail ? "yoq" : "", acc < fail ? t.chiq : acc + (ustun ? "+" + duBonus() : "")));
     return c;
   }
   function duRep(k, id, qayerdan) {
@@ -642,19 +522,28 @@
     duRepDan = qayerdan || "home";
     duKor("rep");
     box.innerHTML = "";
-    box.appendChild(drEl("p", "rk-bosh", drX().loading || "…"));
+    box.appendChild(tpKutadi(6));
     duPost({ replay: { k: k, id: id } }, function (res) {
       if (duKorinish !== "rep") { return; }
       var r = res && res.replay;
       box.innerHTML = "";
-      if (!r) { box.appendChild(drEl("p", "rk-bosh", drX().fail)); return; }
-      $("du-ttl").textContent = r.k === "m" ? (r.friend ? t.dostQ : t.st[r.stage]) : x.raq[r.level - 1];
+      if (!r) { box.appendChild(tpBosh(drX().fail, t.qayta, function () { duRep(k, id, qayerdan); })); return; }
+      $("du-ttl").textContent = r.k === "m" ? (r.friend ? t.dostQ : duBosq(r.stage)) : x.ttl;
       var n1 = r.k === "m" ? (r.me ? t.rSiz : r.p1.name) : t.rSiz, n2 = r.k === "m" ? r.p2.name : x.raq[r.level - 1];
       var bosh = drEl("div", "du-rp-h");
-      var tomon = function (nom, jon, gol) { var e = drEl("span", "du-rp-s" + (gol ? " g" : "")); e.appendChild(drEl("b", "", nom)); var j = drEl("span", "du-jon"); for (var i = 0; i < r.start; i++) { j.appendChild(drEl("i", i < jon ? "on" : "")); } e.appendChild(j); return e; };
-      bosh.appendChild(tomon(n1, r.lives[0], r.won));
-      bosh.appendChild(r.me ? duNatijaChip(r.won) : drEl("span", "du-nt", "VS"));
-      bosh.appendChild(tomon(n2, r.lives[1], !r.won));
+      var tomon = function (nom, jon, gol, im) {
+        var e = drEl("span", "du-rp-s" + (gol ? " g" : "")), j = drEl("span", "du-jon"), i;
+        if (im) { e.appendChild(im); }
+        e.appendChild(drEl("b", "", nom));
+        for (i = 0; i < r.start; i++) { j.appendChild(drEl("i", i < jon ? "on" : "")); }
+        e.appendChild(j);
+        return e;
+      };
+      var rasm2 = r.k === "m" ? cupCrestImg(r.p2.house, 0) : tpRasm(duRaqImg(r.level));
+      if (rasm2 && r.k !== "m") { rasm2.className = "raq"; }
+      bosh.appendChild(tomon(n1, r.lives[0], r.won, cupCrestImg(r.k === "m" ? r.p1.house : cupMe().house || house, 0)));
+      bosh.appendChild(r.me ? duNatijaChip(r.won) : drEl("span", "tp-nt", "VS"));
+      bosh.appendChild(tomon(n2, r.lives[1], !r.won, rasm2));
       box.appendChild(bosh);
       if (!r.rounds.length) { box.appendChild(drEl("p", "rk-bosh", r.why === "kelmadi" || r.why === "ikkalasi" ? t[r.why] || t.kelmadiQ : t.eski)); return; }
       var j1 = r.start, j2 = r.start;
@@ -679,7 +568,7 @@
     $("du-home").classList.add("hidden");
     $("du-info-b").classList.add("hidden");
     $("du-game").classList.remove("hidden");
-    $("du-res").classList.add("hidden");
+    tpNatijaYop($("du-res"));
     $("du-turs").classList.add("hidden");
     $("du-draw").classList.add("hidden");
     $("du-rev").classList.add("hidden");
@@ -714,24 +603,18 @@
     if (ar.phase === "open") {                   // do'stona duel: taklifni hali hech kim qabul qilmagan
       duHearts();
       $("du-rnd").textContent = "";
-      $("du-msg").textContent = t.ochiq(duMS(ar.expires_in));
+      $("du-msg").textContent = "";
       var ob = $("du-res");
       if (!du.ochiqB) {
         du.ochiqB = true;
-        ob.innerHTML = "";
-        var tb = drEl("button", "dr-btn", t.tgB);
-        tb.type = "button";
-        tb.addEventListener("click", function () { tgTaklif("duel", du.arena); });
-        ob.appendChild(tb);
-        var bb = drEl("button", "qr-b", t.bekorB);
-        bb.type = "button";
-        bb.addEventListener("click", function () { var id = du.arena; duStop(); duPost({ cancel: id }, function () {}); duOpen(); });
-        ob.appendChild(bb);
-        ob.classList.remove("hidden");
+        tpKutish(ob, { sar: t.dostSar, iz: t.dTgS, rasm: "duel", tugma: [[t.tgB, function () { tgTaklif("duel", du.arena); }],
+          [t.bekorB, function () { var id = du.arena; duStop(); duPost({ cancel: id }, function () {}); duOpen(); }]] });
       }
+      var om = ob.querySelector(".tp-kut-m");
+      if (om) { om.textContent = t.ochiq(duMS(ar.expires_in)); }
       return;
     }
-    if (du.ochiqB) { du.ochiqB = false; $("du-res").classList.add("hidden"); $("du-res").innerHTML = ""; }
+    if (du.ochiqB) { du.ochiqB = false; tpNatijaYop($("du-res")); }
     if (ar.phase === "early" || ar.phase === "wait") {
       duHearts();
       $("du-msg").textContent = (ar.phase === "early" ? t.early(duMS(ar.starts_in)) : t.wait(duMS(ar.wait_left))) + " " + (ar.opp.here ? t.here : t.nothere);
@@ -759,23 +642,18 @@
     $("du-draw").classList.add("hidden");
     if (ar.why !== "duel") { $("du-rev").classList.add("hidden"); }
     $("du-msg").textContent = ar.why === "bekor" ? t.eskirdi : ar.why === "kelmadi" ? (ar.won ? t.kelmadi : t.kelmadim) : ar.why === "ikkalasi" ? t.ikkalasi : ar.why === "vaqt" ? t.vaqtT : "";
-    box.innerHTML = "";
-    if (ar.why !== "bekor") { box.appendChild(drEl("b", "rk-son", ar.won ? x.won : x.lost)); }
-    if (ar.friend) { box.appendChild(drEl("small", "dr-res-s", t.cSub)); }
-    if (!ar.test && !ar.friend) {
-      if (ar.won && duBall(ar.stage)) { box.appendChild(drEl("b", "dr-res-p", t.pts(duBall(ar.stage)))); }
-      box.appendChild(drEl("small", "dr-res-s", ar.won ? (ar.stage === 2 ? t.champ : ar.next ? t.keyingi(duMS(ar.next["in"])) : "") : t.out));
-    }
+    var izoh = ar.why === "duel" || ar.why === "bekor" ? "" : $("du-msg").textContent, me = cupMe(), ost = ar.friend ? t.cSub
+      : ar.test ? "" : ar.won ? (duBall(ar.stage) ? t.pts(duBall(ar.stage)) : "") : t.out;
     // G'olib keyingi bosqichga O'ZI o'tadi: bir necha soniyadan keyin keyingi duel arenasi ochiladi (tanaffus atigi 1 daqiqa)
     if (!ar.test && !ar.friend && ar.won && ar.next) {
       var kid = ar.next.id;
       du.tm = setTimeout(function () { if (du && du.mode === "ar" && du.done) { duArena(kid); } }, 6000);
     }
-    var b = drEl("button", "dr-btn", ar.friend ? t.dQayt : t.tbl);
-    b.type = "button";
-    b.addEventListener("click", function () { duOpen(); });
-    box.appendChild(b);
-    box.classList.remove("hidden");
+    var tugma = [[ar.friend ? t.dQayt : t.tbl, function () { duOpen(); }]];
+    if (ar.why === "bekor") { tpNatijaYop(box); box.appendChild(tpBosh("", tugma[0][0], tugma[0][1])); box.classList.remove("hidden"); return; }
+    tpNatija(box, { res: ar.won ? "g" : "m", sar: ar.won ? x.won : x.lost, ost: ost, a: { nom: x.you, uy: me.house || house, son: ar.lives },
+      b: { nom: du.oppName, uy: ar.opp.house, rasm: ar.opp.house ? "" : IMG_DIR + "duel/r4.webp", son: ar.rlives }, qosh: duIzEl(),
+      izoh: [izoh, !ar.test && !ar.friend && ar.won ? (ar.stage === 2 ? t.champ : ar.next ? t.keyingi(duMS(ar.next["in"])) : "") : ""], tugma: tugma });
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(ar.won ? "success" : "error"); } } catch (e) {}
   }
 
@@ -795,7 +673,8 @@
       var av = $("du-m-im"), me = cupMe(), ci = cupCrestImg(me.house || house, 54);
       av.innerHTML = "";
       if (ci) { av.appendChild(ci); }
-      $("du-res").classList.add("hidden");
+      tpNatijaYop($("du-res"));
+      $("du-kick").textContent = tpT().mashq;
       duPick();
       try { window.scrollTo(0, 0); } catch (e) {}
     });
@@ -834,14 +713,17 @@
   }
   // O'tgan raundlar izi: har raund - nuqta (oltin = yutdingiz, qizil = yutqazdingiz, kulrang = durang)
   function duIz() {
-    var box = $("du-iz"), trk = (du && du.trk) || [];
+    var box = $("du-iz"), q = duIzEl();
     box.innerHTML = "";
-    box.classList.toggle("hidden", !trk.length);
-    if (!trk.length) { return; }
-    box.appendChild(drEl("small", "", duT().izT));
-    var q = drEl("span", "");
+    box.classList.toggle("hidden", !q);
+    if (q) { box.appendChild(q); }
+  }
+  function duIzEl() {
+    var trk = (du && du.trk) || [], q = drEl("span", "du-izq");
+    if (!trk.length) { return null; }
+    q.setAttribute("aria-label", duT().izT);
     trk.slice(-14).forEach(function (w) { q.appendChild(drEl("i", w > 0 ? "g" : w < 0 ? "y" : "")); });
-    box.appendChild(q);
+    return q;
   }
 
   // 2) afsunni chizish
@@ -928,7 +810,7 @@
       g.shadowBlur = 0;
     }
     var q = Math.max(0, 1 - (Date.now() - du.t0) / (du.vaqt || DU_VAQT));
-    $("du-vaqt").style.width = Math.round(q * 100) + "%";
+    $("du-vaqt").style.transform = "scaleX(" + q.toFixed(3) + ")";
   }
   /* Aniqlik 0..100 (egasi, 2026-10-09: «xatolar bilan chizganda ham yaxshi ball berardi» - o'lchov QATTIQLASHTIRILDI).
      To'rt o'lchov birga: (1) TARTIB - iz shakl bo'ylab nuqtama-nuqta solishtiriladi (boshidan yoki oxiridan), ya'ni
@@ -999,9 +881,10 @@
       var c = drEl("div", "du-rv" + (yutdi ? " yutdi" : ""));
       c.style.setProperty("--tu", DU_RGB[tur]);
       c.appendChild(drEl("small", "", nom));
-      var ic = drEl("span", "du-rv-ic"); ic.innerHTML = DU_IC[tur];
-      c.appendChild(ic);
-      c.appendChild(drEl("b", "", x.tur[tur]));
+      var tr = drEl("span", "du-rv-t"), ic = drEl("span", "du-rv-ic"); ic.innerHTML = DU_IC[tur];
+      tr.appendChild(ic);
+      tr.appendChild(drEl("b", "", x.tur[tur]));
+      c.appendChild(tr);
       // kuch = aniqlik (+ ustun tur uchun qo'shimcha); kuchi baland yutadi (hpduel.kuch)
       var ustun = acc >= 35 && DU_YENG[tur] === qarshi ? duBonus() : 0;
       qosh = acc >= 35 ? (qosh || 0) : 0;             // do'kondagi duel qo'lqopi qo'shgan kuch (server hisoblaydi)
@@ -1015,6 +898,7 @@
     box.appendChild(yon(x.you, r.mine, r.acc, r.win > 0, r.his, r.q));              // o'quvchi doim CHAPDA (egasi, 2026-10-11)
     box.appendChild(yon(du.mode === "ar" ? du.oppName : x.raq[du.level - 1], r.his, r.racc, r.win < 0, r.mine, r.rq));
     var tort = drEl("div", "du-tort"), ch = drEl("i", ""), on = drEl("i", "");       // kuchlar tortishuvi: chap - siz, o'ng - raqib
+    tort.setAttribute("aria-hidden", "true");
     ch.style.cssText = "flex:" + Math.max(kr, 6) + ";background:rgb(" + DU_RGB[r.his] + ")";
     on.style.cssText = "flex:" + Math.max(km, 6) + ";background:rgb(" + DU_RGB[r.mine] + ")";
     tort.appendChild(on); tort.appendChild(ch);
@@ -1035,28 +919,20 @@
     box.appendChild(b);
   }
   function duEnd() {
-    var x = duX(), box = $("du-res"), g = du.game, level = du.level;
+    var x = duX(), g = du.game, level = du.level;
     $("du-rev").classList.add("hidden");
     $("du-turs").classList.add("hidden");
+    $("du-iz").classList.add("hidden");
     $("du-msg").textContent = "";
-    box.innerHTML = "";
-    box.appendChild(drEl("b", "rk-son", g.won ? x.won : x.lost));
-    var a = drEl("button", "dr-btn", x.again);
-    a.type = "button";
-    a.addEventListener("click", function () { duStart(level); });
-    box.appendChild(a);
-    var b = drEl("button", "dr-btn ikkinchi", x.back);
-    b.type = "button";
-    b.addEventListener("click", function () { duStop(); duHome(); });
-    box.appendChild(b);
-    box.classList.remove("hidden");
+    tpNatija($("du-res"), { res: g.won ? "g" : "m", sar: g.won ? x.won : x.lost, ost: tpT().mashq + " · " + duT().rnd(g.round || (du.trk || []).length),
+      a: { nom: x.you, uy: cupMe().house || house, son: g.lives }, b: { nom: x.raq[level - 1], rasm: duRaqImg(level), son: g.rlives }, qosh: duIzEl(),
+      tugma: [[x.again, function () { duStart(level); }], [x.back, function () { duStop(); duHome(); }]] });
   }
 
   function duSetup() {
     $("du-info-b").addEventListener("click", duInfo);
     $("du-back").addEventListener("click", function () {
-      var ochiq = $("du-info");
-      if (ochiq) { ochiq.parentNode.removeChild(ochiq); return; }
+      if (tpVaraqYop()) { return; }
       if (du) {
         if (du.mode === "ar" && du.ar && du.ar.phase === "open") { duPost({ cancel: du.arena }, function () {}); }     // kutib turmasa taklif bekor
         duStop(); duOpen(); return;

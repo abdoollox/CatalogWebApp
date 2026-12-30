@@ -113,14 +113,14 @@
     var box = $("sht-hero"), d = shtData, t = shtT(), tp = tpT();
     if (!box) { return; }
     box.innerHTML = "";
-    var c = d && d.cup, tr = d && d.tour, men = shtMen(), o = { lab: tp.keyingi, sar: t.turT, tarix: [t.hist, function () { openChessStats("hist"); }] };
+    var c = d && d.cup, tr = d && d.tour, men = shtMen(), o = { sar: t.turT, tarix: [t.hist, function () { openChessStats("hist"); }] };
     if (c && c.size) {
-      o.lab = tp.ketmoqda;
+      o.jonli = true;
       if (c.my) {
         var m = shtMeniki(c), raq = m ? ((m.a && m.a.uid === men) ? m.b : m.a) : null;
         o.sar = duBosq(c.my.stage);
         if (c.my.game) { o.iz = (raq ? t.raqib(raq.name) + " · " : "") + t.boshlandi; o.holat = { asosiy: [t.kir, function () { joinPvPGame(c.my.game); }] }; }
-        else if (c.my.ready && c.my.ts) { o.iz = (raq ? t.raqib(raq.name) + " · " : "") + (c.my.white ? t.oq : t.qora) + " · " + t.dan(duVaqt(c.my.ts - c.now)); }
+        else if (c.my.ready && c.my.ts) { o.iz = (raq ? t.raqib(raq.name) + " · " : "") + (c.my.white ? t.oq : t.qora); o.vaqt = c.my.ts - c.now; }
         else { o.iz = t.aniq; }
       } else {
         var bormi = false;
@@ -131,7 +131,7 @@
     } else if (c && c.size === 0) { o.iz = t.kam; }
     else if (tr) {
       o.sar = tpKun(tr.ts, t.kunlar);
-      o.iz = duQol(tr.ts - tr.now) + " " + t.qoldi + " · " + t.soni(tr.n);
+      o.vaqt = tr.ts - tr.now; o.players = tr.players; o.n = tr.n;
       o.holat = tpYozHolat(tr, t.bor, t.chiq, t.qat, t.yopiq, shtYozil);
     }
     box.appendChild(tpHero(o));
@@ -143,14 +143,17 @@
     var box = $("sht-mashq"), t = shtT();
     if (!box) { return; }
     box.innerHTML = "";
-    var pc = function (p) { var e = drEl("span", "tp-pc"); e.innerHTML = getPieceSVG(p); return e; };
-    var ic = function (k) { var e = drEl("span", "tp-ic"); e.innerHTML = CHESS_IC[k] || ""; return e; };
-    var dost = tpDost(function () { shtSh("dost"); });
+    var kod = drEl("span", "sht-kod", "");
+    ["9", "A", "3", "F"].forEach(function (h) { kod.appendChild(drEl("i", "", h)); });
+    var bot = drEl("span", "sht-bot"), dn = drEl("span", "");
+    dn.innerHTML = getPieceSVG("N", "marble");
+    bot.appendChild(tpRasm(IMG_DIR + "hub/chess.webp"));
+    bot.appendChild(dn);
     box.appendChild(tpMashq(t.turnirdan, [
-      { av: pc("n"), nom: t.botT, sub: t.botS, fn: function () { shtSh("bot"); } },
-      { av: ic("swords"), nom: t.seekT, sub: t.seekS, fn: function () { shtSh("seek"); } },
-      { av: drEl("span", "tp-ic tp-hash", "#"), nom: t.kodT, sub: t.kodS, fn: function () { shtSh("kod"); } },
-      dost]));
+      { av: bot, nom: t.botT, sub: t.botS, fn: function () { shtSh("bot"); } },
+      { rasm: IMG_DIR + "duel/r4.webp", nom: t.seekT, sub: t.seekS, fn: function () { shtSh("seek"); } },
+      { av: kod, nom: t.kodT, sub: t.kodS, fn: function () { shtSh("kod"); } },
+      tpDost(function () { shtSh("dost"); })]));
     box.appendChild(drEl("p", "tp-iz", L("rulesText")));
   }
   function shtSh(rejim) {
@@ -185,54 +188,16 @@
     if (!c) { return; }
     if (c.size == null) { return; }                     // to'r hali tuzilmagan - yozilganlar pastda (shtQoida)
     if (!c.size) { return; }
-    var men = shtMen(), birinchi = c.stages[0].matches.length, QATOR = 62;
-    var sar = drEl("span", "du-st-t");
-    sar.appendChild(drEl("b", "", t.torT));
-    sar.appendChild(drEl("em", "", t.surish));
-    box.appendChild(sar);
-    var br = drEl("div", "du-br"), ich = drEl("div", "du-br-i"), menUstun = null;
-    c.stages.forEach(function (s, si) {
-      var col = drEl("div", "du-br-c"), bosh = drEl("div", "du-br-h");
-      bosh.appendChild(drEl("b", "", duBosq(s.stage)));
-      bosh.appendChild(drEl("small", "", (si ? "≈ " : "") + duSoat(s.ts) + (s.points ? " · " + t.ball(s.points) : "")));
-      col.appendChild(bosh);
-      var tana = drEl("div", "du-br-b");
-      tana.style.height = (birinchi * QATOR) + "px";
-      s.matches.forEach(function (m) {
-        var tugadi = m.state === "tugadi", bye = m.why === "bye", meniki = (m.a && m.a.uid === men) || (m.b && m.b.uid === men);
-        if (meniki && (!tugadi || !menUstun)) { menUstun = col; }
-        var joy = drEl("div", "du-br-m" + (si === c.stages.length - 1 ? " oxir" : ""));
-        // tugagan o'yin - yurishma-yurish; JONLI o'yin - tomosha (egasi, 2026-10-14: «jonli o'tayotgan janglarni kuzatish»)
-        var ochiladi = m.game && !bye && ((tugadi && (m.why === "oyin" || m.why === "vaqt" || m.why === "durang")) || m.state === "ketmoqda");
-        var card = drEl(ochiladi ? "button" : "div", "du-bc" + (meniki ? " men" : "") + (m.state === "ketmoqda" ? " jonli" : "") + (bye ? " bye" : ""));
-        if (ochiladi) { card.type = "button"; card.addEventListener("click", function () { chessReview(m.game, true); }); }
-        var yon = function (p, oq) {
-          var e = drEl("span", "du-bc-p" + (p && m.winner === p.uid && !bye ? " g" : "") + (p && m.winner && m.winner !== p.uid ? " y" : "") + (p && p.uid === men ? " siz" : ""));
-          if (!p) { e.appendChild(drEl("b", "tbd", "—")); return e; }
-          var cr = cupCrestImg(p.house, 14);
-          if (cr) { e.appendChild(cr); }
-          e.appendChild(drEl("b", "", p.name));
-          if (bye) { e.appendChild(drEl("em", "yoq", t.kutadi)); }
-          else if (tugadi && m.winner !== p.uid && (m.why === "kelmadi" || m.why === "ikkalasi")) { e.appendChild(drEl("em", "yoq", t.kelmadi)); }
-          else if (tugadi && m.why === "durang" && !oq) { e.appendChild(drEl("em", "yoq", t.durang)); }
-          else if (m.a && m.b) { e.appendChild(drEl("i", "sht-rang" + (oq ? " oq" : ""), "")); }
-          return e;
-        };
-        card.appendChild(yon(m.a, true));
-        if (!bye) { card.appendChild(yon(m.b, false)); }
-        if (m.state === "ketmoqda") { card.appendChild(drEl("i", "du-bc-j", t.jonli)); }
-        joy.appendChild(card);
-        tana.appendChild(joy);
-      });
-      col.appendChild(tana);
-      ich.appendChild(col);
-    });
-    br.appendChild(ich);
-    var eski = box._sl || 0;
-    box.appendChild(br);
-    if (menUstun && !box._surildi) { box._surildi = true; setTimeout(function () { try { br.scrollLeft = Math.max(0, menUstun.offsetLeft - 12); } catch (e) {} }, 60); }
-    else { br.scrollLeft = eski; }
-    br.addEventListener("scroll", function () { box._sl = br.scrollLeft; });
+    box.appendChild(tpTor(c.stages, { men: shtMen(), vaqt: function (s, si) { return (si ? "≈ " : "") + duSoat(s.ts); },
+      // tugagan o'yin - yurishma-yurish; JONLI o'yin - tomosha (egasi, 2026-10-14: «jonli o'tayotgan janglarni kuzatish»)
+      och: function (m) {
+        return m.game && m.why !== "bye" && ((m.state === "tugadi" && (m.why === "oyin" || m.why === "vaqt" || m.why === "durang")) || m.state === "ketmoqda") ? function () { chessReview(m.game, true); } : null;
+      },
+      belgi: function (m, p, i) {
+        if (m.state === "tugadi" && m.winner !== p.uid && (m.why === "kelmadi" || m.why === "ikkalasi")) { return drEl("em", "yoq", t.kelmadi); }
+        if (m.state === "tugadi" && m.why === "durang" && i) { return drEl("em", "yoq", t.durang); }
+        return m.a && m.b ? drEl("i", "sht-rang" + (i ? "" : " oq"), "") : null;
+      } }));
   }
 
   /* «i» tugmasi: turnir haqidagi hamma ma'lumot bitta oynada (sonlar serverdagi qoidalardan) */
@@ -271,33 +236,7 @@
       ["Ballar", "G'alaba uchun fakultet kubogiga ball: 1/8 finalda +" + r.p16 + ", chorak finalda +" + r.p8 + ", yarim finalda +" + r.p4 + ", finalda +" + r.p2 + ". Oldingi bosqichlar va o'tkazib yuborilgan bosqich uchun ball yo'q."],
       ["Eslatma", "Turnirga yozilganlarga turnir kuni ertalab va boshlanishiga 10 daqiqa qolganda boyo'g'li xabar olib keladi."]];
   }
-  function shtInfo() {
-    var eski = $("du-info");
-    if (eski) { eski.parentNode.removeChild(eski); }
-    var orqa = drEl("div", "du-info"), oyna = drEl("div", "du-info-p"), yop = function () { if (orqa.parentNode) { orqa.parentNode.removeChild(orqa); } };
-    orqa.id = "du-info";
-    var bosh = drEl("div", "du-info-h");
-    bosh.appendChild(drEl("b", "", shtT().turT));
-    var xb = drEl("button", "", "×");
-    xb.type = "button";
-    xb.addEventListener("click", yop);
-    bosh.appendChild(xb);
-    oyna.appendChild(bosh);
-    var tana = drEl("div", "du-info-b");
-    shtInfoMatn().forEach(function (b, i) {
-      var q = drEl("div", "du-info-q");
-      q.appendChild(drEl("u", "", String(i + 1)));
-      var m = document.createElement("span");
-      m.appendChild(drEl("b", "", b[0]));
-      m.appendChild(drEl("p", "", b[1]));
-      q.appendChild(m);
-      tana.appendChild(q);
-    });
-    oyna.appendChild(tana);
-    orqa.appendChild(oyna);
-    orqa.addEventListener("click", function (e) { if (e.target === orqa) { yop(); } });
-    document.body.appendChild(orqa);
-  }
+  function shtInfo() { tpInfo(shtT().turT, shtInfoMatn()); }
 
   function shtSetup() {
     var b = $("sht-info-b");

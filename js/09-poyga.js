@@ -23,7 +23,7 @@
           sizChiq: function (n) { return "Siz " + n + "-o'rinda poygani tark etdingiz"; }, tomoshaS: "Qolganini shu yerda kuzatishingiz mumkin",
           marra: "Marraga yetdingiz!", marraS: "Natija aniqlanmoqda…",
           ketdi: function (i) { return i + " poygani tark etdi"; },
-          tugadi: "Poyga tugadi", golib: "G'olib", golibE: "g'olib", siz: "siz", orningiz: function (n) { return "Sizning o'rningiz: " + n; },
+          tugadi: "Poyga tugadi", golib: "G'olib", golibE: "g'olib", yutdingiz: "Siz yutdingiz!", siz: "siz", orningiz: function (n) { return "Sizning o'rningiz: " + n; },
           ball: function (n) { return "+" + n + " ball kubokka"; }, bolmadi: "Bu safar uchuvchi yetmadi — poyga o'tmadi.", ortga: "Xogvartsga qaytish",
           yoq: "Aloqa yo'q — qayta urinib ko'ring", m: " daq ", h: " soat ", kunQ: "kun", mashqK: "Mashq" },
     ru: { kick: "Турнир понедельника", ttl: "Гонка", nom: "Гонка на мётлах", kunlar: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"], qoldi: "осталось",
@@ -40,7 +40,7 @@
           sizChiq: function (n) { return "Вы выбыли — " + n + "-е место"; }, tomoshaS: "Дальше можно смотреть здесь",
           marra: "Вы на финише!", marraS: "Определяем результат…",
           ketdi: function (i) { return i + " выбывает"; },
-          tugadi: "Гонка окончена", golib: "Победитель", golibE: "победитель", siz: "вы", orningiz: function (n) { return "Ваше место: " + n; },
+          tugadi: "Гонка окончена", golib: "Победитель", golibE: "победитель", yutdingiz: "Вы победили!", siz: "вы", orningiz: function (n) { return "Ваше место: " + n; },
           ball: function (n) { return "+" + n + " очков в кубок"; }, bolmadi: "В этот раз пилотов не хватило — гонка не состоялась.", ortga: "Вернуться в Хогвартс",
           yoq: "Нет связи — попробуйте ещё раз", m: " мин ", h: " ч ", kunQ: "дн.", mashqK: "Тренировка" },
     en: { kick: "Monday tournament", ttl: "Race", nom: "Broom race", kunlar: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], qoldi: "left",
@@ -57,13 +57,13 @@
           sizChiq: function (n) { return "You are out — place " + n; }, tomoshaS: "You can watch the rest here",
           marra: "You reached the finish!", marraS: "Working out the result…",
           ketdi: function (i) { return i + " is out"; },
-          tugadi: "The race is over", golib: "Winner", golibE: "winner", siz: "you", orningiz: function (n) { return "Your place: " + n; },
+          tugadi: "The race is over", golib: "Winner", golibE: "winner", yutdingiz: "You won!", siz: "you", orningiz: function (n) { return "Your place: " + n; },
           ball: function (n) { return "+" + n + " points for the Cup"; }, bolmadi: "Not enough flyers this time — no race.", ortga: "Back to Hogwarts",
           yoq: "No connection — please try again", m: " min ", h: " h ", kunQ: "d", mashqK: "Practice" }
   };
   function pgT() { return PG_T[lang] || PG_T.uz; }
 
-  var pgData = null, pgTm = null, pgSoat = null, pgLocal = null, pgOlingan = 0;
+  var pgData = null, pgTm = null, pgLocal = null, pgOlingan = 0;
   var pgMashq = null;       // oxirgi mashq natijasi {ms}
   var pgUchmoqda = false;   // hozir poygada uchyapti (uchish sahifasi ochiq)
   var pgTashladi = false;   // uchishdan o'zi chiqdi - qayta o'zi ochilmasin («Poygaga qaytish» bilan qaytadi)
@@ -128,9 +128,6 @@
   }
   function pgYop() {
     clearTimeout(pgTm);
-    clearInterval(pgSoat);
-    var ochiq = $("du-info");
-    if (ochiq) { ochiq.parentNode.removeChild(ochiq); }
     $("scr-poyga").classList.add("hidden");
     openHub();
   }
@@ -142,6 +139,7 @@
     pgPost({}, function (res) {
       if ($("scr-poyga").classList.contains("hidden")) { return; }
       if (res && res.tour) { pgApply(res); }
+      else if (!pgData) { tpKelmagan($("pg-bosh"), true, function () { pgRender(); pgLoad(); }); return; }
       var d = pgData, ph = d && d.phase, kech = d ? d.tour.ts - d.now : 99999;
       var oraliq = (ph === "zal" || ph === "poyga") ? 1500 : (ph === "kutish" && kech < 900) ? 5000 : 60000;
       if (!$("scr-poyga").classList.contains("hidden") && !MS_LOCAL) { pgTm = setTimeout(pgLoad, oraliq); }
@@ -169,7 +167,6 @@
   function pgUch() {
     var d = pgData, r = d.race, t = pgT(), qol = r.start_in - (Date.now() - pgOlingan) / 1000;
     clearTimeout(pgTm);
-    clearInterval(pgSoat);
     pgUchmoqda = true; pgTashladi = false; pgChiqN = -1;
     var tezlik = qol >= 0 && dkDamlama("tezlik") > 0;            // do'kon: startdan katta tezlik
     if (tezlik) {
@@ -237,7 +234,6 @@
   function pgMashqUch() {
     var t = pgT();
     clearTimeout(pgTm);
-    clearInterval(pgSoat);
     uchPoyga({ urug: 1000 + Math.floor(Math.random() * 900000), halqa: 30, har: 10, mashq: true, sarlavha: t.nom, ost: t.mashqK, kut: 3000,
       tugadi: function (nat) { pgMashq = { ms: nat.ms }; pgKorsat(); },
       ortga: function () { pgKorsat(); } });
@@ -249,9 +245,9 @@
     $("pg-info-b").classList.toggle("hidden", !!oyin);
     $("pg-home").classList.toggle("hidden", !!oyin || ph === "tugadi");
     $("pg-oyin").classList.toggle("hidden", !oyin);
+    tpOyinda("scr-poyga", oyin);
     $("pg-end").classList.toggle("hidden", ph !== "tugadi");
-    clearInterval(pgSoat);
-    if (!d) { return; }
+    if (!d) { tpKelmagan($("pg-bosh"), false); return; }
     if (oyin) { pgOyin(); } else if (ph === "tugadi") { pgYakun(); } else { pgBosh(); }
   }
 
@@ -261,21 +257,17 @@
     box.innerHTML = "";
     var holat = zal ? { matn: d.me && d.me["in"] ? t.kut : t.kech, ok: !!(d.me && d.me["in"]) }
       : tpYozHolat(tr, t.bor, t.chiq, t.qat, t.yopiq || t.bor, pgYozil);
-    var hero = tpHero({ lab: zal ? tp.ketmoqda : tp.keyingi + (d.test ? " · SINOV" : ""), sar: zal ? t.zal : tpKun(tr.ts, t.kunlar), holat: holat });
-    var qol0 = zal ? d.starts_in : tr.ts - tr.now, olingan = pgOlingan;
-    var yoz = function () {
-      var qol = Math.max(0, qol0 - (Date.now() - olingan) / 1000);
-      hero.tpIz.textContent = zal ? t.zalS(d.total || 0) + " · " + t.bosh(pgQol(qol)) : pgQol(qol) + " " + t.qoldi + " · " + t.soni(tr.n);
-    };
-    yoz();
-    pgSoat = setInterval(yoz, 1000);
+    var hero = tpHero({ jonli: zal, lab: d.test ? (zal ? tp.ketmoqda : tp.keyingi) + " · SINOV" : "", sar: zal ? t.zal : tpKun(tr.ts, t.kunlar),
+      vaqt: (zal ? d.starts_in : tr.ts - tr.now) - (Date.now() - pgOlingan) / 1000, iz: zal ? t.zalS(d.total || 0) : "", players: zal ? null : tr.players, n: zal ? 0 : tr.n, holat: holat });
     box.appendChild(hero);
     var gk = golibKarta(d.champs);                // so'nggi poyga g'oliblari: o'rin va ball (keyingi poygagacha turadi)
     if (gk) { box.appendChild(gk); }
     if (!zal) {                                   // mashq - startga oz qolganda chalg'itmasin
       var dk = tpDost(function () { tkOyna("poyga"); });           // do'st bilan poyga (o'quvchi taklifi, 2026-10-17)
-      dk.keng = true;
-      box.appendChild(tpMashq(tp.ballsiz, [{ av: tpRasm(IMG_DIR + "hub/poyga.webp"), nom: t.mashq, sub: pgMashq ? t.mashqN(pgSek(pgMashq.ms)) : t.mashqS, keng: true, fn: pgMashqUch }, dk]));
+      var uchuvchi = drEl("span", "pg-uch"), men2 = validHouse(cupMe().house) || "gryffindor";
+      uchuvchi.appendChild(tpRasm(IMG_DIR + "uchish/fon-tun.jpg"));
+      uchuvchi.appendChild(tpRasm(IMG_DIR + "uchish/rider-" + men2 + ".webp"));
+      box.appendChild(tpMashq(tp.ballsiz, [{ av: uchuvchi, nom: t.mashq, sub: pgMashq ? t.mashqN(pgSek(pgMashq.ms)) : t.mashqS, keng: true, fn: pgMashqUch }, dk]));
     }
     box.appendChild(tpQoida([t.q1, t.q2, t.q3(r.every || 10)], tpOrinSov(r.points), t.keyinP(r.next_to || 6, r.next_pts || 5)));
     if (!zal) { box.appendChild(tpYoz(tr.players, tr.n)); }
@@ -297,7 +289,7 @@
       if (im) { c2.appendChild(im); }
       row.appendChild(c2);
       row.appendChild(drEl("b", "", p.name + (p.me ? " (" + t.siz + ")" : "")));
-      row.appendChild(drEl("em", "", yakun && orin === 1 ? t.golibE : p.out ? t.chiqdiH(p.pos) : t.halqa(Math.floor(p.pos || 0))));
+      row.appendChild(drEl("em", "", yakun && orin === 1 ? t.golibE : p.out ? t.chiqdiH(Math.floor(p.pos || 0)) : t.halqa(Math.floor(p.pos || 0))));
       list.appendChild(odamLink(row, p));
     });
     return list;
@@ -338,37 +330,18 @@
   /* Yakun: g'olib, o'z o'rni va bali, hamma o'rinlar */
   function pgYakun() {
     var d = pgData, t = pgT(), box = $("pg-end"), men = d.me || {};
-    box.innerHTML = "";
+    var tugma = d.test ? ["Sinovni tugatish", function () { pgSinov(false); }] : [t.ortga, pgYop];
     if (!d.played) {
-      box.appendChild(drEl("p", "rk-bosh", t.bolmadi));
-    } else {
-      box.appendChild(drEl("small", "af-baho-k", t.tugadi + (d.test ? " · SINOV" : "")));
-      var g = (d.board || [])[0];
-      if (g && g.place === 1) {
-        var gk = drEl("div", "vk-golib");
-        var cr = cupCrestImg(g.house, 46);
-        if (cr) { gk.appendChild(cr); }
-        gk.appendChild(drEl("small", "", t.golib));
-        gk.appendChild(drEl("b", "", g.name + (g.me ? " (" + t.siz + ")" : "")));
-        box.appendChild(gk);
-      }
-      if (men.place) {
-        var mk = drEl("div", "vk-men");
-        mk.appendChild(drEl("b", "", t.orningiz(men.place)));
-        if (men.points) { mk.appendChild(drEl("small", "", t.ball(men.points))); }
-        box.appendChild(mk);
-      }
-      box.appendChild(pgJadval(d.board, true));
+      box.innerHTML = "";
+      box.appendChild(tpBosh(t.bolmadi, tugma[0], tugma[1]));
+      return;
     }
-    var b = drEl("button", "dr-btn", d.test ? "Sinovni tugatish" : t.ortga);
-    b.type = "button";
-    b.addEventListener("click", d.test ? function () { pgSinov(false); } : pgYop);
-    box.appendChild(b);
+    tpYakun(box, { sar: t.tugadi + (d.test ? " · SINOV" : ""), yut: t.yutdingiz, rows: d.board || [], son: function (p) { return p.place === 1 ? t.golibE : t.halqa(Math.floor(p.pos || 0)); },
+      men: men.place ? { place: men.place, matn: t.orningiz(men.place), sub: men.points ? t.ball(men.points) : "" } : null, qator: function (rows) { return pgJadval(rows, true); }, tugma: tugma });
   }
 
   function pgInfo() {
-    var eski = $("du-info"), t = pgT(), r = (pgData && pgData.rules) || {}, pt = r.points || {};
-    if (eski) { eski.parentNode.removeChild(eski); }
+    var t = pgT(), r = (pgData && pgData.rules) || {}, pt = r.points || {};
     var v = { hall: Math.round((r.hall || 120) / 60), har: r.every || 10, kut: r.wait || 20, np: r.next_pts || 5, nt: r.next_to || 6, p1: pt["1"] || 30, p2: pt["2"] || 20, p3: pt["3"] || 10 };
     var bandlar = lang === "ru" ? [
       ["Когда", "Раз в неделю — в понедельник в 22:00 (время Ташкента)."],
@@ -403,29 +376,7 @@
       ["Kechikkanlar", "Startdan keyin kelgan — tomoshabin: jadvalni ko'radi, lekin uchmaydi."],
       ["Ballar", "Fakultet kubogiga: 1-o'rin +" + v.p1 + ", 2-o'rin +" + v.p2 + ", 3-o'rin +" + v.p3 + ", 4–" + v.nt + "-o'ringa +" + v.np + "."],
       ["Mashq", "«Mashq qilish» tugmasi istalgan payt 30 halqalik yo'lni ochadi. Natija hech qayerga yozilmaydi."]];
-    var orqa = drEl("div", "du-info"), oyna = drEl("div", "du-info-p"), yop = function () { if (orqa.parentNode) { orqa.parentNode.removeChild(orqa); } };
-    orqa.id = "du-info";
-    var bosh = drEl("div", "du-info-h");
-    bosh.appendChild(drEl("b", "", t.nom));
-    var xb = drEl("button", "", "×");
-    xb.type = "button";
-    xb.addEventListener("click", yop);
-    bosh.appendChild(xb);
-    oyna.appendChild(bosh);
-    var tana = drEl("div", "du-info-b");
-    bandlar.forEach(function (b, i) {
-      var q = drEl("div", "du-info-q");
-      q.appendChild(drEl("u", "", String(i + 1)));
-      var m = document.createElement("span");
-      m.appendChild(drEl("b", "", b[0]));
-      m.appendChild(drEl("p", "", b[1]));
-      q.appendChild(m);
-      tana.appendChild(q);
-    });
-    oyna.appendChild(tana);
-    orqa.appendChild(oyna);
-    orqa.addEventListener("click", function (e) { if (e.target === orqa) { yop(); } });
-    document.body.appendChild(orqa);
+    tpInfo(t.nom, bandlar);
   }
 
   /* ================= DO'ST BILAN POYGA (o'quvchi taklifi, 2026-10-17; Toshchalar/Maxluqlar jangi qolipida) =================
@@ -501,7 +452,6 @@
   function pgDostOch(id, g0) {
     pgdStop();
     clearTimeout(pgTm);
-    clearInterval(pgSoat);
     pgD = { id: id, g: null, tm: null, olingan: 0, uch: false, ortga: false, marra: false };
     pgdKorsat();
     if (g0) { pgdQabul(g0); }
@@ -556,7 +506,7 @@
     pgD.uch = true; pgD.ortga = false;
     if (dkDaraja("supurgi")) { dkXabar("supurgi", "supurgi", dkFoiz("supurgi", "speed")); }
     uchPoyga({ urug: g.seed, halqa: g.rings, har: g.every || 10, mashq: true, joy: qol < 0 ? (g.pos[i] || 0) : 0,
-      kut: Math.max(0, qol * 1000), otdi: Math.max(0, -qol * 1000), sarlavha: t.lab, ost: raq ? "⚔ " + raq.name : pgT().ttl,
+      kut: Math.max(0, qol * 1000), otdi: Math.max(0, -qol * 1000), sarlavha: t.lab, ost: raq ? raq.name : pgT().ttl,
       tugadi: function (nat) {
         if (!pgD) { return; }
         pgD.uch = false; pgD.marra = true;
@@ -570,15 +520,21 @@
   function pgdChiz() {
     var box = $("pg-dost"), g = pgD && pgD.g, t = pgdT();
     if (!g) { return; }
-    box.innerHTML = "";
-    var i = pgdMen(g), o = { lab: t.dost }, tug = [];
-    if (g.state === "kutmoqda") {
-      o.sar = i === 0 ? t.kutT : t.kutB;
-      o.iz = i === 0 ? t.kutS + " · " + t.muddat(pgQol(g.expires_in || 0)) : "";
-      if (i === 0) {
-        tug.push([t.tg, function () { tgTaklif("poyga", g.id); }, ""]);
-        tug.push([t.bekor, function () { pgdPost({ dbekor: g.id }, function () {}); pgdYop(); }, "gb-ikki"]);
+    var i = pgdMen(g), o = { lab: t.dost }, tug = [], kb;
+    if (g.state === "kutmoqda" && i === 0) {               // taklif kutilmoqda - boshqa o'yinlardagi bilan bir xil oyna
+      kb = box.querySelector(".tp-kut-m");
+      if (!kb) {
+        box.innerHTML = "";
+        kb = box.appendChild(drEl("div", "pgd-kut"));
+        tpKutish(kb, { sar: t.kutT, iz: t.kutS, rasm: "poyga", tugma: [[t.tg, function () { tgTaklif("poyga", g.id); }], [t.bekor, function () { pgdPost({ dbekor: g.id }, function () {}); pgdYop(); }]] });
+        kb = box.querySelector(".tp-kut-m");
       }
+      kb.textContent = t.muddat(pgQol(g.expires_in || 0));
+      return;
+    }
+    box.innerHTML = "";
+    if (g.state === "kutmoqda") {
+      o.sar = t.kutB;
     } else if (g.state === "ketmoqda") {
       var qol = g.start_in - (Date.now() - pgD.olingan) / 1000;
       o.sar = qol > 0 ? t.start(Math.ceil(qol)) : pgD.marra || (i >= 0 && g.ms[i] != null) ? t.marra : t.ketmoqda;
@@ -587,8 +543,13 @@
       var yut = g.winner ? (g.winner === "a" ? 0 : 1) : -1, raqNomi = (g.winner === "a" ? g.a : g.b || {}).name || "";
       o.sar = i < 0 ? (yut < 0 ? t.durang : t.golib(raqNomi)) : yut < 0 ? t.durang : yut === i ? t.yutdi : t.yutqazdi;
       o.iz = g.why && g.why !== "oyin" && t.why[g.why] ? (g.why === "tashladi" && yut !== i && i >= 0 ? "" : t.why[g.why]) : "";
-      if (i >= 0) { tug.push([t.yana, function () { pgdYop(); tkOyna("poyga"); }, ""]); }
-      tug.push([t.ortga, pgdYop, "gb-ikki"]);
+      if (i >= 0) { tug.push([t.yana, function () { pgdYop(); tkOyna("poyga"); }]); }
+      tug.push([t.ortga, pgdYop]);
+      var yon = function (p, j) { return { nom: p ? (j === i ? t.siz.charAt(0).toUpperCase() + t.siz.slice(1) : p.name) : "—", uy: p && p.house, son: pgdSek(g.ms[j]) || Math.floor(g.pos[j] || 0) }; };
+      var bir = i === 1 ? 1 : 0;
+      kb = box.appendChild(drEl("div", "pgd-yakun"));
+      tpNatija(kb, { res: yut < 0 ? "d" : i < 0 || yut === i ? "g" : "m", golib: yut < 0 ? null : yut === bir ? 0 : 1, sar: o.sar, ost: o.iz, a: yon(bir ? g.b : g.a, bir), b: yon(bir ? g.a : g.b, 1 - bir), tugma: tug });
+      return;
     }
     box.appendChild(tpHero(o));
     // ikkala uchuvchi: yo'l chizig'i, vaqt
@@ -603,7 +564,7 @@
       bosh.appendChild(drEl("em", "", pgdSek(g.ms[j]) || t.halqa(Math.floor(g.pos[j] || 0), g.rings)));
       r.appendChild(bosh);
       var ch = drEl("span", "pgd-ch"), ic = drEl("i", "");
-      ic.style.width = Math.min(100, 100 * (g.pos[j] || 0) / (g.rings || 30)) + "%";
+      ic.style.transform = "scaleX(" + Math.min(1, (g.pos[j] || 0) / (g.rings || 30)).toFixed(3) + ")";
       ch.appendChild(ic);
       r.appendChild(ch);
       k.appendChild(r);
@@ -617,7 +578,7 @@
   }
 
   function pgSetup() {
-    $("pg-back").addEventListener("click", function () { if (pgD) { pgdYop(); return; } pgYop(); });
+    $("pg-back").addEventListener("click", function () { if (tpVaraqYop()) { return; } if (pgD) { pgdYop(); return; } pgYop(); });
     $("pg-info-b").addEventListener("click", pgInfo);
   }
 

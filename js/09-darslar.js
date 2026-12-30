@@ -449,23 +449,21 @@
   };
   function golibKarta(ch) {
     if (!ch || !ch.top || !ch.top.length) { return null; }
-    var t = GL_T[lang] || GL_T.uz, box = drEl("div", "gl-k"), bosh = drEl("div", "gl-h"), sana = new Date(((ch.ts || 0) + 5 * 3600) * 1000);
+    var t = GL_T[lang] || GL_T.uz, box = drEl("div", "gl-k"), sana = new Date(((ch.ts || 0) + 5 * 3600) * 1000), son = function (p) { return p.points > 0 ? t.ball(p.points) : ""; };
     var kun = sana.getUTCDate(), oy = sana.getUTCMonth() + 1;
-    bosh.appendChild(drEl("b", "", t.t));
-    bosh.appendChild(drEl("span", "", (ch.ts ? (kun < 10 ? "0" : "") + kun + "." + (oy < 10 ? "0" : "") + oy + " · " : "") + t.n(ch.n || 0)));
-    box.appendChild(bosh);
-    var list = drEl("div", "bl-list");
-    ch.top.forEach(function (p) {
-      var row = drEl("div", "bl-row" + (p.me ? " me" : ""));
+    box.appendChild(tpSek(t.t, (ch.ts ? (kun < 10 ? "0" : "") + kun + "." + (oy < 10 ? "0" : "") + oy + " · " : "") + t.n(ch.n || 0)));
+    // shohsupa: birinchi uchlik; uchinchi o'rin ikki kishi bo'lsa (yarim finalda yutqazganlar) - ikkinchisi ostida qator bo'lib
+    var sh = tpShohsupa(ch.top, son);
+    box.appendChild(sh);
+    sh.qoldi.forEach(function (p) {
+      var row = drEl("div", "bl-row" + (p.me ? " me" : "")), c2 = drEl("span", "bl-cr"), im = cupCrestImg(p.house, 22);
       row.appendChild(drEl("i", "o" + p.place, String(p.place)));
-      var c2 = drEl("span", "bl-cr"), im = cupCrestImg(p.house, 18);
       if (im) { c2.appendChild(im); }
       row.appendChild(c2);
       row.appendChild(drEl("b", "", p.name + (p.me ? " (" + t.siz + ")" : "")));
-      row.appendChild(drEl("em", "", p.points > 0 ? t.ball(p.points) : ""));
-      list.appendChild(odamLink(row, p));
+      row.appendChild(drEl("em", "", son(p)));
+      box.appendChild(odamLink(row, p));
     });
-    box.appendChild(list);
     return box;
   }
   /* DO'STNI TELEGRAM CHATIDAN CHAQIRISH (egasi, 2026-10-14; shaxmatdagi qolip): kind - "duel" | "tosh", id - ochiq taklif.

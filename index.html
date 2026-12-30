@@ -639,12 +639,14 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     </div>
     <div class="hidden" id="vk-game">
       <div class="vk-g-top"><b id="vk-g-n"></b><span id="vk-g-t"></span></div>
-      <div class="vk-g-vq"><span><i id="vk-g-v"></i></span><em id="vk-g-k"></em></div>
-      <p class="vk-g-q" id="vk-g-q"></p>
+      <div class="vk-g-k">
+        <p class="vk-g-q" id="vk-g-q"></p>
+        <div class="vk-g-vq"><span><i id="vk-g-v"></i></span><em id="vk-g-k"></em></div>
+      </div>
       <div class="vk-g-a" id="vk-g-a"></div>
       <p class="vk-g-h" id="vk-g-h"></p>
     </div>
-    <div class="dr-res vk-end hidden" id="vk-end"></div>
+    <div class="tp-yakun hidden" id="vk-end"></div>
   </div>
 
   <!-- Toshchalar (Gobstones) - seshanba turniri (js/09-toshchalar.js) -->
@@ -656,10 +658,11 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     </div>
     <div id="gb-home"></div>
     <div class="hidden" id="gb-game">
-      <div class="gb-top"><div class="gb-p" id="gb-p1"></div><span class="gb-z" id="gb-z"></span><div class="gb-p o" id="gb-p2"></div></div>
+      <div class="tp-tx-t"><div class="tp-ty" id="gb-p1"></div><span class="tp-tz" id="gb-z"></span><div class="tp-ty ong" id="gb-p2"></div></div>
       <div class="gb-vq"><i id="gb-v"></i></div>
-      <div class="gb-box"><canvas id="gb-canvas"></canvas><div class="gb-end hidden" id="gb-end"></div></div>
-      <p class="gb-h" id="gb-h"></p>
+      <div class="gb-box"><canvas id="gb-canvas"></canvas></div>
+      <div class="gb-h" id="gb-h"></div>
+      <div class="hidden" id="gb-end"></div>
     </div>
   </div>
 
@@ -672,14 +675,14 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     </div>
     <div id="mj-home"></div>
     <div class="hidden mj-game" id="mj-game">
-      <div class="gb-top"><div class="gb-p" id="mj-p1"></div><span class="gb-z" id="mj-z"></span><div class="gb-p o" id="mj-p2"></div></div>
+      <div class="tp-tx-t"><div class="tp-ty" id="mj-p1"></div><span class="tp-tz" id="mj-z"></span><div class="tp-ty ong" id="mj-p2"></div></div>
       <div class="mj-opp" id="mj-opp"></div>
       <div class="mj-ar" id="mj-ar"></div>
       <p class="mj-h" id="mj-h"></p>
       <div class="mj-vqq"><div class="gb-vq mj-vq"><i id="mj-v"></i></div><b class="mj-vs2" id="mj-vs2"></b></div>
-      <div class="mj-hand" id="mj-hand"></div>
       <div class="mj-act" id="mj-act"></div>
-      <div class="gb-end mj-end hidden" id="mj-end"></div>
+      <div class="mj-hand" id="mj-hand"></div>
+      <div class="hidden" id="mj-end"></div>
     </div>
   </div>
 
@@ -709,7 +712,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     </div>
     <div class="hidden" id="pg-oyin"></div>
     <div class="hidden" id="pg-dost"></div>
-    <div class="dr-res vk-end hidden" id="pg-end"></div>
+    <div class="tp-yakun hidden" id="pg-end"></div>
   </div>
 
   <!-- Duel: raqiblar, saralash jadvali va duelning o'zi (js/09-duel.js) -->
@@ -722,9 +725,9 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <div id="du-home">
       <!-- Duel sahifasi tepasi: o'rin, saralash bali, holat, «Duellar tarixi» (duHero); ostida uch tur qoidasi -->
       <div id="du-hero"></div>
-      <div class="du-plan du-tor-k" id="du-cup"></div>
+      <div id="du-cup"></div>
       <div id="du-golib"></div>
-      <div class="du-raq" id="du-raq"></div>
+      <div id="du-raq"></div>
       <div id="du-uch"></div>
     </div>
     <!-- Duellar tarixi va bitta duelni raund-raund ko'rish (duHist, duRep) -->
@@ -733,7 +736,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <div class="hidden" id="du-game">
       <div class="du-vs">
         <div class="du-side"><span class="du-me-av" id="du-m-im"></span><small id="du-m-nom"></small><span class="du-jon" id="du-m-jon"></span></div>
-        <div class="du-mid"><b>VS</b><small id="du-rnd"></small></div>
+        <div class="du-mid"><small id="du-rnd"></small></div>
         <div class="du-side"><img id="du-r-im" alt=""><small id="du-r-nom"></small><span class="du-jon" id="du-r-jon"></span></div>
       </div>
       <p class="du-msg" id="du-msg"></p>
@@ -741,7 +744,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="du-draw hidden" id="du-draw"><span class="du-vaqt"><i id="du-vaqt"></i></span><canvas id="du-canvas"></canvas></div>
       <div class="du-rev hidden" id="du-rev"></div>
       <div class="du-iz hidden" id="du-iz"></div>
-      <div class="dr-res hidden" id="du-res"></div>
+      <div class="hidden" id="du-res"></div>
     </div>
   </div>
 
@@ -1486,78 +1489,6 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
   <!-- SEHRGAR SHAXMATI: HUB -->
   <div id="scr-chess-hub" class="screen hidden">
     <style>
-    .ch-card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-    .ch-hero{display:flex;gap:14px;align-items:center}
-    .ch-mark{flex:none;width:62px;height:62px;border-radius:16px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;position:relative;border:1px solid rgba(155,89,182,.55);box-shadow:0 6px 20px rgba(155,89,182,.28)}
-    .ch-mark i{display:block;background:#885c35}
-    .ch-mark i:nth-child(1),.ch-mark i:nth-child(4){background:#dfc7a7}
-    .ch-mark span{position:absolute;inset:9px}
-    .ch-kick{font:800 11px/1 'Manrope',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b784d1}
-    .ch-title{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.1;margin:5px 0 4px;color:var(--text)}
-    .ch-sub{color:var(--dim);font:500 13px/1.4 'Manrope',sans-serif}
-    .ch-pills{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-    .ch-pill{font:600 12px/1 'Manrope',sans-serif;padding:8px 11px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--dim)}
-    .ch-pill b{color:var(--gold);font-weight:800}
-    .ch-h{display:flex;align-items:center;gap:8px;font:800 15px/1.2 'Manrope',sans-serif;margin-bottom:6px;color:var(--text)}
-    .ch-h svg{width:18px;height:18px;color:#b784d1;flex:none}
-    .ch-note{color:var(--dim);font:500 13px/1.45 'Manrope',sans-serif;margin-bottom:14px}
-    .ch-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:14px;font:700 15px/1 'Manrope',sans-serif;cursor:pointer}
-    .ch-btn svg{width:18px;height:18px;flex:none}
-    .ch-primary{background:#9b59b6;color:#fff;border:1px solid #9b59b6}
-    .ch-ghost{background:rgba(155,89,182,.08);color:#dcbfe9;border:1px solid rgba(155,89,182,.55)}
-    .ch-or{display:flex;align-items:center;gap:10px;color:var(--dim);font:600 12px/1 'Manrope',sans-serif;margin:16px 0 10px}
-    .ch-or:before,.ch-or:after{content:"";flex:1;height:1px;background:var(--line)}
-    .ch-join{display:flex;gap:8px}
-    .ch-join input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);outline:none;font:600 14px 'Manrope',sans-serif;letter-spacing:.5px}
-    .ch-join input:focus{border-color:rgba(155,89,182,.7)}
-    .ch-join button{flex:none;background:var(--bg2);color:var(--text);border:1px solid var(--line);padding:0 16px;border-radius:12px;font:700 14px 'Manrope',sans-serif;cursor:pointer}
-    .ch-bots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-    .ch-bot{position:relative;cursor:pointer;display:block}
-    .ch-bot input{position:absolute;opacity:0;pointer-events:none}
-    .ch-bot .t{height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px 11px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-align:center;transition:border-color .15s,background .15s}
-    .ch-bot .pc{width:42px;height:42px;border-radius:12px;background:#dfc7a7;padding:5px;box-sizing:border-box}
-    .ch-bot .n{font:700 12.5px/1.25 'Manrope',sans-serif;color:var(--text)}
-    .ch-bot .lv{font:600 11px/1 'Manrope',sans-serif;color:var(--dim);display:flex;gap:3px;align-items:center;margin-top:auto}
-    .ch-bot .lv i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
-    .ch-bot .lv i.on{background:#b784d1}
-    .ch-bot .lv em{font-style:normal;margin-left:4px}
-    .ch-bot input:checked + .t{border-color:#9b59b6;background:rgba(155,89,182,.14)}
-    .ch-resume{border-color:rgba(155,89,182,.7);display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(155,89,182,.16),var(--card) 70%)}
-    .ch-resume .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.18)}
-    .ch-lbl{font:700 11px/1 'Manrope',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
-    .ch-seg{display:flex;gap:6px;margin-bottom:14px}
-    .ch-seg button{flex:1;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--dim);font:700 13px/1 'Manrope',sans-serif;cursor:pointer;white-space:nowrap}
-    .ch-seg button.on{border-color:#9b59b6;background:rgba(155,89,182,.18);color:#fff}
-    .ch-themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .ch-theme{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;color:var(--dim);font:700 12px/1.2 'Manrope',sans-serif}
-    .ch-theme.on{border-color:var(--gold);background:rgba(var(--gold-rgb),.12);color:var(--gold-hi)}
-    .ch-theme .mini{position:relative;width:52px;height:52px;border-radius:9px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-    .ch-theme .mini i{display:block}
-    .ch-theme .mini span{position:absolute;inset:7px}
-    .ch-gold{background:linear-gradient(135deg,var(--gold-hi),var(--gold-2));color:var(--gold-ink);border:1px solid transparent;box-shadow:0 6px 18px rgba(var(--gold-rgb),.25)}
-    .ch-two{display:flex;gap:8px;margin-top:10px}
-    .ch-two .ch-btn{flex:1}
-    .ch-btn.sm{padding:12px 6px;font-size:13px;gap:6px;white-space:nowrap}
-    .ch-seekers{margin-top:8px;text-align:center;font:600 12px/1.4 'Manrope',sans-serif;color:var(--gold-hi)}
-    .ch-seg button .n{display:inline-block;min-width:16px;height:16px;line-height:16px;border-radius:8px;background:var(--gold);color:var(--gold-ink);font:800 10px/16px 'Manrope',sans-serif;margin-left:5px;vertical-align:1px}
-    .ch-seekp{text-align:center;padding:6px 0 2px}
-    .ch-seekp .t{font:800 15px/1.3 'Manrope',sans-serif;color:var(--text);margin-top:10px}
-    .ch-seekp .s{font:600 13px/1.3 'Manrope',sans-serif;color:var(--dim);margin:4px 0 12px;font-variant-numeric:tabular-nums}
-    .ch-seekp .hint{font:500 12.5px/1.45 'Manrope',sans-serif;color:var(--dim);margin:-4px 4px 10px}
-    .ch-orb{position:relative;width:66px;height:66px;margin:4px auto 0;display:grid;place-items:center;color:var(--gold-hi)}
-    .ch-orb i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(var(--gold-rgb),.18);border-top-color:var(--gold);border-right-color:#b784d1;animation:chspin 1.1s linear infinite}
-    .ch-orb svg{width:24px;height:24px;animation:chpulse 1.6s ease-in-out infinite}
-    @keyframes chspin{to{transform:rotate(360deg)}}
-    @keyframes chpulse{50%{opacity:.45;transform:scale(.9)}}
-    .ch-bots5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
-    .ch-bots5 .t{padding:9px 2px 8px;gap:6px}
-    .ch-bots5 .pc{width:38px;height:38px}
-    .ch-bots5 .lv{margin-top:0}
-    .ch-bots5 .lv i{width:5px;height:5px}
-    .ch-botinfo{text-align:center;margin:0 0 14px;min-height:52px}
-    .ch-botinfo b{font:800 14px/1.3 'Manrope',sans-serif;color:var(--text)}
-    .ch-botinfo span{font:700 11px/1 'Manrope',sans-serif;color:#b784d1;margin-left:8px;text-transform:uppercase;letter-spacing:.6px}
-    .ch-botinfo div{font:500 12.5px/1.4 'Manrope',sans-serif;color:var(--dim);margin-top:4px}
     /* Chatdagi shaxmat taklifi kartasi */
     .cm-b.cm-chess{min-width:230px}
     /* Yangi saralangan o'quvchi - fakultet chatidagi xush kelibsiz kartasi */
@@ -1580,62 +1511,6 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     .cmc-s{font:500 13px/1.4 'Manrope',sans-serif;margin:8px 0 2px}
     .cmc-b{display:block;width:100%;margin-top:8px;padding:9px 10px;border-radius:10px;border:1px solid rgba(155,89,182,.6);background:rgba(155,89,182,.18);color:inherit;font:800 13px/1 'Manrope',sans-serif;cursor:pointer}
     .cmc-b.gold{background:linear-gradient(135deg,var(--gold-hi),var(--gold-2));color:var(--gold-ink);border-color:transparent}
-    .ch-rate{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;color:var(--text);
-      background:linear-gradient(135deg,rgba(var(--gold-rgb),.12),var(--card) 65%);border-color:rgba(var(--gold-rgb),.35)}
-    .ch-rate-pc{flex:none;width:52px;height:52px;border-radius:14px;background:#d3cab8;padding:6px;box-sizing:border-box;border:1px solid rgba(var(--gold-rgb),.7);box-shadow:0 4px 14px rgba(var(--gold-rgb),.2)}
-    .ch-rate-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-    .ch-rate-m .lbl{font:700 11px/1 'Manrope',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--dim)}
-    .ch-rate-m .num b{font:800 26px/1 'Manrope',sans-serif;color:var(--gold-hi);font-variant-numeric:tabular-nums}
-    .ch-rate-m .num em{font:700 13px/1 'Manrope',sans-serif;font-style:normal;color:var(--gold);margin-left:8px}
-    .ch-rate-m .sub{font:500 12px/1.3 'Manrope',sans-serif;color:var(--dim)}
-    .ch-rate-go{flex:none;font:700 13px/1 'Manrope',sans-serif;color:#dcbfe9}
-    .ch-bot .t{position:relative}
-    .ch-bot .won{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center}
-    .ch-bot .won svg{width:10px;height:10px;stroke-width:3}
-    /* REYTING EKRANI */
-    .cs-prof{display:flex;gap:14px;align-items:center}
-    .cs-prof .pc{flex:none;width:64px;height:64px;border-radius:16px;background:#d3cab8;padding:7px;box-sizing:border-box;border:1px solid rgba(var(--gold-rgb),.75);box-shadow:0 6px 20px rgba(var(--gold-rgb),.22)}
-    .cs-prof .r{font:800 32px/1 'Manrope',sans-serif;color:var(--gold-hi);font-variant-numeric:tabular-nums}
-    .cs-prof .t{font:700 13px/1.3 'Manrope',sans-serif;color:var(--gold);margin-top:4px}
-    .cs-prof .s{font:500 12px/1.4 'Manrope',sans-serif;color:var(--dim);margin-top:2px}
-    .cs-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
-    .cs-stats div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center}
-    .cs-stats b{display:block;font:800 16px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums}
-    .cs-stats span{display:block;font:600 10.5px/1 'Manrope',sans-serif;color:var(--dim);margin-top:5px;text-transform:uppercase;letter-spacing:.5px}
-    .cs-spark{margin-top:12px;height:54px}
-    .cs-spark svg{width:100%;height:100%;display:block}
-    .cs-tabs{margin-top:14px}
-    .cs-row{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:left;cursor:pointer;font:600 13.5px/1.3 'Manrope',sans-serif}
-    .cs-row:last-child{border-bottom:none}
-    .ch-last{padding:14px 6px 8px}
-    .ch-last-h{display:flex;align-items:center;justify-content:space-between;padding:0 10px 6px}
-    .ch-last-h b{font:800 10.5px/1 'Manrope',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-    .ch-last-h button{border:none;background:transparent;color:var(--gold);font:700 12.5px/1 'Manrope',sans-serif;cursor:pointer;padding:6px 0 6px 10px}
-    .ch-last-n{margin:6px 10px 4px;font:500 11.5px/1.4 'Manrope',sans-serif;color:var(--dim)}
-    .cs-row.me{background:rgba(var(--gold-rgb),.10)}
-    .cs-row .rk{flex:none;width:24px;font:800 13px/1 'Manrope',sans-serif;color:var(--dim);text-align:center}
-    .cs-row .rk.top{color:var(--gold-hi)}
-    .cs-row .av{flex:none;width:30px;height:30px;display:grid;place-items:center}
-    .cs-row .av img{width:26px;height:26px;object-fit:contain}
-    .cs-row .nm{flex:1;min-width:0}
-    .cs-row .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
-    .cs-row .nm span{display:block;font:500 11.5px/1.3 'Manrope',sans-serif;color:var(--dim);margin-top:2px}
-    .cs-row .pc{flex:none;width:22px;height:22px}
-    .cs-row .rt{flex:none;font:800 15px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
-    .cs-row .res{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:800 12px/1 'Manrope',sans-serif}
-    .cs-row .res.win{background:rgba(46,204,113,.18);color:#5fd98f}
-    .cs-row .res.loss{background:rgba(231,76,60,.18);color:#ff8a7a}
-    .cs-row .res.draw{background:rgba(207,214,224,.14);color:#dfe5ee}
-    .cs-row .dl{flex:none;font:800 13px/1 'Manrope',sans-serif;min-width:34px;text-align:right}
-    .cs-row .dl.up{color:#5fd98f}.cs-row .dl.dn{color:#ff8a7a}
-    .cs-list{padding:4px 0}
-    .cs-empty{padding:22px 10px;text-align:center;color:var(--dim);font:500 13px/1.5 'Manrope',sans-serif}
-    .cs-lad .pc{width:34px;height:34px;border-radius:10px;background:#d3cab8;padding:3px;box-sizing:border-box}
-    .cs-badge{flex:none;font:800 11px/1 'Manrope',sans-serif;padding:6px 8px;border-radius:999px;background:var(--bg2);color:var(--dim);border:1px solid var(--line)}
-    .cs-badge.won{background:linear-gradient(135deg,var(--gold-hi),var(--gold-2));color:var(--gold-ink);border-color:transparent}
-    .cs-sheet{position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
-    .cs-sheet .box{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px 26px;box-sizing:border-box}
-    .ch-rules{color:var(--dim);font:500 12px/1.55 'Manrope',sans-serif;margin:14px 4px 30px}
     </style>
     <div class="cup-hdr kb-hdr">
       <button class="back-btn" id="chess-hub-back"><span style="font-size:13px">‹</span> <span id="chess-hub-back-txt" data-xt="back">Ortga</span></button>
@@ -1645,17 +1520,13 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <!-- YAGONA QOLIP (egasi, 2026-10-15; js/09-turnir-qolip.js): karta -> davom etayotgan o'yin -> to'r -> g'oliblar -> mashq -> qoida -> taxta -> yozilganlar -->
     <div id="sht-hero"></div>
     <!-- DAVOM ETAYOTGAN O'YIN -->
-    <div id="chess-resume" class="ch-card ch-resume hidden">
-      <span class="dot"></span>
-      <div style="flex: 1; min-width: 0;">
-        <div id="chess-resume-head" style="font: 800 14px/1.2 'Manrope',sans-serif;"></div>
-        <div id="chess-resume-sub" style="color: var(--dim); font: 500 12px/1.3 'Manrope',sans-serif; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></div>
-      </div>
-      <button id="chess-resume-cancel" class="hidden" style="background: transparent; color: var(--dim); border: 1px solid var(--line); padding: 9px 12px; border-radius: 10px; font: 700 13px 'Manrope',sans-serif; cursor: pointer;" data-xt="abortBtn">Bekor qilish</button>
-      <button id="chess-resume-go" style="background: #9b59b6; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font: 700 13px 'Manrope',sans-serif; cursor: pointer;" data-xt="resumeBtn">Qaytish</button>
+    <div id="chess-resume" class="ch-resume hidden">
+      <div class="ch-res-t"><b id="chess-resume-head"></b><small id="chess-resume-sub"></small></div>
+      <button id="chess-resume-cancel" class="hidden" type="button" data-xt="abortBtn">Bekor qilish</button>
+      <button id="chess-resume-go" class="asosiy" type="button" data-xt="resumeBtn">Qaytish</button>
     </div>
 
-    <div class="du-plan du-tor-k" id="sht-cup"></div>
+    <div id="sht-cup"></div>
     <div id="sht-golib"></div>
     <div id="sht-mashq"></div>
     <div id="sht-qoida"></div>
@@ -1708,7 +1579,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 
     <div class="ch-rules hidden" data-xt="rulesText">Birinchi yurish uchun 60 soniya beriladi. Ilovadan chiqsangiz ham o'yin davom etadi va soatingiz yuradi. Mavsumda 5 ta o'yin ballanadi.</div>
     <!-- MASHQ OYNASI: katak bosilganda pastdan chiqadi (bot / tasodifiy raqib / kod / do'st) - ishga tushganda body ga ko'chiriladi -->
-    <div id="ch-sh" class="du-info ch-sh hidden"><div class="du-info-p"><div class="du-info-h"><b id="ch-sh-t"></b><button type="button" id="ch-sh-x">×</button></div><div class="du-info-b ch-sh-b">
+    <div id="ch-sh" class="du-info ch-sh hidden"><div class="du-info-p"><div class="du-info-h"><b id="ch-sh-t"></b><button type="button" class="tp-x" id="ch-sh-x" aria-label="Yopish"><span class="tp-i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 7.1 13.4 12l4.900 4.900-1.400 1.400L12 13.400l-4.900 4.900-1.400-1.400L10.600 12 5.700 7.100l1.400-1.400 4.900 4.900 4.900-4.900z"/></svg></span></button></div><div class="du-info-b ch-sh-b">
     <!-- JONLI JANG: tasodifiy raqib, do'st, chat, kod -->
     <div class="ch-card" id="ch-pvp-k">
       <div class="ch-h"><span class="ch-ic" data-ic="swords"></span><span data-xt="pvpTitle2">Jonli jang</span></div>
@@ -1716,31 +1587,31 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="ch-lbl" data-xt="timeLbl">Vaqt</div>
       <div class="ch-seg" id="ch-time"><button data-v="60+0"></button><button data-v="180+2"></button><button data-v="300+0"></button><button data-v="600+0"></button></div>
       <div id="ch-pvp-actions">
-        <button id="btn-seek" class="ch-btn ch-gold"><span class="ch-ic" data-ic="search"></span><span data-xt="seekBtn">Raqib topish</span></button>
+        <button id="btn-seek" class="ch-btn asosiy"><span class="ch-ic" data-ic="search"></span><span data-xt="seekBtn">Raqib topish</span></button>
         <div id="ch-seekers" class="ch-seekers hidden"></div>
         <div class="ch-two">
-          <button id="btn-create-pvp-game" class="ch-btn ch-primary sm"><span class="ch-ic" data-ic="send"></span><span data-xt="inviteBtn2">Do'stni chaqirish</span></button>
-          <button id="btn-announce" class="ch-btn ch-ghost sm"><span class="ch-ic" data-ic="chat"></span><span data-xt="announceBtn">Chatga e'lon</span></button>
+          <button id="btn-create-pvp-game" class="ch-btn asosiy"><span class="ch-ic" data-ic="send"></span><span data-xt="inviteBtn2">Do'stni chaqirish</span></button>
+          <button id="btn-announce" class="ch-btn"><span class="ch-ic" data-ic="chat"></span><span data-xt="announceBtn">Chatga e'lon</span></button>
         </div>
-        <div id="ch-announce" class="ch-two hidden" style="margin-top:8px">
-          <button id="btn-announce-house" class="ch-btn ch-ghost sm" data-xt="toHouseChat">Fakultet chatiga</button>
-          <button id="btn-announce-global" class="ch-btn ch-ghost sm" data-xt="toGreatHall">Katta zalga</button>
+        <div id="ch-announce" class="ch-two hidden">
+          <button id="btn-announce-house" class="ch-btn" data-xt="toHouseChat">Fakultet chatiga</button>
+          <button id="btn-announce-global" class="ch-btn" data-xt="toGreatHall">Katta zalga</button>
         </div>
       </div>
       <div id="ch-seek-panel" class="ch-seekp hidden">
-        <div class="ch-orb"><i></i><span class="ch-ic" data-ic="search"></span></div>
+        <div class="ch-orb"><i></i><span class="ch-orb-p" id="ch-orb-p"></span></div>
         <div class="t" data-xt="seeking">Raqib qidirilmoqda…</div>
         <div class="s" id="ch-seek-sub"></div>
         <div id="ch-seek-hint" class="hint hidden" data-xt="seekHint">Hozircha shu vaqtda hech kim qidirmayapti. Chatga e'lon qiling yoki bot bilan mashq qiling — qidiruv davom etadi.</div>
-        <div id="ch-seek-more" class="ch-two hidden" style="margin-bottom:8px">
-          <button id="btn-seek-announce" class="ch-btn ch-ghost sm" data-xt="toGreatHall">Katta zalga</button>
-          <button id="btn-seek-bot" class="ch-btn ch-ghost sm" data-xt="playBot">Bot bilan</button>
+        <div id="ch-seek-more" class="ch-two hidden">
+          <button id="btn-seek-announce" class="ch-btn" data-xt="toGreatHall">Katta zalga</button>
+          <button id="btn-seek-bot" class="ch-btn" data-xt="playBot">Bot bilan</button>
         </div>
-        <button id="btn-seek-cancel" class="ch-btn ch-ghost sm" data-xt="abortBtn">Bekor qilish</button>
+        <button id="btn-seek-cancel" class="ch-btn" data-xt="abortBtn">Bekor qilish</button>
       </div>
       <div class="ch-or"><span data-xt="orCode">yoki kod bilan qo'shiling</span></div>
       <div class="ch-join">
-        <input type="text" id="input-join-code" placeholder="9a3f2b1c" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <input type="text" id="input-join-code" aria-label="Kod" enterkeyhint="go" placeholder="9a3f2b1c" autocomplete="off" autocapitalize="off" spellcheck="false">
         <button id="btn-join-pvp-game" data-xt="join">Ulanish</button>
       </div>
     </div>
@@ -1749,7 +1620,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <div class="ch-card" id="ch-bot-k">
       <div class="ch-h"><span class="ch-ic" data-ic="bot"></span><span data-xt="botTitle">Mashg'ulot: bot bilan</span></div>
       <div class="ch-note" data-xt="botNote">Ball berilmaydi — qo'lni charxlash uchun.</div>
-      <div class="ch-bots5">
+      <div class="ch-bots5" role="radiogroup">
         <label class="ch-bot"><input type="radio" name="chess-bot-diff" value="novice"><span class="t"><span class="pc" data-piece="p"></span><span class="lv" data-lv="1"></span></span></label>
         <label class="ch-bot"><input type="radio" name="chess-bot-diff" value="easy" checked><span class="t"><span class="pc" data-piece="n"></span><span class="lv" data-lv="2"></span></span></label>
         <label class="ch-bot"><input type="radio" name="chess-bot-diff" value="med"><span class="t"><span class="pc" data-piece="r"></span><span class="lv" data-lv="3"></span></span></label>
@@ -1759,7 +1630,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="ch-botinfo"><b id="ch-bot-name"></b><span id="ch-bot-level"></span><div id="ch-bot-tag"></div></div>
       <div class="ch-lbl" data-xt="colorLbl">Rangingiz</div>
       <div class="ch-seg" id="ch-color"><button data-v="w"></button><button data-v="r"></button><button data-v="b"></button></div>
-      <button id="btn-start-bot-game" class="ch-btn ch-ghost"><span class="ch-ic" data-ic="play"></span><span data-xt="startBot2">Bot bilan boshlash</span></button>
+      <button id="btn-start-bot-game" class="ch-btn asosiy"><span class="ch-ic" data-ic="play"></span><span data-xt="startBot2">Bot bilan boshlash</span></button>
     </div>
 
     </div></div></div>
@@ -1768,113 +1639,45 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 
   <!-- SEHRGAR SHAXMATI: REYTING, TARIX, ZINAPOYA -->
   <div id="scr-chess-stats" class="screen hidden">
-    <div class="cup-hdr">
-      <button class="back-btn" id="chess-stats-back"><span style="font-size:13px">‹</span> <span data-xt="back">Ortga</span></button>
-      <div style="margin: 0 auto; padding-right: 48px; font-weight: 600; font-size: 16px; color: var(--gold-hi);" data-xt="statsTitle">Shaxmat reytingi</div>
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="chess-stats-back" type="button"><span style="font-size:13px">‹</span> <span data-xt="back">Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="cs-kick"></span><span class="cup-title" id="cs-ttl"></span></div>
+      <span class="kb-sp"></span>
     </div>
-    <div class="ch-card">
-      <div class="cs-prof">
-        <span class="pc" id="cs-piece"></span>
-        <div style="min-width:0">
-          <div class="r" id="cs-rating">1200</div>
-          <div class="t" id="cs-title"></div>
-          <div class="s" id="cs-sub"></div>
-        </div>
-      </div>
+    <!-- Hisob: g'alaba / durang / mag'lubiyat nisbati chiziqda; reyting va unvon ko'rsatilmaydi (egasi, 2026-10-11) -->
+    <div class="cs-his">
       <div class="cs-stats">
-        <div><b id="cs-games">0</b><span data-xt="statGames">O'yin</span></div>
-        <div><b id="cs-wins" style="color:#5fd98f">0</b><span data-xt="statWins">G'alaba</span></div>
-        <div><b id="cs-draws" style="color:#f3d58f">0</b><span data-xt="statDraws">Durang</span></div>
-        <div><b id="cs-losses" style="color:#ff8a7a">0</b><span data-xt="statLosses">Mag'lubiyat</span></div>
+        <div class="j"><b id="cs-games">0</b><span data-xt="statGames">O'yin</span></div>
+        <div class="g"><b id="cs-wins">0</b><span data-xt="statWins">G'alaba</span></div>
+        <div class="d"><b id="cs-draws">0</b><span data-xt="statDraws">Durang</span></div>
+        <div class="m"><b id="cs-losses">0</b><span data-xt="statLosses">Mag'lubiyat</span></div>
       </div>
-      <div class="cs-spark" id="cs-spark"></div>
+      <div class="cs-ch" id="cs-ch" aria-hidden="true"><i class="g"></i><i class="d"></i><i class="m"></i></div>
+      <span class="sht-yoq"><span id="cs-piece"></span><span id="cs-rating"></span><span id="cs-title"></span><span id="cs-sub"></span><span id="cs-spark"></span></span>
     </div>
     <div class="ch-seg cs-tabs" id="cs-tabs"><button data-v="top" data-xt="tabTop">Jadval</button><button data-v="hist" data-xt="tabHist">Tarix</button><button data-v="lad" data-xt="tabLadder">Zinapoya</button></div>
-    <div class="ch-card" style="padding:6px 4px">
-      <div id="cs-top-filter" class="ch-seg" style="margin:8px 10px 6px"><button data-v="all" data-xt="filterAll">Hammasi</button><button data-v="house" data-xt="filterHouse">Fakultetim</button></div>
+    <div class="cs-k">
+      <div id="cs-top-filter" class="ch-seg"><button data-v="all" data-xt="filterAll">Hammasi</button><button data-v="house" data-xt="filterHouse">Fakultetim</button></div>
       <div id="cs-list" class="cs-list"></div>
     </div>
     <div class="ch-rules" id="cs-note" data-xt="ratingNote">Reyting faqat jonli o'yinlarda o'zgaradi: kuchliroq raqibni yengsangiz ko'proq qo'shiladi. Hamma 1200 dan boshlaydi.</div>
   </div>
   <!-- SEHRGAR SHAXMATI: GAMEPLAY -->
-  <div id="scr-chess-game" class="screen hidden" style="padding-bottom: 30px;">
-    <style>
-    #scr-chess-game{background:radial-gradient(ellipse 90% 45% at 50% 42%, rgba(var(--gold-rgb),.10), transparent 70%)}
-    .cg-hdr{display:flex;align-items:center;gap:8px}
-    .cg-hdr .cg-badge{flex:1;text-align:center;font:700 14px/1.2 'Manrope',sans-serif;color:#f1c40f;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .cg-icbtn{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--dim);display:grid;place-items:center;cursor:pointer;padding:0}
-    .cg-icbtn svg{width:18px;height:18px}
-    .cg-icbtn.off{opacity:.55}
-    .cg-player{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-    .cg-av{width:38px;height:38px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;flex:none;overflow:hidden}
-    .cg-name{font:700 14px/1.2 'Manrope',sans-serif;display:flex;align-items:center;gap:8px;min-width:0}
-    .cg-name > span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .cg-sub{font:500 12px/1.3 'Manrope',sans-serif;color:var(--dim);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-    .cg-caps{display:inline-flex;align-items:center;gap:0}
-    .cg-caps i{display:block;width:15px;height:15px;margin-right:-4px}
-    .cg-caps i.gap{margin-right:3px}
-    .cg-caps b{font:800 11px/1 'Manrope',sans-serif;color:var(--dim);margin-left:8px}
-    .cg-clock{flex:none;font:800 20px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.5px;padding:8px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);color:var(--dim);min-width:74px;text-align:center;transition:box-shadow .2s,border-color .2s}
-    .cg-clock.on{border-color:rgba(var(--gold-rgb),.75);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.14),0 0 18px rgba(var(--gold-rgb),.22)}
-    .cg-clock.low{border-color:#e74c3c;box-shadow:0 0 0 3px rgba(231,76,60,.16)}
-    .cg-moves{display:flex;align-items:center;gap:6px;margin-top:10px}
-    .cg-moves .strip{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-overflow-scrolling:touch}
-    .cg-moves .strip::-webkit-scrollbar{display:none}
-    .cg-moves .nav{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--dim);display:grid;place-items:center;cursor:pointer;padding:0}
-    .cg-moves .nav svg{width:16px;height:16px}
-    .cg-mv{flex:none;display:inline-flex;align-items:center;gap:1px;font:600 13px/1 'Manrope',sans-serif;color:var(--text);padding:6px 7px;border-radius:8px;cursor:pointer;white-space:nowrap}
-    .cg-mv .num{color:var(--dim);font-weight:600;margin-right:4px}
-    .cg-mv i{display:inline-block;width:14px;height:14px;vertical-align:-2px}
-    .cg-mv.cur{background:rgba(var(--gold-rgb),.2);color:var(--gold-hi)}
-    .cg-mv-empty{font:500 12px/1 'Manrope',sans-serif;color:var(--dim);padding:6px 4px}
-    #chess-frame{margin:10px auto 0;width:100%;max-width:400px;aspect-ratio:1;position:relative;border-radius:12px;box-sizing:border-box}
-    #chess-frame.chf-gold{padding:5px;background:linear-gradient(135deg,#eef2f7,#7d8796 40%,#cfd6e0 60%,#5f6876);box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 44px rgba(217,167,74,.22)}
-    #chess-frame.chf-wood{padding:4px;background:#2d1808;box-shadow:0 8px 24px rgba(0,0,0,.6)}
-    #chess-frame.browsing{box-shadow:0 0 0 3px rgba(91,143,217,.7),0 14px 34px rgba(0,0,0,.65)}
-    #chess-board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;border-radius:8px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-    .csq{position:relative;display:flex;align-items:center;justify-content:center}
-    .csq .hl{position:absolute;inset:0;background:rgba(236,190,90,.42)}
-    .csq .sel{position:absolute;inset:0;background:rgba(255,226,120,.55)}
-    .csq .chk{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,60,40,.95) 0%,rgba(231,76,60,.55) 45%,transparent 75%)}
-    .csq .co{position:absolute;font:600 10px/1 'Manrope',sans-serif;pointer-events:none;opacity:.9}
-    .csq .co.rk{left:3px;top:3px}
-    .csq .co.fl{right:3px;bottom:2px}
-    .csq .pc{position:relative;width:88%;height:88%;pointer-events:none;will-change:transform}
-    .csq .pc.lift{opacity:.28}
-    .csq .dot{position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(217,167,74,.85);box-shadow:0 0 10px rgba(255,214,120,.7)}
-    .csq .ring{position:absolute;inset:3px;border-radius:50%;border:4px solid rgba(217,167,74,.85);box-shadow:0 0 10px rgba(255,214,120,.55)}
-    .chf-wood .csq .dot{background:rgba(46,204,113,.75);box-shadow:none}
-    .chf-wood .csq .ring{border-color:rgba(46,204,113,.75);box-shadow:none}
-    #chess-fx{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:30}
-    .cg-ghost{position:fixed;z-index:2000;pointer-events:none;transform:translate(-50%,-58%) scale(1.18);filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
-    .cg-row{display:flex;gap:10px;margin-top:12px}
-    .cg-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:700 14px/1 'Manrope',sans-serif;cursor:pointer}
-    .cg-btn svg{width:17px;height:17px;flex:none}
-    .cg-btn.red{color:#e8776b}
-    .cg-btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:var(--gold-ink);border-color:transparent}
-    .cg-btn:disabled{opacity:.5}
-    #chess-board-overlay{position:absolute;inset:0;background:rgba(6,8,12,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;padding:20px;text-align:center;border-radius:10px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-    #chess-board-overlay .ov-btns{display:flex;flex-direction:column;gap:8px;width:100%;max-width:230px}
-    #chess-board-overlay button{border:none;padding:11px 18px;border-radius:11px;font:700 14px 'Manrope',sans-serif;cursor:pointer}
-    </style>
+  <div id="scr-chess-game" class="screen hidden">
 
     <div class="cup-hdr cg-hdr">
-      <button class="back-btn" id="chess-game-back"><span style="font-size:13px">‹</span> <span id="chess-game-back-txt" data-xt="exit">Chiqish</span></button>
-      <div id="chess-status-badge" class="cg-badge">Sizning navbatingiz</div>
-      <button id="chess-sound-btn" class="cg-icbtn" type="button" aria-label="sound"></button>
+      <button class="back-btn" id="chess-game-back" type="button"><span style="font-size:13px">‹</span> <span id="chess-game-back-txt" data-xt="exit">Chiqish</span></button>
+      <div id="chess-status-badge" class="cg-badge" role="status">Sizning navbatingiz</div>
+      <button id="chess-sound-btn" class="cg-icbtn" type="button" aria-label="Ovoz"></button>
     </div>
 
     <!-- RAQIB -->
     <div class="cg-player">
-      <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
-        <div id="chess-opp-avatar" class="cg-av">⚔️</div>
-        <div style="min-width: 0;">
-          <div class="cg-name">
-            <span id="chess-opp-name">Ron Uizli</span>
-            <button id="chess-invite-btn" class="hidden" style="flex:none; padding: 3px 9px; border-radius: 7px; background: #9b59b6; color: #fff; font: 700 11px 'Manrope',sans-serif; border: none; cursor: pointer;" data-xt="share">Ulashish</button>
-          </div>
-          <div class="cg-sub"><span id="chess-opp-sub">Qora donalar</span><span id="chess-opp-caps" class="cg-caps"></span></div>
-        </div>
+      <div id="chess-opp-avatar" class="cg-av"></div>
+      <div class="cg-kim">
+        <div class="cg-name"><span id="chess-opp-name">Ron Uizli</span><button id="chess-invite-btn" class="cg-ul hidden" type="button" data-xt="share">Ulashish</button></div>
+        <div class="cg-sub"><span id="chess-opp-sub">Qora donalar</span></div>
+        <span id="chess-opp-caps" class="cg-caps"></span>
       </div>
       <div id="chess-opp-clock" class="cg-clock">05:00</div>
     </div>
@@ -1883,19 +1686,20 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <div id="chess-frame" class="chf-gold">
       <div id="chess-board"></div>
       <div id="chess-fx"></div>
-      <div id="chess-board-overlay" class="hidden">
-        <div id="chess-overlay-icon" style="font-size: 46px; margin-bottom: 8px;">🏆</div>
-        <div id="chess-overlay-title" style="font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 1; color: #fff; margin-bottom: 8px;">G'alaba!</div>
-        <div id="chess-overlay-desc" style="font: 500 14px/1.45 'Manrope',sans-serif; color: #cfd5de; margin-bottom: 16px;"></div>
+      <!-- Natija: pastdan chiqadi, taxtadagi yakuniy holat ko'rinib turadi -->
+      <div id="chess-board-overlay" class="hidden"><div class="cg-nat">
+        <div id="chess-overlay-icon" class="cg-nat-i"></div>
+        <div id="chess-overlay-title" class="cg-nat-t">G'alaba!</div>
+        <div id="chess-overlay-desc" class="cg-nat-d"></div>
         <div class="ov-btns">
-          <button id="btn-chess-overlay-again" class="hidden" style="background: linear-gradient(135deg,var(--gold),var(--gold-2)); color: var(--gold-ink);" data-xt="playAgain">Yana o'ynash</button>
-          <button id="btn-chess-overlay-ok" style="background: #9b59b6; color: #fff;" data-xt="cont">Davom etish</button>
-          <button id="btn-chess-overlay-view" style="background: rgba(255,255,255,.08); color: #e6e9ee;" data-xt="viewBoard">Taxtani ko'rish</button>
+          <button id="btn-chess-overlay-again" class="dr-btn hidden" type="button" data-xt="playAgain">Yana o'ynash</button>
+          <button id="btn-chess-overlay-ok" class="dr-btn" type="button" data-xt="toHub">Shaxmat bo'limiga</button>
+          <button id="btn-chess-overlay-view" class="cg-matn" type="button" data-xt="viewBoard">Taxtani ko'rish</button>
         </div>
-      </div>
-      <div id="chess-promo" class="hidden" style="position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; z-index: 40; border-radius: 10px;">
-        <div style="color: #fff; font: 700 14px 'Manrope',sans-serif;" data-xt="promoTitle">Piyoda qaysi donaga aylansin?</div>
-        <div id="chess-promo-row" style="display: flex; gap: 8px;"></div>
+      </div></div>
+      <div id="chess-promo" class="hidden">
+        <b data-xt="promoTitle">Piyoda qaysi donaga aylansin?</b>
+        <div id="chess-promo-row"></div>
       </div>
     </div>
 
@@ -1907,31 +1711,30 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     </div>
 
     <!-- MEN -->
-    <div class="cg-player">
-      <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
-        <div id="chess-my-avatar" class="cg-av">🧙</div>
-        <div style="min-width: 0;">
-          <div class="cg-name"><span id="chess-my-name">Siz</span></div>
-          <div class="cg-sub"><span id="chess-my-sub">Oq donalar</span><span id="chess-my-caps" class="cg-caps"></span></div>
-        </div>
+    <div class="cg-player men">
+      <div id="chess-my-avatar" class="cg-av"></div>
+      <div class="cg-kim">
+        <div class="cg-name"><span id="chess-my-name">Siz</span></div>
+        <div class="cg-sub"><span id="chess-my-sub">Oq donalar</span></div>
+        <span id="chess-my-caps" class="cg-caps"></span>
       </div>
       <div id="chess-my-clock" class="cg-clock">05:00</div>
     </div>
 
     <!-- DURANG TAKLIFI (raqibdan) -->
-    <div id="chess-offer" class="hidden" style="margin-top: 12px; background: var(--card); border: 1px solid #f1c40f; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 8px;">
-      <div style="flex: 1; font: 700 13px/1.3 'Manrope',sans-serif;" data-xt="drawIn">Raqib durang taklif qilmoqda</div>
-      <button id="chess-offer-no" style="background: transparent; color: var(--dim); border: 1px solid var(--line); padding: 8px 12px; border-radius: 10px; font: 700 13px 'Manrope',sans-serif; cursor: pointer;" data-xt="decline">Rad etish</button>
-      <button id="chess-offer-yes" style="background: #f1c40f; color: #1a1a1a; border: none; padding: 8px 12px; border-radius: 10px; font: 800 13px 'Manrope',sans-serif; cursor: pointer;" data-xt="accept">Qabul qilish</button>
+    <div id="chess-offer" class="cg-offer hidden">
+      <b data-xt="drawIn">Raqib durang taklif qilmoqda</b>
+      <button id="chess-offer-no" type="button" data-xt="decline">Rad etish</button>
+      <button id="chess-offer-yes" class="asosiy" type="button" data-xt="accept">Qabul qilish</button>
     </div>
 
     <!-- O'YIN BOSHQARUVI -->
     <div id="chess-controls" class="cg-row">
       <button id="btn-chess-draw" class="cg-btn hidden" type="button"><span class="cg-ic" data-ic="half"></span><span id="btn-chess-draw-tx">Durang taklifi</span></button>
-      <button id="btn-chess-resign" class="cg-btn red" type="button"><span class="cg-ic" data-ic="flag"></span><span id="btn-chess-resign-tx">Taslim bo'lish</span></button>
+      <button id="btn-chess-resign" class="cg-btn" type="button"><span class="cg-ic" data-ic="flag"></span><span id="btn-chess-resign-tx">Taslim bo'lish</span></button>
     </div>
     <div id="chess-end-row" class="cg-row hidden">
-      <button id="btn-chess-again" class="cg-btn gold hidden" type="button"><span class="cg-ic" data-ic="again"></span><span data-xt="playAgain">Yana o'ynash</span></button>
+      <button id="btn-chess-again" class="cg-btn asosiy hidden" type="button"><span class="cg-ic" data-ic="again"></span><span data-xt="playAgain">Yana o'ynash</span></button>
       <button id="btn-chess-leave" class="cg-btn" type="button"><span data-xt="toHub">Shaxmat bo'limiga</span></button>
     </div>
   </div>

@@ -34,7 +34,7 @@
           galaba: "G'alaba", maglub: "Mag'lubiyat", yakunK: "Jang tugadi", raund: function (n) { return n + "-raund"; }, ishlatildi: "ishlatildi",
           kutT: "Do'stingizni kutyapmiz", kutS: "Kartani Telegram chatiga yuboring — do'stingiz bosishi bilan jang boshlanadi",
           muddat: function (v) { return "Taklif yana " + v + " amal qiladi"; }, tgB: "Telegram chatiga yuborish", bekorB: "Bekor qilish",
-          eBand: "Bu taklifni boshqa odam qabul qilib bo'lgan", eMuddat: "Taklif muddati tugagan", ustun: "unsur +2" },
+          eBand: "Bu taklifni boshqa odam qabul qilib bo'lgan", eMuddat: "Taklif muddati tugagan", ustun: "unsur +2", yigindi: "Raundlar teng — kuchlar yig'indisi hal qildi", zanS: "Ustun unsur kartaga +2 qo'shadi" },
     ru: { kick: "Турнир субботы", ttl: "Битва существ", nom: "Турнир «Битва существ»", kunlar: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"],
           qoldi: "осталось", soni: function (n) { return "Записалось: " + n; }, qat: "Участвую", bor: "Вы записаны — сова напомнит", chiq: "Выйти", yopiq: "Запись закрыта",
           q1: "У каждого 5 карт существ — обе руки открыты", q2: "В атаке вы выбираете карту и силу, соперник отвечает своей картой",
@@ -59,7 +59,7 @@
           galaba: "Победа", maglub: "Поражение", yakunK: "Битва окончена", raund: function (n) { return "Раунд " + n; }, ishlatildi: "сыграна",
           kutT: "Ждём вашего друга", kutS: "Отправьте карточку в чат Telegram — друг нажмёт, и битва начнётся",
           muddat: function (v) { return "Приглашение действует ещё " + v; }, tgB: "Отправить в чат Telegram", bekorB: "Отменить",
-          eBand: "Это приглашение уже принял другой", eMuddat: "Срок приглашения истёк", ustun: "стихия +2" },
+          eBand: "Это приглашение уже принял другой", eMuddat: "Срок приглашения истёк", ustun: "стихия +2", yigindi: "Раунды поровну — решила сумма сил", zanS: "Сильная стихия даёт карте +2" },
     en: { kick: "Saturday tournament", ttl: "Creature Battle", nom: "Creature Battle tournament", kunlar: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
           qoldi: "left", soni: function (n) { return n + " signed up"; }, qat: "I'm in", bor: "You are signed up — an owl will remind you", chiq: "Leave", yopiq: "Sign-up closed",
           q1: "5 creature cards each — both hands are open", q2: "When attacking you choose a card and a power, the rival answers with a card",
@@ -84,7 +84,7 @@
           galaba: "Victory", maglub: "Defeat", yakunK: "Battle over", raund: function (n) { return "Round " + n; }, ishlatildi: "played",
           kutT: "Waiting for your friend", kutS: "Send the card to a Telegram chat — the battle starts as soon as your friend taps it",
           muddat: function (v) { return "The invite is valid for " + v + " more"; }, tgB: "Send to a Telegram chat", bekorB: "Cancel",
-          eBand: "Someone else has already accepted this invite", eMuddat: "The invite has expired", ustun: "element +2" }
+          eBand: "Someone else has already accepted this invite", eMuddat: "The invite has expired", ustun: "element +2", yigindi: "Rounds were level — total power decided it", zanS: "The stronger element adds +2 to a card" }
   };
   function mjT() { return MJ_T[lang] || MJ_T.uz; }
 
@@ -94,9 +94,11 @@
     testral: ["havo", 6, 5, 4], qurbaqa: ["suv", 3, 5, 7], kalmar: ["suv", 8, 6, 1], boutrakl: ["suv", 4, 8, 3],
     salamandra: ["olov", 6, 6, 3], mushuk: ["havo", 5, 2, 8], kalamush: ["olov", 2, 5, 8], ajdar: ["olov", 9, 4, 2]
   };
+  // Kompyuter raqiblarning rasmi - o'z maxluqi: Lunaning boyo'g'lisi, Charlining ajdari, Nyutning testrali
+  function mjBotRasm(k) { return IMG_DIR + "qoriq/" + (["boyogli", "ajdar", "testral"][k - 1] || "boyogli") + "-2.webp"; }
   var MJ_USTUN = { olov: "havo", havo: "suv", suv: "olov" };
-  var MJ_U = { olov: { rgb: "239,118,64", e: "🔥" }, suv: { rgb: "74,160,236", e: "💧" }, havo: { rgb: "150,214,196", e: "🌪️" } };
-  var MJ_S = ["k", "h", "c"], MJ_B = { k: "⚔️", h: "🛡️", c: "💨" };
+  var MJ_U = { olov: { rgb: "240,132,84" }, suv: { rgb: "96,168,238" }, havo: { rgb: "150,214,196" } };
+  var MJ_S = ["k", "h", "c"], MJ_B = { k: "hujum", h: "himoya", c: "tez" };           // kuch belgisi - TP_IC nomi
   var MJ_RAUND_T = 30;       // server yuboradi (g.turn_t); bu - zaxira
   var MJ_AVTO = 1.5;         // belgilangan karta vaqt tugashidan shuncha soniya oldin o'zi yuboriladi
   function mjTop(k) { var x = MJ_KARTA[k]; return x[1] >= x[2] && x[1] >= x[3] ? "k" : x[2] >= x[3] ? "h" : "c"; }
@@ -110,15 +112,15 @@
   function mjSon(v) { return v % 1 ? (Math.floor(v) + "½") : String(v); }
   function mjNom(k) { try { return mxTx(k)[0]; } catch (e) { return k; } }
 
-  // Qo'riqxona kartasidagi qator: jangdagi kuchlari va o'stirish qo'shimchasi
+  // Qo'riqxona kartasidagi qator: jangdagi kuchlari va o'stirish qo'shimchasi (faqat matn)
   function mjQrQator(k, st) {
-    var x = MJ_KARTA[k], top = MJ_B[mjTop(k)];
-    var q = { uz: ["Jangda", "o'smir bo'lsa " + top + "+½", "katta bo'lsa " + top + "+1"], ru: ["В битве", "подросток: " + top + "+½", "взрослое: " + top + "+1"],
-              en: ["In battle", "young: " + top + "+½", "adult: " + top + "+1"] }[lang] || [];
-    var s = MJ_S.map(function (s2) { return MJ_B[s2] + mjBaza(k, s2); }).join(" ");
-    return (q[0] || "Jangda") + ": " + MJ_U[x[0]].e + " " + s + " · " + (st === 2 ? top + "+1" : st === 1 ? top + "+½, " + q[2] : q[1]);
+    var t = mjT(), x = MJ_KARTA[k], top = t.kuchlar[mjTop(k)];
+    var q = { uz: ["Jangda", "o'smir bo'lsa " + top + " +½", "katta bo'lsa " + top + " +1"], ru: ["В битве", "подросток: " + top + " +½", "взрослое: " + top + " +1"],
+              en: ["In battle", "young: " + top + " +½", "adult: " + top + " +1"] }[lang] || [];
+    var s = MJ_S.map(function (s2) { return t.kuchlar[s2] + " " + mjBaza(k, s2); }).join(" · ");
+    return (q[0] || "Jangda") + " (" + t.unsur[x[0]] + "): " + s + ". " + (st === 2 ? top + " +1" : st === 1 ? top + " +½, " + q[2] : q[1]);
   }
-  var mjData = null, mjTm = null, mjSoat = null, mjOlingan = 0, mjLocal = null;
+  var mjData = null, mjTm = null, mjOlingan = 0, mjLocal = null;
   var mj = null;      // o'yin: {id, g, sel, tm, korildi (ko'rsatilgan raundlar soni), rev}
 
   function mjPost(body, cb) {
@@ -206,6 +208,7 @@
     $("mj-ttl").textContent = mjKor === "tarix" ? tpT().tarix : mjT().ttl;
     $("mj-home").classList.remove("hidden");
     $("mj-game").classList.add("hidden");
+    tpOyinda("scr-mjang", false);
     $("mj-info-b").classList.toggle("hidden", mjKor === "tarix");
     if (mjKor === "tarix") { mjTarix(); return; }
     mjRender();
@@ -213,10 +216,7 @@
   }
   function mjYop() {
     clearTimeout(mjTm);
-    clearInterval(mjSoat);
     mjStop();
-    var ochiq = $("du-info");
-    if (ochiq) { ochiq.parentNode.removeChild(ochiq); }
     $("scr-mjang").classList.add("hidden");
     openHub();
   }
@@ -226,6 +226,7 @@
     mjPost({}, function (res) {
       if ($("scr-mjang").classList.contains("hidden") || mj) { return; }
       if (res && res.tour) { mjData = res; mjOlingan = Date.now(); mjRender(); }
+      else if (!mjData && mjKor !== "tarix") { tpKelmagan($("mj-home"), true, function () { mjRender(); mjLoad(); }); return; }
       var d = mjData, kech = d ? d.tour.ts - d.now : 99999, jonli = d && d.cup && d.cup.size && kech < 0 && kech > -7200;
       if (d && d.active && d.active.kind === "turnir" && !MS_LOCAL) { mjOyin(d.active.id); return; }
       if (!MS_LOCAL) { mjTm = setTimeout(mjLoad, jonli || (kech < 900 && kech > -60) ? 3000 : 60000); }
@@ -236,26 +237,28 @@
   function mjKarta(c, o) {
     o = o || {};
     var x = MJ_KARTA[c.k], u = MJ_U[x[0]], top = mjTop(c.k);
-    var el = drEl(o.tag || "div", "mj-c" + (o.cls ? " " + o.cls : ""));
+    var el = drEl(o.tag || "div", "mj-c" + (o.cls ? " " + o.cls : "")), t = mjT(), oqish = [mjNom(c.k), t.unsur[x[0]]];
     el.style.setProperty("--un", u.rgb);
     var rasm = drEl("span", "mj-c-r"), im = document.createElement("img");
     im.src = IMG_DIR + "qoriq/" + c.k + "-2.webp";
     im.alt = "";
     im.loading = "lazy";
     rasm.appendChild(im);
-    rasm.appendChild(drEl("i", "mj-c-u", u.e));
-    if (c.o) { rasm.appendChild(drEl("u", "mj-c-o", c.o >= 1 ? "+1" : "½")); }
+    rasm.appendChild(tpIc(x[0], "mj-c-u"));
+    if (c.o) { rasm.appendChild(drEl("u", "mj-c-o", c.o >= 1 ? "+1" : "+½")); }
     el.appendChild(rasm);
     if (!o.ism0) { el.appendChild(drEl("b", "mj-c-n", mjNom(c.k))); }
     var st = drEl("span", "mj-c-s");
     MJ_S.forEach(function (s) {
       var v = mjBaza(c.k, s) + (c.o && s === top ? c.o : 0);
       var q = drEl("em", (s === top ? "top" : "") + (o.s === s ? " on" : ""));
-      q.appendChild(drEl("small", "", MJ_B[s]));
+      q.appendChild(tpIc(MJ_B[s]));
       q.appendChild(document.createTextNode(mjSon(v)));
       st.appendChild(q);
+      oqish.push(t.kuchlar[s] + " " + mjSon(v));
     });
     el.appendChild(st);
+    if (o.tag === "button") { el.setAttribute("aria-label", oqish.join(", ")); }
     return el;
   }
 
@@ -269,10 +272,9 @@
   var mjKor = "home";
   function mjTarix() {
     mjKor = "tarix";
-    clearInterval(mjSoat);
     $("mj-ttl").textContent = tpT().tarix;
     $("mj-info-b").classList.add("hidden");
-    var box = $("mj-home"), o = { bot: function (k) { return tpRasm(IMG_DIR + "qoriq/" + (["boyogli", "ajdar", "testral"][k - 1] || "boyogli") + "-1.webp"); }, och: function (id) { mjOyin(id); } };
+    var box = $("mj-home"), o = { n: "mjang", bot: function (k) { return tpRasm(mjBotRasm(k)); }, och: function (id) { mjOyin(id); }, bosh: function () { mjKor = "home"; mjKorsat(); } };
     tpTarix(box, null, o);
     try { window.scrollTo(0, 0); } catch (e) {}
     mjPost({ history: 1 }, function (res) { if (mjKor === "tarix" && !mj) { tpTarix(box, (res && res.history) || [], o); } });
@@ -281,25 +283,20 @@
     var d = mjData, t = mjT(), tp = tpT(), box = $("mj-home");
     if (mjKor === "tarix") { return; }
     box.innerHTML = "";
-    clearInterval(mjSoat);
-    if (!d) { return; }
+    if (!d) { tpKelmagan(box, false); return; }
     // YAGONA QOLIP (js/09-turnir-qolip.js): karta -> to'r -> g'oliblar -> mashq -> qoida -> kartalar -> yozilganlar -> sinov
     var tr = d.tour, jonli = d.cup && d.cup.stages;
-    var hero = tpHero({ lab: jonli ? tp.ketmoqda : tp.keyingi, sar: tpKun(tr.ts, t.kunlar),
+    var hero = tpHero({ jonli: jonli, sar: tpKun(tr.ts, t.kunlar), vaqt: jonli ? null : tr.ts - tr.now - (Date.now() - mjOlingan) / 1000, players: jonli ? null : tr.players, n: tr.n,
       tarix: [tp.tarix, mjTarix],
       holat: tpYozHolat(tr, t.bor, t.chiq, t.qat, t.yopiq, function (on) {
-        mjPost({ join: on ? 1 : 0 }, function (r) { if (r && r.tour) { mjData = r; mjRender(); } else { showToast(t.aloqa, "err"); } });
+        mjPost({ join: on ? 1 : 0 }, function (r) { if (r && r.tour) { mjData = r; mjOlingan = Date.now(); mjRender(); } else { showToast(t.aloqa, "err"); } });
       }) });
-    var yoz = function () { var q = tr.ts - tr.now - (Date.now() - mjOlingan) / 1000; hero.tpIz.textContent = (q > 0 ? mjQol(q) + " " + t.qoldi + " · " : "") + t.soni(tr.n); };
-    yoz();
-    mjSoat = setInterval(yoz, 1000);
     box.appendChild(hero);
-    if (jonli) { box.appendChild(mjTor(d.cup.stages)); }
+    if (jonli) { box.appendChild(tpTor(d.cup.stages, gbTorO(mjOyin))); }
     var gk = golibKarta(d.champs);
     if (gk) { box.appendChild(gk); }
     var kat = [1, 2, 3].map(function (k) {
-      return { av: tpRasm(IMG_DIR + "qoriq/" + ["boyogli", "ajdar", "testral"][k - 1] + "-1.webp"), nom: (d.rules && d.rules.bots && d.rules.bots[String(k)]) || "",
-        sub: t.daraja[k - 1], fn: function () { mjBoshla({ mashq: k }); } };
+      return { rasm: mjBotRasm(k), cls: "jon m" + k, nom: tpBotNom("mjang", { bot: k }), daraja: k, fn: function () { mjBoshla({ mashq: k }); } };
     });
     kat.push(tpDost(function () { tkOyna("mjang"); }));     // chat (Katta zal, fakultet, shaxsiy) yoki Telegram
     box.appendChild(tpMashq(tp.ballsiz + (d.stats && d.stats.played ? " · " + t.stat(d.stats.played, d.stats.won) : ""), kat));
@@ -314,42 +311,13 @@
         el.appendChild(drEl("small", "mj-c-h", c.st === 2 ? t.katta : c.st === 1 ? t.osmir : c.st === 0 ? t.bola : t.yoq));
         to.appendChild(el);
       });
-      kb.appendChild(drEl("p", "tp-iz tp-iz0", t.kartalarS));
+      kb.appendChild(tpZanjir(["olov", "havo", "suv"].map(function (u) { return [u, MJ_U[u].rgb, t.unsur[u]]; }), t.zanS));
       kb.appendChild(to);
-      var leg = drEl("div", "mj-leg");
-      ["olov", "havo", "suv"].forEach(function (u) {
-        leg.appendChild(drEl("span", "", MJ_U[u].e + " " + t.unsur[u] + " › " + MJ_U[MJ_USTUN[u]].e + " " + t.unsur[MJ_USTUN[u]]));
-      });
-      kb.appendChild(leg);
+      kb.appendChild(drEl("p", "tp-iz", t.kartalarS));
       box.appendChild(tpHaqida(t.kartalar, "", kb));
     }
     if (!jonli) { box.appendChild(tpYoz(tr.players, tr.n)); }
     if (d.admin) { box.appendChild(tpSinov(t.sinov, t.sinovS, function () { mjBoshla({ sinov: 1 }); })); }
-  }
-  function mjTor(stages) {
-    var t = mjT(), k = drEl("div", "gb-tor");
-    k.appendChild(drEl("div", "dk-bosh", null)).appendChild(drEl("b", "", t.tor));
-    stages.forEach(function (s) {
-      var b = drEl("div", "gb-st");
-      b.appendChild(drEl("small", "", (t.bosq[s.stage] || s.stage) + " · " + t.ball(s.points)));
-      s.matches.forEach(function (m) {
-        var r = drEl("button", "gb-m" + (m.mine ? " men" : "") + (m.state === "ketmoqda" ? " jonli" : ""));
-        r.type = "button";
-        var ism = function (p, yon) {
-          var sp = drEl("span", "gb-m-p" + (m.winner != null && p && p.uid === m.winner ? " yut" : ""));
-          sp.appendChild(drEl("b", "", p ? p.name : t.kutadi));
-          if (m.why !== "bye") { sp.appendChild(drEl("em", "", String(m.score[yon]))); }
-          return sp;
-        };
-        r.appendChild(ism(m.a, 0));
-        r.appendChild(ism(m.b, 1));
-        if (m.state === "ketmoqda") { r.appendChild(drEl("u", "", t.jonli)); }
-        if (m.state !== "kutmoqda" && m.why !== "bye") { r.addEventListener("click", function () { mjOyin(m.id); }); } else { r.disabled = true; }
-        b.appendChild(r);
-      });
-      k.appendChild(b);
-    });
-    return k;
   }
 
   /* ---------- jang ---------- */
@@ -382,12 +350,12 @@
   function mjOyin(id, g0) {
     mjStop();
     clearTimeout(mjTm);
-    clearInterval(mjSoat);
     $("mj-home").classList.add("hidden");
     $("mj-game").classList.remove("hidden");
+    tpOyinda("scr-mjang", true);
     $("mj-info-b").classList.add("hidden");
-    $("mj-end").classList.add("hidden");
     $("mj-end").setAttribute("data-k", "");
+    tpNatijaYop($("mj-end"));
     mj = { id: id, g: null, sel: null, tm: 0, korildi: null, rev: null, olingan: Date.now(), ver: 0, iz: "" };
     mj.soat = setInterval(mjVaqt, 250);
     if (g0) { mjQabul(g0); }
@@ -434,7 +402,7 @@
     var o = (Date.now() - mj.olingan) / 1000, v = $("mj-v"), son = $("mj-vs2"), T = g.turn_t || MJ_RAUND_T;
     if (g.state === "ketmoqda" && (g.phase === "attack" || g.phase === "answer") && g["in"] - o <= 0) {
       var q = Math.max(0, g.left - o);
-      v.style.width = Math.min(100, q / T * 100) + "%";
+      v.style.transform = "scaleX(" + Math.min(1, q / T).toFixed(3) + ")";
       v.parentNode.classList.toggle("oz", q < 8);
       son.textContent = Math.ceil(q) + " s";
       son.classList.toggle("oz", q < 8);
@@ -445,7 +413,7 @@
         if (g.phase === "attack") { mjYubor({ hujum: { i: mj.sel, s: mjTop(g.hand[g.me][mj.sel].k) } }); }
         else { mjYubor({ javob: mj.sel }); }
       }
-    } else { v.style.width = "0"; son.textContent = ""; }
+    } else { v.style.transform = "scaleX(0)"; v.parentNode.classList.remove("oz"); son.textContent = ""; }
   }
 
   function mjChiz() {
@@ -454,27 +422,15 @@
     var men = g.me || "a", u = men === "a" ? "b" : "a";
     if (g.kind === "dost" && g.state === "kutmoqda") { mjKutish(); return; }
     var eb = $("mj-end");
-    if (eb.getAttribute("data-k") === "kut") { eb.setAttribute("data-k", ""); eb.classList.add("hidden"); eb.innerHTML = ""; }
-    // o'yinchilar: gerb, ism, yutgan raundlar
-    var oyinchi = function (k, el) {
-      var p = g[k];
-      el.innerHTML = "";
-      var hujumchi = g.state === "ketmoqda" && g.turn === k;
-      el.classList.toggle("faol", hujumchi);
-      var x = HOUSES[validHouse(p && p.house) || ""];
+    if (eb.getAttribute("data-k") === "kut") { eb.setAttribute("data-k", ""); tpNatijaYop(eb); }
+    // o'yinchilar: rasm, ism, yutgan raundlar; hujum navbatidagi yoritiladi
+    var oyinchi = function (k, el, ong) {
+      var p = g[k], n = g.wins[k === "a" ? 0 : 1], x = HOUSES[validHouse(p && p.house) || ""];
       el.style.setProperty("--uy", x ? x.rgb : "214,220,230");
-      var tep = drEl("div", "gb-p-t"), cr = cupCrestImg(p && p.house, 24);
-      if (cr) { tep.appendChild(cr); }
-      tep.appendChild(drEl("b", "", p ? (g.me && k === g.me ? t.siz : p.name) : "—"));
-      el.appendChild(tep);
-      var past = drEl("div", "gb-p-b"), pips = drEl("span", "gb-pips mj-pips"), n = g.wins[k === "a" ? 0 : 1];
-      for (var i = 0; i < (g.need || 3); i++) { pips.appendChild(drEl("i", i < n ? "on" : "")); }
-      past.appendChild(pips);
-      if (hujumchi) { past.appendChild(drEl("small", "mj-hj", "⚔️")); }
-      el.appendChild(past);
+      tpTaxtaYon(el, { nom: p ? (g.me && k === g.me ? t.siz : tpBotNom("mjang", p)) : "—", uy: p && p.house, rasm: p && p.bot ? mjBotRasm(p.bot) : "", son: n, faol: g.state === "ketmoqda" && g.turn === k, pips: [n, g.need || 3] }, ong);
     };
     oyinchi(men, $("mj-p1"));
-    oyinchi(u, $("mj-p2"));
+    oyinchi(u, $("mj-p2"), true);
     $("mj-z").textContent = t.raund(Math.min(g.rounds || 5, g.hist.length + (g.state === "ketmoqda" && !(mj.rev && Date.now() - mj.rev.t < 4000) ? 1 : 0)) || 1);
     // raqib qo'li
     var oq = $("mj-opp");
@@ -508,16 +464,16 @@
       } else { s.appendChild(drEl("span", "mj-sl-q", "?")); }
       return s;
     };
-    var vs = drEl("span", "mj-vs", "VS");
+    var vs = drEl("span", "mj-vs", ""), vsQoy = function (s) { vs.innerHTML = ""; vs.appendChild(tpIc(MJ_B[s])); vs.appendChild(drEl("b", "", t.kuchlar[s])); };
     var r = mj.rev;
     if (r && Date.now() - r.t < 4200) {          // raund natijasi
       var hh = r.h, a1 = hh[men], b1 = hh[u];
       ar.classList.add("rev");
       ar.appendChild(slot(g.hand[men][a1.i], { s: hh.s, v: a1.v, ust: a1.u, cls: hh.w === men ? "yut" : hh.w ? "yiq" : "" }));
-      vs.textContent = t.kuchlar[hh.s];
+      vsQoy(hh.s);
       ar.appendChild(vs);
       ar.appendChild(slot(g.hand[u][b1.i], { s: hh.s, v: b1.v, ust: b1.u, cls: hh.w === u ? "yut" : hh.w ? "yiq" : "" }));
-      h.textContent = !g.me ? (hh.w ? t.rOldi(g[hh.w].name) : t.rTeng) : hh.w === men ? t.rYutdi : hh.w ? t.rYutqazdi : t.rTeng;
+      h.textContent = !g.me ? (hh.w ? t.rOldi(tpBotNom("mjang", g[hh.w])) : t.rTeng) : hh.w === men ? t.rYutdi : hh.w ? t.rYutqazdi : t.rTeng;
       h.className = "mj-h " + (hh.w === men ? "y" : hh.w ? "m" : "");
       $("mj-act").innerHTML = "";
       mjQolChiz();
@@ -531,14 +487,14 @@
       ar.appendChild(slot(null));
       ar.appendChild(vs);
       ar.appendChild(slot(null));
-      h.textContent = g.hist.length ? "" : t.boshlanadi + (g.turn && g[g.turn] ? " " + t.birinchi(g.me && g.turn === g.me ? t.siz : g[g.turn].name) : "");
+      h.textContent = g.hist.length ? "" : t.boshlanadi + (g.turn && g[g.turn] ? " " + t.birinchi(g.me && g.turn === g.me ? t.siz : tpBotNom("mjang", g[g.turn])) : "");
     } else if (g.phase === "attack") {
       var mening = g.me && hujumchi === g.me;
       var sc = mening && mj.sel != null ? g.hand[men][mj.sel] : null;
       ar.appendChild(slot(sc, { cls: mening ? "tan" : "" }));
       ar.appendChild(vs);
       ar.appendChild(slot(null));
-      h.textContent = mening ? (mj.sel != null ? t.hujumKuch : t.hujumSiz) : t.hujumR(g[hujumchi] ? g[hujumchi].name : "");
+      h.textContent = mening ? (mj.sel != null ? t.hujumKuch : t.hujumSiz) : t.hujumR(tpBotNom("mjang", g[hujumchi]));
     } else {                                    // javob
       var hk = g.hand[hujumchi][g.attack.i], s = g.attack.s, menJ = g.me && javobchi === g.me;
       var sel = menJ && mj.sel != null ? g.hand[men][mj.sel] : null;
@@ -546,12 +502,12 @@
       var chap = hujumchi === men ? slot(hk, { s: s, v: hv }) : slot(sel, { s: s, v: jv, cls: sel ? (jv > hv ? "yut" : jv < hv ? "yiq" : "") + " tan" : "tan" });
       var ong = hujumchi === men ? slot(null) : slot(hk, { s: s, v: hv });
       ar.appendChild(chap);
-      vs.textContent = t.kuchlar[s];
+      vsQoy(s);
       ar.appendChild(vs);
       ar.appendChild(ong);
       if (menJ) {
         h.textContent = sel ? (mjNom(sel.k) + ": " + mjSon(jv) + " — " + (jv > hv ? t.yutadi : jv < hv ? t.yutqazadi : t.teng)) : t.javobSiz(mjNom(hk.k), t.kuchlar[s], mjSon(mjKuch(hk, s)));
-      } else { h.textContent = t.javobR(g[javobchi] ? g[javobchi].name : ""); }
+      } else { h.textContent = t.javobR(tpBotNom("mjang", g[javobchi])); }
     }
     mjQolChiz();
   }
@@ -580,8 +536,9 @@
       MJ_S.forEach(function (s) {
         var b = drEl("button", "mj-sb" + (s === mjTop(c.k) ? " top" : ""));
         b.type = "button";
-        b.appendChild(drEl("small", "", MJ_B[s] + " " + t.kuchlar[s]));
+        b.appendChild(tpIc(MJ_B[s]));
         b.appendChild(drEl("strong", "", mjSon(mjKuch(c, s))));
+        b.appendChild(drEl("small", "", t.kuchlar[s]));
         b.addEventListener("click", function () { mjYubor({ hujum: { i: mj.sel, s: s } }); });
         act.appendChild(b);
       });
@@ -609,92 +566,40 @@
   function mjQol2() { mjVaqt(); }
 
   function mjKutish() {
-    var g = mj.g, t = mjT(), box = $("mj-end");
-    box.classList.remove("hidden");
+    var g = mj.g, t = mjT(), box = $("mj-end"), m;
     if (box.getAttribute("data-k") !== "kut") {
       box.setAttribute("data-k", "kut");
-      box.innerHTML = "";
-      var k = drEl("div", "gb-e-k");
-      k.appendChild(drEl("small", "gb-e-kick", t.dost));
-      k.appendChild(drEl("b", "gb-e-t", t.kutT));
-      k.appendChild(drEl("p", "", t.kutS));
-      k.appendChild(drEl("p", "gb-kut-m", ""));
-      var tug = drEl("div", "gb-e-b"), tb = drEl("button", "dr-btn", t.tgB), bb = drEl("button", "dr-btn gb-ikki", t.bekorB);
-      tb.type = bb.type = "button";
-      tb.addEventListener("click", function () { if (mj) { tgTaklif("mjang", mj.id); } });
-      bb.addEventListener("click", function () { var id = mj && mj.id; mjPost({ bekor: id }, function () {}); mjStop(); mjKorsat(); });
-      tug.appendChild(tb);
-      tug.appendChild(bb);
-      k.appendChild(tug);
-      box.appendChild(k);
+      tpKutish(box, { sar: t.kutT, iz: t.kutS, rasm: "mjang", tugma: [[t.tgB, function () { if (mj) { tgTaklif("mjang", mj.id); } }],
+        [t.bekorB, function () { var id = mj && mj.id; mjPost({ bekor: id }, function () {}); mjStop(); mjKorsat(); }]] });
     }
-    var m = box.querySelector(".gb-kut-m");
+    m = box.querySelector(".tp-kut-m");
     if (m && g.expires_in != null) { m.textContent = t.muddat(mjQol(g.expires_in)); }
   }
 
   function mjYakun() {
     var g = mj.g, t = mjT(), box = $("mj-end");
     if (!box.classList.contains("hidden") || g.state !== "tugadi") { return; }
-    box.innerHTML = "";
     box.setAttribute("data-k", "end");
-    box.classList.remove("hidden");
-    var men = g.me || "a", u = men === "a" ? "b" : "a", yutdi = g.me && g.winner === g.me, yutqazdi = g.me && g.winner && g.winner !== g.me;
-    var k = drEl("div", "gb-e-k" + (yutdi ? " g" : yutqazdi ? " mj-m" : ""));
-    k.appendChild(drEl("small", "gb-e-kick", yutdi ? t.galaba : yutqazdi ? t.maglub : t.yakunK));
-    k.appendChild(drEl("b", "gb-e-t", yutdi ? t.yutdi : yutqazdi ? t.yutqazdi : g.winner ? t.golibi(g[g.winner].name) : t.durang));
-    var vs = drEl("div", "gb-e-vs");
-    var oyinchi = function (yon) {
-      var p = g[yon], d = drEl("div", "gb-e-o" + (g.winner === yon ? " yut" : ""));
-      var x = HOUSES[validHouse(p && p.house) || ""];
-      d.style.setProperty("--uy", x ? x.rgb : "214,220,230");
-      var gerb = drEl("span", "gb-e-g"), cr = cupCrestImg(p && p.house, 58);
-      if (cr) { gerb.appendChild(cr); }
-      if (g.winner === yon) { gerb.appendChild(drEl("u", "gb-toj", "✦")); }
-      d.appendChild(gerb);
-      d.appendChild(drEl("b", "", p ? (g.me && yon === g.me ? t.siz : p.name) : "—"));
-      d.appendChild(drEl("strong", "", String(g.wins[yon === "a" ? 0 : 1])));
-      return d;
-    };
-    vs.appendChild(oyinchi(men));
-    vs.appendChild(drEl("span", "gb-e-x", ":"));
-    vs.appendChild(oyinchi(u));
-    k.appendChild(vs);
-    // raundlar izi
-    var iz = drEl("div", "mj-iz");
-    g.hist.forEach(function (h) {
+    var men = g.me || "a", u = men === "a" ? "b" : "a", yutdi = g.me && g.winner === g.me, yutqazdi = g.me && g.winner && g.winner !== g.me, tug = [], iz = drEl("div", "mj-iz");
+    var yon = function (k) { var p = g[k]; return { nom: p ? (g.me && k === g.me ? t.siz : tpBotNom("mjang", p)) : "—", uy: p && p.house, rasm: p && p.bot ? mjBotRasm(p.bot) : "", son: g.wins[k === "a" ? 0 : 1] }; };
+    g.hist.forEach(function (h) {                       // raundlar izi: qaysi kuch, kim oldi
       var r = drEl("span", "mj-iz-r " + (h.w === men ? "y" : h.w ? "m" : ""));
-      r.appendChild(drEl("small", "", MJ_B[h.s]));
-      r.appendChild(drEl("b", "", mjSon(h[men].v) + ":" + mjSon(h[u].v)));
+      r.appendChild(tpIc(MJ_B[h.s]));
+      r.appendChild(drEl("b", "", mjSon(h[men].v)));
+      r.appendChild(drEl("b", "", mjSon(h[u].v)));
       iz.appendChild(r);
     });
-    k.appendChild(iz);
-    if (g.why === "kelmadi") { k.appendChild(drEl("p", "", t.kelmadi)); }
-    else if (g.why === "teng") { k.appendChild(drEl("p", "", t.tengT)); }
-    var tug = drEl("div", "gb-e-b");
-    if (g.kind === "dost" && g.me) {
-      var dy = drEl("button", "dr-btn", t.yana);
-      dy.type = "button";
-      dy.addEventListener("click", function () { tkOyna("mjang"); });
-      tug.appendChild(dy);
-    }
-    if ((g.kind === "mashq" || g.kind === "sinov") && g.b && g.b.bot) {
-      var y = drEl("button", "dr-btn", t.yana);
-      y.type = "button";
-      y.addEventListener("click", function () { mjBoshla(g.kind === "sinov" ? { sinov: 1 } : { mashq: g.b.bot }); });
-      tug.appendChild(y);
-    }
-    var o = drEl("button", "dr-btn gb-ikki", t.ortga);
-    o.type = "button";
-    o.addEventListener("click", function () { mjStop(); mjKorsat(); });
-    tug.appendChild(o);
-    k.appendChild(tug);
-    box.appendChild(k);
+    if (g.kind === "dost" && g.me) { tug.push([t.yana, function () { tkOyna("mjang"); }]); }
+    if ((g.kind === "mashq" || g.kind === "sinov") && g.b && g.b.bot) { tug.push([t.yana, function () { mjBoshla(g.kind === "sinov" ? { sinov: 1 } : { mashq: g.b.bot }); }]); }
+    tug.push([t.ortga, function () { mjStop(); mjKorsat(); }]);
+    tpNatija(box, { res: yutdi || (!g.me && g.winner) ? "g" : yutqazdi ? "m" : "d", golib: g.winner ? (g.winner === men ? 0 : 1) : null,
+      sar: yutdi ? t.yutdi : yutqazdi ? t.yutqazdi : g.winner ? t.golibi(tpBotNom("mjang", g[g.winner])) : t.durang, ost: "", a: yon(men), b: yon(u), qosh: g.hist.length ? iz : null,
+      izoh: [g.why === "kelmadi" ? t.kelmadi : g.why === "teng" ? t.tengT : g.winner && g.wins[0] === g.wins[1] ? t.yigindi : ""], tugma: tug });
     if (yutdi) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} }
   }
 
   function mjInfo() {
-    var eski = $("du-info"), t = mjT(), r = (mjData && mjData.rules) || {}, pt = r.points || {};
-    if (eski) { eski.parentNode.removeChild(eski); }
+    var t = mjT(), r = (mjData && mjData.rules) || {}, pt = r.points || {};
     var bandlar = lang === "ru" ? [
       ["Карты", "12 существ из заповедника. У каждого три силы — Сила, Защита и Ловкость (сумма у всех одинакова) — и стихия. Огонь бьёт воздух, воздух — воду, вода — огонь: такая карта получает +2."],
       ["Раздача", "Каждому 5 случайных карт. Обе руки открыты: вы видите карты соперника и какие он уже сыграл."],
@@ -734,33 +639,12 @@
                       ["G'alaba", "Birinchi bo'lib 4 raund yutgan. 6 raunddan keyin teng bo'lsa — kuchlar yig'indisi."]] }[lang] || null;
       if (V2) { bandlar[1] = V2[0]; bandlar[3] = V2[1]; bandlar[4] = V2[2]; }
     }
-    var orqa = drEl("div", "du-info"), oyna = drEl("div", "du-info-p"), yop = function () { if (orqa.parentNode) { orqa.parentNode.removeChild(orqa); } };
-    orqa.id = "du-info";
-    var bosh = drEl("div", "du-info-h");
-    bosh.appendChild(drEl("b", "", t.ttl));
-    var xb = drEl("button", "", "×");
-    xb.type = "button";
-    xb.addEventListener("click", yop);
-    bosh.appendChild(xb);
-    oyna.appendChild(bosh);
-    var tana = drEl("div", "du-info-b");
-    bandlar.forEach(function (b, i) {
-      var q = drEl("div", "du-info-q");
-      q.appendChild(drEl("u", "", String(i + 1)));
-      var m = document.createElement("span");
-      m.appendChild(drEl("b", "", b[0]));
-      m.appendChild(drEl("p", "", b[1]));
-      q.appendChild(m);
-      tana.appendChild(q);
-    });
-    oyna.appendChild(tana);
-    orqa.appendChild(oyna);
-    orqa.addEventListener("click", function (e) { if (e.target === orqa) { yop(); } });
-    document.body.appendChild(orqa);
+    tpInfo(t.ttl, bandlar);
   }
 
   function mjSetup() {
     $("mj-back").addEventListener("click", function () {
+      if (tpVaraqYop()) { return; }
       if (mj) { mjStop(); mjKorsat(); return; }
       if (mjKor === "tarix") { mjKor = "home"; mjKorsat(); return; }
       mjYop();
