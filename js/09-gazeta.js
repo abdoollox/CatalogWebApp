@@ -81,7 +81,7 @@
   }
   function gztPost(body, cb) {
     if (!window.fetch) { return; }
-    window.fetch(API_GAZETA, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": drInit() }, body: JSON.stringify(body) })
+    hpOqi(API_GAZETA, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": drInit() }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
       .then(function (res) { cb(res && res.ok ? res : (MS_LOCAL ? gztSample() : null)); })
       ["catch"](function () { cb(MS_LOCAL ? gztSample() : null); });

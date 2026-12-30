@@ -424,7 +424,7 @@
 
   function nshPost(body, done) {
     if (!window.fetch) { return; }
-    window.fetch(API_NISHON, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": srInit() },
+    (body && body.seen ? window.fetch : hpOqi)(API_NISHON, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": srInit() },
                                body: JSON.stringify(body || {}) })
       .then(function (r) { return r.json(); })
       .then(function (res) { if (res && res.ok) { done(res); } else if (nshLocal()) { done(nshSample()); } })

@@ -760,7 +760,7 @@
     try { initData = (tg && tg.initData) || ""; } catch (e) {}
     if (!initData || !window.fetch || ffBusy) { return; }
     ffBusy = true;
-    window.fetch(API_CUP_FEED, { headers: { "X-Telegram-Init-Data": initData } })
+    hpOqi(API_CUP_FEED, { headers: { "X-Telegram-Init-Data": initData } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         ffBusy = false;
@@ -1008,7 +1008,7 @@
     }
     if (!initData || !window.fetch) { cb(null); return; }
     try {
-      window.fetch(API_CUP_HISTORY, { headers: { "X-Telegram-Init-Data": initData } })
+      hpOqi(API_CUP_HISTORY, { headers: { "X-Telegram-Init-Data": initData } })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) { if (d && d.ok) { cupHistory = d; } cb(d && d.ok ? d : null); })
         ["catch"](function () { cb(null); });
@@ -1191,7 +1191,7 @@
     try { initData = (tg && tg.initData) || ""; } catch (e) {}
     if (!initData || !window.fetch) { cb(null); return; }
     try {
-      window.fetch(API_CUP_HOUSE + "?house=" + encodeURIComponent(id), {
+      hpOqi(API_CUP_HOUSE + "?house=" + encodeURIComponent(id), {
         headers: { "X-Telegram-Init-Data": initData }
       }).then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) { if (d && d.ok) { houseBoards[id] = d; } cb(d && d.ok ? d : null); })

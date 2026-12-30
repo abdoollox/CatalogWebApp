@@ -158,7 +158,7 @@
       if (cb) { cb(cupData); }
     }
     try {
-      window.fetch(API_LEADERBOARD + "?zal=0", {
+      hpOqi(API_LEADERBOARD + "?zal=0", {
         method: "GET",
         headers: { "X-Telegram-Init-Data": initData }
       }).then(function (r) { return r.ok ? r.json() : null; })

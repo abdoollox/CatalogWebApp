@@ -64,6 +64,15 @@
     return window.fetch(url, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(b), signal: signal || undefined });
   }
 
+  /* Ma'lumot O'QISH uchun so'rov: server 20 soniyada javob bera boshlamasa uziladi. Aks holda server tiqilganda javobsiz so'rovlar
+     bir daqiqadan osilib, qolganlariga yo'l bermaydi. Javob boshlangan bo'lsa (sekin internet) uzilmaydi. YOZISH so'rovlariga ishlatilmasin. */
+  function hpOqi(url, opts) {
+    var c = window.AbortController ? new AbortController() : null, t = null;
+    opts = opts || {};
+    if (c) { opts.signal = c.signal; t = setTimeout(function () { try { c.abort(); } catch (e) {} }, 20000); }
+    return window.fetch(url, opts).then(function (r) { clearTimeout(t); return r; }, function (e) { clearTimeout(t); throw e; });
+  }
+
   /* Ilova ochilgan zahoti birinchi ekranga kerak bo'lmagan so'rovlar 3 soniya kutadi (telefon bitta manzilga birdaniga 6 tagina
      so'rov yuboradi - hamyon va kubok navbatda qolmasin). true - hali erta, fn vaqti kelganda o'zi chaqiriladi. */
   var HP_BOSHI = Date.now();

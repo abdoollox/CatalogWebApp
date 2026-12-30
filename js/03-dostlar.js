@@ -154,7 +154,7 @@
       if (cb) { cb(refsData); }
     }
     try {
-      window.fetch(API_REFERRALS + "?lang=" + encodeURIComponent(lang), {
+      hpOqi(API_REFERRALS + "?lang=" + encodeURIComponent(lang), {
         method: "GET",
         headers: { "X-Telegram-Init-Data": initData }
       }).then(function (r) { return r.ok ? r.json() : null; })
