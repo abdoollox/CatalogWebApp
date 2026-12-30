@@ -816,9 +816,21 @@
     testAsk(ask, go);
   }
 
+  // Uzoq ochiq turgan xonada ro'yxat o'sib, har xabarda qayta chizish sekinlashadi. Odam pastda turganda eng eskilari tashlanadi -
+  // tepaga surilsa chatLoadOlder ularni qayta oladi. O'qilmagan, yuborilayotgan yoki javob yozilayotgan xabar kesilmaydi.
+  function chatKes(R) {
+    if (!chatStick || R.moreNew || R.loadingOld || chatPress || chatMenuEl || R.msgs.length <= 200) return;
+    var kes = R.msgs.slice(0, -100), me = chatUser().id || 0, jb = chatCompose ? String(chatCompose.id) : "";
+    if (kes.some(function(m) { return m.tmp || (m.uid != me && m.id > R.read) || String(m.id) === jb; })) return;
+    if (R.divider && kes.some(function(m) { return m.uid != me && m.id > R.divider; })) R.divider = 0;
+    R.msgs = R.msgs.slice(-100);
+    R.more = true;
+  }
+
   function chatArrived(added) {
     var me = chatUser().id || 0;
     added.forEach(function(m) { if (m.uid != me) chatNewIds[m.id] = true; });
+    chatKes(chatRooms[chatRoom]);
     chatPaint(chatStick ? "bottom" : "keep");
   }
 
