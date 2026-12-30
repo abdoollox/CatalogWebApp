@@ -19,38 +19,41 @@
   };
   var IS_X = {
     uz: { ttl: "Issiqxona", sum: function (a, b) { return a + " / " + b + " o'simlik"; }, hosil: function (n) { return "Hosil: " + n; },
-          all: "Hammasini sug'orish", allDone: "Bugun hammasi sug'orildi", st: ["Nihol", "O'smir", "Yetilgan"],
+          all: "Hammasini sug'orish", st: ["Nihol", "O'smir", "Yetilgan"],
           tip: "Har o'simlikni kuniga bir marta sug'oring. Yetilgani hosil beradi: u maxluqlarga yemish bo'ladi, 5 tasini esa 1 galleonga almashtirsa bo'ladi.",
           sot: function (h, g) { return h + " hosil → " + g + " galleon"; }, sotQ: "Hosilni galleonga almashtirasizmi?",
           sotM: function (h, g) { return h + " hosil o'rniga " + g + " galleon olasiz. Hosil Qo'riqxonada maxluqlarni boqishga ham ketadi."; },
           sotOk: function (g) { return "+" + g + " galleon hamyoningizga tushdi"; },
           tip0: "Hali urug' yo'q. Birinchi urug' O'simlikshunoslikning 3-darsidan keyin beriladi.",
-          next: function (n) { return "Yana " + n + " marta"; }, crop: function (n) { return "Hosilgacha " + n; }, lock: function (n) { return n + "-darsdan keyin"; },
+          lock: function (n) { return n + "-darsdan keyin"; },
           done: "Sug'orildi", water: "Sug'orish", grew: function (nom, st) { return nom + " o'sdi: endi " + st.toLowerCase() + "!"; },
           got: function (n) { return "Hosil yig'ildi: +" + n; }, ok: "Rahmat! O'simliklar suvga to'ydi.", seed: function (nom) { return "Yangi urug': " + nom + ". U Issiqxonada kutmoqda!"; },
-          qrHosil: function (n) { return "Hosil bilan boqish (" + n + ")"; }, fanS: function (n) { return n ? n + " ta o'simlik sizni kutmoqda" : "Har uch darsda bitta urug'"; } },
+          keyT: "Keyingi urug'lar", keyS: "Har uch darsda bittasi beriladi", dars: "O'simlikshunoslik darsiga", chanqoq: function (n) { return n + " ta o'simlik chanqagan. Ustiga bosib sug'oring."; }, toq: "Bugun hammasi suvga to'ydi. Ertaga yana keling!",
+          hol: function (nom, q, st) { return nom + ": " + st.toLowerCase() + (q.stage === 2 ? ". Hosilgacha yana " + q.crop + " marta sug'oring." : ". O'sishiga yana " + q.next + " marta sug'orish qoldi."); }, sotS: "Maxluqlarga yemish bo'ladi yoki galleonga almashadi", qayta: "Qayta urinish", fanS: function (n) { return n ? n + " ta o'simlik sizni kutmoqda" : "Har uch darsda bitta urug'"; } },
     ru: { ttl: "Теплица", sum: function (a, b) { return "Растений: " + a + " / " + b; }, hosil: function (n) { return "Урожай: " + n; },
-          all: "Полить все", allDone: "Сегодня всё полито", st: ["Росток", "Подросток", "Зрелое"],
+          all: "Полить все", st: ["Росток", "Подросток", "Зрелое"],
           tip: "Поливайте каждое растение раз в день. Зрелое даёт урожай: им можно кормить существ, а 5 единиц обменять на 1 галлеон.",
           sot: function (h, g) { return "Урожай " + h + " → галлеонов: " + g; }, sotQ: "Обменять урожай на галлеоны?",
           sotM: function (h, g) { return "Вы получите галлеонов: " + g + " за " + h + " ед. урожая. Урожаем также можно кормить существ в Питомнике."; },
           sotOk: function (g) { return "+" + g + " галл. в вашем кошельке"; },
           tip0: "Семян пока нет. Первое семя вы получите после 3-го урока травологии.",
-          next: function (n) { return "Ещё " + n + " раз"; }, crop: function (n) { return "До урожая: " + n; }, lock: function (n) { return "После урока " + n; },
+          lock: function (n) { return "После урока " + n; },
           done: "Полито", water: "Полить", grew: function (nom, st) { return nom + " подросло: теперь " + st.toLowerCase() + "!"; },
           got: function (n) { return "Урожай собран: +" + n; }, ok: "Спасибо! Растения напились.", seed: function (nom) { return "Новое семя: " + nom + ". Оно ждёт в Теплице!"; },
-          qrHosil: function (n) { return "Покормить урожаем (" + n + ")"; }, fanS: function (n) { return n ? "Вас ждут растения: " + n : "Новое семя каждые три урока"; } },
+          keyT: "Следующие семена", keyS: "Новое каждые три урока", dars: "На урок травологии", chanqoq: function (n) { return "Растений хотят пить: " + n + ". Нажмите на них, чтобы полить."; }, toq: "Сегодня все растения политы. Приходите завтра!",
+          hol: function (nom, q, st) { return nom + ": " + st.toLowerCase() + (q.stage === 2 ? ". До урожая поливов: " : ". До роста поливов: ") + (q.stage === 2 ? q.crop : q.next) + "."; }, sotS: "Корм для существ или обмен на галлеоны", qayta: "Повторить", fanS: function (n) { return n ? "Вас ждут растения: " + n : "Новое семя каждые три урока"; } },
     en: { ttl: "Greenhouse", sum: function (a, b) { return a + " / " + b + " plants"; }, hosil: function (n) { return "Harvest: " + n; },
-          all: "Water them all", allDone: "All watered for today", st: ["Seedling", "Young", "Mature"],
+          all: "Water them all", st: ["Seedling", "Young", "Mature"],
           tip: "Water each plant once a day. A mature plant gives a harvest: feed your creatures with it, or trade 5 for 1 Galleon.",
           sot: function (h, g) { return h + " harvest → " + g + " Galleon" + (g > 1 ? "s" : ""); }, sotQ: "Trade your harvest for Galleons?",
           sotM: function (h, g) { return "You get " + g + " Galleon" + (g > 1 ? "s" : "") + " for " + h + " harvest. Harvest can also feed your creatures in the Sanctuary."; },
           sotOk: function (g) { return "+" + g + " Galleon" + (g > 1 ? "s" : "") + " added to your purse"; },
           tip0: "No seeds yet. You get your first seed after Herbology lesson 3.",
-          next: function (n) { return n + " more"; }, crop: function (n) { return n + " to harvest"; }, lock: function (n) { return "After lesson " + n; },
+          lock: function (n) { return "After lesson " + n; },
           done: "Watered", water: "Water", grew: function (nom, st) { return nom + " has grown: now " + st.toLowerCase() + "!"; },
           got: function (n) { return "Harvest gathered: +" + n; }, ok: "Thank you! The plants have had their fill.", seed: function (nom) { return "A new seed: " + nom + ". It is waiting in the Greenhouse!"; },
-          qrHosil: function (n) { return "Feed with harvest (" + n + ")"; }, fanS: function (n) { return n ? n + " plants are waiting for you" : "A new seed every three lessons"; } }
+          keyT: "Coming next", keyS: "A new seed every three lessons", dars: "To the Herbology lesson", chanqoq: function (n) { return n + (n === 1 ? " plant is" : " plants are") + " thirsty. Tap to water."; }, toq: "Every plant is watered today. Come back tomorrow!",
+          hol: function (nom, q, st) { return nom + ": " + st.toLowerCase() + ". " + (q.stage === 2 ? q.crop + " more waterings to a harvest." : q.next + " more waterings to grow."); }, sotS: "Feeds your creatures or trades for Galleons", qayta: "Try again", fanS: function (n) { return n ? n + " plants are waiting for you" : "A new seed every three lessons"; } }
   };
   var isData = null, isBusy = false, isLocal = null, isKel = "hub", isAt = 0;
 
@@ -117,19 +120,35 @@
     drShowGame("scr-issiq");
     $("is-kick").textContent = drFan("osimlik").ust[lang];
     $("is-ttl").textContent = x.ttl;
-    $("is-sp").src = osSpImg("maslahat");
     isRender();
-    isPost({}, function (res) { if (res && res.list) { isData = res; isRender(); } else if (!isData) { showToast(drX().fail, "err"); } });
+    isDe(isSalom(), "maslahat");
+    isPost({}, function (res) {
+      if (res && res.list) { isData = res; isRender(); isDe(isSalom(), "maslahat"); return; }
+      if (isData) { return; }
+      var box = $("is-grid"), b = drEl("button", "dr-btn ikkinchi", x.qayta);
+      box.innerHTML = "";
+      b.type = "button";
+      b.addEventListener("click", isOpen);
+      box.appendChild(drEl("p", "xn-bosh", drX().fail));
+      box.appendChild(b);
+    });
   }
 
   function isDe(matn, kayf) { $("is-tip").textContent = matn; $("is-sp").src = osSpImg(kayf || "zor"); }
 
+  function isSalom() {
+    var x = isX(), n = isKutmoqda();
+    return !isData ? x.tip : !isSoni() ? x.tip0 : n ? x.chanqoq(n) : x.toq;
+  }
+
   function isAct(kod) {
     if (isBusy) { return; }
-    var x = isX();
+    var x = isX(), kut = kod === "all" ? $("is-all") : document.querySelector('.is-c[data-k="' + kod + '"]');
     isBusy = true;
+    if (kut) { kut.classList.add("xn-kut"); }
     isPost({ water: kod }, function (res) {
       isBusy = false;
+      if (kut) { kut.classList.remove("xn-kut"); }
       if (!res || !res.list) { showToast(drX().fail, "err"); return; }
       isData = res;
       isAt = Date.now();
@@ -141,10 +160,17 @@
       if (osgan.length) { matn = x.grew(isNom(osgan[0]), x.st[res.grew[osgan[0]]]); kayf = "zor"; }
       if (res.crop) { matn = (osgan.length ? matn + " " : "") + x.got(res.crop); kayf = "zor"; }
       isDe(matn, kayf);
-      if (osgan.length || res.crop) { showToast(matn); }
-      w.forEach(function (k) {
+      if (osgan.length || res.crop) { showToast(matn, "ok"); }
+      // Suv tomchilari: hammasi sug'orilganda qator bo'ylab ketma-ket
+      w.forEach(function (k, i) {
         var el = document.querySelector('.is-c[data-k="' + k + '"]');
-        if (el) { el.classList.add(res.grew && res.grew[k] != null ? "osdi" : "ichdi"); }
+        if (!el) { return; }
+        var suv = drEl("span", "is-suv");
+        for (var n = 0; n < 5; n++) { suv.appendChild(drEl("i")); }
+        el.querySelector(".is-ph").appendChild(suv);
+        el.style.setProperty("--kech", i * 90 + "ms");
+        el.classList.add(res.grew && res.grew[k] != null ? "osdi" : "ichdi");
+        setTimeout(function () { suv.remove(); }, 1200 + i * 90);
       });
     });
   }
@@ -173,45 +199,52 @@
     });
   }
 
+  // Javon: har qatorda uchta tuvak yonma-yon, ostida taxta va yozuvlari. Chanqagani bosilsa sug'oriladi, sug'orilgani bosilsa holatini aytadi.
   function isRender() {
     var x = isX(), box = $("is-grid"), d = isData, all = $("is-all");
     box.innerHTML = "";
-    var sot = $("is-sot"), sg = d ? Math.floor((d.hosil || 0) / (d.rate || 5)) : 0;
+    var sot = $("is-sot"), rt = (d && d.rate) || 5, sg = d ? Math.floor((d.hosil || 0) / rt) : 0;
     sot.classList.toggle("hidden", sg < 1);
-    if (sg > 0) { sot.textContent = x.sot(sg * (d.rate || 5), sg); }
-    if (!d) { $("is-sum").textContent = ""; $("is-hosil").textContent = ""; all.classList.add("hidden"); $("is-tip").textContent = x.tip; return; }
-    var bor = isSoni(), kut = isKutmoqda();
-    $("is-sum").textContent = x.sum(bor, d.list.length);
-    $("is-hosil").textContent = x.hosil(d.hosil || 0);
-    $("is-tip").textContent = bor ? x.tip : x.tip0;
-    all.classList.toggle("hidden", !bor);
-    all.textContent = kut ? x.all + " (" + kut + ")" : x.allDone;
-    all.disabled = !kut;
-    d.list.forEach(function (q) {
-      var c = drEl("button", "is-c" + (q.got ? "" : " yopiq") + (q.stage === 2 ? " katta" : "") + (q.got && !q.today ? " chanqoq" : ""));
+    if (sg > 0) {
+      sot.innerHTML = "";
+      sot.appendChild(xnIk("barg"));
+      var st = drEl("span", "");
+      st.appendChild(drEl("b", "", x.sot(sg * rt, sg)));
+      st.appendChild(drEl("small", "", x.sotS));
+      sot.appendChild(st);
+      sot.appendChild(xnIk("ong"));
+    }
+    if (!d) { $("is-sum").textContent = ""; $("is-hosil").textContent = ""; all.classList.add("hidden"); box.appendChild(drEl("div", "xn-soya")); return; }
+    var bor = d.list.filter(function (q) { return q.got; }), kut = isKutmoqda(), hs = $("is-hosil");
+    $("is-sum").textContent = x.sum(bor.length, d.list.length);
+    hs.textContent = "";
+    var hq = drEl("span", "xn-son hosil");
+    hq.appendChild(xnIk("barg")); hq.appendChild(drEl("b", "", String(d.hosil || 0)));
+    hq.setAttribute("aria-label", x.hosil(d.hosil || 0));
+    hs.appendChild(hq);
+    all.classList.toggle("hidden", !kut);              // hammasi sug'orilgan bo'lsa tugma emas, professor aytadi
+    all.textContent = x.all + " (" + kut + ")";
+    var qator = null;
+    bor.forEach(function (q, i) {
+      if (i % 3 === 0) { qator = drEl("div", "is-javon"); box.appendChild(qator); }
+      var c = drEl("button", "is-c" + (q.today ? "" : " chanqoq"));
       c.type = "button";
       c.setAttribute("data-k", q.kod);
       var ph = drEl("span", "is-ph"), im = document.createElement("img");
-      im.alt = ""; im.loading = "lazy"; im.src = isImg(q.kod, q.got ? q.stage : 2);
+      im.alt = ""; im.loading = "lazy"; im.src = isImg(q.kod, q.stage);
       ph.appendChild(im);
-      if (q.got && !q.today) { ph.appendChild(drEl("i", "is-tomchi")); }
+      ph.appendChild(xnIk(q.today ? "bajar" : "tomchi", "is-hol"));
       c.appendChild(ph);
-      c.appendChild(drEl("b", "", q.got ? isNom(q.kod) : "???"));
-      if (!q.got) {
-        c.appendChild(drEl("small", "", x.lock(q.need)));
-        box.appendChild(c);
-        return;
-      }
-      c.appendChild(drEl("span", "is-st", x.st[q.stage]));
-      var jami = q.stage === 0 ? 3 : q.stage === 1 ? 7 : 3, qilingan = q.stage === 0 ? q.watered : q.stage === 1 ? q.watered - 3 : 3 - q.crop;
-      var bar = drEl("span", "qr-bar"), bi = drEl("i");
-      bi.style.width = Math.round(100 * Math.max(0, qilingan) / jami) + "%";
-      bar.appendChild(bi);
-      c.appendChild(bar);
-      c.appendChild(drEl("small", q.today ? "is-ok" : "", q.today ? x.done : q.stage === 2 ? x.crop(q.crop) : x.next(q.next)));
-      c.addEventListener("click", function () { if (!q.today) { isAct(q.kod); } });
-      box.appendChild(c);
+      c.appendChild(drEl("b", "", isNom(q.kod)));
+      var jami = q.stage === 1 ? 7 : 3, qilingan = q.stage === 0 ? q.watered : q.stage === 1 ? q.watered - 3 : 3 - q.crop;
+      c.appendChild(xnBolak(jami, Math.max(0, qilingan)));
+      c.appendChild(drEl("small", "", x.st[q.stage]));
+      c.setAttribute("aria-label", isNom(q.kod) + ", " + x.st[q.stage] + ", " + (q.today ? x.done : x.water));
+      c.addEventListener("click", function () { if (q.today) { isDe(x.hol(isNom(q.kod), q, x.st[q.stage]), "yaxshi"); } else { isAct(q.kod); } });
+      qator.appendChild(c);
     });
+    $("is-qulf").innerHTML = "";
+    qrQulflar($("is-qulf"), d.list.filter(function (q) { return !q.got; }), isImg, function (q) { return x.lock(q.need); }, x, "osimlik", !bor.length);
   }
 
   // Dars oxirida yangi urug' chiqdi (har uchinchi dars)
