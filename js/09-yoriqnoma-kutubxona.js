@@ -123,8 +123,8 @@
     kqQayta = qayta ? kqQayta + 1 : 0;
     kqTm = setTimeout(function () {
       if (yq || yhIshladi || !kqKatalog() || document.hidden) { return; }
-      // ustida oyna turibdi (nishon tabrigi, sifat tanlovi va h.k.) - yopilishini kutamiz
-      if (!$("qs").classList.contains("hidden") || document.querySelector(".hpask:not(.hidden)")) {
+      // ustida oyna turibdi (nishon tabrigi, sifat tanlovi, maktub, so'rovnoma va h.k.) - yopilishini kutamiz
+      if (yqUstida()) {
         if (kqQayta < 40) { kqTekshir(true); }
         return;
       }

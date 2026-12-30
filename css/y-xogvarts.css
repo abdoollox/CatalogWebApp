@@ -69,8 +69,16 @@
 .jd-ok{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 16px;border-radius:var(--r-md);background:var(--s2)}
 .jd-ok svg{width:20px;height:20px;color:var(--ok)}
 .jd-ok b{font:700 var(--f15)/1.2 'Manrope',sans-serif}
+/* Yig'ish tugmasi (rasm burchagida) va yig'ilgan holat - bitta qator */
+.jd-x{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(11,14,20,.72);cursor:pointer}
+.jd-x::after{content:"";position:absolute;inset:-6px} .jd-x .ochgich{border-color:var(--text)}
+.jd-q{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:8px 18px 8px 16px;border:0;background:none;color:var(--text);text-align:left;cursor:pointer;font-family:inherit}
+.jd-q:not(:disabled):active{transform:none;background:var(--s2)}
+.jd-qm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px} .jd-qm b{font:700 var(--f15)/1.25 'Manrope',sans-serif} .jd-qm small{font:500 var(--f13)/1.3 'Manrope',sans-serif;color:var(--dim)}
+.jd-m .jd-kub{display:flex;align-items:center;gap:7px} .jd-kub svg{flex:none;width:15px;height:15px;color:var(--tilla-hi)}
+.jd-kq{position:absolute;left:50%;margin-left:7px;bottom:8px;color:var(--tilla-hi);text-decoration:none} .jd-kq svg{display:block;width:11px;height:11px}
 .hub-jd-w{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0;padding:0 12px}
-.hub-jd-d{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;height:66px;padding:9px 0 0;border:0;border-radius:var(--r-md);background:none;box-shadow:none;color:var(--text);cursor:pointer;font-family:inherit}
+.hub-jd-d{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;height:66px;padding:9px 0 0;border:0;border-radius:var(--r-md);background:none;box-shadow:none;color:var(--text);cursor:pointer;font-family:inherit}
 .hub-jd-d small{font:600 var(--f12)/1 'Manrope',sans-serif;color:var(--dim)}
 .hub-jd-d b{font:700 var(--f17)/1 'Manrope',sans-serif;color:var(--text)}
 .hub-jd-d i{display:grid;place-items:center;width:14px;height:14px}
@@ -299,7 +307,7 @@ button.hub-kurs-t{position:relative;cursor:pointer} button.hub-kurs-t::after{con
 .kbm-i{display:flex;flex-direction:column;min-height:100%;padding-bottom:0}
 .kbm-tep small{font:600 var(--f14)/1.3 'Manrope',sans-serif;color:#c3ccd9}
 .kbm-x{border:0;background:var(--s2);position:relative} .kbm-x::after{content:"";position:absolute;inset:-4px}
-.kbm-s{width:min(300px,78vw,40vh);margin:0 auto}
+.kbm-s{width:min(300px,78vw,28vh);margin:0 auto}
 .kbm-kub{border-radius:0;box-shadow:none;-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 98%);mask-image:radial-gradient(closest-side,#000 66%,transparent 98%);animation:kbmKotar 1.3s .1s var(--ez) both}
 @keyframes kbmKotar{from{transform:translateY(90px) scale(.82);opacity:0}}
 .kbm-uch i,.kbm-uch i:nth-child(3n){width:4px;height:4px;box-shadow:none;background:var(--tilla-hi)}
@@ -317,10 +325,13 @@ button.hub-kurs-t{position:relative;cursor:pointer} button.hub-kurs-t::after{con
 .kbm-gal,.kbm-gal.x{margin:6px 0 0;font-size:var(--f14)}
 .kbm-eng{margin-top:8px;padding:14px 16px;border:0;background:var(--s1)} .kbm-eng small{font:600 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)} .kbm-eng b{font-size:var(--f15)}
 .kbm-yangi{margin:18px 0 20px;font-size:var(--f13);animation:kbmChiq .8s 1.5s both}
-.kbm-tug{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:auto -18px 0;padding:12px 18px calc(16px + var(--sab,0px));background:#07090d;z-index:2;animation:kbmChiq .5s .3s both}
+.kbm-tug{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:auto -18px 0;padding:28px 18px calc(16px + var(--sab,0px));background:linear-gradient(transparent,#07090d 22px);z-index:2;animation:kbmChiq .5s .3s both}
 .kbm-tug .kbm-ul{grid-column:1/-1;background:var(--tgm)!important;color:var(--tgm-ink)!important}
 
 /* ---------- YO'RIQNOMA PUFAGI ---------- */
+/* Joy to'silgan (yop) - butunlay yashirin; joy uzoq topilmadi (uzoq) - qorong'ilik olinadi, bosish o'tadi */
+.yq.yop{display:none} .yq.kut.uzoq{background:none}
+.yq-box.turt{animation:yqTurt .36s ease} @keyframes yqTurt{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 .yq-teshik{border-radius:20px;box-shadow:0 0 0 9999px rgba(5,7,12,.78),0 0 0 2px var(--gold-hi)}
 .yq-box{padding:16px;border:0;border-radius:var(--r-lg);background:var(--s2);box-shadow:var(--sh-ust)}
 .yq-rasm{width:64px;height:64px;box-shadow:none}
@@ -338,6 +349,8 @@ button.hub-kurs-t{position:relative;cursor:pointer} button.hub-kurs-t::after{con
   #scr-hub .hx b{font-size:var(--f17)} .hub-tubes{gap:2px} .ktb-t{font-size:var(--f34)} .bg-r{gap:12px;padding:12px} .hub-kurs-f{gap:4px}
   .hub-jd-w{padding:0 8px;gap:2px} .sq-kr{width:112px;height:136px}
 }
+/* To'liq ekranda tepa va past chegaralar joy oladi: kubok ixchamlashadi - fakultet nomlari tugmalar ostida qolmasin */
+body.tg-fs .kbm-s{width:min(220px,22vh);margin:-34px auto -12px} body.tg-fs .kbm-gerb{width:46px;height:52px} body.tg-fs .kbm-k{margin-top:14px} body.tg-fs .kbm-b{margin-top:0}
 @media (max-height:700px){.kbm-s{width:min(240px,36vh)} .ktb-i{padding-top:calc(130px + var(--fs,0px))}}
 @media (prefers-reduced-motion:reduce){
   .qsoat.jon .qsoat-t,.hub-sq.ready .bg-im,.sq-card.ready .sq-kr,.kbm-kub,.kbm-uch i,.ktb-s,.ktb-im,.nsh-ag,.nsh.yangi .nsh-row img,.nsh.yangi .nsh-row::after,#hpask .hpask-box{animation:none}

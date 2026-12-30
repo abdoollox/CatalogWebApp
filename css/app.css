@@ -3553,6 +3553,8 @@ div.hub-kurs-s + .hub-kurs-f{margin-top:10px}
    sahifa (masalan, boshqa odam profili ochilganda bosh sahifa) shu yerdan ko'rinib qolardi (egasi surati, 2026-10-11).
    Oynalardan (profil 75, chat 50, pastki varaqlar 70-1500) yuqorida, tasdiq oynasi (2500) va sinov tasmasidan (3000) pastda. */
 body.tg-fs::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--fs);z-index:2400;background:var(--bg);pointer-events:none}
+/* Sahifa eng tepada (js/13-harakat.js fsTepa): manzara zona ostidan ham ko'rinadi, faqat yengil soya qoladi */
+body.tg-fs.tepada::before{background:linear-gradient(rgba(11,14,20,.6),rgba(11,14,20,0))}
 /* Saralash natijasi: Makgonagall birinchi darsga yo'llaydi */
 .lnt-mk{margin:20px auto 22px}
 .lnt-mk .dr-hint{font-size:var(--f14);line-height:1.45}

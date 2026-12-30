@@ -59,7 +59,7 @@
 
   /* O'TISH: sahifa almashtiradigan tugma bosilganda eski va yangi ko'rinish silliq ulanadi. Bosish bir lahza ushlab turilib,
      o'tish ichida QAYTA yuboriladi - shuning uchun hech bir bo'limning kodi o'zgarmaydi. */
-  var vtIch = false, vtHubY = 0;
+  var vtIch = false, vtTr = null;
   var VT_ICHKARI = ".hx:not(.qulf),.bg-r,.jd-och,.hub-kurs-fb,.hub-pat,.dr-card,.hub-cup,.hub-sq,.hub-dost,.hub-jd-r,.pm-btn,#owl-cat,#hub-owl,#world-btn,#hub-back,.kv-f,.kt-ochish,.nsh-go,.pm-wal";
   var VT_ORTGA = ".back-btn,.hub-ic[id$=-back]";
   function vtInit() {
@@ -73,26 +73,60 @@
       if (!b || b.disabled || (typeof yq !== "undefined" && yq) || b.closest("#scr-chat,#scr-oqish,#scr-chess-game,#scr-pleyer,#scr-tosh .gb-wrap")) { return; }
       ev.preventDefault(); ev.stopImmediatePropagation();
       var ph = b.classList.contains("hx") ? b.querySelector(".hx-ph") : null, kalit = b.getAttribute("data-k"), scr = kalit && SAHNA_ESHIK[kalit], eski = ortga ? sahnaOchiq() : null, nom;
-      if (hubVisible()) { vtHubY = window.pageYOffset; }
       if (ph && scr) { ph.style.viewTransitionName = "eshik"; }
       if (eski) { eski.style.viewTransitionName = "eshik"; }
       document.documentElement.classList.toggle("vt-ortga", ortga);
       var tr = document.startViewTransition(function () {
-        vtIch = true;
-        try { b.click(); } finally { vtIch = false; }
+        // Rasm olinguncha (~30 ms) «orqaga» bosilib sahifa almashgan bo'lishi mumkin: ko'rinmayotgan eshik ochilmaydi
+        if (b.getClientRects().length) { vtIch = true; try { b.click(); } finally { vtIch = false; } }
+        joyTikla();
         if (ph) { ph.style.viewTransitionName = ""; }
         if (eski) { eski.style.viewTransitionName = ""; }
         var yangi = scr && $(scr);
         if (yangi && !yangi.classList.contains("hidden")) { sahnaQoy(yangi); nom = yangi.querySelector(":scope > .sahna"); }
         if (ortga && hubVisible()) {
-          window.scrollTo(0, vtHubY);
           var kal = eski && Object.keys(SAHNA_ESHIK).filter(function (k) { return SAHNA_ESHIK[k] === eski.parentNode.id; })[0];
           nom = kal && document.querySelector('#hub-grid .hx[data-k="' + kal + '"] .hx-ph');
         }
         if (nom) { nom.style.viewTransitionName = "eshik"; }
       });
-      tr.finished.then(function () { if (nom) { nom.style.viewTransitionName = ""; } document.documentElement.classList.remove("vt-ortga"); }, function () {});
+      vtTr = tr;
+      tr.finished.then(function () { if (vtTr === tr) { vtTr = null; } if (nom) { nom.style.viewTransitionName = ""; } document.documentElement.classList.remove("vt-ortga"); }, function () {});
       tr.ready.catch(function () {});
+    }, true);
+    /* O'tish paytida ekranda uning rasmi turadi va bosishni yutadi: barmoq tekkan zahoti o'tish tugatiladi. Bosish baribir rasmga
+       (html ga) tushib qolsa - o'sha nuqtadagi tugmaga qayta yuboriladi. */
+    var tez = 0, tugat = function (ev) { if (vtTr) { tez = ev.timeStamp; try { vtTr.skipTransition(); } catch (e) {} } };
+    document.addEventListener("touchstart", tugat, { capture: true, passive: true });
+    document.addEventListener("pointerdown", tugat, true);
+    document.addEventListener("click", function (ev) {
+      if (!ev.isTrusted || !tez || ev.timeStamp - tez > 700) { return; }
+      tez = 0;
+      if (ev.target !== document.documentElement) { return; }
+      setTimeout(function () { var e = document.elementFromPoint(ev.clientX, ev.clientY), b = e && e.closest("button,[role=button],a,label"); if (b && !b.disabled) { b.click(); } }, 60);
+    }, true);
+  }
+
+  /* QOLGAN JOY: ro'yxatdan biror narsa ochib «ortga» qaytilganda ro'yxat o'sha yerdan davom etadi (bosh sahifa va kutubxona o'zi eslaydi).
+     Har bosishda qaysi sahifadan qaysisiga o'tilgani yoziladi; tiklash FAQAT «ortga» bilan qaytilganda va sahifa yetarlicha uzun bo'lsa. */
+  var JOY_EKRAN = ["scr-dars", "scr-blh", "scr-fan", "scr-cup", "scr-cup-hist", "scr-house", "scr-xarid", "pm", "scr-nsh", "scr-sq", "scr-qb", "scr-qob"];
+  var joyYol = [], joyHoz = null;
+  function joyNom() { var t = backTopScreen() || "scr-cat"; return t === "scr-blh" ? t + ":" + blhMode : t; }
+  function joyTikla() {
+    var h = joyHoz, yangi, i;
+    if (!h || (yangi = joyNom()) === h.nom) { return; }
+    joyHoz = null;
+    if (!h.ortga) { joyYol.push(h); if (joyYol.length > 20) { joyYol.shift(); } return; }
+    for (i = joyYol.length - 1; i >= 0 && joyYol[i].nom !== yangi; i--) {}
+    var j = i >= 0 ? joyYol[i] : null;
+    joyYol.length = Math.max(0, i);
+    if (j && j.y > 0 && JOY_EKRAN.indexOf(yangi.split(":")[0]) >= 0 && document.documentElement.scrollHeight - window.innerHeight >= j.y - 2) { window.scrollTo(0, j.y); }
+  }
+  function joyInit() {
+    window.addEventListener("click", function (ev) {
+      var nom = joyNom(), t = ev.target, b = t.closest && t.closest("button,[role=button]");
+      joyHoz = { nom: nom, y: window.pageYOffset, ortga: !!b && (b.matches(VT_ORTGA) || b.id === BACK_OF[nom.split(":")[0]]) };
+      setTimeout(joyTikla, 0);
     }, true);
   }
   function sahnaOchiq() {
@@ -102,6 +136,12 @@
 
   /* SURIB YOPISH: pastdan chiqqan oyna barmoq bilan pastga tortilsa yopiladi (fon bosilgandagi yo'l bilan). */
   var SUR_OYNA = ".du-info-p,.gx-p,.pl-sheet-box,.hub-sheet-box";
+  // Yopilmagan oynada kirish harakati o'chiq qoladi (tozalansa qaytadan boshlanib, oyna sakrab ketardi) - oyna yopilganda qaytariladi
+  function surQaytar(p) {
+    if (p.surMo || !p.parentNode) { return; }
+    p.surMo = new MutationObserver(function () { if (p.getClientRects().length) { return; } p.style.animation = ""; p.surMo.disconnect(); p.surMo = null; });
+    p.surMo.observe(p.parentNode, { attributes: true, attributeFilter: ["class"] });
+  }
   function surInit() {
     var s = null;
     document.addEventListener("touchstart", function (ev) {
@@ -123,10 +163,28 @@
       var p = s.p, tez = s.d / Math.max(1, Date.now() - s.t), yop = s.d > 110 || (tez > .5 && s.d > 40); s = null;
       p.classList.add("sudral");
       p.style.transform = yop ? "translateY(100%)" : "";
-      setTimeout(function () { p.style.transform = ""; p.style.animation = ""; p.classList.remove("sudral"); if (yop) { p.parentNode.click(); } }, yop ? 200 : 320);
+      setTimeout(function () {
+        p.style.transform = ""; p.classList.remove("sudral");
+        if (yop) { p.style.animation = ""; p.parentNode.click(); } else { surQaytar(p); }
+      }, yop ? 200 : 320);
     };
     document.addEventListener("touchend", tugadi, { passive: true });
     document.addEventListener("touchcancel", tugadi, { passive: true });
   }
-  function harakatInit() { [sahnaKuzat, titrashInit, vtInit, surInit].forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }
+  /* TO'LIQ EKRAN: tepadagi Telegram tugmalari zonasi. Sahifa eng tepada turganda manzara shu yerdan ham ko'rinadi (faqat yengil soya),
+     surilganda yoki ustida butun ekranli oyna ochiq bo'lsa - fon rangida yopiq (aks holda ostidagi sahifa ko'rinib qolardi). css: body.tg-fs.tepada */
+  function fsTepa() {
+    var b = document.body, top, ek;
+    if (!b.classList.contains("tg-fs")) { return; }
+    var och = window.pageYOffset <= 8 && !["odam", "goy", "ank", "lt", "chat-people", "chat-info"].some(backOpen);
+    if (och && $("kbm")) { och = $("kbm").scrollTop <= 8; }
+    else if (och) { top = backTopScreen(); ek = top && $(top); och = !ek || window.getComputedStyle(ek).position !== "fixed"; }
+    b.classList.toggle("tepada", och);
+  }
+  function fsInit() {
+    window.addEventListener("scroll", fsTepa, { capture: true, passive: true });
+    new MutationObserver(fsTepa).observe(document.body, { attributes: true, attributeFilter: ["class"] });      // to'liq ekran yoqilganda
+    fsTepa();
+  }
+  function harakatInit() { [sahnaKuzat, titrashInit, joyInit, vtInit, surInit, fsInit].forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }
   harakatInit();

@@ -14,13 +14,13 @@
           ru: "Это ваш курс. Сейчас вы на 1 курсе. Чем больше уроков, тем выше курс — и тем больше комнат открывается.",
           en: "This is your year. You are in year 1. Pass lessons to move up and open new rooms." },
     k3: { uz: "Qulf turgan xonalar keyingi kurslarda ochiladi. Masalan, Bellashuv — 2-kursda: fakultetga ball shu yerdan keladi.",
-          ru: "Комнаты с замком откроются на следующих курсах. Например, Состязание — на 2 курсе: оттуда приходят баллы факультету.",
-          en: "Locked rooms open in later years. The Contest, for example, opens in year 2 — that is where house points come from." },
-    k4: { uz: "Tepada: chapda — kutubxona (filmlar, kitoblar, musiqa), o'ngda — boyo'g'li pochtasi va profilingiz.",
-          ru: "Наверху: слева — библиотека (фильмы, книги, музыка), справа — совиная почта и ваш профиль.",
-          en: "At the top: the library (films, books, music) on the left; owl post and your profile on the right." },
+          ru: "Комнаты с замком откроются на следующих курсах. Например, Состязания — на 2 курсе: оттуда приходят баллы факультету.",
+          en: "Locked rooms open in later years. Contests, for example, open in year 2 — that is where house points come from." },
+    k4: { uz: "Tepada: chapda — profilingiz va galleonlaringiz, o'ngda — boyo'g'li pochtasi va kutubxona (filmlar, kitoblar, musiqa).",
+          ru: "Наверху: слева — ваш профиль и галлеоны, справа — совиная почта и библиотека (фильмы, книги, музыка).",
+          en: "At the top: your profile and galleons on the left; owl post and the library (films, books, music) on the right." },
     k5: { uz: "Avval fakultetdoshlar bilan tanishamiz. «Umumiy xona»ni bosing.",
-          ru: "Сначала познакомимся с факультетом. Нажмите «Общая гостиная».",
+          ru: "Сначала познакомимся с факультетом. Нажмите «Гостиная».",
           en: "First, meet your housemates. Tap “Common room”." },
     k6: { uz: "Bu — suhbat xonasi. Pastdagi maydonga salom yozing va yuboring.",
           ru: "Это комната для общения. Напишите приветствие в поле внизу и отправьте.",
@@ -28,7 +28,7 @@
     k7: { uz: "Ajoyib, xabaringiz ketdi! Endi darsga boramiz — «ortga» tugmasini bosing.",
           ru: "Отлично, сообщение отправлено! Теперь на урок — нажмите «назад».",
           en: "Great, your message is sent! Now to the lesson — tap “back”." },
-    k8: { uz: "Endi birinchi darsga boramiz. «Darslar»ni bosing.", ru: "А теперь — на первый урок. Нажмите «Уроки».", en: "Now to your first lesson. Tap “Lessons”." },
+    k8: { uz: "Endi birinchi darsga boramiz. «Darslar»ni bosing.", ru: "А теперь — на первый урок. Нажмите «Уроки».", en: "Now to your first lesson. Tap “Classes”." },
     k9: { uz: "Bu yerda to'qqiz fan. Birinchisi — Afsunlar, professor Flitvik kutyapti. Uni bosing.",
           ru: "Здесь девять предметов. Первый — Заклинания, профессор Флитвик ждёт. Нажмите на него.",
           en: "Nine subjects live here. First comes Charms — Professor Flitwick is waiting. Tap it." },
@@ -40,7 +40,7 @@
   function yqT(k) { return (YQ_TX[k] && (YQ_TX[k][lang] || YQ_TX[k].uz)) || ""; }
   function yqQ(sel) { return function () { return document.querySelector(sel); }; }
   var YQ_QADAM = [
-    { el: yqQ("#hub-kurs"), t: "k1" },
+    { el: yqQ("#hub-kurs .hub-kurs-b"), t: "k1" },
     { el: yqQ('#scr-hub .hx[data-k="bell"]'), t: "k3" },
     { el: yqQ("#scr-hub .hub-head"), t: "k4" },
     { el: yqQ('#scr-hub .hx[data-k="chat"]'), t: "k5", tap: true },
@@ -65,7 +65,7 @@
 
   // Bosh sahifa yo'riqnomasi (saralangandan keyin): sardor nomidan
   function yqBosh() {
-    if (yq || !yqKerak() || !hasHouse() || $("scr-hub").classList.contains("hidden")) { return; }
+    if (yq || !yqKerak() || Date.now() - yqTinch < YQ_TINCH || !hasHouse() || $("scr-hub").classList.contains("hidden")) { return; }
     if (yqKutadi("bosh", yqBosh)) { return; }
     var uy = cupMe().house || house;
     yqOch(YQ_QADAM, { kim: yqT("kim").replace("%s", syT("ism_" + uy)), rasm: "img/sardor/" + (validHouse(uy) || "gryffindor") + ".webp", kalit: YQ_KEY });
@@ -77,7 +77,10 @@
      savol: {ha, yoq} - so'rov qadami: ikki tugma, «ha» keyingi qadamga o'tadi, «yo'q» yo'riqnomani tugatadi (egasi, 2026-10-19:
      kutubxonada til/soundtrack/kitob yo'riqnomasi avval so'raladi).
      o = {kim: sarlavha, rasm: doiradagi rasm, kalit: tugaganda o'chiriladigan belgi (ixtiyoriy), tugash: funksiya (ixtiyoriy),
-          ekran: sahifa id si - o'quvchi undan chiqib ketsa yo'riqnoma darhol yopiladi}. */
+          chala: funksiya (ixtiyoriy) - oxirigacha bormay to'xtaganda (Telegram «orqaga») tugash o'rniga chaqiriladi,
+          ekran: sahifa id si - o'quvchi undan chiqib ketsa yo'riqnoma darhol yopiladi}.
+     QULFLANIB QOLMASLIK (2026-12-31): yoritilgan joyni katta oyna to'sib qo'ysa (qaysi tartibda ochilganidan qat'i nazar) yo'riqnoma
+     yashirinadi va hamma bosish o'tadi, oyna yopilgach davom etadi (yqJoy, yqTosiq); joy umuman topilmasa ham 3 soniyadan keyin bosish o'tadi. */
   function yqOch(qadamlar, o2) {
     if (yq) { return; }
     var o = document.createElement("div");
@@ -85,7 +88,7 @@
     o.innerHTML = '<div class="yq-teshik"></div><div class="yq-qol"><svg viewBox="0 0 24 24" fill="#fff" stroke="#10141a" stroke-width="1.1" stroke-linejoin="round"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l5.2 1.1A2.3 2.3 0 0 1 19 13.4l-.6 4.3A3.8 3.8 0 0 1 14.6 21h-2.9a3.8 3.8 0 0 1-3-1.5L5.3 15a1.4 1.4 0 0 1 2.1-1.8L9 14.6z"/></svg></div><div class="yq-box"><div class="yq-bosh"><img class="yq-rasm" alt=""><div><b class="yq-kim"></b><b class="yq-s"></b><p class="yq-m"></p></div></div>'
       + '<div class="yq-btm"><span class="yq-n"></span><button type="button" class="yq-yoq"></button><button type="button" class="yq-nx"></button></div></div>';
     document.body.appendChild(o);
-    yq = { i: 0, o: o, kut: 0, sur: -1, iv: 0, t0: 0, q: qadamlar, kalit: o2.kalit || "", tugash: o2.tugash || null, ekran: o2.ekran || "", onI: -1, zamon: !!o2.zamon };
+    yq = { i: 0, o: o, kut: 0, sur: -1, iv: 0, t0: 0, q: qadamlar, kalit: o2.kalit || "", tugash: o2.tugash || null, chala: o2.chala || null, yopN: 5, ekran: o2.ekran || "", onI: -1, zamon: !!o2.zamon };
     // zamon: kutubxona uchun zamonaviy ko'rinish (egasi, 2026-10-12) - qahramon va rasm yo'q, qadamda sarlavha (s), nuqtalar, ko'rsatkich
     if (o2.zamon) { o.classList.add("zamon"); } else { o.querySelector(".yq-rasm").src = o2.rasm; }
     o.querySelector(".yq-kim").textContent = o2.kim || "";
@@ -103,10 +106,14 @@
     yqJoy();
   }
 
-  function yqTugat() {
+  // chala: oxirigacha bormadi - bosh sahifa yo'riqnomasi belgisi qoladi (YQ_TINCH dan keyin yana taklif qilinadi)
+  var yqTinch = 0, YQ_TINCH = 3 * 60 * 1000;
+  function yqTugat(chala) {
+    chala = chala === true;
     if (!yq) { try { window.localStorage.removeItem(YQ_KEY); } catch (e) {} return; }
-    var tugash = yq.tugash;
-    if (yq.kalit) { try { window.localStorage.removeItem(yq.kalit); } catch (e) {} }
+    var tugash = chala && yq.chala || yq.tugash;
+    if (chala) { yqTinch = Date.now(); }
+    else if (yq.kalit) { try { window.localStorage.removeItem(yq.kalit); } catch (e) {} }
     clearInterval(yq.iv);
     document.removeEventListener("click", yqBosildi, true);
     if (yq.o.parentNode) { yq.o.parentNode.removeChild(yq.o); }
@@ -116,26 +123,61 @@
     setTimeout(function () { try { nshFresh(); } catch (e) {} }, 1200);
   }
 
-  // Ustida oyna (nishon tabrigi, tasdiq, kubok marosimi) turibdi: yo'riqnoma u yopilguncha kutadi, aks holda ikkalasi bir-birini to'sadi
+  // Ustida oyna (nishon tabrigi, tasdiq, kubok marosimi, maktub, so'rovnoma...) turibdi: yo'riqnoma u yopilguncha boshlanmaydi
   var yqKutTm = {};
+  function yqUstida() { return !!document.querySelector("#kbm,.kurs-tb,.hpask:not(.hidden),#du-info,.du-info:not(.hidden)") || BACK_PANELS.some(function (p) { return backOpen(p[0]); }); }
   function yqKutadi(nom, fn) {
-    if (!$("kbm") && !document.querySelector(".hpask:not(.hidden)")) { return false; }
+    if (!yqUstida()) { return false; }
     clearTimeout(yqKutTm[nom]);
     yqKutTm[nom] = setTimeout(function () { try { fn(); } catch (e) {} }, 1000);
     return true;
   }
 
+  // h - bosilgan yoki eng ustda turgan element: u e ni o'z ichiga olmagan katta (ekranning yarmidan ko'p) suzuvchi oyna ichidami?
+  function yqTosiq(h, e) {
+    for (; h && h !== document.body && h !== document.documentElement && !(e && h.contains(e)); h = h.parentElement) {
+      if (h === yq.o) { return false; }
+      var c = window.getComputedStyle(h);
+      if (c.position !== "fixed" && !(c.position === "absolute" && parseInt(c.zIndex, 10) >= 10)) { continue; }
+      var r = h.getBoundingClientRect();
+      if (r.width * r.height >= window.innerWidth * window.innerHeight / 2) { return true; }
+    }
+    return false;
+  }
+  // Yoritiladigan joy to'silganmi (uchta nuqtaning hech birida ko'rinmasa) yoki ekrandan tashqarida qolganmi
+  function yqYopiq(e, r) {
+    var x1 = Math.max(0, r.left), x2 = Math.min(window.innerWidth, r.right), y1 = Math.max(0, r.top), y2 = Math.min(window.innerHeight, r.bottom);
+    if (x2 - x1 < 2 || y2 - y1 < 2) { if (yq.yopN % 4 === 1) { yq.sur = -1; } return true; }      // surilib ketgan - qaytarib keltiramiz
+    return [.5, .2, .8].every(function (u) { return yqTosiq(document.elementFromPoint(x1 + (x2 - x1) * u, (y1 + y2) / 2), e); });
+  }
+  function yqUxlaydi() { return !!yq && (yq.o.classList.contains("yop") || yq.kut > 15); }
+
   // Yoritilgan joydan va izoh oynasidan boshqa hech narsa bosilmaydi
   function yqBosildi(ev) {
-    if (!yq) { return; }
+    if (!yq || yqUxlaydi()) { return; }
     var t = ev.target, q = yq.q[yq.i], e = yqEl();
     if (yq.o.querySelector(".yq-box").contains(t)) { return; }
-    if (t && t.closest && t.closest(".hpask")) { return; }      // ustidagi oyna doim yopilsin - ilova qulflanib qolmasin
+    if (yqTosiq(t, e)) { return; }      // ustidagi oyna doim yopilsin - ilova qulflanib qolmasin
     if (yq.ekran && t && t.closest && t.closest("#" + yq.ekran + " .back-btn")) { return; }      // dars yo'riqnomasida «ortga» doim ishlaydi (yo'riqnoma o'zi yopiladi)
     if (q.tap && e && e.contains(t)) { setTimeout(yqKeyingi, 60); return; }
     if (q.kut && e && e.contains(t)) { return; }
     ev.preventDefault();
     ev.stopPropagation();
+  }
+
+  /* Telegram / telefon «orqaga» tugmasi (js/13-orqaga.js): yo'riqnoma to'xtaydi va sahifa ortga qaytadi. nishon - bosiladigan «ortga» tugmasi id si
+     (qadam aynan shuni kutayotgan bo'lsa yo'riqnoma davom etadi). majbur qadamda («Boshlash», egasi 2026-10-11) ortga qaytilmaydi: oyna silkinadi, true qaytadi. */
+  function yqOrqaga(nishon) {
+    if (!yq || yq.ekran) { return false; }
+    var q = yq.q[yq.i], e = yqEl();
+    if (!yqUxlaydi() && q.tap && e && nishon && e.id === nishon) { return false; }
+    if (!yqUxlaydi() && q.majbur && e) {
+      var b = yq.o.querySelector(".yq-box");
+      b.classList.remove("turt"); void b.offsetWidth; b.classList.add("turt");
+      return true;
+    }
+    yqTugat(true);
+    return false;
   }
 
   // O'yin maydoni (canvas) yo'riqnoma paytida qabul qiladimi: faqat hozirgi qadam shu ishni kutayotgan bo'lsa (kut: nom)
@@ -154,14 +196,19 @@
     var q = yq.q[yq.i], e = yqEl(), o = yq.o;
     var tsh = o.querySelector(".yq-teshik"), box = o.querySelector(".yq-box");
     if (!e) {
+      if (o.classList.contains("yop")) { yqTugat(true); return; }      // to'sib turgan oynadan boshqa sahifaga o'tib ketilgan
       // element hali chizilmagan: biroz kutamiz; chiqmasa - qadam tashlab ketiladi (bosiladigan qadamda yo'riqnoma tugaydi)
       o.classList.add("kut");
-      if (++yq.kut > 30) { if (q.tap) { yqTugat(); } else { yqKeyingi(); } }
+      o.classList.toggle("uzoq", yq.kut > 14);
+      if (++yq.kut > 30) { if (q.tap) { yqTugat(true); } else { yqKeyingi(); } }
       return;
     }
     yq.kut = 0;
     if (yq.sur !== yq.i) { yq.sur = yq.i; try { e.scrollIntoView({ block: "center" }); } catch (x) {} }
     var r = e.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth, p = 6;
+    // Joyni katta oyna to'sgan: ochilishda darhol, keyin ~1 soniyada yashirinadi; oyna yopilgach shu qadamdan davom etadi
+    if (yqYopiq(e, r)) { yq.yopN++; if (yq.yopN > 5) { o.classList.add("yop"); return; } } else { yq.yopN = 0; }
+    if (o.classList.contains("yop")) { o.classList.remove("yop"); yq.sur = -1; yqJoy(); return; }
     o.classList.remove("kut");
     tsh.style.left = (r.left - p) + "px"; tsh.style.top = (r.top - p) + "px";
     tsh.style.width = (r.width + p * 2) + "px"; tsh.style.height = (r.height + p * 2) + "px";
@@ -215,7 +262,8 @@
           cupG: "Har qum soat — bitta fakultet. Ball qancha ko'p bo'lsa, soat shuncha to'ladi. Yakshanba 23:59 da eng ko'p ball to'plagan fakultet kubokni oladi.",
           cupT: "Mavsum — bir hafta: dushanbadan yakshanba yarim tunigacha. Tugashiga qancha qolgani shu yerda.",
           cupS: "Har fakultet ballari qayerdan kelgani: bellashuv, Shokolad qurbaqa, filmlar, shaxmat, do'stlar. Qaysi yo'l fakultetga ko'proq ball keltirayotgani shu yerda ko'rinadi.",
-          cupY: "Bu — sizning hissangiz: bu hafta to'plagan ballingiz va fakultetingiz ichidagi o'rningiz. Pastda — har bir usul qancha ball berishi va siz undan qanchasini olganingiz. Hafta yakunida har 10 ballga 1 galleon.",
+          cupY: "Bu — sizning hissangiz: bu hafta to'plagan ballingiz va fakultetingiz ichidagi o'rningiz. Hafta yakunida har 10 ballga 1 galleon.",
+          cupU: "Bu yerda ball yig'ish usullari: har biri qancha ball beradi va siz undan qanchasini oldingiz. Qatorni bossangiz — o'sha joyga olib boradi.",
           cupX: "Endi ball yig'ish usullaridan birini ko'rib chiqamiz. «Ortga»ni bosing.",
           sq: "Ball yig'ishning yana bir usuli — Shokolad qurbaqa. Har kuni yangi quti. Ichiga kirib ko'ramiz — kartani bosing.",
           vNav: "Bugun — eng sodda topshiriqlar. Keling, ularni birga bajaramiz: har birida yo'l ko'rsataman.",
@@ -262,7 +310,7 @@
           rek: "Rekordlar — har fanda «xatosiz kim uzoqqa boradi». Har kuni yarim tunda birinchi uchlik ball oladi.",
           qoriq: "Qo'riqxona — Maxluqlar darslarida olingan maxluqlaringiz. Galleonga yemish olib boqasiz, ular o'sadi va darslarda yordam beradi.",
           issiq: "Issiqxona — O'simlikshunoslik darslaridan urug'lar. Har kuni bepul sug'orasiz; yetilgan o'simlik maxluqlarga yemish beradi.",
-          kurs3: "4-kurs — eng yuqori kurs. Shartlari shu yerda.",
+          kurs3: "Bu yerda 4-kursga o'tish shartlari: unda Maydon — turnirlar ochiladi.",
           duel: "Duel — afsun chizib bellashasiz. Har yakshanba 22:00 da turnir, kompyuter raqiblar bilan esa istalgan payt mashq qilsa bo'ladi.",
           chess: "Sehrgarlar shaxmati — har chorshanba 22:00 da turnir. Do'stingizni ham chatdan o'yinga chaqirsa bo'ladi.",
           vik: "«Oxirgi sehrgar» viktorinasi — har juma 22:00. Xato qilgan chiqadi, oxirigacha qolgan — g'olib.",
@@ -272,7 +320,8 @@
           cupG: "Каждые песочные часы — один факультет. Чем больше баллов, тем полнее часы. В воскресенье в 23:59 кубок получает факультет с наибольшим числом баллов.",
           cupT: "Сезон длится неделю: с понедельника до полуночи воскресенья. Сколько осталось — здесь.",
           cupS: "Откуда у каждого факультета баллы: состязания, Шоколадная лягушка, фильмы, шахматы, друзья. Здесь видно, какой путь приносит факультету больше всего.",
-          cupY: "Это ваш вклад: баллы за эту неделю и ваше место внутри факультета. Ниже — сколько даёт каждый способ и сколько вы уже получили. В конце недели — 1 галлеон за каждые 10 баллов.",
+          cupY: "Это ваш вклад: баллы за эту неделю и ваше место внутри факультета. В конце недели — 1 галлеон за каждые 10 баллов.",
+          cupU: "Здесь способы набирать баллы: сколько даёт каждый и сколько вы уже получили. Нажмите на строку — она приведёт куда нужно.",
           cupX: "Теперь разберём один из способов набирать баллы. Нажмите «Назад».",
           sq: "Ещё один способ набирать баллы — Шоколадная лягушка. Каждый день новая коробка. Заглянем внутрь — нажмите на карточку.",
           vNav: "Сегодня — самые простые задания. Давайте выполним их вместе: в каждом я покажу дорогу.",
@@ -302,7 +351,7 @@
           kurs: "Здесь условия перехода на следующий курс. Выполненное становится зелёным, нажмите на строку — она приведёт куда нужно.",
           pat: "Вызовите и своего Патронуса — он определяется один раз и остаётся в профиле.",
           dost: "Приглашайте друзей — за каждого пришедшего друга ваш факультет получает баллы.",
-          bell: "Главный способ набирать баллы — Состязания. Каждый день по одному в каждом предмете: кто быстрее и без ошибок, тот получает больше. Нажмите «Состязание».",
+          bell: "Главный способ набирать баллы — Состязания. Каждый день по одному в каждом предмете: кто быстрее и без ошибок, тот получает больше. Нажмите «Состязания».",
           bhero: "Наверху — ваш итог за сегодня: в скольких состязаниях вы участвовали и сколько баллов ожидается по вашим текущим местам. День закрывается в полночь.",
           blist: "Вот сегодняшние состязания — по одному в каждом предмете. Нажмите на первое и попробуйте!",
           bh: "Это сегодняшнее состязание: задание у всех одинаковое. День закрывается в полночь — сколько осталось, видно здесь.",
@@ -310,16 +359,16 @@
           bme: "Это ваш результат. В день три попытки, засчитывается лучшая. Время идёт с нажатия «Начать», каждая ошибка добавляет время.",
           btop: "Ниже — лидеры дня: кто быстрее, тот выше.",
           bgo: "Теперь попробуйте сами — нажмите «Начать». Удачи!",
-          eslat: "Вы ещё не участвовали ни в одном состязании. Чтобы принести баллы факультету, пройдите одно — нажмите «Состязание».",
+          eslat: "Вы ещё не участвовали ни в одном состязании. Чтобы принести баллы факультету, пройдите одно — нажмите «Состязания».",
           blist2: "Выберите любой предмет.",
           tug1: "Браво, ваше первое состязание! Это ваш результат и текущее место. До конца дня участвуют и другие, место может измениться. Хотите улучшить — осталось ещё две попытки.",
           tug2: "Теперь вернёмся к таблице — нажмите кнопку.",
           tug3: "Перейдём к другим предметам — нажмите «Назад».",
           tug4: "Точно так же участвуйте в состязаниях по остальным предметам: каждое приносит факультету свои баллы. Состязания обновляются каждый день.",
           rek: "Рекорды — в каждом предмете: кто дальше пройдёт без ошибок. Каждую полночь первая тройка получает баллы.",
-          qoriq: "Заповедник — ваши существа с уроков ухода за ними. Покупайте корм за галлеоны: они растут и помогают на уроках.",
+          qoriq: "Питомник — ваши существа с уроков ухода за ними. Покупайте корм за галлеоны: они растут и помогают на уроках.",
           issiq: "Теплица — семена с уроков травологии. Поливайте каждый день бесплатно; зрелое растение даёт корм существам.",
-          kurs3: "4-й курс — старший. Условия здесь.",
+          kurs3: "Здесь условия перехода на 4-й курс: там откроется Арена — турниры.",
           duel: "Дуэль — сражение рисованием заклинаний. Турнир каждое воскресенье в 22:00, а с компьютерными соперниками можно тренироваться всегда.",
           chess: "Волшебные шахматы — турнир каждую среду в 22:00. Друга можно позвать на партию из чата.",
           vik: "Викторина «Последний волшебник» — каждую пятницу в 22:00. Ошибся — выбыл, последний оставшийся — победитель.",
@@ -329,7 +378,8 @@
           cupG: "Each hourglass is one house. The more points, the fuller the glass. On Sunday at 23:59 the house with the most points wins the cup.",
           cupT: "A season is one week: Monday to Sunday midnight. How much time is left — right here.",
           cupS: "Where each house's points come from: contests, the Chocolate Frog, films, chess, friends. You can see which way brings the house the most.",
-          cupY: "This is your contribution: your points this week and your place within your house. Below — how much each way gives and how much you have earned from it. At week's end, 1 galleon for every 10 points.",
+          cupY: "This is your contribution: your points this week and your place within your house. At week's end, 1 galleon for every 10 points.",
+          cupU: "Here are the ways to earn points: how much each one gives and how much you have earned from it. Tap a row and it takes you there.",
           cupX: "Now let's look at one of the ways to earn points. Tap “Back”.",
           sq: "Another way to earn points — the Chocolate Frog. A new box every day. Let's look inside — tap the card.",
           vNav: "Today — the simplest tasks. Let's do them together: I'll show the way in each one.",
@@ -359,7 +409,7 @@
           kurs: "Here are the conditions for the next year. Done ones turn green; tap a row and it takes you there.",
           pat: "Summon your Patronus too — it is revealed once and stays on your profile.",
           dost: "Invite your friends — your house earns points for every friend who joins.",
-          bell: "The main way to earn points is Contests. One every day in every subject: the fastest without mistakes earns the most. Tap “Contest”.",
+          bell: "The main way to earn points is Contests. One every day in every subject: the fastest without mistakes earns the most. Tap “Contests”.",
           bhero: "At the top is your day so far: how many contests you entered and how many points your current places would earn. The day closes at midnight.",
           blist: "Here are today's contests — one per subject. Tap the first one and give it a try!",
           bh: "This is today's contest: everyone gets the same task. The day closes at midnight — the time left is shown here.",
@@ -367,16 +417,16 @@
           bme: "This is your result. You have three tries a day; the best counts. The clock starts when you press Start, each mistake adds time.",
           btop: "Below — today's leaders: the fastest are on top.",
           bgo: "Now it's your turn — press Start. Good luck!",
-          eslat: "You have not entered a contest yet. To bring points to your house, finish one — tap “Contest”.",
+          eslat: "You have not entered a contest yet. To bring points to your house, finish one — tap “Contests”.",
           blist2: "Pick any subject.",
           tug1: "Well done, your first contest! This is your result and your current place. Others will play until the end of the day, so your place may change. Want to improve? You have two more tries.",
           tug2: "Now back to the table — tap the button.",
           tug3: "On to other subjects — tap “Back”.",
           tug4: "In the same way, enter the contests in the other subjects: each one brings your house its own points. Contests refresh every day.",
           rek: "Records — in every subject, who goes furthest without a mistake. Every midnight the top three earn points.",
-          qoriq: "The Reserve — creatures from your Care of Magical Creatures lessons. Buy food with galleons; they grow and help in lessons.",
+          qoriq: "The Menagerie — creatures from your Care of Magical Creatures lessons. Buy food with galleons; they grow and help in lessons.",
           issiq: "The Greenhouse — seeds from Herbology lessons. Water them free every day; a grown plant gives food for your creatures.",
-          kurs3: "Year 4 is the top year. Its conditions are here.",
+          kurs3: "Here are the conditions for year 4: it opens the Arena — the tournaments.",
           duel: "Duel — you fight by drawing spells. A tournament every Sunday at 22:00; practise against computer rivals any time.",
           chess: "Wizard chess — a tournament every Wednesday at 22:00. You can also challenge a friend from the chat.",
           vik: "The “Last Wizard” quiz — every Friday at 22:00. One mistake and you are out; the last one standing wins.",
@@ -396,8 +446,9 @@
       2: [[{ el: yqQ("#hub-cup"), m: kyT("cup"), tap: true },
            { el: yqQ("#scr-cup #cup-glasses"), m: kyT("cupG"), bet: 1 },
            { el: yqQ("#scr-cup .cup-head"), m: kyT("cupT"), bet: 1 },
+           { el: yqQ("#scr-cup #cup-you .kbk-men"), m: kyT("cupY"), bet: 1 },      // tartib sahifadagidek: o'z hissasi, usullar, keyin fakultet manbalari
+           { el: yqQ("#scr-cup #cup-you .you-src"), m: kyT("cupU"), bet: 1 },
            { el: yqQ("#scr-cup #cup-src"), m: kyT("cupS"), bet: 1 },
-           { el: yqQ("#scr-cup #cup-you"), m: kyT("cupY"), bet: 1 },
            { el: yqQ("#scr-cup #cup-back"), m: kyT("cupX"), tap: true, bet: 1 },
            { el: tile("bell"), m: kyT("bell"), tap: true, bet: 1 },
            { el: yqQ("#scr-blh #blh-hero"), m: kyT("bhero"), bet: 1 },
@@ -426,7 +477,7 @@
             { el: yqQ("#scr-bell #bl-prizes"), m: kyT("bpz").replace("%1", t[0]).replace("%2", t[1]).replace("%3", t[2]).replace("%4", o), bet: 1 },
             { el: yqQ("#scr-bell #bl-me"), m: kyT("bme"), bet: 1 },
             { el: yqQ("#scr-bell #bl-top-t"), m: kyT("btop"), bet: 1 },
-            { el: yqQ("#scr-bell #bl-go"), m: kyT("bgo"), tap: true, bet: 1 }];
+            { el: yqQ("#scr-bell #bl-go"), m: kyT("bgo"), tap: true, bet: 1, majbur: true }];
   }
   // Hali birorta bellashuvni tugatmagan bo'lsa (2-kurs, yo'riqnomaning 1-qismidan keyin) - bosh sahifa ochilganda yana bellashuvga yo'llaydi
   var kyEslat = 0;
@@ -439,7 +490,7 @@
     kyEslat = Date.now();
     return kyOch([{ el: yqQ('#scr-hub .hx[data-k="bell"]'), m: kyT("eslat"), tap: true },
                   { el: yqQ("#scr-blh #blh-list > .dr-card:not(.done)"), m: kyT("blist2"), tap: true, bet: 1 },
-                  { el: yqQ("#scr-bell #bl-go"), m: kyT("bgo"), tap: true, bet: 1 }]);
+                  { el: yqQ("#scr-bell #bl-go"), m: kyT("bgo"), tap: true, bet: 1, majbur: true }]);
   }
   /* Birinchi bellashuv tugagach (egasi, 2026-10-11): sardor natijani tushuntiradi va «shu tartibda boshqa bellashuvlarda ham
      qatnashing» deb ro'yxatga olib boradi. 2-kursda, yo'riqnomaning 1-qismidan keyin, bir marta (hp_kyq_2r). */
@@ -536,8 +587,14 @@
     q = q.filter(function (s) { if (s.bet) { return true; } var e = s.el(); return e && e.getClientRects().length; });
     if (!q.length) { return false; }
     var uy = cupMe().house || house;
-    yqOch(q, { kim: yqT("kim").replace("%s", syT("ism_" + uy)), rasm: "img/sardor/" + (validHouse(uy) || "gryffindor") + ".webp", tugash: tugash || null });
+    yqOch(q, { kim: yqT("kim").replace("%s", syT("ism_" + uy)), rasm: "img/sardor/" + (validHouse(uy) || "gryffindor") + ".webp", tugash: tugash || null, chala: function () { kyEslat = Date.now(); kyTuzat(); } });
     return true;
+  }
+  // 2-qism yarmida to'xtagan (orqaga bosilgan, ilova yopilgan): kurs kartasi abadiy yashirin qolmasin. Qurbaqa topshiriqlari rejimida - quti ochilgach ochiladi
+  function kyTuzat() {
+    if (yq || !kyBor("hp_kyq_2b") || kyVaz() || kyBor("hp_kyq_2k")) { return; }
+    kyQoy("hp_kyq_2k", "1");
+    kySq();
   }
   function kyBor(k) { try { return window.localStorage.getItem(TK(k)); } catch (e) { return "x"; } }
   function kyQoy(k, v) { try { window.localStorage.setItem(TK(k), v); } catch (e) {} }
@@ -548,8 +605,9 @@
     var h = $("scr-hub");
     if (!h) { return; }
     var ikki = kursN() === 2 && !!(kyBor("hp_kyq_2t") || kyBor("hp_kyq_2"));
-    h.classList.toggle("sq-yop", ikki && !kyBor("hp_kyq_2b"));
+    h.classList.toggle("sq-yop", ikki && !kyBor("hp_kyq_2b") && !yqReja);
     h.classList.toggle("kurs-yop", ikki && !kyBor("hp_kyq_2k"));
+    try { hubBugunSon(); } catch (e) {}              // yashirin qurbaqa «Bugungi ishlar» hisobiga kirmaydi
   }
   // Yangi ochilgan narsa effekt bilan paydo bo'ladi: sahifaga vaqtincha klass (renderHub qayta chizsa ham ishlaydi)
   function kyChiq(cls, ms) {
@@ -585,9 +643,10 @@
     kySq();
     kyOch(kyQism(n, 0));
   }
-  // 2-qism: keyingi safar bosh sahifa ochilganda (openHub)
+  // 2-qism: keyingi safar bosh sahifa ochilganda (openHub). yqReja - qurbaqa kartasi chiqib bo'lishi kutilyapti (kubok marosimi aralashmaydi, kbmAvto)
+  var yqReja = false;
   function yqKursDavom() {
-    if (yq || kyTabrikda || !hasHouse() || $("scr-hub").classList.contains("hidden")) { return; }
+    if (yq || yqReja || kyTabrikda || !hasHouse() || $("scr-hub").classList.contains("hidden")) { return; }
     if (yqKutadi("davom", yqKursDavom)) { return; }
     if (yqBellEslat()) { return; }                  // avval - birinchi bellashuv (2-qism undan keyin)
     if (kyVaz() && Date.now() - kyEslat > 3 * 60 * 1000) {     // qurbaqa topshiriqlari chala qolgan - davom ettiramiz
@@ -597,11 +656,19 @@
     }
     var n = kursN(), t0 = parseInt(kyBor("hp_kyq_" + n) || "0", 10);
     if (n >= 2 && n <= 4 && !t0 && kyBor("hp_kyq_" + n + "t")) { yqKurs(n); return; }     // tabrik ko'rilgan, 1-qism boshlanmay qolgan
-    if (n < 2 || n > 4 || !t0 || kyBor("hp_kyq_" + n + "b")) { return; }
+    if (n < 2 || n > 4 || !t0 || kyBor("hp_kyq_" + n + "b")) { if (n === 2) { kyTuzat(); } return; }
     var vaqt = Date.now() - (t0 > 1 ? t0 : 0) >= KY_KEYIN, bell = n === 2 && kyBellBor();
     if (!vaqt && !bell) { return; }
-    kyQoy("hp_kyq_" + n + "b", "1");
+    if (n === 2 && !sqData) { return; }              // qurbaqa holati hali kelmagan - keyingi safar
+    yqReja = true;
     kySq();                                          // qurbaqa kartasi endi ko'rinadi - effekt bilan, keyin 2-qism
     if (n === 2) { kyChiq("chiqsq"); }
-    setTimeout(function () { if (!yq && !$("scr-hub").classList.contains("hidden")) { kyOch(kyQism(n, 1), n === 2 ? function () { setTimeout(kyVazNavbat, 900); } : null); } }, n === 2 ? 1300 : 0);
+    setTimeout(function () {
+      yqReja = false;
+      // shu orada sahifadan chiqilgan yoki ustiga oyna ochilgan: 2-qism ko'rilmagan bo'lib qoladi
+      if (yq || $("scr-hub").classList.contains("hidden") || yqKutadi("davom", yqKursDavom)) { kySq(); return; }
+      kyQoy("hp_kyq_" + n + "b", "1");
+      kySq();
+      kyOch(kyQism(n, 1), n === 2 ? function () { setTimeout(kyVazNavbat, 900); } : null);
+    }, n === 2 ? 1300 : 0);
   }

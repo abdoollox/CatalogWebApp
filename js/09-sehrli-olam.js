@@ -374,14 +374,14 @@
           sFan: function (a, b) { return a + " / " + b + " fan"; }, bQurb: "Shokolad qurbaqaga o'tish" },
     ru: { kurs: function (n) { return n + "-й курс"; }, qisqa: function (k, a, b) { return "До " + k + "-го курса готово предметов: " + a + " / " + b; }, k: "Ваш путь в Хогвартсе", vazifa: function (k, n) { return "Чтобы перейти на " + k + "-й курс, пройдите по " + n + " урока по каждому предмету"; }, tayyor: function (a, b) { return "Готово: " + a + " / " + b; }, bell: "Поучаствуйте в одном состязании",
           gacha: function (n) { return "До " + n + "-го курса"; }, ochiladi: "откроется", davom: function (f, n) { return f + ": начать урок " + n; }, bDars: "К урокам", bBell: "К состязаниям",
-          och: { 2: "Состязания, Шоколадная лягушка и Кубок школы", 3: "Рекорды, Заповедник, Теплица и Патронус", 4: "Арена — Дуэль, Шахматы, Викторина — Расписание и Друзья" },
+          och: { 2: "Состязания, Шоколадная лягушка и Кубок школы", 3: "Рекорды, Питомник, Теплица и Патронус", 4: "Арена — Дуэль, Шахматы, Викторина — Расписание и Друзья" },
           vz6: function (n) { return "Чтобы перейти на 6-й курс, победите в недельных турнирах: " + n + " раза"; }, vz6i: "Каждая выигранная встреча в сетке или 1-е место в гонке и викторине", gal: function (a, b) { return "Побед: " + a + " / " + b; }, vz7: "Чтобы перейти на 7-й курс, завершите все уроки", ochN: "новый значок", nish: "Новый значок:",
           tabrik: function (n) { return "Вы перешли на " + n + "-й курс!"; }, tabrikS: "Открылись новые комнаты:", ok: "Продолжить",
           sh3: "Чтобы перейти на 3-й курс, выполните три условия", s1: function (n) { return "По " + n + " уроков по каждому предмету"; }, s2: "Откройте одну карточку Шоколадной лягушки", s3: "Поучаствуйте в состязании по каждому из девяти предметов",
           sFan: function (a, b) { return a + " / " + b + " предм."; }, bQurb: "К Шоколадной лягушке" },
     en: { kurs: function (n) { return "Year " + n; }, qisqa: function (k, a, b) { return "Until year " + k + ": " + a + " / " + b + " subjects done"; }, k: "Your path at Hogwarts", vazifa: function (k, n) { return "To reach year " + k + ", pass " + n + " lessons in every subject"; }, tayyor: function (a, b) { return a + " / " + b + " subjects done"; }, bell: "Take part in one contest",
           gacha: function (n) { return "Until year " + n; }, ochiladi: "unlocks", davom: function (f, n) { return f + ": start lesson " + n; }, bDars: "Go to lessons", bBell: "Go to contests",
-          och: { 2: "Contests, the Chocolate Frog and the House Cup", 3: "Records, the Reserve, the Greenhouse and the Patronus", 4: "The Arena — Duel, Chess, Quiz — the Schedule and Friends" },
+          och: { 2: "Contests, the Chocolate Frog and the House Cup", 3: "Records, the Menagerie, the Greenhouse and the Patronus", 4: "The Arena — Duel, Chess, Quiz — the Schedule and Friends" },
           vz6: function (n) { return "To reach year 6, win " + n + " times in weekly tournaments"; }, vz6i: "Each match won in a bracket, or 1st place in the race or quiz", gal: function (a, b) { return a + " / " + b + " wins"; }, vz7: "To reach year 7, finish every lesson", ochN: "a new badge", nish: "New badge:",
           tabrik: function (n) { return "You are now in year " + n + "!"; }, tabrikS: "New rooms have opened:", ok: "Continue",
           sh3: "To reach year 3, meet three conditions", s1: function (n) { return n + " lessons in every subject"; }, s2: "Open one Chocolate Frog card", s3: "Enter the contest in each of the nine subjects",
@@ -439,7 +439,8 @@
   function hubBugunSon() {
     var list = $("hub-bg-l");
     if (!list) { return; }
-    var r = [].filter.call(list.querySelectorAll(".bg-r:not(.bg-kut)"), function (e) { return !e.classList.contains("hidden"); }), n = r.filter(function (e) { return e.classList.contains("ok") || e.classList.contains("done"); }).length;
+    var yop = $("scr-hub").classList.contains("sq-yop");      // 2-kurs yo'riqnomasigacha qurbaqa qatori yashirin (kySq)
+    var r = [].filter.call(list.querySelectorAll(".bg-r:not(.bg-kut)"), function (e) { return !e.classList.contains("hidden") && !(yop && e.id === "hub-sq"); }), n = r.filter(function (e) { return e.classList.contains("ok") || e.classList.contains("done"); }).length;
     $("hub-bg-t").textContent = HUB_TX.bg[lang];
     $("hub-bg-n").textContent = !r.length ? "" : n === r.length ? HUB_TX.bgOk[lang] : HUB_TX.bgN[lang].replace("%a", n).replace("%b", r.length);
   }
@@ -469,10 +470,12 @@
       tep.appendChild(drEl("i", "ochgich"));
       tep.onclick = function () { try { window.localStorage.setItem(KURS_OCH, kursOchiq() ? "0" : "1"); } catch (e) {} hubKurs(grid, kn, hid); };
     }
-    card.appendChild(tep);
+    var boshi = drEl("div", "hub-kurs-b");      // kurs nomi va yo'l chizig'i birga: yo'riqnoma shu yerni yoritadi
+    boshi.appendChild(tep);
+    card.appendChild(boshi);
     var pog = drEl("span", "hub-kurs-p");
     [1, 2, 3, 4, 5, 6, 7].forEach(function (i) { pog.appendChild(drEl("i", i < kn ? "on" : i === kn ? "on hoz" : "")); });
-    card.appendChild(pog);
+    boshi.appendChild(pog);
     grid.parentNode.insertBefore(card, grid);
     if (!ochiq) { return; }
     // Nima qilish kerakligi ANIQ yoziladi va to'qqiz fan alohida ko'rsatiladi (egasi, 2026-10-11: «tushunarli bo'lmay qolibdi»)
@@ -522,7 +525,7 @@
     var bq = uch && darsOk && qurb < needq, bb = uch && darsOk && qurb >= needq && bellf < kerak;
     var b = drEl("button", "dr-btn" + (ixcham ? " ikkinchi" : ""), bq ? x.bQurb : bb ? x.bBell : navbat ? x.davom(navbat.nom, navbat.n) : x.bDars);
     b.type = "button";
-    b.onclick = hubGo(bq ? sqOpen : bb ? function () { blHomeOpen("bell"); } : navbat ? function () { fanOpen(navbat.id); } : drOpen);
+    b.onclick = hubGo(bq ? sqOpen : bb ? function () { blHomeOpen("bell"); } : navbat ? function () { fanOpen(navbat.id); fanLevel(navbat.id, navbat.n); } : drOpen);      // dars darhol ochiladi, «ortga» - fan sahifasiga
     if (!gal6) { card.appendChild(b); }
   }
   /* KURS TABRIGI (egasi, 2026-10-11: «vizual jihatdan yaxshilash»): yonib turgan kurs muhri, to'rt pog'onali yo'l
@@ -544,7 +547,7 @@
                  5: "Пятый курс! Вы далеко продвинулись в каждом предмете. Теперь покажите мастерство на турнирах.",
                  6: "Шестой курс — вы проявили себя на турнирах. Осталось одно: завершить все уроки.",
                  7: "Седьмой курс! Вы завершили все уроки. Хогвартс гордится вами." },
-          xona: { bell: "Состязания", sq: "Шоколадная лягушка", cup: "Кубок школы", rek: "Рекорды", qoriq: "Заповедник", issiq: "Теплица", duel: "Дуэль", chess: "Шахматы", vik: "Викторина" },
+          xona: { bell: "Состязания", sq: "Шоколадная лягушка", cup: "Кубок школы", rek: "Рекорды", qoriq: "Питомник", issiq: "Теплица", duel: "Дуэль", chess: "Шахматы", vik: "Викторина" },
           qosh: { 3: "и Патронус", 4: "и Расписание недели, Друзья" } },
     en: { kick: "Hogwarts · new year", muhr: "year", mg: "Professor McGonagall",
           gap: { 2: "Congratulations! You finished your first year with honour. Now it is time to compete for your house.",
@@ -553,7 +556,7 @@
                  5: "Fifth year! You have come far in every subject. Now show your skill in the tournaments.",
                  6: "Sixth year — you have proved yourself in the tournaments. One thing is left: finish every lesson.",
                  7: "Seventh year! You have finished every lesson. Hogwarts is proud of you." },
-          xona: { bell: "Contests", sq: "Chocolate Frog", cup: "House Cup", rek: "Records", qoriq: "Reserve", issiq: "Greenhouse", duel: "Duel", chess: "Chess", vik: "Quiz" },
+          xona: { bell: "Contests", sq: "Chocolate Frog", cup: "House Cup", rek: "Records", qoriq: "Menagerie", issiq: "Greenhouse", duel: "Duel", chess: "Chess", vik: "Quiz" },
           qosh: { 3: "and the Patronus", 4: "and the Weekly schedule, Friends" } }
   };
   var KURS_XONA = { 2: ["bell", "sq", "cup"], 3: ["rek", "qoriq", "issiq"], 4: ["duel", "chess", "vik"] };
@@ -663,8 +666,11 @@
   var JD_ON = true;          // egasi namunani tasdiqladi (2026-10-11)
   /* Ko'rinishi (2026-12-31): tepada tanlangan kunning tadbiri rasmi bilan (odatda - eng yaqini), ostida bugundan boshlab yetti kun
      (bosilsa o'sha kunning tadbiri chiqadi), «Butun hafta» bosilsa to'liq ro'yxat ochiladi/yig'iladi (hp_jd_ochiq).
+     Rasm burchagidagi tugma kartani BITTA QATORGA yig'adi (egasi, 2026-10-11: «yig'ish imkoni»; hp_jd_yopiq, shu qurilmada eslanadi).
      yoz - shu yerning o'zidan yozilish so'rovi, olgan - turnir sahifasi ochilgan bo'lsa undagi oxirgi holat (ortiqcha so'rov YO'Q). */
-  var JD_KEY = "hp_jd_ochiq";
+  var JD_KEY = "hp_jd_ochiq", JD_YIQ = "hp_jd_yopiq";
+  function jdYiq() { try { return window.localStorage.getItem(JD_YIQ) === "1"; } catch (e) { return false; } }
+  function jdYiqQoy(v) { try { window.localStorage.setItem(JD_YIQ, v ? "1" : "0"); } catch (e) {} hubJadval(true); }
   function jdOchiq() { try { return window.localStorage.getItem(JD_KEY) === "1"; } catch (e) { return false; } }
   var JD_TADBIR = [
     { k: "poyga", kun: 0, s: 22, m: 0, d: 10, rgb: "120,170,240", dan: "2026-10-12T22:00:00+05:00", go: function () { pgOpen(); }, yoz: function (b, cb) { pgPost(b, cb); }, olgan: function () { return pgData; } },
@@ -676,15 +682,15 @@
     { k: "kubok", kun: 6, s: 23, m: 59, d: 1, rgb: "243,213,143", go: function () { openCup(); } }
   ];
   var JD_TX = {
-    uz: { t: "Jadval", s: "shu hafta", butun: "Butun hafta", yig: "Yig'ish", kiraman: "Qatnashaman", yozildi: "Siz yozilgansiz", kir: "Kirish", ketdi: "Hozir ketmoqda", ertaga: "Ertaga", bug: "Bugun", keyin: "%s qoldi", eslat: "Yozildingiz. Boshlanishidan 10 daqiqa oldin boyo'g'li eslatadi.", yopiq: "Yozilish yopilgan", xato: "Aloqa uzildi. Yana bir bor bosing.",
+    uz: { t: "Jadval", s: "shu hafta", butun: "Butun hafta", yig: "Yig'ish", bitta: "Jadvalni yig'ish", och: "Jadvalni ochish", kiraman: "Qatnashaman", yozildi: "Siz yozilgansiz", kir: "Kirish", ketdi: "Hozir ketmoqda", ertaga: "Ertaga", bug: "Bugun", keyin: "%s qoldi", eslat: "Yozildingiz. Boshlanishidan 10 daqiqa oldin boyo'g'li eslatadi.", yopiq: "Yozilish yopilgan", xato: "Aloqa uzildi. Yana bir bor bosing.",
           bosh: "Bu kuni turnir yo'q", boshS: "To'qqiz fan bellashuvi har kuni yarim tungacha ochiq", boshB: "Bellashuvlar", kubS: "Shu paytda haftaning eng ko'p ballli fakulteti kubokni oladi", kun: ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"], toliq: ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba", "Yakshanba"],
           chess: "Shaxmat turniri", tosh: "Toshchalar turniri", mjang: "Maxluqlar jangi", poyga: "Supurgi poygasi", vik: "Viktorina «Oxirgi sehrgar»", duel: "Duel turniri", kubok: "Kubok hafta yakuni", bugun: "BUGUN", hozir: "HOZIR", qoldi: "qoldi",
           kunQ: "kun", soatQ: "soat", daqQ: "daqiqa", har: "Har kuni", harS: "9 ta bellashuv (yarim tungacha) · Shokolad qurbaqa" },
-    ru: { t: "Расписание", s: "эта неделя", butun: "Вся неделя", yig: "Свернуть", kiraman: "Участвую", yozildi: "Вы записаны", kir: "Войти", ketdi: "Идёт сейчас", ertaga: "Завтра", bug: "Сегодня", keyin: "Через %s", eslat: "Вы записаны. Сова напомнит за 10 минут до начала.", yopiq: "Запись закрыта", xato: "Нет связи. Нажмите ещё раз.",
+    ru: { t: "Расписание", s: "эта неделя", butun: "Вся неделя", yig: "Свернуть", bitta: "Свернуть расписание", och: "Развернуть расписание", kiraman: "Участвую", yozildi: "Вы записаны", kir: "Войти", ketdi: "Идёт сейчас", ertaga: "Завтра", bug: "Сегодня", keyin: "Через %s", eslat: "Вы записаны. Сова напомнит за 10 минут до начала.", yopiq: "Запись закрыта", xato: "Нет связи. Нажмите ещё раз.",
           bosh: "В этот день турнира нет", boshS: "Состязания по девяти предметам открыты каждый день до полуночи", boshB: "Состязания", kubS: "В этот момент кубок получает факультет с наибольшим числом очков", kun: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], toliq: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"],
           chess: "Шахматный турнир", tosh: "Турнир по плюй-камням", mjang: "Битва существ", poyga: "Гонка на мётлах", vik: "Викторина «Последний волшебник»", duel: "Дуэльный турнир", kubok: "Итоги недели кубка", bugun: "СЕГОДНЯ", hozir: "СЕЙЧАС", qoldi: "осталось",
           kunQ: "дн.", soatQ: "ч", daqQ: "мин", har: "Каждый день", harS: "9 состязаний (до полуночи) · Шоколадная лягушка" },
-    en: { t: "Schedule", s: "this week", butun: "Whole week", yig: "Collapse", kiraman: "I'm in", yozildi: "You're signed up", kir: "Enter", ketdi: "On now", ertaga: "Tomorrow", bug: "Today", keyin: "In %s", eslat: "You're signed up. The owl will remind you 10 minutes before it starts.", yopiq: "Sign-up is closed", xato: "No connection. Tap again.",
+    en: { t: "Schedule", s: "this week", butun: "Whole week", yig: "Collapse", bitta: "Collapse the schedule", och: "Expand the schedule", kiraman: "I'm in", yozildi: "You're signed up", kir: "Enter", ketdi: "On now", ertaga: "Tomorrow", bug: "Today", keyin: "In %s", eslat: "You're signed up. The owl will remind you 10 minutes before it starts.", yopiq: "Sign-up is closed", xato: "No connection. Tap again.",
           bosh: "No tournament on this day", boshS: "Contests in all nine subjects are open daily until midnight", boshB: "Contests", kubS: "This is when the top-scoring house takes the Cup", kun: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], toliq: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
           chess: "Chess tournament", tosh: "Gobstones tournament", mjang: "Creature Battle", poyga: "Broom race", vik: "Quiz “The Last Wizard”", duel: "Duelling tournament", kubok: "House Cup week ends", bugun: "TODAY", hozir: "NOW", qoldi: "left",
           kunQ: "d", soatQ: "h", daqQ: "min", har: "Every day", harS: "9 contests (until midnight) · Chocolate Frog" }
@@ -754,6 +760,26 @@
     box.innerHTML = "";
     clearInterval(jdTm);
     if (!korsat) { return; }
+    box.classList.toggle("yiq", jdYiq());
+    if (jdYiq()) {
+      // Yig'ilgan: bitta qator - eng yaqin tadbir va vaqti (yarim daqiqada yangilanadi); bosilsa karta qaytadi
+      var qt = drEl("button", "jd-q"), qi = drEl("span", "jd-ri"), qm = drEl("span", "jd-qm"), qb0 = drEl("b", ""), qs = drEl("small", "");
+      var qyoz = function () {
+        var y = jdRoyxat()[0];
+        qi.style.backgroundImage = "url(" + IMG_DIR + (y.tb.k === "kubok" ? "sahna/zal" : "hub/" + y.tb.k) + ".webp)";
+        qb0.textContent = x[y.tb.k];
+        qs.textContent = y.ketmoqda ? x.ketdi : jdQachon(x, y);
+        qt.setAttribute("aria-label", x.och + ". " + qb0.textContent + ", " + qs.textContent);
+      };
+      qt.type = "button";
+      qt.setAttribute("aria-expanded", "false");
+      qt.appendChild(qi); qm.appendChild(qb0); qm.appendChild(qs); qt.appendChild(qm); qt.appendChild(drEl("i", "ochgich"));
+      qyoz();
+      qt.onclick = function () { jdYiqQoy(false); };
+      box.appendChild(qt);
+      jdTm = setInterval(function () { if (hubVisible()) { qyoz(); } else { clearInterval(jdTm); } }, 30000);
+      return;
+    }
     var h = jdHozir(), royxat = jdRoyxat(), ochiq = jdOchiq(), turnir = royxat.filter(function (r) { return r.tb.k !== "kubok"; });
     // Kun bo'yicha: bugundan boshlab yetti kunda qaysi tadbir (o'tib ketgan bugungisi - keyingi haftaniki, bugun bo'sh ko'rinadi)
     var kunda = function (kun) { return turnir.filter(function (r) { return r.tb.kun === kun && (r.ketmoqda || r.qol < ((kun - h.kun + 7) % 7 + 1) * 1440); })[0] || null; };
@@ -768,6 +794,7 @@
       mt.appendChild(drEl("b", "", x[tan.tb.k]));
       yoz();
       mt.appendChild(son);
+      if (tanKun === 6) { var ky = drEl("small", "jd-kub"); ky.innerHTML = xnSvg(XN_YOL.kubok); ky.appendChild(drEl("span", "", "23:59, " + x.kubok)); mt.appendChild(ky); }      // yakshanba: hafta kubogi ham shu kuni
       rasm.onclick = hubGo(tan.tb.go);
       if (tan.ketmoqda || tan.qol <= 5) { var kb = drEl("button", "dr-btn", x.kir); kb.type = "button"; kb.onclick = hubGo(tan.tb.go); amal.appendChild(kb); }
       else if (jdYozilgan(tan)) { var yb = drEl("span", "jd-ok"); yb.innerHTML = SQ_CHECK; yb.appendChild(drEl("b", "", x.yozildi)); amal.appendChild(yb); }
@@ -794,6 +821,13 @@
     rasm.appendChild(mt);
     bosh.appendChild(rasm);
     bosh.appendChild(amal);
+    var yiq = drEl("button", "jd-x");
+    yiq.type = "button";
+    yiq.setAttribute("aria-label", x.bitta);
+    yiq.setAttribute("aria-expanded", "true");
+    yiq.appendChild(drEl("i", "ochgich"));
+    yiq.onclick = function () { jdYiqQoy(true); };
+    bosh.appendChild(yiq);
     box.appendChild(bosh);
 
     var hafta = drEl("div", "hub-jd-w");
@@ -801,13 +835,14 @@
       var kun = (h.kun + i) % 7, r = kunda(kun), sana = new Date(Date.now() + 5 * 3600 * 1000 + i * 864e5).getUTCDate();
       var k = drEl("button", "hub-jd-d" + (i === 0 ? " bugun" : "") + (kun === tanKun ? " tan" : "") + (r ? jdYozilgan(r) ? " yoz" : " bor" : ""));
       k.type = "button";
-      k.setAttribute("aria-label", x.toliq[kun] + (r ? ": " + x[r.tb.k] : ""));
+      k.setAttribute("aria-label", x.toliq[kun] + (r ? ": " + x[r.tb.k] : "") + (kun === 6 ? ", " + x.kubok + " 23:59" : ""));
       k.setAttribute("aria-pressed", kun === tanKun ? "true" : "false");
       k.appendChild(drEl("small", "", x.kun[kun]));
       k.appendChild(drEl("b", "", String(sana)));
       var nq = drEl("i", "");
       if (r && jdYozilgan(r)) { nq.innerHTML = SQ_CHECK; }
       k.appendChild(nq);
+      if (kun === 6) { var kq = drEl("u", "jd-kq"); kq.innerHTML = xnSvg(XN_YOL.kubok); k.appendChild(kq); }
       k.onclick = function () { jdKun = kun; hubJadval(true); };
       hafta.appendChild(k);
     });

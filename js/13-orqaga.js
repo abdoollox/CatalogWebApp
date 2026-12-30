@@ -118,24 +118,38 @@
     return top;
   }
 
+  // Shu yerda yasaladigan (index.html da yo'q) oynalar: ochiq bo'lsa DOM da turadi, yopilganda olib tashlanadi
+  function backUstki() {
+    var i, e;
+    if (backOpen("hpask")) { return backDo("hpask-no"); }
+    if ($("kbm") && !$("kbm").classList.contains("ket")) { return kbmYop; }                        // kubok marosimi
+    if ((e = document.querySelector(".kurs-tb .dr-btn"))) { return function () { e.click(); }; }      // kurs tabrigi
+    for (i = 0; i < BACK_PANELS.length; i++) {
+      if (backOpen(BACK_PANELS[i][0])) { return backDo(BACK_PANELS[i][1]); }
+    }
+    return null;
+  }
+
   // Hozir "Orqaga" nima qiladi (null - hech narsa, tugma yashirinadi).
   function backAction() {
     var i;
     if (chatMenuEl && backOpen("scr-chat")) { return chatCloseMenu; }
-    for (i = 0; i < BACK_PANELS.length; i++) {
-      if (backOpen(BACK_PANELS[i][0])) { return backDo(BACK_PANELS[i][1]); }
-    }
+    if ((i = backUstki())) { return i; }
     var top = backTopScreen();
     return top && BACK_OF[top] ? backDo(BACK_OF[top]) : null;
   }
 
   function backPress() {
-    var fn = backAction();
-    if (fn) { fn(); }
+    var fn = backAction(), top;
+    if (!fn) { return; }
+    // Yo'riqnoma ochiq: u to'xtaydi (oyna yopilayotgan bo'lsa tegilmaydi), keyin ortga
+    if (yq && !backUstki()) { top = backTopScreen(); if (yqOrqaga(typeof BACK_OF[top] === "string" ? BACK_OF[top] : "")) { return; } }
+    fn();
   }
 
   function backSync() {
     backQueued = false;
+    try { fsTepa(); } catch (e) {}      // to'liq ekranda tepadagi zona (js/13-harakat.js)
     if (!tg || !tg.BackButton) { return; }
     var on = !!backAction();
     if (on === backShown) { return; }
@@ -156,6 +170,7 @@
     if (window.MutationObserver) {
       var mo = new MutationObserver(backQueue), els = document.querySelectorAll(".screen"), i;
       for (i = 0; i < els.length; i++) { mo.observe(els[i], { attributes: true, attributeFilter: ["class"] }); }
+      mo.observe(document.body, { childList: true });      // kurs tabrigi, kubok marosimi
       BACK_PANELS.forEach(function (p) {
         var el = $(p[0]);
         if (el) { mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }

@@ -213,12 +213,12 @@
      boshqa oyna (kurs tabrigi, yo'riqnoma) ochiq bo'lmasa; oxirgi yopilgan hafta tugaganiga 7 kundan oshmagan bo'lsa. */
   function kbmAvto() {
     if (!hasHouse() || $("kbm")) { return; }
-    try { if (kursN() < 2 || kyTabrikda || yq) { return; } } catch (e) {}
+    try { if (kursN() < 2 || kyTabrikda || yq || yqReja || yqUstida()) { return; } } catch (e) {}
     // Qaror qabul qilingan bo'lsa joriy hafta tugaguncha qayta so'ralmaydi: yangi yopilgan hafta undan oldin paydo bo'lmaydi
     var gacha = TK("hp_kbm_gacha");
     try { if (Date.now() < Date.parse(localStorage.getItem(gacha) || "")) { return; } } catch (e) {}
     fetchCupHistory(function (h) {
-      if (!h || yq || $("kbm") || $("scr-hub").classList.contains("hidden")) { return; }
+      if (!h || yq || yqReja || yqUstida() || $("scr-hub").classList.contains("hidden")) { return; }
       var ss = h.seasons || [], s = ss.filter(function (x) { return x.status === "closed" && x.winner; })[0];
       var faol = ss.filter(function (x) { return x.status === "active"; })[0];
       var yoz = function () { try { if (faol && faol.ends_at) { localStorage.setItem(gacha, faol.ends_at); } } catch (e) {} };

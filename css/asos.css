@@ -22,6 +22,12 @@ h1,h2,h3{text-wrap:balance} p{text-wrap:pretty}
 /* O'yin va ro'yxat sahifalari: manzara pastroq va xiraroq */
 .screen.sahnali.xira > .sahna{--sahna-b:230px;opacity:.6}
 
+/* To'liq ekran (telefon): film rasmlari ham, Xogvarts manzarasi kabi, Telegram tugmalari zonasi ostigacha chiqadi (13-harakat.js fsTepa) */
+body.tg-fs .kv-hero > .kv-art{top:calc(-1*var(--fs,0px));height:calc(470px + var(--fs,0px))}
+body.tg-fs .kv-hero:not(.sr-hero) > .kv-art::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(130px + var(--fs,0px));background:linear-gradient(rgba(11,14,20,.5) 60%,transparent)}      /* sarlavha rasm ustida o'qilsin */
+body.tg-fs .pl-box.bosh:not(.tolik){margin-top:calc(-22px - var(--fs,0px));height:calc(472px + var(--fs,0px))}
+body.tg-fs .pl-box.bosh:not(.tolik) .pl-topbar{margin-top:var(--fs,0px)}
+
 /* --- SARLAVHA: doira tugmalar manzara ustida ham o'qiladi */
 .screen .cat-head .kicker,.screen .hub-ttl .kicker,.screen .cup-kick,.screen .kb-hdr small{font:600 var(--f12)/1.2 'Manrope',sans-serif;letter-spacing:0;color:#c3ccd9;text-shadow:0 1px 8px rgba(11,14,20,.9)}
 .cat-head h1,.hub-ttl h1,.cup-title,#tasks-header{font-weight:600;text-shadow:0 1px 14px rgba(11,14,20,.7)}
@@ -57,6 +63,13 @@ button:not(:disabled):active,[role="button"]:active{transform:scale(.97)}
 @keyframes oynaFon{from{opacity:0}}
 .sudral{transition:transform .32s var(--ez-oyna)}
 
+/* --- YOQIB-O'CHIRGICH: butun ilovada bitta (profil va pochta sozlamasi - .owl-sw katakcha, do'kon damlamalari - .dk-tg i).
+   Yoqilgani yashil, tugmachasi doim och. Bo'lim fayllari keyin yuklanadi, shuning uchun tanlagichlar kuchliroq. */
+input.owl-sw.owl-sw.owl-sw,#pm input.owl-sw,button.dk-tg.dk-tg i{flex:none;position:relative;width:52px;height:32px;border-radius:99px;background:var(--s3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background-color .2s}
+input.owl-sw.owl-sw.owl-sw::after,#pm input.owl-sw::after,button.dk-tg.dk-tg i::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#f1f4f8;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .22s var(--ez)}
+input.owl-sw.owl-sw.owl-sw:checked,#pm input.owl-sw:checked,button.dk-tg.dk-tg.on i{background:var(--ok)}
+input.owl-sw.owl-sw.owl-sw:checked::after,#pm input.owl-sw:checked::after,button.dk-tg.dk-tg.on i::after{background:#f1f4f8;transform:translateX(20px)}
+
 /* --- XABAR (toast) */
 .note{border:0;border-radius:var(--r-md);background:var(--s3);color:var(--text);font:600 var(--f14)/1.4 'Manrope',sans-serif;box-shadow:var(--sh-ust)}
 .note.ok{box-shadow:var(--sh-ust),inset 0 0 0 1px rgba(var(--ok-rgb),.6)} .note.err{box-shadow:var(--sh-ust),inset 0 0 0 1px rgba(240,140,131,.6)}
@@ -65,9 +78,9 @@ button:not(:disabled):active,[role="button"]:active{transform:scale(.97)}
 .screen{animation:kirish .36s var(--ez) backwards}
 @keyframes kirish{from{opacity:0;transform:translateY(8px)}}
 .vt-bor .screen{animation:none}
-::view-transition-old(root){animation:vtKet .2s ease both}
-::view-transition-new(root){animation:vtKel .38s var(--ez) both}
-::view-transition-group(eshik){animation-duration:.46s;animation-timing-function:var(--ez-oyna)}
+::view-transition-old(root){animation:vtKet .16s ease both}
+::view-transition-new(root){animation:vtKel .28s var(--ez) both}
+::view-transition-group(eshik){animation-duration:.32s;animation-timing-function:var(--ez-oyna)}
 ::view-transition-old(eshik),::view-transition-new(eshik){height:100%;width:100%;object-fit:cover;overflow:clip}
 @keyframes vtKet{to{opacity:0}}
 @keyframes vtKel{from{opacity:0;transform:translateY(14px)}}
