@@ -149,7 +149,7 @@
     yon.appendChild(drEl("div", "gzt-kick", x.kubok));
     yon.appendChild(drEl("h2", "", bosh.h));
     lead.appendChild(yon);
-    lead.appendChild(drEl("p", "", bosh.p));
+    (bosh.p.length < 90 ? yon : lead).appendChild(drEl("p", "", bosh.p));      // qisqa matn sarlavha ostida, uzuni butun enida
     box.appendChild(lead);
 
     if (d.cup && d.cup.houses && d.cup.houses[0].p) {
@@ -219,6 +219,7 @@
         li.appendChild(drEl("span", "", f ? (f.nom[lang] || f.nom.uz) : r.fan));
         li.appendChild(drEl("b", "", r.name));
         li.appendChild(gztGerb(r.house));
+        li.setAttribute("role", "button"); li.tabIndex = 0;
         li.onclick = function () { try { odamOpen(r.uid, { name: r.name, house: r.house }); } catch (e) {} };
         ro.appendChild(li);
       });
@@ -264,27 +265,13 @@
       }
     });
   }
-  // Boshqa xatlar qolipida (owl-card); gazeta ekanini belgi, nomi va qo'sh chiziq bildiradi. O'chirilmaydi: ertaga yangisi keladi.
-  var GZT_BELGI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H4V8H20M20 15H13V13H20M20 19H13V17H20M11 19H4V13H11M20.33 4.67L18.67 3L17 4.67L15.33 3L13.67 4.67L12 3L10.33 4.67L8.67 3L7 4.67L5.33 3L3.67 4.67L2 3V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V3L20.33 4.67Z"/></svg>';
+  // Boshqa xatlar qolipida (owlQator); gazeta ekanini kichkina birinchi sahifasi bildiradi. O'chirilmaydi: ertaga yangisi keladi.
   function gztXat() {
     if (!gztBor()) { return null; }
-    var x = gztT(), yangi = !gztOqilgan(), bosh = gztBosh(gztData);
-    var c = drEl("div", "owl-card gzt-xat" + (yangi ? " owl-new" : ""));
-    var top = drEl("div", "owl-top gzt-xat-top");
-    var ic = drEl("span", "owl-ic gzt-xat-ic");
-    ic.innerHTML = GZT_BELGI;
-    top.appendChild(ic);
-    top.appendChild(drEl("span", "gzt-xat-nom", x.nom));
-    top.appendChild(drEl("span", "owl-when", "№ " + gztData.no));
-    if (yangi) { top.appendChild(drEl("span", "owl-seal")); }
-    c.appendChild(top);
-    c.appendChild(drEl("b", "owl-h", bosh.h));
-    if (bosh.p) { c.appendChild(drEl("p", "owl-p", bosh.p)); }
-    var b = drEl("button", "owl-cta", x.oqi);
-    b.type = "button";
-    b.addEventListener("click", gztOpen);
-    c.appendChild(b);
-    return c;
+    var x = gztT(), yangi = !gztOqilgan(), bosh = gztBosh(gztData), b = drEl("span", "ox-b gzt-belgi"), im = document.createElement("img");
+    im.src = IMG_DIR + "gazeta/kubok.jpg"; im.alt = "";
+    b.appendChild(document.createElement("i")); b.appendChild(im); b.appendChild(document.createElement("u"));
+    return owlQator({ belgi: b, kim: x.nom, vaqt: "\u2116 " + gztData.no, sar: bosh.h, matn: bosh.p, yangi: yangi, amal: yangi ? x.oqi : "", och: gztOpen });
   }
   function gztOpen() {
     ["scr-owl", "scr-hub", "scr-cat"].forEach(function (id) { try { $(id).classList.add("hidden"); } catch (e) {} });

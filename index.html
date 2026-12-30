@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/app.css?v=3a810d90">
 <link rel="stylesheet" href="css/asos.css?v=b042d596">
 <link rel="stylesheet" href="css/y-kutubxona.css?v=928c9fae">
-<link rel="stylesheet" href="css/y-suhbat.css?v=d909ebba">
+<link rel="stylesheet" href="css/y-suhbat.css?v=cedbf5bf">
 <link rel="stylesheet" href="css/y-profil.css?v=ced254af">
 <link rel="stylesheet" href="css/y-xogvarts.css?v=02d22881">
 <link rel="stylesheet" href="css/y-xonalar.css?v=7aa91c00">
@@ -1383,12 +1383,17 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
   </div>
 
   <div id="scr-chat" class="screen hidden">
-    <div class="cup-hdr">
+    <div class="cf-fon" id="chat-fon" aria-hidden="true"></div>
+    <div class="cup-hdr cf-bosh">
       <button class="back-btn" id="chat-back"><span style="font-size:13px">‹</span> <span id="chat-back-txt" data-xt="back">Ortga</span></button>
-      <div class="chat-head" id="chat-head">
-        <div id="chat-title-txt" class="chat-title" data-xt="chatTitle">Muloqot</div>
-        <div id="chat-sub" class="chat-sub"></div>
+      <div class="chat-head" id="chat-head" role="button" tabindex="0">
+        <span id="chat-head-av" class="hidden"></span>
+        <div class="cf-bosh-tx">
+          <div id="chat-title-txt" class="chat-title" data-xt="chatTitle">Muloqot</div>
+          <div id="chat-sub" class="chat-sub"></div>
+        </div>
       </div>
+      <button type="button" class="hub-ic" id="chat-azo" aria-label="A'zolar"></button>
     </div>
     <div class="chat-tabs">
       <button type="button" id="tab-global" class="chat-tab">Katta zal</button>
@@ -1411,9 +1416,13 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <div id="chat-banned" class="chat-banned hidden"></div>
     <div id="chat-dmnote" class="chat-banned hidden"></div>
     <form id="chat-form" class="chat-form" onsubmit="return false;">
-      <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Xabar yozing..." data-xt-ph="chatPh" autocomplete="off"></textarea>
-      <button type="submit" id="chat-send" class="chat-send" disabled>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      <button type="button" id="chat-oyin" class="cf-oyin hidden"></button>
+      <div class="cf-maydon">
+        <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Xabar yozing..." data-xt-ph="chatPh" autocomplete="off"></textarea>
+        <small id="chat-son" class="cf-son hidden" aria-live="polite"></small>
+      </div>
+      <button type="submit" id="chat-send" class="chat-send" disabled aria-label="Yuborish">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="pointer-events:none"><path d="M3.4 20.4 20.9 12.9a1 1 0 0 0 0-1.8L3.4 3.6a.9.9 0 0 0-1.3 1L4 10.7l8.6 1.3L4 13.300l-1.900 6.100a.9.9 0 0 0 1.300 1Z"/></svg>
       </button>
     </form>
     </div>
@@ -1924,21 +1933,21 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/09-xona-qolip.js?v=d9bd8183"></script>
 <script src="js/09-goya.js?v=e97bd2d6"></script>
 <script src="js/09-gazeta-olam.js?v=bd7408c6"></script>
-<script src="js/09-gazeta.js?v=e7ecf6b4"></script>
+<script src="js/09-gazeta.js?v=1b260c5c"></script>
 <script src="js/09-yoriqnoma.js?v=ec164cc4"></script>
 <script src="js/09-yol-havola.js?v=fd6bf244"></script>
 <script src="js/09-yoriqnoma-kutubxona.js?v=33a7375f"></script>
 <script src="js/09-yoriqnoma-fanlar.js?v=0a7defbe"></script>
 <script src="js/09-xarid.js?v=1d3d6378"></script>
 <script src="js/09-galleon.js?v=13ca25e2"></script>
-<script src="js/10-matnlar-chat-shaxmat.js?v=3af18e02"></script>
-<script src="js/11-chat.js?v=9b2c0f7e"></script>
+<script src="js/10-matnlar-chat-shaxmat.js?v=871646b9"></script>
+<script src="js/11-chat.js?v=d4049277"></script>
 <script src="js/12-shaxmat.js?v=a0846092"></script>
 <script src="js/12-shaxmat-turnir.js?v=56f5998f"></script>
 <script src="js/13-orqaga.js?v=abc648d6"></script>
 <script src="js/13-harakat.js?v=8d7bfde4"></script>
 <script src="js/14-ishga-tushirish.js?v=86c1c741"></script>
-<script src="js/15-pochta.js?v=121045a4"></script>
+<script src="js/15-pochta.js?v=00e064a6"></script>
 
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
     <defs>

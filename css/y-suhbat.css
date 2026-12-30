@@ -1,1 +1,285 @@
-/* YANGI KO'RINISH: suhbat (qoida: dizayn-tizimi/YANGI-KORINISH.md) */
+/* YANGI KO'RINISH: suhbat, boyo'g'li pochtasi, gazeta, Dambldor so'rovnomasi (qoida: dizayn-tizimi/YANGI-KORINISH.md).
+   Prefikslar: cf- suhbat, ox- pochta xati, gzt- gazeta, ank- so'rovnoma. */
+
+/* ==================== SUHBAT ====================
+   Har xonaning o'z joyi bor: Katta zal va fakultet xonasi - manzara, shaxsiy suhbat - manzarasiz, suhbatdosh rangida. */
+#scr-chat{padding:0;isolation:isolate}
+#scr-chat .hidden{display:none!important}
+.cf-fon{position:absolute;z-index:-1;left:0;right:0;top:0;height:250px;background:var(--bg) center 34%/cover no-repeat;pointer-events:none}
+.cf-fon::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,14,20,.72),rgba(11,14,20,.5) 34%,rgba(11,14,20,.86) 68%,var(--bg))}
+#scr-chat.cf-shaxsiy .cf-fon{height:120px;background:linear-gradient(rgba(var(--peer-rgb,151,161,174),.2),rgba(var(--peer-rgb,151,161,174),0))}
+#scr-chat.cf-shaxsiy .cf-fon::after{display:none}
+#scr-chat .cup-hdr{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0;padding:14px 14px 0}
+#scr-chat .hub-ic{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer}
+#scr-chat .hub-ic svg{width:22px;height:22px}
+.chat-head{margin:0;padding:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:var(--r-md)}
+.cf-bosh-tx{min-width:0;max-width:100%}
+.chat-people .chat-head{flex-direction:column;gap:0;cursor:default}
+#scr-chat .chat-title{font:600 var(--f24)/1.1 'Cormorant Garamond',serif;letter-spacing:.02em;text-transform:uppercase;color:var(--text);text-shadow:0 1px 14px rgba(11,14,20,.8)}
+.chat-sub{margin-top:3px;font:500 var(--f12)/1.25 'Manrope',sans-serif;color:#c3ccd9;min-height:15px}
+.chat-sub.typing{color:var(--ok)}
+.cf-shaxsiy .chat-head{justify-content:flex-start;text-align:left}
+#scr-chat.cf-shaxsiy .cf-bosh .chat-title{font:700 var(--f17)/1.2 'Manrope',sans-serif;letter-spacing:0;text-transform:none}
+.cf-shaxsiy .chat-tabs,.cf-shaxsiy .chat-adm{display:none!important}
+
+/* Odam belgisi */
+.cf-av{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(rgba(var(--pp-rgb),.3),rgba(var(--pp-rgb),.3)),var(--s1);color:var(--pp-hi);font:700 var(--f15)/1 'Manrope',sans-serif}
+.cf-av.orta{width:46px;height:46px;font-size:var(--f17)}
+.cf-av.katta{width:84px;height:84px;font-size:var(--f34)}
+.cf-av.kichik{width:26px;height:26px;font-size:var(--f12)}
+.cf-av.rasm img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.cf-av-g{position:absolute;right:-4px;bottom:-3px;width:18px;height:18px;object-fit:contain}
+.orta .cf-av-g{width:21px;height:21px} .katta .cf-av-g{width:36px;height:36px;right:-6px;bottom:-4px}
+
+/* Xonalar */
+.chat-tabs{margin:14px 14px 0;gap:4px;padding:4px;border:0;border-radius:var(--r-lg);background:rgba(21,26,35,.86)}
+.chat-tabs .chat-tab{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:0 8px;border-radius:var(--r-md);font:600 var(--f13)/1 'Manrope',sans-serif;color:var(--dim);transition:background-color .2s,color .2s,transform .16s var(--ez)}
+.chat-tabs .chat-tab.on{background:var(--s3);color:var(--text)}
+.chat-tab i{flex:none;display:block;width:18px;height:18px;opacity:.75} .chat-tab.on i{opacity:1}
+.chat-tab i svg,.chat-tab i img{display:block;width:100%;height:100%;object-fit:contain}
+.chat-tab-n{flex:none;min-width:20px;height:20px;margin:0;padding:0 6px;border-radius:99px;background:var(--tgm);color:var(--tgm-ink);font:700 var(--f12)/20px 'Manrope',sans-serif}
+.chat-adm{gap:6px;margin:8px 14px 0}
+.chat-adm button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;padding:6px 2px;border:0;border-radius:var(--r-md);background:rgba(21,26,35,.86);color:var(--dim)}
+.chat-adm button.on{background:var(--s3);color:var(--text)}
+.chat-adm-nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;font:600 var(--f12)/1.1 'Manrope',sans-serif}
+
+/* Xabarlar */
+#chat-messages{display:flex;flex-direction:column} #chat-messages>:first-child{margin-top:auto} #chat-messages>*{flex:none} #chat-messages>.cf-bosh-h:first-child{margin:auto 0}
+.chat-list{overflow-anchor:none;padding:10px 14px 14px;scrollbar-width:none}
+.chat-list::-webkit-scrollbar{display:none}
+.cf-sur .cm-day{position:sticky;top:0;z-index:2}
+.cm-day{margin:14px auto 8px;padding:6px 12px;border:0;border-radius:99px;background:var(--s2);color:var(--dim);font:600 var(--f12)/1 'Manrope',sans-serif}
+.cf-kun:first-child .cm-day{margin-top:2px}
+.cm-unread{display:flex;align-items:center;gap:12px;margin:18px 0 8px;padding:0;background:none;border-radius:0;color:var(--gold-hi);font:700 var(--f13)/1 'Manrope',sans-serif}
+.cm-unread::before,.cm-unread::after{content:"";flex:1;height:1px;background:rgba(var(--gold-rgb),.4)}
+.cm{position:relative;margin-top:2px}
+.cm.first{margin-top:14px}
+.cf-xona .cm:not(.me):not(.cm-join){padding-left:46px;min-height:0}
+.cf-xona .cm.first.last:not(.me){min-height:44px}
+.cm-av{position:absolute;left:0;top:0;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-touch-callout:none}
+.cm-av::after{content:"";position:absolute;inset:-4px -6px -6px -4px}
+.cm-name{display:flex;align-items:baseline;gap:8px;max-width:100%;margin:0 0 4px 2px;font:700 var(--f13)/1.25 'Manrope',sans-serif}
+.cm-name>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Unvon - hoshiyasiz, ism yonida jim turadi */
+#scr-chat .srd-b{flex:none;align-items:center;gap:4px;margin:0;padding:0;border:0;background:none;font:500 var(--f12)/1.25 'Manrope',sans-serif;letter-spacing:0;color:var(--dim)}
+#scr-chat .srd-b svg{width:12px;height:12px}
+.cm-b{max-width:88%;padding:9px 13px;border:0;border-radius:18px;background:var(--s1);font-size:var(--f15);line-height:1.42}
+.cf-xona .cm:not(.me) .cm-b{max-width:100%}
+.cm.me .cm-b{max-width:84%;background:linear-gradient(rgba(var(--me-rgb,151,161,174),.3),rgba(var(--me-rgb,151,161,174),.3)),var(--s1);color:var(--text)}
+.cm:not(.me):not(.first) .cm-b{border-top-left-radius:7px} .cm.last:not(.me) .cm-b{border-bottom-left-radius:18px} .cm:not(.me):not(.last) .cm-b{border-bottom-left-radius:7px}
+.cf-xona .cm.first:not(.me) .cm-b{border-top-left-radius:7px}
+.cm.me:not(.first) .cm-b{border-top-right-radius:7px} .cm.me.last .cm-b{border-bottom-right-radius:18px} .cm.me:not(.last) .cm-b{border-bottom-right-radius:7px}
+.cm-meta{right:12px;bottom:8px;gap:3px;font:500 var(--f11)/1 'Manrope',sans-serif;opacity:1;color:var(--dim)}
+.cm.me .cm-meta{color:#c9d0db}
+.cm-meta svg{display:block;width:14px;height:14px}
+.cm-sp{width:38px} .cm.me .cm-sp{width:56px} .cm-sp.ed{width:98px} .cm.me .cm-sp.ed{width:116px}
+.cm-b:not(.cm-chess) .cm-sp{height:1px}
+.cm-row>.cm-rx{margin:4px 0 2px;padding:0;gap:6px}
+/* Reaksiyasi bor xabarda joy ajratgich yo'q - vaqt matndan keyin alohida turadi */
+.cm-rx .rx,.rx{position:relative;min-height:30px;padding:0 10px;border-radius:99px;background:var(--s2);color:var(--text);font:600 var(--f13)/30px 'Manrope',sans-serif}
+.rx::after{content:"";position:absolute;inset:-6px -2px}
+.rx.me,.cm.me .rx.me{background:rgba(var(--me-rgb,151,161,174),.34);color:var(--text)} .cm.me .rx{background:var(--s2)}
+.cm-q{--q:var(--dim);max-width:100%;margin:1px 0 7px;padding:5px 10px;border-left:3px solid var(--q);border-radius:6px 10px 10px 6px;background:rgba(255,255,255,.07);line-height:1.35}
+.cm.me .cm-q{background:rgba(0,0,0,.2)}
+.cm-q b{color:var(--q);overflow:hidden;text-overflow:ellipsis} .cm-q span,.cm.me .cm-q span{color:var(--text);opacity:.85}
+.cm-at,.cm.me .cm-at{color:var(--gold-hi);text-decoration:none}
+.cm.hl:not(.me) .cm-b{box-shadow:inset 0 0 0 1.5px rgba(var(--me-rgb),.75)}
+.cm.emo .cm-b{padding:0 2px;background:none;font-size:var(--f40);line-height:1.15}
+.cm.emo .cm-meta{position:static;margin-left:8px;vertical-align:4px} .cm.emo .cm-sp{display:none}
+.cm.failed .cm-b{opacity:1;box-shadow:inset 0 0 0 1px rgba(240,140,131,.7)} .cm.failed .cm-meta{color:var(--xato)} .cm-err{margin:5px 4px 0;color:var(--xato);font:500 var(--f12)/1.35 'Manrope',sans-serif}
+.cm-swipe{border:0;background:var(--s3)}
+.cm.new{animation:cmIn .26s var(--ez) both}
+@keyframes cmFlash{0%,60%{opacity:.55}100%{opacity:1}}
+
+/* Fakultetga yangi kelgan o'quvchi */
+.cf-kel{display:flex;align-items:flex-start;gap:14px;width:100%;margin:12px 0 4px;padding:16px;border-radius:var(--r-lg);background:linear-gradient(100deg,rgba(var(--jc-rgb),.24),rgba(var(--jc-rgb),.05) 70%),var(--s1)}
+.cf-kel>img{flex:none;width:52px;height:60px;object-fit:contain}
+.cf-kel-t{flex:1;min-width:0}
+.cf-kel-n{font:600 var(--f20)/1.15 'Cormorant Garamond',serif;color:var(--text);overflow-wrap:anywhere} .cf-kel-n b{color:var(--jc-hi)}
+.cf-kel p{margin:5px 0 0;font:500 var(--f13)/1.45 'Manrope',sans-serif;color:var(--dim)}
+.cf-kel-o{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;min-height:20px} .cf-kel small{margin-left:auto;font:500 var(--f11)/1 'Manrope',sans-serif;color:var(--dim)}
+.cf-kel-b{min-height:44px;padding:0 18px;border:0;border-radius:var(--r-md);background:rgba(255,255,255,.1);color:var(--text);font:700 var(--f14)/1 'Manrope',sans-serif;cursor:pointer}
+.cf-kel-b:disabled{opacity:.45}
+.cf-kel .cm-rx{margin:10px 0 0;padding:0}
+
+/* O'yin taklifi */
+.cm .cm-b.cm-chess,.cm.me .cm-b.cm-chess{width:272px;max-width:100%;padding:0;overflow:hidden;white-space:normal;background:var(--s1);border-radius:var(--r-lg)}
+.cm-chess .cf-karta{padding:0 14px 14px}
+.cf-karta-r{display:flex;flex-direction:column;justify-content:flex-end;height:104px;margin:0 -14px 12px;padding:0 14px 8px;background:center 30%/cover no-repeat;position:relative;isolation:isolate}
+.cf-karta-r::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgba(21,26,35,.1),rgba(21,26,35,.55) 45%,var(--s1))}
+.cf-karta-r b{font:600 var(--f22)/1.1 'Cormorant Garamond',serif;color:var(--text)} .cf-karta-r span{margin-top:3px;font:500 var(--f12)/1.3 'Manrope',sans-serif;color:#c9d0db}
+.cf-karta .cmc-s{margin:0;font:500 var(--f14)/1.4 'Manrope',sans-serif;color:var(--dim)}
+.cf-vs{display:grid;gap:8px;margin-bottom:10px} .cf-vs-o{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px} .cf-vs-o.xira{opacity:.6}
+.cf-vs i{font:600 var(--f14)/1.2 'Manrope',sans-serif;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .cf-vs-o>b{font:700 var(--f17)/1 'Manrope',sans-serif}
+.cf-karta .cmc-b{min-height:44px;margin-top:12px;border:0;border-radius:var(--r-md);background:var(--s3);color:var(--text);font:700 var(--f14)/1 'Manrope',sans-serif}
+.cf-karta .cmc-b.gold{background:var(--tgm);color:var(--tgm-ink)}
+.cm-chess .cm-meta{right:12px;top:10px;bottom:auto;padding:4px 7px;border-radius:99px;background:rgba(11,14,20,.66);color:#dfe4ec!important}
+/* Muddati o'tgan taklif joy egallamaydi */
+.cm-chess .cf-karta.eski{padding:12px 14px} .cf-karta.eski .cf-karta-r{height:auto;margin:0;padding:0 48px 0 0;background:none!important} .cf-karta.eski .cf-karta-r::before,.cf-karta.eski .cf-karta-r span{display:none} .cf-karta.eski .cf-karta-r b{font:600 var(--f14)/1.3 'Manrope',sans-serif;color:var(--dim)} .cf-karta.eski .cmc-s{margin-top:2px;font-size:var(--f13)}
+
+/* Pastga tushish */
+.chat-down{right:14px;bottom:12px;width:46px;height:46px;border:0;background:var(--s3);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.chat-down b{background:var(--tgm);color:var(--tgm-ink);border-radius:99px;font:700 var(--f12)/20px 'Manrope',sans-serif}
+
+/* Yozish joyi */
+.chat-foot{border:0;padding:0 14px;background:var(--bg);box-shadow:0 -16px 20px -8px var(--bg);position:relative;z-index:1}
+.chat-form{gap:8px;padding:6px 0 calc(12px + var(--sab))}
+.cf-maydon{position:relative;flex:1;min-width:0;display:flex}
+.chat-form textarea{display:block;width:100%;min-height:48px;padding:13px 18px;border:0;border-radius:24px;background:var(--s2);color:var(--text);line-height:1.35;scrollbar-width:none;transition:box-shadow .16s}
+.chat-form textarea::placeholder{color:var(--dim);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .chat-form textarea:focus{box-shadow:inset 0 0 0 1.5px rgba(var(--me-rgb),.6)}
+.cf-son{position:absolute;right:16px;top:-22px;padding:4px 8px;border-radius:99px;background:var(--s3);color:var(--text);font:600 var(--f11)/1 'Manrope',sans-serif}
+.chat-send{width:48px;height:48px;min-width:48px;background:var(--tgm);color:var(--tgm-ink);transition:background-color .16s,color .16s,transform .16s var(--ez)}
+.chat-send:disabled{opacity:1;background:var(--s2);color:var(--xira)} .chat-send svg{margin-left:2px}
+.cf-oyin{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--s2);color:var(--dim);cursor:pointer} .cf-oyin svg{width:22px;height:22px}
+.chat-bar{gap:12px;padding:10px 0 4px 4px} .chat-bar-ic{color:var(--gold-hi)}
+.chat-bar-tx{border-left:3px solid var(--gold);padding-left:10px;line-height:1.35} .chat-bar-tx b{color:var(--text)}
+.chat-bar-x{align-items:center;justify-content:center;width:44px;height:44px;padding:0}
+.chat-at{padding:10px 0 4px} .chat-at button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--s2)}
+.chat-banned{padding:16px 8px calc(20px + var(--sab));font:500 var(--f14)/1.5 'Manrope',sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px}
+#chat-dmnote .cf-tugma{margin:0}
+
+/* Bo'sh, xato, yuklanmoqda */
+.cf-tugma{min-height:48px;margin-top:18px;padding:0 24px;border:0;border-radius:var(--r-md);background:var(--s2);color:var(--text);font:700 var(--f15)/1.2 'Manrope',sans-serif;cursor:pointer} .cf-tugma.asosiy{background:var(--tgm);color:var(--tgm-ink)}
+.cf-bosh-h{display:flex;flex-direction:column;align-items:center;padding:56px 20px 32px;text-align:center} .cf-bosh-h b{font:600 var(--f24)/1.15 'Cormorant Garamond',serif} .cf-bosh-h p{max-width:290px;margin:8px 0 0;font:500 var(--f14)/1.5 'Manrope',sans-serif;color:var(--dim)}
+.cf-bosh-ic{display:grid;place-items:center;width:64px;height:64px;margin-bottom:8px;border-radius:50%;background:var(--s2);color:var(--gold-hi)} .cf-bosh-ic svg{width:28px;height:28px}
+.cf-dm .cf-bosh-h{padding-top:20px}
+.cf-salom{display:flex;flex-wrap:wrap;justify-content:center;gap:8px} .cf-salom button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--s2);color:var(--text);font:600 var(--f14)/1 'Manrope',sans-serif;cursor:pointer}
+.cf-dmbosh{display:flex;flex-direction:column;align-items:center;width:100%;padding:28px 20px 16px;border:0;background:none;color:var(--text);cursor:pointer;font:inherit}
+.cf-dmbosh>b{margin-top:14px;max-width:100%;font:600 var(--f24)/1.15 'Cormorant Garamond',serif;overflow-wrap:anywhere} .cf-dmbosh>span:not(.cf-av){margin-top:3px;font:600 var(--f14)/1.3 'Manrope',sans-serif;color:var(--dim)} .cf-dmbosh small{margin-top:10px;max-width:260px;font:500 var(--f13)/1.45 'Manrope',sans-serif;color:var(--dim)}
+.cf-skel{padding:8px 0;animation:cfSkel 1.4s ease-in-out infinite alternate} .cf-skel i{display:block;height:44px;width:62%;margin:0 0 12px 46px;border-radius:18px;background:var(--s1)} .cf-skel i:nth-child(3n+2){width:48%} .cf-skel i:nth-child(3n){width:54%;margin-left:auto;background:var(--s2)}
+.cf-skel.qator i,.cf-skel.qator i:nth-child(n){width:auto;height:46px;margin:0 0 20px;border-radius:23px 14px 14px 23px;background:linear-gradient(90deg,var(--s2) 46px,transparent 46px 60px,var(--s1) 60px)}
+@keyframes cfSkel{from{opacity:.9}to{opacity:.45}}
+
+/* Odamlar ro'yxati: suhbatlar, a'zolar, o'qiganlar */
+.pp{position:relative;gap:14px;min-height:64px;padding:9px 0;border:0;border-radius:var(--r-md)}
+.pp+.pp::before{content:"";position:absolute;left:60px;right:0;top:0;height:1px;background:rgba(255,255,255,.055)}
+.cf-av.on::after{content:"";position:absolute;right:-1px;top:0;width:12px;height:12px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2.5px var(--bg)}
+.pp-1{display:flex!important;align-items:baseline;gap:8px;margin:0!important;color:var(--text)!important;overflow:hidden} .pp-1 b{flex:0 1 auto;min-width:48px;font:600 var(--f15)/1.3 'Manrope',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scr-chat .pp-1 .srd-b{flex:0 1 auto;min-width:0;display:flex;margin:0;font-size:var(--f12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #scr-chat .pp-1 .srd-b svg{align-self:center}
+.pp-tx .pp-2{margin-top:3px;font:500 var(--f13)/1.35 'Manrope',sans-serif;color:var(--dim)} .pp-tx .pp-2.on{color:var(--ok)}
+.pp-r{gap:6px;font:500 var(--f12)/1.2 'Manrope',sans-serif} .pp-r .cf-ball{font-size:var(--f12);color:var(--dim)} .cf-ball b{font:700 var(--f15)/1 'Manrope',sans-serif;color:var(--text)}
+.pp-n{min-width:22px;height:22px;border-radius:99px;background:var(--tgm);color:var(--tgm-ink);line-height:22px}
+.pp.yangi .pp-1 b{font-weight:800} .pp.yangi .pp-2{color:var(--text)}
+.pp.men .pp-1 b{color:var(--gold-hi)}
+.cf-yangi{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin-top:4px;padding:0;border:0;background:none;color:var(--text);font:600 var(--f15)/1.2 'Manrope',sans-serif;text-align:left;cursor:pointer} .cf-yangi i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--s2);color:var(--dim)} .cf-yangi svg{width:20px;height:20px}
+.cf-sozlama{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:24px;padding:0 16px;border:0;border-radius:var(--r-md);background:var(--s1);color:var(--dim);font:500 var(--f13)/1.3 'Manrope',sans-serif;text-align:left;cursor:pointer} .cf-sozlama i{display:flex} .cf-sozlama svg{width:18px;height:18px} .cf-sozlama span{flex:1} .cf-sozlama em{font-style:normal;font-weight:700;color:var(--text)}
+.chat-people{padding:0;background:var(--bg);animation:cfOna .3s var(--ez-oyna) both} @keyframes cfOna{from{transform:translateX(40px);opacity:0}}
+.chat-people-q{flex:none;min-height:48px;margin:16px 14px 0;padding:0 18px;border:0;border-radius:24px;background:var(--s2)} .chat-people-q::placeholder{color:var(--dim);opacity:1}
+.chat-people-f{gap:6px;padding:12px 14px 4px;overflow:visible} .chat-people-f button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:0 6px;border:0;border-radius:var(--r-md);background:var(--s1);color:var(--dim)} .chat-people-f button:first-child{flex-grow:1.6} .chat-people-f img{width:22px;height:24px;object-fit:contain;opacity:.8} .chat-people-f b{font:700 var(--f13)/1 'Manrope',sans-serif}
+.chat-people-f button.on{background:var(--s3);color:var(--text)} .chat-people-f button.on img{opacity:1}
+.chat-people-list{padding:8px 14px calc(20px + var(--sab));-webkit-overflow-scrolling:touch}
+.ci-t,.ci-t:first-child{margin:18px 0 6px;font:700 var(--f15)/1.2 'Manrope',sans-serif;color:var(--text)} .ci-t:first-child{margin-top:8px}
+#chat-info .pp-r{font-size:var(--f22)}
+
+/* Xabar menyusi va pastki oynalar */
+.chat-menu{background:rgba(5,7,12,.7);-webkit-backdrop-filter:none;backdrop-filter:none}
+.chat-menu-box{width:264px} .cm-ghost.cm{margin:0!important;padding:0!important;min-height:0!important}
+.chat-menu-rx{padding:4px;border:0;border-radius:99px;background:var(--s2);box-shadow:var(--sh-ust)} .chat-menu-rx button{width:42px;height:44px;line-height:44px;font-size:var(--f24)} .chat-menu-rx button.on{background:rgba(255,255,255,.16)}
+.chat-menu-list{border:0;border-radius:var(--r-lg);background:var(--s2);box-shadow:var(--sh-ust)} .chat-menu-box .chat-menu-list button{min-height:46px;padding:0 16px} .chat-menu-list button+button{border-top:0;box-shadow:inset 0 1px rgba(255,255,255,.055)}
+.chat-menu-list button.danger{color:var(--xato)} .chat-menu-h{padding:13px 16px 11px;font-size:var(--f13);border-bottom-color:rgba(255,255,255,.055)}
+.cf-vaqt{padding:10px 16px 12px;font:500 var(--f12)/1.2 'Manrope',sans-serif;color:var(--dim);box-shadow:inset 0 1px rgba(255,255,255,.055)}
+.chat-sheet.du-info-p{left:0;right:0;bottom:0;width:100%;max-width:none;padding:0 0 calc(12px + var(--sab))} .cf-past .chat-menu-list{border-radius:0;background:none;box-shadow:none;overflow-y:auto} .cf-past .chat-menu-list::before{content:"";display:block;width:36px;height:4px;margin:10px auto 6px;border-radius:2px;background:rgba(255,255,255,.2)}
+.chat-sheet-t{padding:12px 20px 4px;font:600 var(--f24)/1.15 'Cormorant Garamond',serif} .chat-sheet-n{padding:2px 20px 12px;font:500 var(--f14)/1.45 'Manrope',sans-serif}
+.cf-past .chat-menu-list button{min-height:54px;padding:0 20px;font-size:var(--f15)} .chat-sheet-t+button,.chat-sheet-n+button,.chat-sheet-h+button{border-top:0!important} .chat-sheet-h{padding:18px 20px 8px;border-top:0;font:700 var(--f15)/1.2 'Manrope',sans-serif;color:var(--text)} .chat-sheet-ck{color:var(--gold-hi)}
+.cf-oyinlar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:4px 16px 14px} .cf-past .cf-oyinlar button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;min-height:0;padding:4px 0;border:0;box-shadow:none;font:600 var(--f12)/1.2 'Manrope',sans-serif;text-align:center;color:var(--text)} .cf-oyinlar img{width:100%;aspect-ratio:11/13;border-radius:99px 99px var(--r-sm) var(--r-sm);object-fit:cover} .cf-oyinlar span{width:100%;overflow-wrap:break-word;hyphens:auto}
+@media (max-width:374px){.chat-tabs .chat-tab{padding:0 6px;gap:5px} .chat-tab:not(.on) i{display:none} #scr-chat .chat-title{font-size:var(--f20);letter-spacing:0}}
+@media (prefers-reduced-motion:reduce){.cf-skel,.chat-people,.cm.new{animation:none}}
+
+/* ==================== BOYO'G'LI POCHTASI ====================
+   Yangi xatlar yorug' yuzada, o'qilganlari sahifaning o'zida. Butun qator bosiladi. */
+.owl-head{padding:0 0 6px} #scr-owl .hub-ttl h1{font-size:clamp(20px,6.5vw,28px);white-space:nowrap}
+#scr-owl .owl-list{gap:0;margin:18px 0 0}
+.ox-h{margin:0 0 12px;font:700 var(--f15)/1.2 'Manrope',sans-serif;color:var(--text)}
+.ox-sek+.ox-sek{margin-top:32px}
+.ox-ro{margin:0 -6px;padding:0 6px}
+.ox-sek.yangi .ox-ro,.ox-hog{margin:0 -4px;padding:4px 14px;border-radius:var(--r-lg);background:var(--s1)}
+.ox-hog{padding-bottom:16px;margin-bottom:28px}
+.ox-q{position:relative;transition:opacity .22s,transform .28s var(--ez)}
+.ox-q.ketdi{opacity:0;transform:translateX(-24px)}
+.ox-q+.ox-q::before{content:"";position:absolute;left:72px;right:0;top:0;height:1px;background:rgba(255,255,255,.06)}
+.ox-m{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;width:100%;padding:16px 0;border:0;background:none;color:var(--text);text-align:left;font:inherit;cursor:pointer}
+.ox-m:not(:disabled):active{transform:scale(.985)}
+.ox-t{display:block;min-width:0}
+.ox-u{display:flex;align-items:baseline;gap:12px} .ox-k{flex:1;min-width:0;font:600 var(--f13)/1.3 'Manrope',sans-serif;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ox-v{flex:none;font:500 var(--f12)/1.3 'Manrope',sans-serif;color:var(--dim)}
+.ox-s{display:block;margin-top:4px;font:600 var(--f20)/1.18 'Cormorant Garamond',serif;color:var(--text);overflow-wrap:anywhere}
+.ox-p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:5px;font:500 var(--f14)/1.45 'Manrope',sans-serif;color:var(--dim);white-space:pre-line;overflow-wrap:anywhere}
+.ox-q:not(.yangi) .ox-m{padding-right:44px} .ox-q.yangi .ox-p{-webkit-line-clamp:3}
+.ox-a{display:inline-block;margin-top:9px;font:700 var(--f14)/1.3 'Manrope',sans-serif;color:var(--gold-hi)}
+.ox-ok{display:flex;align-items:center;gap:5px;margin-top:8px;font:600 var(--f13)/1.2 'Manrope',sans-serif;color:var(--ok)} .ox-ok svg{width:16px;height:16px}
+/* Yangi xat: chapda kichik nuqta */
+.ox-q.yangi .ox-k::before{content:"";display:inline-block;width:8px;height:8px;margin:0 7px 1px 0;border-radius:50%;background:var(--gold)}
+.ox-q:not(.yangi) .ox-s{font-size:var(--f17);color:#dbe1ea} .ox-q:not(.yangi) .ox-b img,.ox-q:not(.yangi) .ox-b svg{opacity:.8}
+.ox-del{position:absolute;right:-10px;bottom:6px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--xira);cursor:pointer} .ox-del svg{width:19px;height:19px}
+.ox-q:not(.yangi) .ox-del{top:50%;bottom:auto;margin-top:-22px} .ox-q.yangi .ox-t{padding-bottom:0}
+.ox-q.yangi .ox-m{padding-bottom:18px}
+/* Belgilar */
+.ox-b{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:var(--r-md);background:var(--s2);overflow:hidden;color:var(--dim)} .ox-b img{display:block;width:100%;height:100%;object-fit:cover}
+.ox-b.cf-av{width:52px;height:52px;margin:0 2px;border-radius:50%;overflow:visible;font-size:var(--f20);background:linear-gradient(rgba(var(--pp-rgb),.3),rgba(var(--pp-rgb),.3)),var(--s1);color:var(--pp-hi)} .ox-b.cf-av .cf-av-g{width:22px;height:22px;object-fit:contain}
+.ox-b.boyogli svg{width:28px;height:28px} .ox-b.muhr{background:none;overflow:visible} .ox-b.muhr svg{width:56px;height:56px}
+.ox-b.kub{background:radial-gradient(circle at 50% 40%,rgba(231,193,112,.28),transparent 70%),var(--s2)} .ox-b.kub img{object-fit:contain;padding:4px}
+.ox-b.foks{color:#fff3d6;background:linear-gradient(140deg,#d8462a,#f0a33b)} .ox-b.foks svg{width:30px;height:30px}
+.foks-q .ox-k{color:#f6c27a} .foks-q.yangi .ox-k::before{background:#f0a33b} .foks-q .ox-a{color:#f6c27a}
+/* Gazetaning kichkina birinchi sahifasi */
+.gzt-belgi{display:block;width:50px;height:62px;margin:0 3px;padding:4px 4px 0;border-radius:2px;background:#e9e2cf;color:#1d1a15;transform:rotate(-3deg);box-shadow:0 6px 14px rgba(0,0,0,.45)} .gzt-belgi i{display:block;height:9px;overflow:hidden;border-bottom:1px solid #1d1a15;font:700 6px/8px 'Cormorant Garamond',serif;text-align:center;text-transform:uppercase;white-space:nowrap;font-size:0}
+.gzt-belgi i::before{content:"";display:block;height:5px;margin:0 3px;background:#1d1a15} .gzt-belgi img{height:27px;margin-top:3px;filter:grayscale(1) sepia(.2)} .gzt-belgi u{display:block;height:14px;margin-top:3px;background:repeating-linear-gradient(#1d1a15 0 1px,transparent 1px 4px);opacity:.5}
+.ox-kut{display:flex;flex-direction:column;align-items:center;padding:64px 20px 32px;text-align:center} .ox-kut>svg{width:64px;height:64px;color:var(--gold-hi)} .ox-kut b{margin-top:16px;font:600 var(--f24)/1.15 'Cormorant Garamond',serif} .ox-kut p{margin:6px 0 0;font:500 var(--f14)/1.5 'Manrope',sans-serif;color:var(--dim)}
+.ox-kut.yo-lda>svg{animation:oxUch 1.6s ease-in-out infinite alternate} @keyframes oxUch{from{transform:translateY(5px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+.owl-set{margin-top:32px;padding:16px;border:0;background:var(--s1);gap:16px} .owl-set-tx b{font-size:var(--f15)} .owl-set-tx span{font-size:var(--f13);margin-top:4px} .owl-sw{width:52px;height:32px;border-radius:99px;background:var(--s3)}  .owl-sw::after{width:26px;height:26px} .owl-sw:checked{background:var(--tgm)} .owl-sw:checked::after{transform:translateX(20px);background:var(--tgm-ink)}
+#scr-owl .owl-cta,.ox-oyna .owl-cta{width:100%;height:auto;margin:0}
+.ox-hog{position:relative;overflow:hidden;padding-top:132px} .ox-hog-r{position:absolute;left:0;right:0;top:0;height:170px;background:center 30%/cover no-repeat} .ox-hog-r::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(21,26,35,0) 40%,var(--s1))} .ox-hog .ox-m{padding:0 0 16px;position:relative} .ox-hog .ox-s{font-size:var(--f24)} .ox-hog .ox-p{-webkit-line-clamp:4}
+
+/* Ochilgan xat */
+.ox-oyna{align-items:flex-end} .ox-p-oyna{max-width:440px}
+.ox-oh{justify-content:flex-start;gap:14px;padding:26px 18px 8px} .ox-oh .ox-b{flex:none;width:48px;height:48px} .ox-oh .ox-b svg{width:26px;height:26px} .ox-oh-t{flex:1;min-width:0} .ox-oh .ox-oh-t b{display:block;font:600 var(--f15)/1.3 'Manrope',sans-serif} .ox-oh-t small{display:block;margin-top:2px;font:500 var(--f13)/1.3 'Manrope',sans-serif;color:var(--dim)} .ox-oh>button{display:grid;place-items:center}
+.ox-ich{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 20px 8px} .ox-ot{margin:0;font:600 var(--f28)/1.12 'Cormorant Garamond',serif;color:var(--text);overflow-wrap:anywhere} .ox-op{margin:12px 0 0;font:500 var(--f15)/1.6 'Manrope',sans-serif;color:#d3dae4;white-space:pre-line;overflow-wrap:anywhere}
+.ox-ost{display:flex;align-items:center;gap:10px;padding:16px 20px calc(18px + var(--sab))} .ox-ost .ox-del{position:relative;right:0;bottom:0;flex:none;width:50px;height:50px;border-radius:var(--r-md);background:var(--s2);color:var(--dim)} .ox-ost .ox-del:only-child{margin-left:auto}
+.ox-son{margin:18px 0 4px;border-radius:var(--r-md);background:var(--s2);padding:4px 16px} .ox-son>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:12px 0} .ox-son>div+div{border-top:1px solid rgba(255,255,255,.06)} .ox-son dt{font:500 var(--f14)/1.3 'Manrope',sans-serif;color:var(--dim)} .ox-son dd{display:flex;align-items:center;gap:7px;margin:0;font:700 var(--f15)/1.3 'Manrope',sans-serif;text-align:right} .ox-son .pm-coin{width:16px;height:16px} .ox-son small{grid-column:1/-1;font:500 var(--f13)/1.45 'Manrope',sans-serif;color:var(--dim)}
+.kub-o .ox-oh .ox-b.kub{width:72px;height:72px}
+/* Foks xati: feniks ranglarida */
+.ox-p-oyna.foks-o{background:linear-gradient(rgba(214,72,40,.26),rgba(214,72,40,0) 220px),#17130f} .foks-o .ox-oh-t b{color:#f6c27a} .foks-b+.foks-b{margin-top:24px;padding-top:20px;border-top:1px solid rgba(240,150,80,.24)} .foks-b .goy-hl{display:inline-block;margin-top:10px;font-size:var(--f12)}
+.foks-j{display:flex;gap:12px;margin-top:14px;padding:14px;border-radius:var(--r-md);background:rgba(240,160,90,.1)} .foks-j img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover} .foks-j b{font:600 var(--f13)/1.3 'Manrope',sans-serif;color:#f6c27a} .foks-j p{margin:4px 0 0;font:500 var(--f15)/1.55 'Manrope',sans-serif;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.foks-o .ox-ost .owl-cta{background:#c9542f;color:#fff}
+@media (prefers-reduced-motion:reduce){.ox-kut.yo-lda>svg{animation:none}}
+
+/* ==================== KUNDALIK XABARNOMA ====================
+   Ko'rinishi egasi tanlagan eski gazeta - faqat harf, oraliq va bosiladigan joylar aniqlashtirildi. */
+#scr-gazeta{padding:8px 18px calc(36px + var(--sab,0px))}
+.gzt-hdr{left:14px;top:8px} .gzt-hdr .back-btn{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(29,26,21,.09);color:var(--gs)}
+.gzt-top{min-height:58px;padding:0 0 8px 54px;font:600 var(--f12)/1.3 'Manrope',sans-serif;color:#3a342a}
+.gzt-nom{padding-top:14px;letter-spacing:.005em}
+.gzt-sub{margin-top:8px;padding-bottom:14px;font:italic 600 var(--f17)/1.2 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:#3a342a}
+.gzt-kick,.gzt-elon b{margin-bottom:7px;font:700 var(--f12)/1.2 'Manrope',sans-serif;letter-spacing:0;text-transform:none}
+.gzt-lead{margin-top:16px;grid-template-columns:136px minmax(0,1fr);column-gap:16px;align-items:start} .gzt-jon.kubok{width:136px;height:136px}
+.gzt-lead h2{font-size:28px;line-height:1.02;margin:0 0 8px;overflow-wrap:break-word} .gzt-lead-m p{margin:0!important}
+#scr-gazeta p,#scr-gazeta .gzt-two p,#scr-gazeta .gzt-olam-u p{font-size:17px;line-height:1.3} .gzt-elon{margin-top:18px;padding:13px 14px;font-size:17px;line-height:1.3}
+.gzt-uy{gap:14px 20px;margin:18px 0;padding:16px 0} .gzt-uy li{gap:6px 8px;font-size:var(--f13)} .gzt-uy i{height:5px}
+.gzt-two,.gzt-olam-u{gap:18px} .gzt-two{padding-bottom:18px} .gzt-two article+article,.gzt-olam-u article+article{padding-left:18px} .gzt-two h3,.gzt-olam-u h3{font-size:22px;line-height:1.05;margin-bottom:7px;overflow-wrap:break-word}
+.gzt-two .gzt-jon{height:112px;margin-bottom:10px}
+.gzt-btn{min-height:44px;height:auto;margin-top:12px;border-radius:2px;font-size:var(--f14)}
+.gzt-olam,.gzt-win{margin-top:0;padding-top:18px} .gzt-win{margin-top:22px} .gzt-foot{gap:18px;margin-top:18px;padding-top:18px}
+#scr-gazeta .gzt-olam-u article:first-child p::first-letter{font-size:46px;line-height:.8;padding:5px 6px 0 0}
+.gzt-win li{height:46px;gap:12px;font-size:var(--f14)} .gzt-win li:active{background:rgba(29,26,21,.07)} .gzt-fan{width:28px;height:28px} .gzt-win .gzt-gerb{width:20px;height:22px}
+.gzt-win li b{max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .gzt-son{font-size:40px;margin-bottom:4px}
+.gzt-yoq{padding:80px 0!important}
+
+/* ==================== DAMBLDOR SO'ROVNOMASI ====================
+   Suhbat direktor xonasida o'tadi; savol javob tugmalariga yaqin, pastda. */
+.ank{padding:calc(var(--fs,0px) + 14px) 16px calc(var(--sab,0px) + 16px);background:var(--bg);isolation:isolate;align-items:stretch}
+.ank::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:380px;background:linear-gradient(rgba(11,14,20,.62),rgba(11,14,20,.45) 40%,var(--bg)),url(../img/sahna/goya.webp) center 30%/cover no-repeat}
+.ank>*{width:100%;max-width:440px;margin-left:auto;margin-right:auto}
+.ank-top{gap:14px} .ank-k{color:#c3ccd9} .ank-n{font:600 var(--f24)/1.1 'Cormorant Garamond',serif}
+.ank-x{width:44px;height:44px;border:0;background:rgba(21,26,35,.78);color:var(--text)}
+.ank-por{width:136px;height:136px} .ank-por img{box-shadow:0 0 0 3px rgba(11,14,20,.6),0 18px 40px -12px #000} .ank-halo{display:none} .ank.ixcham .ank-por,.ank.yoz .ank-por{width:56px;height:56px}
+.ank-dots{margin:16px 0 0} .ank-dots i{width:auto;flex:1;max-width:44px;height:4px;transition:background-color .3s} .ank-dots i.cur{width:auto;background:var(--gold-hi)} .ank.ixcham .ank-dots{margin:14px 0 0} .ank.ixcham .ank-dots i{max-width:none}
+.ank-chat{gap:8px;padding:16px 0 14px;scrollbar-width:none} .ank-chat::-webkit-scrollbar{display:none} .ank.ixcham .ank-chat>:first-child{margin-top:auto}
+.ank-q,.ank-a{flex:none;max-width:88%;padding:12px 16px;font:500 var(--f15)/1.45 'Manrope',sans-serif}
+.ank-q{border:0;border-radius:7px 18px 18px 18px;background:var(--s1)} .ank-a,.ank-a.ozgar{border:0;border-radius:18px 7px 18px 18px;background:linear-gradient(rgba(var(--gold-rgb),.28),rgba(var(--gold-rgb),.28)),var(--s1);align-items:center}
+.ank-ed{position:relative;width:26px;height:26px;margin:0 -6px 0 4px;background:rgba(255,255,255,.1);color:var(--text)} .ank-ed::after{content:"";position:absolute;inset:-10px}
+.ank-pas{gap:12px;padding-top:4px} .ank-tur{margin:0;font:600 var(--f13)/1.3 'Manrope',sans-serif}
+.ank-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:50vh} .ank-v{min-height:48px;padding:8px 12px;border:0;font:600 var(--f14)/1.25 'Manrope',sans-serif;text-align:left;background:var(--s1);gap:10px} .ank-v span{min-width:0;overflow-wrap:anywhere} .ank-v.on{background:rgba(var(--gold-rgb),.3)} .ank-v svg{width:20px;height:20px}
+.ank-vs .ank-v:last-child:nth-child(odd){grid-column:1/-1}
+.ank .ank-ok{height:auto;min-height:52px;background:var(--tgm);color:var(--tgm-ink)} .ank .ank-ok:disabled{opacity:1;background:var(--s2);color:var(--dim)} .ank .ank-skip{min-height:44px;font-size:var(--f14)}
+.ank-yoz textarea{min-height:52px;border:0;background:var(--s2);line-height:1.4} .ank-yoz .ank-ok{padding:0 20px}
+.ank-gal{border:0;background:var(--s3);box-shadow:none;bottom:-16px;padding:8px 14px} .ank-coin{box-shadow:none}
+@media (max-height:700px){.ank-por{width:104px;height:104px} .ank-v{min-height:44px} .ank-vs{gap:6px}}
+.cm.karta+.cm:not(.first),.cm.karta:not(.first){margin-top:10px}

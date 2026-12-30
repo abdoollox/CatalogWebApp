@@ -53,6 +53,10 @@
       'stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
   }
   var CHAT_SVG = {
+    zal: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V9.500L4.500 7V4H6v2h1V4h1.500v3L10 9.500V12h1V8.500L12 6l1 2.500V12h1V9.500L15.500 7V4H17v2h1V4h1.500v3L21 9.500V21h-6v-4a3 3 0 0 0-6 0v4H3Z"/></svg>',
+    xat: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 1.700l-10 6.100L2 6.700A2 2 0 0 1 4 5Zm-2 4 9.500 5.800a1 1 0 0 0 1 0L22 9v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9Z"/></svg>',
+    azolar: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11.500a3.750 3.750 0 1 0 0-7.500 3.750 3.750 0 0 0 0 7.500Zm0 1.800c-3.600 0-7 1.800-7 4.700 0 .9.700 1.500 1.600 1.500h10.800c.9 0 1.600-.6 1.600-1.500 0-2.900-3.400-4.700-7-4.700Zm7.300-1.900a3.200 3.200 0 1 0-1.700-6 5.600 5.600 0 0 1-.4 5.400c.6.400 1.300.6 2.100.6Zm.6 1.700c-.5 0-1 0-1.400.1 1.500 1.100 2.400 2.700 2.400 4.800 0 .5-.1 1-.3 1.400h2.900c.8 0 1.500-.6 1.500-1.400 0-2.900-2.500-4.900-5.100-4.900Z"/></svg>',
+    nuqtalar: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
     tayoq: chatSvg('<path d="m3 21 11-11"/><path d="m13 8 3 3"/><path d="M17 3v3M15.5 4.500h3M21 9v2M20 10h2M19.500 14.500v1"/>'),
     odam: chatSvg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
     oqildi: chatSvg('<path d="m2 12.5 4.5 4.5L16 7"/><path d="m11.5 16 1 1L22 7"/>'),
@@ -224,6 +228,81 @@
     el.textContent = text;
     return el;
   }
+  function chatEl(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    if (tag === "button") el.type = "button";
+    return el;
+  }
+
+  // Odam belgisi: ismining bosh harfi fakulteti rangida, burchagida gerbi (gerbKerak); direktorda - portret.
+  function chatAv(p, gerbKerak, cls) {
+    var hh = HOUSES[p.house] || HOUSES.none, av = chatEl("span", "cf-av" + (cls ? " " + cls : "")), im;
+    av.style.setProperty("--pp-rgb", hh.rgb || "151,161,174");
+    av.style.setProperty("--pp-hi", hh.hi || hh.accent || "var(--text)");
+    if (hh.direktor) {
+      im = cupCrestImg(p.house, 0);
+      if (im) { av.className += " rasm"; av.appendChild(im); return av; }
+    }
+    var harf = "";
+    try { harf = Array.from(String(p.name || "").normalize("NFKC").replace(/[^A-Za-z\u00c0-\u024f\u0400-\u04ff0-9]+/g, ""))[0] || ""; } catch (e) { harf = String(p.name || "").charAt(0); }
+    av.appendChild(document.createTextNode(harf ? harf.toUpperCase() : "?"));
+    if (gerbKerak && hh.img) { im = cupCrestImg(p.house, 0); im.className = "cf-av-g"; av.appendChild(im); }
+    return av;
+  }
+
+  // Yuklanmoqda / bo'sh / xato - uchalasi xabarlar joyida
+  function chatSkelet(n, qator) {
+    var b = chatEl("div", "cf-skel" + (qator ? " qator" : ""));
+    b.setAttribute("aria-label", L("loading"));
+    for (var i = 0; i < n; i++) b.appendChild(chatEl("i"));
+    return b;
+  }
+  function chatXato(fn) {
+    var b = chatEl("div", "cf-bosh-h");
+    b.appendChild(chatEl("b", "", L("chatUlanmadi")));
+    b.appendChild(chatEl("p", "", L("chatUlanmadiS")));
+    var t = chatEl("button", "cf-tugma", L("chatQayta"));
+    t.addEventListener("click", fn);
+    b.appendChild(t);
+    return b;
+  }
+  function chatBoshHolat() {
+    var b = chatEl("div", "cf-bosh-h");
+    if (chatIsDm(chatRoom)) {
+      var q = chatEl("div", "cf-salom");
+      L("chatSalom").forEach(function(m) {
+        var t = chatEl("button", "", m);
+        t.addEventListener("click", function() {
+          var inp = $("chat-input");
+          inp.value = m;
+          chatGrow(); chatSendState(); inp.focus();
+        });
+        q.appendChild(t);
+      });
+      if (chatBannedUntil === false && chatDmState === "ok") b.appendChild(q);
+      return b;
+    }
+    b.appendChild(chatEl("b", "", L("chatBoshT")));
+    b.appendChild(chatEl("p", "", L("chatBoshS")));
+    return b;
+  }
+  // Shaxsiy suhbatning boshi: kim bilan yozishyapmiz
+  function chatDmBosh() {
+    var p = chatPeerOf(chatRoom), b = chatEl("button", "cf-dmbosh");
+    b.appendChild(chatAv(p, true, "katta"));
+    b.appendChild(chatEl("b", "", p.name || "Sehrgar"));
+    if (HOUSES[p.house] && p.house !== "none") b.appendChild(chatEl("span", "", cupHouseName(p.house)));
+    b.appendChild(chatEl("small", "", L("chatDmBoshS")));
+    b.addEventListener("click", function() { odamOpen(p.uid, p); });
+    return b;
+  }
+
+  // Faqat belgidan iborat xabar (1-3 ta) pufaksiz, katta ko'rinadi
+  var chatEmoRe = null;
+  try { chatEmoRe = new RegExp("^(?:\\p{Extended_Pictographic}[\\ufe0f\\u200d\\u{1f3fb}-\\u{1f3ff}]*){1,3}$", "u"); } catch (e) {}
+  function chatEmo(m) { return !m.reply && !m.kind && !!chatEmoRe && String(m.text).length < 24 && chatEmoRe.test(String(m.text).replace(/\s+/g, "")); }
 
   // Matn + "@ism" lar ajratib ko'rsatiladi.
   function chatFillText(el, text) {
@@ -244,197 +323,217 @@
     return n ? "@" + n.toLowerCase() : "";
   }
 
+  /* Bolalarni kerakli tartibga keltiradi: bor bo'lsa joyida qoladi, yo'g'i olib tashlanadi. Butun ro'yxat qayta yasalmaydi -
+     rasmlar lipillamaydi, uzun suhbatda ham yangi xabar tez chiqadi. */
+  function chatJoyla(ota, nodes) {
+    var c = ota.firstChild, k;
+    nodes.forEach(function(n) { n.cfBor = true; });
+    while (c) { k = c.nextSibling; if (!c.cfBor) ota.removeChild(c); c = k; }
+    c = ota.firstChild;
+    nodes.forEach(function(n) {
+      n.cfBor = false;
+      if (c === n) c = c.nextSibling; else ota.insertBefore(n, c);
+    });
+  }
+
   function renderChat() {
     var box = $("chat-messages");
     if (!box) return;
-    var R = chatRooms[chatRoom];
+    var R = chatRooms[chatRoom], dm = chatIsDm(chatRoom);
     if (!R) return;
-    box.innerHTML = "";
-    if (!R.loaded) { box.appendChild(chatHint(L("loading"))); return; }
-    if (!R.msgs.length) { box.appendChild(chatHint(L("chatEmpty"))); return; }
+    box.classList.toggle("cf-dm", dm);
+    box.classList.toggle("cf-xona", !dm);
+    if (!R.loaded && !R.msgs.length) {
+      chatJoyla(box, [chatFails >= 2 ? chatXato(function() { chatFails = 0; renderChat(); chatPoll(); }) : chatSkelet(6)]);
+      return;
+    }
+    var eski = R.kesh || {}, kesh = R.kesh = {}, til = lang + (cupMe().house || "") + chatBannedUntil;
+    // Oldingi chizishdagi tugun: mazmuni o'zgarmagan bo'lsa o'zi qaytadi
+    function tugun(kalit, izi, yasa) {
+      var e = eski[kalit];
+      if (!e || e.izi !== izi) e = { izi: izi, el: yasa() };
+      kesh[kalit] = e;
+      return e.el;
+    }
+    var tepa = [];
+    if (dm && !R.more) tepa.push(tugun("dmbosh", til + JSON.stringify(chatPeerOf(chatRoom)), chatDmBosh));
+    if (!R.msgs.length) {
+      chatJoyla(box, tepa.concat([tugun("bosh", til + chatDmState, chatBoshHolat)]));
+      return;
+    }
+    if (R.loadingOld) tepa.push(tugun("eski", til, function() { return chatHint(L("loading")); }));
 
-    var meUid = chatUser().id || 0, myTag = chatMyTag();
-    var frag = document.createDocumentFragment();
-    if (R.loadingOld) frag.appendChild(chatHint(L("loading")));
-    var prev = null, lastDay = "", GAP = 5 * 60000, divided = false;
-
+    var meUid = chatUser().id || 0, myTag = chatMyTag(), GAP = 5 * 60000;
+    var prev = null, lastDay = "", divided = false, kunlar = [], kun = null;
     R.msgs.forEach(function(m, i) {
       var d = chatDate(m), day = chatDayKey(d), next = R.msgs[i + 1];
       if (day !== lastDay) {
-        var sep = document.createElement("div");
-        sep.className = "cm-day";
-        sep.textContent = chatDayLabel(d);
-        frag.appendChild(sep);
+        kun = { el: tugun("kun" + day, "", function() { return chatEl("div", "cf-kun"); }), ich: [] };
+        kun.ich.push(tugun("sana" + day, til + chatDayLabel(d), function() { return chatEl("div", "cm-day", chatDayLabel(d)); }));
+        kunlar.push(kun);
         lastDay = day;
         prev = null;
       }
       var mine = m.uid == meUid;
       if (R.divider && !divided && !m.tmp && !mine && m.id > R.divider) {
-        var bar = document.createElement("div");
-        bar.className = "cm-unread";
-        bar.id = "chat-unread-bar";
-        bar.textContent = L("chatUnreadBar");
-        frag.appendChild(bar);
+        kun.ich.push(tugun("yangi", til, function() {
+          var bar = chatEl("div", "cm-unread", L("chatUnreadBar"));
+          bar.id = "chat-unread-bar";
+          return bar;
+        }));
         divided = true;
         prev = null;
       }
-      if (m.kind === "join") { frag.appendChild(chatJoinCard(m, mine)); m.anim = false; prev = null; return; }
+      var izi = til + JSON.stringify(m, function(k, v) { return k === "anim" || k === "tries" ? undefined : v; }), yangi = !!(chatNewIds[m.id] || m.anim);
+      if (m.kind === "join") {
+        kun.ich.push(tugun(m.id, izi, function() { return chatJoinCard(m, mine, yangi); }));
+        m.anim = false; prev = null;
+        return;
+      }
       // Bir odamning 5 daqiqa ichidagi ketma-ket xabarlari bitta to'da bo'ladi.
       var first = !prev || prev.uid != m.uid || (d - chatDate(prev)) > GAP;
       var nd = next ? chatDate(next) : null;
-      var last = !next || next.kind || next.uid != m.uid || chatDayKey(nd) !== day || (nd - d) > GAP;
+      var last = !next || next.kind || next.uid != m.uid || chatDayKey(nd) !== day || (nd - d) > GAP ||
+        !!(R.divider && !divided && !next.tmp && !mine && next.id > R.divider);
       // Menga javob yoki meni @ism bilan chaqirishgan bo'lsa - ajratib ko'rsatiladi.
       var hl = !mine && ((m.reply && m.reply.uid == meUid) ||
         (myTag && String(m.text).toLowerCase().indexOf(myTag) >= 0));
+      kun.ich.push(tugun(m.id, izi + first + last + hl, function() { return chatQator(m, d, { mine: mine, first: first, last: last, hl: hl, dm: dm, yangi: yangi }); }));
+      m.anim = false;
+      prev = m;
+    });
+    chatNewIds = {};
+    kunlar.forEach(function(k) { chatJoyla(k.el, k.ich); });
+    chatJoyla(box, tepa.concat(kunlar.map(function(k) { return k.el; })));
+  }
 
-      var row = document.createElement("div");
-      row.className = "cm" + (mine ? " me" : "") + (first ? " first" : "") + (last ? " last" : "") +
-        (hl ? " hl" : "") + (m.st === "failed" ? " failed" : "") +
-        ((chatNewIds[m.id] || m.anim) ? " new" : "");
-      row.setAttribute("data-id", m.id);
+  function chatRxQator(m) {
+    var rx = chatEl("div", "cm-rx");
+    m.reactions.forEach(function(r) {
+      var pill = chatEl("button", "rx" + (r.me ? " me" : ""), r.e + " " + r.n);
+      pill.setAttribute("data-rx", r.e);
+      pill.setAttribute("aria-pressed", r.me ? "true" : "false");
+      rx.appendChild(pill);
+    });
+    return rx;
+  }
 
-      if (first && !mine && !chatIsDm(chatRoom)) {
-        var name = document.createElement("div");
-        name.className = "cm-name";
-        var nm = document.createElement("span");
-        nm.textContent = m.name || "Sehrgar";
-        nm.style.color = chatColor(m.house);
-        name.appendChild(nm);
-        unvonBelgi(name, m);
-        var hh = HOUSES[m.house];
-        if (hh && m.house !== "none" && (chatRoom === "global" || m.house !== chatRoomHouse(chatRoom))) {
-          var badge = document.createElement("span");
-          badge.className = "cm-house";
-          badge.textContent = (hh.crest ? hh.crest + " " : "") + cupHouseName(m.house);
-          badge.style.background = "rgba(" + (hh.rgb || "151,161,174") + ",.18)";
-          badge.style.color = hh.accent || "var(--accent)";
-          name.appendChild(badge);
-        }
-        row.appendChild(name);
-      }
-
-      var line = document.createElement("div");
-      line.className = "cm-row";
-      var b = document.createElement("div");
-      b.className = "cm-b";
-      if (m.reply) {
-        var q = document.createElement("div");
-        q.className = "cm-q";
-        q.setAttribute("data-jump", m.reply.id);
-        q.style.color = mine ? "inherit" : (m.reply.deleted ? "var(--dim)" : chatColor(m.reply.house));
-        var qb = document.createElement("b");
-        qb.textContent = m.reply.deleted ? L("chatDeletedMsg") : (m.reply.name || "Sehrgar");
-        q.appendChild(qb);
-        if (!m.reply.deleted) {
-          var qs = document.createElement("span");
-          qs.textContent = m.reply.kind === "join" ? L("chatJoinQuote") : m.reply.text;
-          q.appendChild(qs);
-        }
-        b.appendChild(q);
-      }
-      if (m.chess) { b.className += " cm-chess"; b.appendChild(chessChatCard(m)); }
-      else if (m.duel) { b.className += " cm-chess"; b.appendChild(duChatCard(m)); }
-      else if (m.tosh || m.mjang || m.poyga) { b.className += " cm-chess"; b.appendChild(tkChatCard(m)); }
-      else { chatFillText(b, m.text); }
-      var reacts = m.reactions || [];
-      if (reacts.length) {
-        var rx = document.createElement("div");
-        rx.className = "cm-rx" + (m.edited ? " ed" : "");
-        reacts.forEach(function(r) {
-          var pill = document.createElement("button");
-          pill.type = "button";
-          pill.className = "rx" + (r.me ? " me" : "");
-          pill.setAttribute("data-rx", r.e);
-          pill.textContent = r.e + " " + r.n;
-          rx.appendChild(pill);
-        });
-        b.appendChild(rx);
-      } else {
-        var sp = document.createElement("span");
-        sp.className = "cm-sp" + (m.edited ? " ed" : "");
-        b.appendChild(sp);
-      }
-      var meta = document.createElement("span");
-      meta.className = "cm-meta";
-      meta.appendChild(document.createTextNode((m.edited ? L("chatEdited") + " " : "") + chatHM(d)));
+  // Bitta xabar
+  function chatQator(m, d, o) {
+    var mine = o.mine, karta = !!(m.chess || m.duel || m.tosh || m.mjang || m.poyga), emo = !karta && chatEmo(m);
+    var row = chatEl("div", "cm" + (mine ? " me" : "") + (o.first ? " first" : "") + (o.last ? " last" : "") +
+      (o.hl ? " hl" : "") + (m.st === "failed" ? " failed" : "") + (emo ? " emo" : "") + (karta ? " karta" : "") + (o.yangi ? " new" : ""));
+    row.setAttribute("data-id", m.id);
+    if (o.first && !mine && !o.dm) {
+      var gerb = chatRoom === "global" || m.house !== chatRoomHouse(chatRoom);
+      var av = chatEl("button", "cm-av");
+      av.setAttribute("aria-label", L("chatProfil").replace("%s", m.name || "Sehrgar"));
+      av.appendChild(chatAv(m, gerb));
+      row.appendChild(av);
+      var name = chatEl("div", "cm-name"), nm = chatEl("span", "", m.name || "Sehrgar");
+      nm.style.color = (HOUSES[m.house] || HOUSES.none).hi || chatColor(m.house);
+      name.appendChild(nm);
+      unvonBelgi(name, m);
+      row.appendChild(name);
+    }
+    var line = chatEl("div", "cm-row"), b = chatEl("div", "cm-b");
+    if (m.reply) {
+      var q = chatEl("div", "cm-q");
+      q.setAttribute("data-jump", m.reply.id);
+      q.style.setProperty("--q", m.reply.deleted ? "var(--dim)" : (HOUSES[m.reply.house] || HOUSES.none).hi || chatColor(m.reply.house));
+      q.appendChild(chatEl("b", "", m.reply.deleted ? L("chatDeletedMsg") : (m.reply.name || "Sehrgar")));
+      if (!m.reply.deleted) q.appendChild(chatEl("span", "", m.reply.kind === "join" ? L("chatJoinQuote") : m.reply.text));
+      b.appendChild(q);
+    }
+    if (karta) { b.className += " cm-chess"; b.appendChild(chatOyinKarta(m)); }
+    else { chatFillText(b, m.text); }
+    // Vaqt to'daning oxirgi xabarida; holati bor (yuborilmoqda, tahrirlangan) xabarda doim. Aniq vaqt menyuda ham bor.
+    var vaqt = o.last || m.edited || m.st, rx = m.reactions && m.reactions.length;
+    if (vaqt && !karta) b.appendChild(chatEl("span", "cm-sp" + (m.edited ? " ed" : "")));
+    if (vaqt) {
+      var meta = chatEl("span", "cm-meta", (m.edited ? L("chatEdited") + " " : "") + chatHM(d));
       if (mine) {
         var st = document.createElement("span");
         st.innerHTML = CHAT_ICON[m.st || "sent"];
         meta.appendChild(st);
       }
       b.appendChild(meta);
-      line.appendChild(b);
-      if (!m.tmp) {
-        var sw = document.createElement("span");
-        sw.className = "cm-swipe";
-        sw.innerHTML = CHAT_SVG.reply;
-        line.appendChild(sw);
-      }
-      row.appendChild(line);
-      if (m.st === "failed" && m.err) {
-        var err = document.createElement("div");
-        err.className = "cm-err";
-        err.textContent = m.err;
-        row.appendChild(err);
-      }
-      frag.appendChild(row);
-      m.anim = false;
-      prev = m;
-    });
-    chatNewIds = {};
-    box.appendChild(frag);
+    }
+    line.appendChild(b);
+    if (rx) line.appendChild(chatRxQator(m));
+    if (!m.tmp) {
+      var sw = chatEl("span", "cm-swipe");
+      sw.innerHTML = CHAT_SVG.reply;
+      line.appendChild(sw);
+    }
+    row.appendChild(line);
+    if (m.st === "failed" && m.err) row.appendChild(chatEl("div", "cm-err", m.err));
+    return row;
+  }
+
+  /* O'yin taklifi kartasi. Holat matni va tugmani o'yinning o'z fayli beradi (chessChatCard, duChatCard, tkChatCard),
+     bu yerda faqat ko'rinishi yig'iladi: o'yin rasmi, ikki o'yinchi va hisob. */
+  function chatOyinKarta(m) {
+    var tur = m.chess ? "chess" : m.duel ? "duel" : m.tosh ? "tosh" : m.mjang ? "mjang" : "poyga", c = m[tur];
+    var asl = m.chess ? chessChatCard(m) : m.duel ? duChatCard(m) : tkChatCard(m);
+    var a = c.a || c.white || {}, b = c.b || c.black, nom = asl.querySelector(".cmc-h b"), izoh = asl.querySelector(".cmc-h span:not(.cmc-ic)");
+    var matn = (asl.querySelector(".cmc-s") || {}).textContent || "", tugma = asl.querySelector(".cmc-b");
+    var tugadi = c.status === "finished" && b, ketmoqda = c.status === "active" && b;
+    var k = chatEl("div", "cmc cf-karta" + (c.status === "waiting" || tugadi || ketmoqda ? "" : " eski"));
+    var r = chatEl("div", "cf-karta-r");
+    r.style.backgroundImage = "url(\"" + IMG_DIR + "sahna/" + tur + ".webp\")";
+    r.appendChild(chatEl("b", "", nom ? nom.textContent : ""));
+    if (izoh) r.appendChild(chatEl("span", "", izoh.textContent));
+    k.appendChild(r);
+    if (tugadi || ketmoqda) {
+      var hq = /\(([^()]*)\)\s*$/.exec(matn), his = hq ? hq[1].split(" : ") : ["", ""], xulosa = matn.slice(matn.lastIndexOf(" \u2014 ") + 3).replace(/\s*\([^()]*\)\s*$/, "");
+      if (tur === "chess" && tugadi) his = !c.winner ? ["\u00bd", "\u00bd"] : c.winner == a.uid ? ["1", "0"] : ["0", "1"];
+      var vs = chatEl("div", "cf-vs");
+      [a, b].forEach(function(p, i) {
+        var t = chatEl("span", "cf-vs-o" + (tugadi && c.winner && c.winner != p.uid ? " xira" : ""));
+        t.appendChild(chatAv(p, false, "kichik"));
+        t.appendChild(chatEl("i", "", p.name || "Sehrgar"));
+        t.appendChild(chatEl("b", "", his[i] || ""));
+        vs.appendChild(t);
+      });
+      k.appendChild(vs);
+      if (xulosa) k.appendChild(chatEl("div", "cmc-s", xulosa));
+    } else if (matn) k.appendChild(chatEl("div", "cmc-s", matn));
+    if (tugma) k.appendChild(tugma);
+    return k;
   }
 
   // Yangi saralangan o'quvchi: fakultet gerbi, xush kelibsiz va "Salom berish" (👋 javob).
-  function chatJoinCard(m, mine) {
+  function chatJoinCard(m, mine, yangi) {
     var hh = HOUSES[m.house] || HOUSES.none || {};
-    var row = document.createElement("div");
-    row.className = "cm cm-join" + ((chatNewIds[m.id] || m.anim) ? " new" : "");
+    var row = chatEl("div", "cm cm-join" + (yangi ? " new" : ""));
     row.setAttribute("data-id", m.id);
-    var card = document.createElement("div");
-    card.className = "cm-jc";
+    var card = chatEl("div", "cf-kel");
     card.style.setProperty("--jc-rgb", hh.rgb || "151,161,174");
-    card.style.setProperty("--jc-ac", hh.accent || "var(--accent)");
-    var img = cupCrestImg(m.house, 46);
+    card.style.setProperty("--jc-hi", hh.hi || "var(--text)");
+    var img = cupCrestImg(m.house, 0);
     if (img) card.appendChild(img);
-    var t = document.createElement("div");
-    t.className = "cm-jc-t";
-    var parts = L("chatJoinTitle").split("%s"), nm = document.createElement("b");
-    nm.textContent = m.name || "Sehrgar";
+    var tx = chatEl("div", "cf-kel-t"), parts = L("chatJoinTitle").split("%s"), t = chatEl("div", "cf-kel-n");
     t.appendChild(document.createTextNode(parts[0]));
-    t.appendChild(nm);
+    t.appendChild(chatEl("b", "", m.name || "Sehrgar"));
     t.appendChild(document.createTextNode(parts[1] || ""));
-    card.appendChild(t);
-    var sub = document.createElement("div");
-    sub.className = "cm-jc-s";
-    sub.textContent = L(mine ? "chatJoinMine" : "chatJoinSub").replace("%s", cupHouseName(m.house));
-    card.appendChild(sub);
-    var reacts = m.reactions || [];
-    if (reacts.length) {
-      var rx = document.createElement("div");
-      rx.className = "cm-rx";
-      reacts.forEach(function(r) {
-        var pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "rx" + (r.me ? " me" : "");
-        pill.setAttribute("data-rx", r.e);
-        pill.textContent = r.e + " " + r.n;
-        rx.appendChild(pill);
-      });
-      card.appendChild(rx);
-    }
+    tx.appendChild(t);
+    tx.appendChild(chatEl("p", "", L(mine ? "chatJoinMine" : "chatJoinSub").replace("%s", cupHouseName(m.house))));
+    var ost = chatEl("div", "cf-kel-o");
     if (!mine && chatBannedUntil === false) {
-      var w = document.createElement("button");
-      w.type = "button";
-      w.className = "cm-jc-w";
-      w.textContent = L("chatJoinWave");
-      w.addEventListener("click", function(e) { e.stopPropagation(); chatWave(m); });
-      card.appendChild(w);
+      var w = chatEl("button", "cf-kel-b", L("chatJoinWave"));
+      w.addEventListener("click", function(e) {
+        e.stopPropagation();
+        if (w.disabled) return;
+        w.disabled = true;                       // ikki marta bosilsa ikkita salom ketmasin
+        chatWave(m);
+      });
+      ost.appendChild(w);
     }
-    var h = document.createElement("div");
-    h.className = "cm-jc-h";
-    h.textContent = chatHM(chatDate(m));
-    card.appendChild(h);
+    ost.appendChild(chatEl("small", "", chatHM(chatDate(m))));
+    tx.appendChild(ost);
+    if (m.reactions && m.reactions.length) tx.appendChild(chatRxQator(m));
+    card.appendChild(tx);
     row.appendChild(card);
     return row;
   }
@@ -464,7 +563,7 @@
     if (bar) box.scrollTop = Math.max(0, bar.offsetTop - 56);
     else if (mode === "bottom" || mode === "divider") box.scrollTop = box.scrollHeight;
     else if (mode === "prepend") box.scrollTop = oldTop + (box.scrollHeight - oldH);
-    else box.scrollTop = oldTop;
+    else if (box.scrollTop !== oldTop) box.scrollTop = oldTop;
     chatScrolled();
   }
 
@@ -569,6 +668,8 @@
       .catch(function() {
         if (seq !== chatSeq) return;
         chatFails++;
+        chatSubUI();
+        if (!R.loaded && chatFails === 2) chatPaint("bottom");
         setTimeout(function() { if (seq === chatSeq) chatPoll(); },
           Math.min(15000, 1000 * Math.pow(2, chatFails)));
       });
@@ -605,6 +706,7 @@
     el.classList.toggle("typing", t.length > 0 || (chatIsDm(chatRoom) && !!chatLive.peerOnline));
     el.innerHTML = "";
     if (chatRoom === "dms") return;
+    if (chatFails > 1) { el.classList.remove("typing"); el.textContent = L("chatUlanmoqda"); return; }
     if (chatIsDm(chatRoom)) {
       // Shaxsiy suhbat: "yozmoqda" / "onlayn" / suhbatdoshning fakulteti.
       var p = chatPeerOf(chatRoom), ph = HOUSES[p.house];
@@ -619,7 +721,7 @@
       } else if (chatSeenText(chatLive.peerSeen || p.seen)) {
         el.textContent = chatSeenText(chatLive.peerSeen || p.seen);
       } else if (ph) {
-        el.textContent = (ph.crest ? ph.crest + " " : "") + cupHouseName(p.house);
+        el.textContent = cupHouseName(p.house);
       }
       return;
     }
@@ -632,8 +734,9 @@
       dots.className = "chat-dots";
       dots.innerHTML = "<i></i><i></i><i></i>";
       el.appendChild(dots);
-    } else if (chatLive.online) {
-      el.textContent = chatLive.online <= 1 ? L("chatOnlyYou") : L("chatOnline").replace("%s", chatLive.online);
+    } else {
+      var kimga = chatRoom === "global" ? L("chatHammaga") : chatLive.online > 1 ? cupHouseName(chatRoomHouse(chatRoom)) : cupHouseName(chatRoomHouse(chatRoom)) + " \u00b7 " + L("chatUyga");
+      el.textContent = chatLive.online > 1 ? L("chatOnline").replace("%s", chatLive.online) + " \u00b7 " + kimga : kimga;
     }
   }
 
@@ -667,11 +770,12 @@
         btn.type = "button";
         btn.textContent = L("chatDmUnblock");
         btn.addEventListener("click", function() { chatBlock(p, false); });
-        note.appendChild(document.createElement("br"));
+        btn.className = "cf-tugma";
         note.appendChild(btn);
       }
     }
     $("chat-form").classList.toggle("hidden", banned || dmNo);
+    $("chat-oyin").classList.toggle("hidden", !chatIsDm(chatRoom));
     if (banned || dmNo) { chatCancelCompose(); $("chat-at").classList.add("hidden"); }
   }
 
@@ -679,9 +783,9 @@
   function chatSheet(title, note, items) {
     chatCloseMenu();
     var ov = document.createElement("div");
-    ov.className = "chat-menu";
+    ov.className = "chat-menu cf-past";
     var panel = document.createElement("div");
-    panel.className = "chat-sheet";
+    panel.className = "chat-sheet du-info-p";      // du-info-p: umumiy oyna ko'rinishi va surib yopish
     var list = document.createElement("div");
     list.className = "chat-menu-list";
     if (title) {
@@ -704,12 +808,24 @@
         list.appendChild(h);
         return;
       }
+      if (it.rasmlar) {                     // rasmli kataklar (o'yinga chaqirish)
+        var g = chatEl("div", "cf-oyinlar");
+        it.rasmlar.forEach(function(o) {
+          var k = chatEl("button", ""), im = document.createElement("img");
+          im.src = IMG_DIR + "hub/" + o.rasm + ".webp"; im.alt = "";
+          k.appendChild(im);
+          k.appendChild(chatEl("span", "", o.label));
+          k.addEventListener("click", function() { chatCloseMenu(); o.fn(); });
+          g.appendChild(k);
+        });
+        list.appendChild(g);
+        return;
+      }
       var btn = document.createElement("button");
       btn.type = "button";
       if (it.danger) btn.className = "danger";
       var ic = document.createElement("i");
-      ic.innerHTML = it.icon || "";
-      btn.appendChild(ic);
+      if (it.icon) { ic.innerHTML = it.icon; btn.appendChild(ic); }
       btn.appendChild(document.createTextNode(it.label));
       if (it.on) {
         var ck = document.createElement("span");
@@ -722,7 +838,8 @@
     });
     panel.appendChild(list);
     ov.appendChild(panel);
-    ov.addEventListener("click", function(e) { if (e.target === ov) chatCloseMenu(); });
+    // Uzoq bosib qo'yib yuborilganda ayrim telefonlar shu joyga "bosildi" deb yuboradi - oyna darhol yopilib ketmasin
+    ov.addEventListener("click", function(e) { if (e.target === ov && Date.now() - chatSuppressClick > 400) chatCloseMenu(); });
     $("scr-chat").appendChild(ov);
     chatMenuEl = ov;
   }
@@ -756,18 +873,21 @@
   }
 
   // Shaxsiy suhbat sarlavhasi bosilganda: bloklash / blokdan chiqarish.
+  function chatOyinlar() {
+    return [["chess", function() { chessAnnounce(chatRoom); }], ["duel", function() { duInvite(chatRoom); }], ["tosh", function() { tkInvite("tosh", chatRoom); }],
+      ["mjang", function() { tkInvite("mjang", chatRoom); }], ["poyga", function() { tkInvite("poyga", chatRoom); }]].map(function(o) {
+      return { rasm: o[0], label: gztTurNom(o[0]), fn: o[1] };
+    });
+  }
+  function chatOyinSheet() { chatSheet(L("chatOyinga"), chatPeerOf(chatRoom).name || "Sehrgar", [{ rasmlar: chatOyinlar() }]); }
   function chatPeerSheet() {
     var p = chatPeerOf(chatRoom), blocked = chatDmState === "blocked_by_me";
-    chatSheet(p.name || "Sehrgar", null, [
-      { icon: CHAT_SVG.odam, label: odamX().peer, fn: function() { odamOpen(p.uid, p); } },
-      { icon: CHESS_IC.swords, label: L("chatChess"), fn: function() { chessAnnounce(chatRoom); } },
-      { icon: CHAT_SVG.tayoq, label: duT().chatDuel, fn: function() { duInvite(chatRoom); } },
-      { icon: CHAT_SVG.tayoq, label: tkT().tosh.peer, fn: function() { tkInvite("tosh", chatRoom); } },
-      { icon: CHAT_SVG.tayoq, label: tkT().mjang.peer, fn: function() { tkInvite("mjang", chatRoom); } },
-      { icon: CHAT_SVG.tayoq, label: tkT().poyga.peer, fn: function() { tkInvite("poyga", chatRoom); } },
-      blocked ?
+    var q = [{ icon: CHAT_SVG.odam, label: odamX().peer, fn: function() { odamOpen(p.uid, p); } }];
+    if (chatDmState === "ok" && chatBannedUntil === false) q.push({ head: L("chatOyinga") }, { rasmlar: chatOyinlar() });
+    q.push(blocked ?
       { icon: CHAT_SVG.unban, label: L("chatDmUnblock"), fn: function() { chatBlock(p, false); } } :
-      { icon: CHAT_SVG.ban, label: L("chatDmBlock"), danger: true, fn: function() { chatBlock(p, true); } }]);
+      { icon: CHAT_SVG.ban, label: L("chatDmBlock"), danger: true, fn: function() { chatBlock(p, true); } });
+    chatSheet(p.name || "Sehrgar", null, q);
   }
 
   function chatBlock(p, on) {
@@ -1183,6 +1303,7 @@
       m.reactions.forEach(function(r) { rn += r.n || 0; });
       item(gx, CHAT_SVG.kayfiyat, L("chatReacts"), function() { chatInfo(m, "react"); }, false, rn ? String(rn) : null);
     }
+    var vd = chatDate(m), vaqt = chatEl("div", "cf-vaqt", chatDayLabel(vd) + ", " + chatHM(vd));
     // 2) Odam (o'z xabarida yo'q)
     if (!own && !m.tmp) {
       var hh = HOUSES[m.house] || {}, bosh = document.createElement("div");
@@ -1210,9 +1331,11 @@
         }, true, L("chatBlockS") + " ›");
       }
     }
+    if (gx.querySelector("button")) gx.appendChild(vaqt);
     [gx, go, ga].forEach(function(g) { if (g.querySelector("button")) panel.appendChild(g); });
     ov.appendChild(panel);
-    ov.addEventListener("click", function(e) { if (e.target === ov) chatCloseMenu(); });
+    // Uzoq bosib qo'yib yuborilganda ayrim telefonlar shu joyga "bosildi" deb yuboradi - oyna darhol yopilib ketmasin
+    ov.addEventListener("click", function(e) { if (e.target === ov && Date.now() - chatSuppressClick > 400) chatCloseMenu(); });
     ov.addEventListener("contextmenu", function(e) { e.preventDefault(); chatCloseMenu(); });
 
     // Bosilgan xabarning nusxasi xiralashgan fon ustida aniq turadi (Telegramdagidek).
@@ -1221,7 +1344,7 @@
     ghost.className = bub.closest(".cm").className.replace(/\b(new|flash)\b/g, "") + " cm-ghost";
     ghost.style.left = (r.left - hr.left) + "px";
     ghost.style.top = (r.top - hr.top) + "px";
-    ghost.style.width = r.width + "px";
+    ghost.style.width = Math.ceil(r.width + 1) + "px";
     ghost.appendChild(bub.cloneNode(true));
     ov.insertBefore(ghost, panel);
     host.appendChild(ov);
@@ -1232,7 +1355,10 @@
     var left = Math.max(8, Math.min(W - bw - 8, own ? x + r.width - bw : x));
     var top = y + r.height + 8;
     if (top + bh > H - 8) top = y - bh - 8;
-    if (top < 8) top = Math.max(8, (H - bh) / 2);
+    if (top < 8) {                               // yuqoriga ham, pastga ham sig'masa: xabar nusxasi menyu tepasiga ko'chadi
+      top = Math.max(8, H - bh - 12);
+      ghost.style.top = Math.max(8, Math.min(y, top - r.height - 8)) + "px";
+    }
     panel.style.left = left + "px";
     panel.style.top = top + "px";
   }
@@ -1288,6 +1414,7 @@
     chatShowView();
     chatFootUI();
     if (room === "dms") {
+      if (!chatDmIzi) chatDmKut();
       chatSeq++;
       if (chatCtl) { try { chatCtl.abort(); } catch (e) {} chatCtl = null; }
       chatLoadDms();
@@ -1316,6 +1443,8 @@
     setChatRoom("dm:" + peer.uid);
   }
 
+  var chatDmIzi = "";         // ekrandagi suhbatlar ro'yxatining izi: o'zgarmasa qayta chizilmaydi
+  function chatDmKut() { chatDmIzi = ""; chatJoyla($("chat-dms"), [chatSkelet(6, true)]); }
   function chatLoadDms() {
     var d = chatInitData();
     if (!d) return;
@@ -1325,43 +1454,26 @@
         res.dms.forEach(function(x) { chatPeers[x.peer.uid] = x.peer; });
         if (res.settings) chatDmSet = res.settings;
         chatRenderDms(res.dms);
-      }).catch(function() {});
+      }).catch(function() {
+        if (chatRoom !== "dms" || chatDmIzi) return;
+        chatJoyla($("chat-dms"), [chatXato(function() { chatDmKut(); chatLoadDms(); })]);
+      });
   }
 
-  // Bitta odam qatori: fakultet gerbi (onlayn bo'lsa yashil nuqta), ism, izoh, o'ng tomon.
-  function chatPersonRow(p, sub, subOn, right, badge) {
-    var hh = HOUSES[p.house] || HOUSES.none;
-    var row = document.createElement("button");
-    row.type = "button";
-    row.className = "pp";
-    var av = document.createElement("span");
-    av.className = "pp-av" + (p.online ? " on" : "");
-    av.style.setProperty("--pp-rgb", hh.rgb || "151,161,174");
-    av.textContent = hh.crest || "?";
-    var tx = document.createElement("span");
-    tx.className = "pp-tx";
-    var nm = document.createElement("b");
-    nm.textContent = p.name || "Sehrgar";
-    nm.style.color = hh.accent || "var(--text)";
-    unvonBelgi(nm, p);
-    var sb = document.createElement("span");
-    sb.textContent = sub;
-    if (subOn) sb.className = "on";
-    tx.appendChild(nm);
-    tx.appendChild(sb);
-    var r = document.createElement("span");
-    r.className = "pp-r";
-    if (right) {
-      var rt = document.createElement("span");
-      if (right.charAt(0) === "<") rt.innerHTML = right; else rt.textContent = right;
-      r.appendChild(rt);
-    }
-    if (badge) {
-      var bd = document.createElement("span");
-      bd.className = "pp-n";
-      bd.textContent = chatBadge(badge);
-      r.appendChild(bd);
-    }
+  // Bitta odam qatori: belgisi (onlayn bo'lsa yashil nuqta), ismi, unvoni, izoh, o'ng tomon. o: {vaqt, badge, gerb}
+  function chatPersonRow(p, sub, subOn, right, badge, o) {
+    o = o || {};
+    var row = chatEl("button", "pp" + (badge ? " yangi" : ""));
+    var av = chatAv(p, !o.gerbsiz, "orta");
+    if (p.online) av.className += " on";
+    var tx = chatEl("span", "pp-tx"), bosh = chatEl("span", "pp-1");
+    bosh.appendChild(chatEl("b", "", p.name || "Sehrgar"));
+    unvonBelgi(bosh, p);
+    tx.appendChild(bosh);
+    if (sub) tx.appendChild(chatEl("span", "pp-2" + (subOn ? " on" : ""), sub));
+    var r = chatEl("span", "pp-r");
+    if (right) r.appendChild(typeof right === "string" ? chatEl("span", "", right) : right);
+    if (badge) r.appendChild(chatEl("span", "pp-n", chatBadge(badge)));
     row.appendChild(av);
     row.appendChild(tx);
     row.appendChild(r);
@@ -1369,42 +1481,52 @@
   }
 
   function chatRenderDms(list) {
-    var box = $("chat-dms"), me = chatUser().id || 0;
-    box.innerHTML = "";
-    var set = document.createElement("button");
-    set.type = "button";
-    set.className = "chat-dms-set";
-    set.innerHTML = "<i>" + CHAT_SVG.lock + "</i>";
-    var sl = document.createElement("span");
-    sl.textContent = L("chatDmWhoShort");
-    var sv = document.createElement("em");
-    sv.textContent = chatPrivacyLabel(chatDmSet && chatDmSet.privacy) + " ›";
-    set.appendChild(sl);
-    set.appendChild(sv);
-    set.addEventListener("click", chatPrivacySheet);
-    box.appendChild(set);
+    var box = $("chat-dms"), me = chatUser().id || 0, izi = lang + JSON.stringify([list, chatDmSet]) + new Date().getHours();
+    if (izi === chatDmIzi) return;
+    chatDmIzi = izi;
+    var q = [];
     if (!list.length) {
-      var empty = document.createElement("div");
-      empty.className = "chat-dms-empty";
-      empty.appendChild(document.createTextNode(L("chatDmEmpty")));
-      var go = document.createElement("button");
-      go.type = "button";
-      go.textContent = L("chatDmFind");
+      var empty = chatEl("div", "cf-bosh-h");
+      var ic = chatEl("span", "cf-bosh-ic"); ic.innerHTML = CHAT_SVG.xat;
+      empty.appendChild(ic);
+      empty.appendChild(chatEl("p", "", L("chatDmEmpty")));
+      var go = chatEl("button", "cf-tugma asosiy", L("chatDmFind"));
       go.addEventListener("click", function() { chatOpenPeople("global"); });
-      empty.appendChild(document.createElement("br"));
       empty.appendChild(go);
-      box.appendChild(empty);
-      return;
+      q.push(empty);
+    } else {
+      var today = chatDayKey(new Date()), ro = chatEl("div", "cf-ro");
+      list.forEach(function(x) {
+        var d = chatDate(x.last), when = chatDayKey(d) === today ? chatHM(d) : chatDayLabel(d);
+        var row = chatPersonRow(x.peer, (x.last.uid == me ? L("chatDmYou") : "") + x.last.text, false, when, x.unread);
+        row.addEventListener("click", function() { chatOpenDm(x.peer); });
+        ro.appendChild(row);
+      });
+      q.push(ro);
+      var ya = chatEl("button", "cf-yangi"), yi = chatEl("i"); yi.innerHTML = CHAT_SVG.edit;
+      ya.appendChild(yi);
+      ya.appendChild(document.createTextNode(L("chatYangiDm")));
+      ya.addEventListener("click", function() { chatOpenPeople("global"); });
+      q.push(ya);
     }
-    var today = chatDayKey(new Date());
-    list.forEach(function(x) {
-      var d = chatDate(x.last);
-      var when = chatDayKey(d) === today ? chatHM(d) : chatDayLabel(d);
-      var sub = (x.last.uid == me ? L("chatDmYou") : "") + x.last.text;
-      var row = chatPersonRow(x.peer, sub, false, when, x.unread);
-      row.addEventListener("click", function() { chatOpenDm(x.peer); });
-      box.appendChild(row);
-    });
+    var set = chatEl("button", "cf-sozlama"), si = chatEl("i"); si.innerHTML = CHAT_SVG.lock;
+    set.appendChild(si);
+    set.appendChild(chatEl("span", "", L("chatDmWhoShort")));
+    set.appendChild(chatEl("em", "", chatPrivacyLabel(chatDmSet && chatDmSet.privacy)));
+    set.addEventListener("click", chatPrivacySheet);
+    q.push(set);
+    chatJoyla(box, q);
+  }
+
+  // A'zolar qatorida qisqa vaqt: "3 daqiqa oldin", "5 soat oldin", "kecha 21:10"
+  function chatSeenQisqa(iso) {
+    var d = new Date(iso || 0), daq = Math.floor((Date.now() - d.getTime()) / 60000);
+    if (!iso || isNaN(d.getTime())) return "";
+    if (daq < 1) return L("chatHozirO");
+    if (daq < 60) return L("chatDaqO").replace("%s", daq);
+    if (daq < 720) return L("chatSoatO").replace("%s", Math.floor(daq / 60));
+    if (daq > 60 * 24 * 60) return L("chatSeenLong");
+    return chatDayLabel(d).toLowerCase() + (daq < 2880 ? " " + chatHM(d) : "");
   }
 
   // A'zolar oynasi: xonadagi hamma (Katta zalda - fakultet bo'yicha saralash).
@@ -1415,15 +1537,17 @@
     $("chat-people-title").textContent = room === "global" ? L("chatGlobalTitle") : cupHouseName(chatRoomHouse(room));
     $("chat-people-sub").textContent = "";
     $("chat-people-f").innerHTML = "";
-    $("chat-people-list").innerHTML = "";
-    $("chat-people-list").appendChild(chatHint(L("loading")));
+    chatJoyla($("chat-people-list"), [chatSkelet(8, true)]);
+    $("chat-people-list").scrollTop = 0;
     $("chat-people").classList.remove("hidden");
     chatGet({ members: room })
       .then(function(res) {
         if (!chatPeople || chatPeople.room !== room || !(res && res.ok)) return;
         chatPeople.list = res.members;
         chatRenderPeople();
-      }).catch(function() {});
+      }).catch(function() {
+        if (chatPeople && chatPeople.room === room && !chatPeople.list) chatJoyla($("chat-people-list"), [chatXato(function() { chatOpenPeople(room); })]);
+      });
   }
 
   function chatClosePeople() {
@@ -1440,8 +1564,7 @@
     $("chat-info-title").textContent = L("chatInfoT");
     $("chat-info-sub").textContent = "";
     var box = $("chat-info-list");
-    box.innerHTML = "";
-    box.appendChild(chatHint(L("loading")));
+    chatJoyla(box, [chatSkelet(5, true)]);
     $("chat-info").classList.remove("hidden");
     chatAct(chatRoom, { action: "info", id: m.id }).then(function(res) {
       if (chatInfoId !== m.id) return;
@@ -1459,8 +1582,7 @@
       t.textContent = sarlavha;
       box.appendChild(t);
       royxat.forEach(function(p) {
-        var hh = HOUSES[p.house] || {};
-        var row = chatPersonRow(p, p.uid == me ? L("chatYou") : (HOUSES[p.house] ? (hh.crest ? hh.crest + " " : "") + cupHouseName(p.house) : ""), false, ong ? ong(p) : "");
+        var row = chatPersonRow(p, p.uid == me ? L("chatYou") : (HOUSES[p.house] ? cupHouseName(p.house) : ""), false, ong ? ong(p) : "");
         row.addEventListener("click", function() { odamOpen(p.uid, { name: p.name, house: p.house }); });
         box.appendChild(row);
       });
@@ -1484,12 +1606,12 @@
     if (chatPeople.room === "global") {
       ["all"].concat(CHAT_HOUSES).forEach(function(h) {
         var n = h === "all" ? all.length : all.filter(function(m) { return m.house === h; }).length;
-        var hh = HOUSES[h];
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = (h === "all" ? L("chatAll") : (hh.crest ? hh.crest + " " : "") + cupHouseName(h)) + " " + n;
-        if (f === h) { btn.className = "on"; if (hh) btn.style.color = hh.accent; }
-        btn.addEventListener("click", function() { chatPeople.filter = h; chatRenderPeople(); });
+        var btn = chatEl("button", f === h ? "on" : ""), im = h === "all" ? null : cupCrestImg(h, 0);
+        btn.setAttribute("aria-pressed", f === h ? "true" : "false");
+        if (im) { btn.appendChild(im); btn.setAttribute("aria-label", cupHouseName(h) + ", " + n); btn.style.setProperty("--pp-rgb", HOUSES[h].rgb); }
+        else btn.appendChild(chatEl("span", "", L("chatAll")));
+        btn.appendChild(chatEl("b", "", String(n)));
+        btn.addEventListener("click", function() { chatPeople.filter = h; chatRenderPeople(); $("chat-people-list").scrollTop = 0; });
         fb.appendChild(btn);
       });
     }
@@ -1507,22 +1629,36 @@
     var online = list.filter(function(m) { return m.online; }).length;
     $("chat-people-sub").textContent = L("chatMembersSub").replace("%s", list.length).replace("%s", online);
     var box = $("chat-people-list");
-    box.innerHTML = "";
-    if (!list.length) { box.appendChild(chatHint(L("chatNobody"))); return; }
-    var frag = document.createDocumentFragment();
-    list.forEach(function(m) {
-      var hh = HOUSES[m.house] || {};
-      var sub = m.online ? L("chatPeerOnline") :
-        (chatSeenText(m.seen) ? chatSeenText(m.seen) + " · " : "") +
-        (chatPeople.room === "global" ? (hh.crest ? hh.crest + " " : "") + cupHouseName(m.house) + " · " : "") +
-        L("chatPoints").replace("%s", m.points);
-      var mine = m.uid == me;
+    if (!list.length) { chatJoyla(box, [chatHint(L("chatNobody"))]); return; }
+    // Ro'yxat bo'lib-bo'lib chiziladi (jonlida 600 dan ortiq a'zo): oxiriga yaqinlashganda davomi qo'shiladi
+    var nodes = [], bor = 0, royxat = chatPeople;
+    function qator(m) {
+      var mine = m.uid == me, uy = chatPeople.room !== "global", ball = chatEl("span", "cf-ball");
+      ball.appendChild(chatEl("b", "", String(m.points || 0)));
+      ball.appendChild(document.createTextNode(" " + L("chatBall")));
+      var sub = (mine ? L("chatYou") + " \u00b7 " : "") + (m.online ? L("chatPeerOnline") : chatSeenQisqa(m.seen));
+      sub = sub.replace(/ \u00b7 $/, "") || (uy ? "" : cupHouseName(m.house));
       // A'zo bosilsa - PROFILI ochiladi (egasi, 2026-10-10); xabar yozish profil ichidagi tugmada
-      var row = chatPersonRow(m, sub, m.online, mine ? L("chatYou") : "›");
+      var row = chatPersonRow(m, sub, m.online, ball, 0, { gerbsiz: uy });
+      if (mine) row.className += " men";
       row.addEventListener("click", function() { odamOpen(m.uid, { name: m.name, house: m.house }); });
-      frag.appendChild(row);
-    });
-    box.appendChild(frag);
+      return row;
+    }
+    function davom() {
+      if (chatPeople !== royxat) return;
+      list.slice(bor, bor + 60).forEach(function(m, i) {
+        var n = bor + i;
+        if (online && list.length > online && (n === 0 || n === online)) {
+          var h = chatEl("div", "ci-t", L(n === 0 ? "chatHozirda" : "chatBoshqalar"));
+          if (bor) box.appendChild(h); else nodes.push(h);
+        }
+        if (bor) box.appendChild(qator(m)); else nodes.push(qator(m));
+      });
+      if (!bor) chatJoyla(box, nodes);
+      bor += 60;
+    }
+    davom();
+    box.onscroll = function() { if (bor < list.length && box.scrollHeight - box.scrollTop - box.clientHeight < 600) davom(); };
   }
 
   // O'qilmaganlar soni: kubok oynasidagi chat tugmasida (ikkala xona jami)
@@ -1594,35 +1730,55 @@
     });
   }
 
+  function chatTabYoz(k, nom, belgi) {
+    var t = $("tab-" + k), izi = nom + belgi;
+    if (t.cfIzi === izi) return;
+    t.cfIzi = izi;
+    t.innerHTML = belgi ? "<i>" + belgi + "</i>" : "";
+    t.appendChild(chatEl("span", "", nom));
+  }
+
   function updateChatRoomUI() {
     var me = cupMe(), hh = HOUSES[me.house] || {};
     var scr = $("scr-chat"), title = $("chat-title-txt"), inp = $("chat-input");
     scr.style.setProperty("--me-bg", hh.accent || "var(--accent)");
     scr.style.setProperty("--me-ink", hh.ink || "#fff");
     scr.style.setProperty("--me-rgb", hh.rgb || "151,161,174");
-    $("tab-house").textContent = (hh.crest ? hh.crest + " " : "") + cupHouseName(me.house);
-    $("tab-global").textContent = L("chatGlobalTab");
-    $("tab-dm").textContent = L("chatDmTab");
+    chatTabYoz("house", cupHouseName(me.house), hh.img ? '<img src="' + IMG_DIR + hh.img + '" alt="">' : "");
+    chatTabYoz("global", L("chatGlobalTab"), CHAT_SVG.zal);
+    chatTabYoz("dm", L("chatDmTab"), CHAT_SVG.xat);
     $("tab-house").classList.toggle("on", chatRoom === "house");
     $("tab-global").classList.toggle("on", chatRoom === "global");
     $("tab-dm").classList.toggle("on", chatRoom === "dms" || chatIsDm(chatRoom));
+    ["house", "global", "dm"].forEach(function(k) { $("tab-" + k).setAttribute("aria-pressed", $("tab-" + k).classList.contains("on") ? "true" : "false"); });
     chatCountsUI();
+    // Xona manzarasi: Katta zal, fakultet xonasi (o'sha fakultetniki); shaxsiy suhbatda manzara yo'q
+    var dm = chatIsDm(chatRoom), uy = chatIsHouseRoom(chatRoom) ? chatRoomHouse(chatRoom) : null, av = $("chat-head-av"), azo = $("chat-azo");
+    var rasm = chatRoom === "global" ? "zal" : uy ? "uy-" + ({ gryffindor: "g", slytherin: "s", ravenclaw: "r", hufflepuff: "h" }[uy] || "g") : chatRoom === "dms" ? "zina" : "";
+    var fon = rasm ? "url(\"" + IMG_DIR + "sahna/" + rasm + ".webp\")" : "";
+    if ($("chat-fon").cfRasm !== fon) { $("chat-fon").cfRasm = fon; $("chat-fon").style.backgroundImage = fon; }
+    scr.classList.toggle("cf-shaxsiy", dm);
+    av.classList.toggle("hidden", !dm);
+    azo.classList.toggle("hidden", chatRoom === "dms");
+    azo.innerHTML = dm ? CHAT_SVG.nuqtalar : CHAT_SVG.azolar;
+    azo.setAttribute("aria-label", L(dm ? "chatAmallar" : "chatAzolar"));
+    $("chat-send").setAttribute("aria-label", L("chatYubor"));
+    $("chat-down").setAttribute("aria-label", L("chatPastga"));
+    $("chat-bar-x").setAttribute("aria-label", L("chatBekor"));
+    $("chat-oyin").setAttribute("aria-label", L("chatOyinga"));
+    title.style.color = "";
+    if (dm) { var pp = chatPeerOf(chatRoom); av.innerHTML = ""; av.appendChild(chatAv(pp, true, "orta")); scr.style.setProperty("--peer-rgb", (HOUSES[pp.house] || HOUSES.none).rgb); }
     if (chatRoom === "dms") {
       title.textContent = L("chatDmTitle");
-      title.style.color = "var(--text)";
     } else if (chatIsDm(chatRoom)) {
-      var p = chatPeerOf(chatRoom), ph = HOUSES[p.house] || {};
+      var p = chatPeerOf(chatRoom);
       title.textContent = p.name || "Sehrgar";
-      title.style.color = ph.accent || "var(--text)";
-      inp.placeholder = L("chatPh");
+      inp.placeholder = L("chatPhDm").replace("%s", String(p.name || "Sehrgar").split(/\s+/)[0].slice(0, 14));
     } else if (chatIsHouseRoom(chatRoom)) {
-      var rh = chatRoomHouse(chatRoom), rhh = HOUSES[rh] || {};
-      title.textContent = L("chatHouseTitle").replace("%s", cupHouseName(rh));
-      title.style.color = rhh.accent || "var(--accent)";
+      title.textContent = L("chatKicker");
       inp.placeholder = L("chatPhHouse");
     } else {
       title.textContent = L("chatGlobalTitle");
-      title.style.color = "var(--text)";
       inp.placeholder = L("chatPhGlobal");
     }
   }
@@ -1680,7 +1836,8 @@
     chatCancelCompose();
     chatTozala();
     $("scr-chat").classList.add("hidden");
-    $("scr-cup").classList.remove("hidden");
+    // Bosh sahifadan ochilgan bo'lsa kubok sahifasi chiqarilmaydi: o'yin kartasidan o'yinga kirilganda u o'yin ostida ko'rinib qolardi
+    if (!worldFrom) $("scr-cup").classList.remove("hidden");
   }
 
   // Taymerlar: ilova yig'ilgan bo'lsa so'ramaydi; chat boshqa yo'l bilan yopilgan bo'lsa o'zini to'xtatadi
@@ -1697,7 +1854,12 @@
     inp.style.height = Math.min(inp.scrollHeight + 2, 120) + "px";
   }
 
-  function chatSendState() { $("chat-send").disabled = !$("chat-input").value.trim(); }
+  function chatSendState() {
+    var v = $("chat-input").value, qol = 1000 - v.length, son = $("chat-son");
+    $("chat-send").disabled = !v.trim();
+    son.classList.toggle("hidden", qol > 100);
+    if (qol <= 100) son.textContent = L("chatQirqildi").replace("%s", qol);
+  }
 
   function chatMsgOf(el) {
     var row = el && el.closest ? el.closest(".cm") : null;
@@ -1732,8 +1894,17 @@
     $("tab-dm").addEventListener("click", function() { setChatRoom("dms"); });
     $("chat-head").addEventListener("click", function() {
       if (chatIsHouseRoom(chatRoom) || chatRoom === "global") chatOpenPeople(chatRoom);
-      else if (chatIsDm(chatRoom)) chatPeerSheet();
+      else if (chatIsDm(chatRoom)) { var p = chatPeerOf(chatRoom); odamOpen(p.uid, p); }
     });
+    $("chat-head").addEventListener("keydown", function(e) { if (e.key === "Enter") this.click(); });
+    $("chat-azo").addEventListener("click", function() {
+      if (chatIsDm(chatRoom)) chatPeerSheet(); else if (chatRoom !== "dms") chatOpenPeople(chatRoom);
+    });
+    $("chat-oyin").innerHTML = CHESS_IC.swords;
+    $("chat-oyin").addEventListener("click", function() { inp.blur(); chatOyinSheet(); });
+    // "Xabar haqida" oynasi Telegram "orqaga" tugmasiga ulanmagan edi: orqaga bosilsa chatning o'zidan chiqarib yuborardi
+    BACK_PANELS.unshift(["chat-info", "chat-info-back"]);
+    BACK_PANELS.sort(function(a, b) { return (a[0] === "chat-info" ? 1 : 0) - (b[0] === "chat-info" ? 1 : 0); });
     $("chat-people-back").addEventListener("click", chatClosePeople);
     $("chat-info-back").addEventListener("click", chatCloseInfo);
     $("chat-people-q").addEventListener("input", chatRenderPeople);
@@ -1767,7 +1938,7 @@
     inp.addEventListener("input", function() { klSinaldi = true; try { window.localStorage.setItem("hp_kl_ok", "1"); } catch (e) {} });
     $("chat-form").addEventListener("pointerdown", function() { if (document.activeElement !== inp) klEng = klBoyi(); }, true);
     $("chat-form").addEventListener("click", function(e) {
-      if (btn.contains(e.target)) return;
+      if (btn.contains(e.target) || $("chat-oyin").contains(e.target)) return;
       if (document.activeElement !== inp) inp.focus();
       if (klSinaldi || !klEng || !tg || tg.platform !== "android" || klYozgan()) return;
       klSinaldi = true;
@@ -1781,7 +1952,15 @@
     btn.addEventListener("mousedown", function(e) { e.preventDefault(); });
     btn.addEventListener("touchend", function(e) { e.preventDefault(); chatSend(); });
     btn.addEventListener("click", function(e) { e.preventDefault(); chatSend(); });
-    box.addEventListener("scroll", chatScrolled, { passive: true });
+    var surT = null, surV = 0;
+    ["touchmove", "wheel"].forEach(function(h) { box.addEventListener(h, function() { surV = Date.now(); }, { passive: true }); });
+    box.addEventListener("scroll", function() {
+      chatScrolled();
+      if (Date.now() - surV > 1500) return;
+      box.classList.add("cf-sur");                 // odam surayotganda sana tepada turadi
+      clearTimeout(surT);
+      surT = setTimeout(function() { box.classList.remove("cf-sur"); }, 900);
+    }, { passive: true });
     $("chat-down").addEventListener("click", function() {
       if (chatRooms[chatRoom].moreNew) { chatJumpLatest(); return; }
       if (box.scrollTo) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
@@ -1843,6 +2022,12 @@
       if (Date.now() - chatSuppressClick < 500) return;
       var t = e.target;
       if (!t.closest) return;
+      var av = t.closest(".cm-av");
+      if (av) {
+        var am = chatMsgOf(av);
+        if (am) odamOpen(am.uid, { name: am.name, house: am.house });
+        return;
+      }
       var pill = t.closest(".rx");
       if (pill) {
         var pm = chatMsgOf(pill);
