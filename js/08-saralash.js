@@ -40,9 +40,9 @@
     var f = document.createElement("figure");
     f.className = "grk-p" + (ong ? " grk-r" : "");
     var im = document.createElement("img");
-    im.src = src;
     im.alt = "";
     f.appendChild(im);
+    imgTry(im, rasmTez(src));
     var n = document.createElement("span");
     n.className = "grk-n";
     n.textContent = String(num);
@@ -65,7 +65,7 @@
     go.classList.remove("hidden");
     if (!pics) { return; }
     [cfg.pics.intro[1], cfg.pics.think, cfg.pics.reveal].forEach(function (u) {
-      if (u && typeof u === "string") { try { (new Image()).src = u; } catch (e) {} }
+      if (u && typeof u === "string") { try { (new Image()).src = rasmTez(u)[0]; } catch (e) {} }
     });
     // 1-sahna yozuvi: sayohat o'zinikini bersa (cap1) o'sha, bo'lmasa ovozning birinchi gapi
     var cap1 = cfg.cap1 ? al(cfg.cap1) : v.introTop;
@@ -296,14 +296,16 @@
     if (!src) { wrap.classList.add("hidden"); scr.classList.remove("sq-has-pic"); return; }
     wrap.classList.remove("hidden");
     scr.classList.add("sq-has-pic");
-    if (img.getAttribute("src") !== src) {
+    if (img.getAttribute("data-r") !== src) {
+      img.setAttribute("data-r", src);
       img.classList.remove("on");
       img.onload = function () { img.classList.add("on"); };
-      img.src = src;
+      img.onerror = function () { img.onerror = null; img.src = src; };      // webp ochilmasa - asl jpg
+      img.src = rasmTez(src)[0];
       if (img.complete && img.naturalWidth) { img.classList.add("on"); }
     }
     var next = QUEST.q[qIdx + 1];
-    if (next && next.img) { try { (new Image()).src = next.img; } catch (e) {} }
+    if (next && next.img) { try { (new Image()).src = rasmTez(next.img)[0]; } catch (e) {} }
   }
 
   function answerSort(i) {

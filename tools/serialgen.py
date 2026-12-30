@@ -65,8 +65,9 @@ def main():
             continue
         p = Image.open(os.path.join(papka, q + ".jpg")).convert("RGB")
         k = p.width / 1080
-        p.crop((0, round(75 * k), p.width, round(1035 * k))).resize((900, 800), Image.LANCZOS).save(
-            os.path.join(OUT, "s1e%d.jpg" % n), quality=84, optimize=True, progressive=True)
+        kadr = p.crop((0, round(75 * k), p.width, round(1035 * k))).resize((900, 800), Image.LANCZOS)
+        kadr.save(os.path.join(OUT, "s1e%d.jpg" % n), quality=84, optimize=True, progressive=True)
+        kadr.save(os.path.join(OUT, "s1e%d.webp" % n), quality=80, method=6)      # ilova shuni ochadi (js/07-serial.js)
         fon = os.path.join(OUT, ".fon.png")
         keng(p).save(fon)
         for til in w.TILLAR:

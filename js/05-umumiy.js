@@ -565,6 +565,9 @@
     go(list[0]);
   }
 
+  // Yengil nusxa (webp, ~55% kichik) birinchi, ochilmasa - asl jpg. Faqat webp nusxasi bor papkalar uchun: img/yol, img/sort, img/wide/fb1
+  function rasmTez(jpg) { return [jpg.replace(/\.jpg$/, ".webp"), jpg]; }
+
   function poster(id) {
     return "img/" + id + "_" + lang + ".jpg?v=3";
   }

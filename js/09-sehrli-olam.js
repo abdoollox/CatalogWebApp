@@ -1575,7 +1575,7 @@
     st.className = "grk";
     st.innerHTML = "";
     if (walHas("vault") && !jrQayta) { grVault(false); return; }
-    GR_IMG.forEach(function (u) { var im = new Image(); im.src = u; });
+    GR_IMG.forEach(function (u) { var im = new Image(); im.src = rasmTez(u)[0]; });
     grPanel(0, al("grP1"));
     grBtn(al("grGo"), function () {
       grPanel(1, al("grP2"));
@@ -1600,9 +1600,9 @@
     var st = $("gr-stage");
     var f = jrEl("figure", "grk-p" + (i % 2 ? " grk-r" : ""));
     var im = document.createElement("img");
-    im.src = GR_IMG[i];
     im.alt = "";
     f.appendChild(im);
+    imgTry(im, rasmTez(GR_IMG[i]));
     f.appendChild(jrEl("span", "grk-n", String(i + 1)));
     var c = jrEl("figcaption", "grk-c", text);
     f.appendChild(c);
@@ -1717,7 +1717,7 @@
     var stage = $("trn-stage");
     stage.className = "grk";
     stage.innerHTML = "";
-    TR_IMG.forEach(function (u) { try { (new Image()).src = u; } catch (e) {} });
+    TR_IMG.forEach(function (u) { try { (new Image()).src = rasmTez(u)[0]; } catch (e) {} });
     var lines = TR_LINES[lang] || TR_LINES.uz;
     var bilet = walHas("ticket") && !jrQayta;     // qayta ko'rishda Xagrid sahnasi yana ko'rsatiladi
 

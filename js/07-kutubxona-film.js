@@ -87,7 +87,7 @@
     img.alt = "";
     img.loading = "lazy";
     img.decoding = "async";
-    imgTry(img, (keng ? ["img/wide/" + m.id + "_" + lang + ".jpg"] : []).concat([poster(m.id), "img/" + m.id + "_uz.jpg?v=3"]));
+    imgTry(img, (keng ? (m.id === "fb1" ? ["img/wide/fb1_" + lang + "-k.webp"] : []).concat(["img/wide/" + m.id + "_" + lang + ".jpg"]) : []).concat([poster(m.id), "img/" + m.id + "_uz.jpg?v=3"]));
     rs.appendChild(img);
     if (kor) { var ok = kvEl("span", "kv-ok"); ok.innerHTML = KV_OK; rs.appendChild(ok); }
     if (joy) { var ch = kvEl("span", "kv-foiz"), f = kvEl("i"); f.style.width = Math.max(4, joy / (KV_DAQ[m.id] * 60) * 100) + "%"; ch.appendChild(f); rs.appendChild(ch); }
