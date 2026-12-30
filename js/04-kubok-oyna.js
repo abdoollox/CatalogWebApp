@@ -653,53 +653,6 @@
     }
   }
 
-  function renderHall() {
-    var box = $("cup-hall");
-    if (!box) { return; }
-    var me = cupMe();
-    var hall = cupData && cupData.hall;
-
-    // Bot hall yubormasa - blok umuman ko'rinmaydi.
-    if (!hall || !me.house) { box.classList.add("hidden"); return; }
-
-    var t = T[lang];
-    var hh = HOUSES[me.house] || {};
-
-    var crest = $("hall-crest");
-    crest.innerHTML = "";
-    var img = cupCrestImg(me.house, 34);
-    if (img) { crest.appendChild(img); }
-    crest.style.borderColor = "rgba(" + (hh.rgb || "151,161,174") + ",.42)";
-    crest.style.background = "rgba(" + (hh.rgb || "151,161,174") + ",.13)";
-
-    var nm = $("hall-name");
-    nm.textContent = t.hallName.replace("%s", cupHouseName(me.house));
-    nm.style.color = hh.accent || "var(--accent)";
-
-    $("hall-sub").textContent = t.hallSub
-      .replace("%a", hall.total || 0).replace("%b", hall.active || 0);
-    $("hall-about").textContent = cupT().about + " ›";
-
-    memberList($("hall-list"), hall.members || [], me.house, 10);
-
-    var wait = $("hall-wait");
-    var idle = (hall.total || 0) - (hall.active || 0);
-    if (idle > 0) {
-      wait.innerHTML = "";
-      var parts = t.hallWaiting.split("%d");
-      wait.appendChild(document.createTextNode(parts[0]));
-      var b = document.createElement("b");
-      b.textContent = idle;
-      wait.appendChild(b);
-      if (parts.length > 1) { wait.appendChild(document.createTextNode(parts[1])); }
-      wait.classList.remove("hidden");
-    } else {
-      wait.classList.add("hidden");
-    }
-
-    box.classList.remove("hidden");
-  }
-
   function feedRow(ev, t) {
     var hh = HOUSES[ev.house] || {};
     var row = cupEl("div", "feed-row");
@@ -986,7 +939,6 @@
     }
 
     renderRefsStrip();
-    renderHall();
     renderFeed();
 
     // Qoidalar
@@ -1233,6 +1185,7 @@
   var API_CUP_HOUSE = "https://bot.tizimshunos.uz/api/cup/house";
   var houseBoards = {};       // fakultet -> /api/cup/house javobi
   var houseOpen = null;
+  var CUP_ALOQA = { uz: "Aloqa yo'q — sahifani qaytadan oching", ru: "Нет связи — откройте страницу ещё раз", en: "No connection — please open the page again" };
 
   function fetchHouseBoard(id, cb) {
     var initData = "";
@@ -1262,7 +1215,12 @@
       houseBoards[id] = cupData.hall;
       renderHouseMembers(id);
     }
-    fetchHouseBoard(id, function () { if (houseOpen === id) { renderHouseMembers(id); } });
+    fetchHouseBoard(id, function (d) {
+      if (houseOpen !== id) { return; }
+      renderHouseMembers(id);
+      // Aloqa uzilsa «hech kim ball to'plamagan» deyilmasin
+      if (!d && !houseBoards[id] && $("house-members-list").firstChild) { $("house-members-list").firstChild.textContent = CUP_ALOQA[lang] || CUP_ALOQA.uz; }
+    });
   }
 
   var houseFromHist = false;

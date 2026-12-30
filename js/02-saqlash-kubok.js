@@ -89,6 +89,7 @@
   var tasksBusy = false;
   var tasksLang = null;     // savollar qaysi tilda olingan (til almashsa qayta olinadi)
 
+  // zal=0: a'zolar ro'yxati (155 KB gacha) kerak emas - uni fakultet sahifasi o'zi so'raydi (eski server belgini bilmaydi, hammasini beradi).
   // Reytingni serverdan oladi. report() kabi jim ishlaydi: xato bo'lsa
   // foydalanuvchi sezmaydi, tasma shunchaki ko'rinmaydi.
   function fetchCup(cb) {
@@ -157,7 +158,7 @@
       if (cb) { cb(cupData); }
     }
     try {
-      window.fetch(API_LEADERBOARD, {
+      window.fetch(API_LEADERBOARD + "?zal=0", {
         method: "GET",
         headers: { "X-Telegram-Init-Data": initData }
       }).then(function (r) { return r.ok ? r.json() : null; })
