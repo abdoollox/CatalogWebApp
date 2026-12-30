@@ -105,6 +105,24 @@
     fresh.latest = !!latest;
     chatRooms[room] = fresh;
   }
+  /* Chatdan o'qish: POST {action: "get", ...} - "ruxsat so'rovi"siz (GET da since har xabarda o'zgarib, u har safar qaytadan ketardi).
+     Server hali eski bo'lsa bu amalni bilmaydi va "invalid message" deydi - shu seansda oddiy GET ga qaytamiz. */
+  var chatGetEski = false;
+  function chatGet(q, signal) {
+    function eski() {
+      var u = Object.keys(q).map(function(k) { return k + "=" + encodeURIComponent(q[k]); }).join("&");
+      return fetch(API_CHAT + "?" + u, { headers: { "X-Telegram-Init-Data": chatInitData() }, signal: signal })
+        .then(function(r) { return r.json(); });
+    }
+    if (chatGetEski) return eski();
+    var b = { action: "get", room: "global" }, k;      // xona doim yoziladi: eski server xonasiz so'rovga boshqa xato beradi
+    for (k in q) b[k] = q[k];
+    return hpPost(API_CHAT, b, signal).then(function(r) { return r.json(); }).then(function(res) {
+      if (!(res && !res.ok && res.error === "invalid message")) return res;
+      chatGetEski = true;
+      return eski();
+    });
+  }
   function chatInitData() { try { return (tg && tg.initData) || ""; } catch (e) { return ""; } }
   function chatUser() { return (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {}; }
   // Ism o'z fakultetining rangida (fakulteti yo'q bo'lsa - umumiy kulrang).
@@ -514,11 +532,10 @@
     if (chatCtl) { try { chatCtl.abort(); } catch (e) {} }
     var ctl = window.AbortController ? new AbortController() : null;
     chatCtl = ctl;
-    var url = API_CHAT + "?room=" + room +
-      (R.loaded ? "&since=" + R.rev + "&wait=1" : (R.latest ? "" : "&unread=1"));
+    var q = { room: room };
+    if (R.loaded) { q.since = R.rev; q.wait = 1; } else if (!R.latest) { q.unread = 1; }
     var started = Date.now();
-    fetch(url, { headers: { "X-Telegram-Init-Data": d }, signal: ctl ? ctl.signal : undefined })
-      .then(function(r) { return r.json(); })
+    chatGet(q, ctl ? ctl.signal : undefined)
       .then(function(res) {
         if (seq !== chatSeq) return;
         if (!res || !res.ok) throw new Error("chat");
@@ -810,8 +827,7 @@
     var room = chatRoom, R = chatRooms[room], d = chatInitData(), after = chatLastId(R);
     if (!d || !after) return;
     R.loadingNew = true;
-    fetch(API_CHAT + "?room=" + room + "&after=" + after, { headers: { "X-Telegram-Init-Data": d } })
-      .then(function(r) { return r.json(); })
+    chatGet({ room: room, after: after })
       .then(function(res) {
         R.loadingNew = false;
         if (!(res && res.ok)) { R.newFail = Date.now(); return; }
@@ -838,8 +854,7 @@
     if (!d || !before) return;
     R.loadingOld = true;
     chatPaint("prepend");
-    fetch(API_CHAT + "?room=" + room + "&before=" + before, { headers: { "X-Telegram-Init-Data": d } })
-      .then(function(r) { return r.json(); })
+    chatGet({ room: room, before: before })
       .then(function(res) {
         R.loadingOld = false;
         if (res && res.ok) {
@@ -1292,8 +1307,7 @@
   function chatLoadDms() {
     var d = chatInitData();
     if (!d) return;
-    fetch(API_CHAT + "?dms=1", { headers: { "X-Telegram-Init-Data": d } })
-      .then(function(r) { return r.json(); })
+    chatGet({ dms: 1 })
       .then(function(res) {
         if (!(res && res.ok) || chatRoom !== "dms") return;
         res.dms.forEach(function(x) { chatPeers[x.peer.uid] = x.peer; });
@@ -1392,9 +1406,7 @@
     $("chat-people-list").innerHTML = "";
     $("chat-people-list").appendChild(chatHint(L("loading")));
     $("chat-people").classList.remove("hidden");
-    var d = chatInitData();
-    fetch(API_CHAT + "?members=" + room, { headers: { "X-Telegram-Init-Data": d } })
-      .then(function(r) { return r.json(); })
+    chatGet({ members: room })
       .then(function(res) {
         if (!chatPeople || chatPeople.room !== room || !(res && res.ok)) return;
         chatPeople.list = res.members;
@@ -1506,11 +1518,12 @@
   function chatRefreshCounts() {
     var d = chatInitData();
     if (!d) return;
-    fetch(API_CHAT + "?counts=1", { headers: { "X-Telegram-Init-Data": d } })
-      .then(function(r) { return r.json(); })
+    chatGet({ counts: 1 })
       .then(function(res) {
         if (!(res && res.ok && res.counts)) return;
         chatCounts = res.counts;
+        if (res.admin !== undefined) chatAdmin = !!res.admin;
+        else if (hubVisible()) jrAdminCheck();             // eski server bu yerda admin belgisini aytmaydi
         chatCountsUI();
       }).catch(function() {});
   }
