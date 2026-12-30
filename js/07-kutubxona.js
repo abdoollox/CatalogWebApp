@@ -1078,8 +1078,8 @@
     pmRender();
     qsLoad();
     nshLoad();
-    renderSerial();
     srLoad();
+    if (!srHammasi().length) { renderSerial(); }      // qism chiqqan bo'lsa sanoq bloki (va uning rasmlari) kerak emas
     srBlock();
     ktLoad();
     renderCards(t);

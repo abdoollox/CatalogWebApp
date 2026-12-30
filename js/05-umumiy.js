@@ -173,14 +173,17 @@
     el.appendChild(img);
   }
 
-  // Natija chiqqanda bo'sh joy ko'rinmasligi uchun
+  // Natija chiqqanda bo'sh joy ko'rinmasligi uchun. Ochilishda faqat o'z gerbi (birinchi ekrandagi film rasmlariga xalal bermasin),
+  // qolganlari va qalpoq - sahifa yuklanib bo'lgach yoki saralash boshlanganda (crestsHammasi).
+  function crestYukla(f) { if (f) { try { new Image().src = IMG_DIR + f; } catch (e) {} } }
+  function crestsHammasi() {
+    ["gryffindor", "slytherin", "ravenclaw", "hufflepuff"].forEach(function (h) { crestYukla(HOUSES[h].img); });
+    crestYukla(HAT_IMG);
+  }
   function preloadCrests() {
-    var names = ["gryffindor", "slytherin", "ravenclaw", "hufflepuff"];
-    for (var i = 0; i < names.length; i++) {
-      var f = HOUSES[names[i]].img;
-      if (f) { try { new Image().src = IMG_DIR + f; } catch (e) {} }
-    }
-    try { new Image().src = IMG_DIR + HAT_IMG; } catch (e) {}
+    var uy = readLocalHouse(), keyin = function () { setTimeout(crestsHammasi, 4000); };
+    if (uy) { crestYukla(HOUSES[uy].img); }
+    if (document.readyState === "complete") { keyin(); } else { window.addEventListener("load", keyin); }
   }
 
   function validHouse(v) { return v && HOUSES[v] && v !== "none" ? v : null; }

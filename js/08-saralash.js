@@ -381,7 +381,7 @@
     finish: finishSorting
   };
 
-  function startSorting() { startQuest(QUEST_HOUSE); }
+  function startSorting() { crestsHammasi(); startQuest(QUEST_HOUSE); }
 
   /* TESTNI QAYTA TOPSHIRISH (egasi, 2026-10-12): 19-sentabrgacha saralanganlarga (savollar o'shanda muvozanatlandi)
      yangi testni BIR MARTA qayta topshirish imkoni - 19-oktabrgacha. Server cup.me.qayta ni aytadi (hpcup.QAYTA_GACHA);

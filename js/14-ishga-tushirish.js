@@ -20,7 +20,8 @@
     $("hub-set-pv").addEventListener("click", testStart);
     $("lt-share").addEventListener("click", ltShare);
     $("gr-back").addEventListener("click", jrHome);
-    setTimeout(gatePreload, 1500);
+    // Eshik ovozi: tez kerak bo'lishi mumkin bo'lganda (saralanmagan yoki Xogvartsdan boshlanadigan) erta, qolganlarda film rasmlaridan keyin
+    setTimeout(gatePreload, !readLocalHouse() || readStart() === "world" ? 1500 : 8000);
     $("hub-back").addEventListener("click", leaveHub);
     $("hub-me").addEventListener("click", function () { pmOpen(); });
     $("hub-cup").addEventListener("click", hubGo(openCup));
@@ -128,6 +129,7 @@
 
     // Ikkala ekran ham yashirin turadi — saqlangan til aniqlangunicha
     $("scr-lang").classList.add("hidden");
+    document.documentElement.classList.remove("til-bor");      // endi til ekranini show() boshqaradi (index.html boshidagi skript)
     $("scr-cat").classList.add("hidden");
     $("scr-prof").classList.add("hidden");
     $("scr-sort").classList.add("hidden");
@@ -186,19 +188,19 @@
     if (!birinchi) { fetchCup(cupKeldi); initWallet(); }
   }
 
-    // Reyting fon rejimida yuklanadi - kechiksa yoki xato bo'lsa,
-    // katalog baribir ochiladi, tasma shunchaki ko'rinmaydi.
+  // Reyting fon rejimida yuklanadi - kechiksa yoki xato bo'lsa,
+  // katalog baribir ochiladi, tasma shunchaki ko'rinmaydi.
   function cupKeldi() {
-      $("cup-back-txt").textContent = T[lang].cupBack;
-      $("hall-back-txt").textContent = T[lang].cupBack;
-      $("feed-back-txt").textContent = T[lang].cupBack;
-      jrRecheck();
-      // Kubok kelgach ball ma'lum bo'ladi - xat kartasi shunga qarab chiqadi (filmOlgan)
-      try { renderWorldBtn(); } catch (e) {}
-      // Qurilmada fakultet saqlanmagan bo'lsa u faqat shu javobdan bilinadi
-      try { nshLoad(); } catch (e) {}
-      // Ilova Xogvartsdan boshlansa - kubok kartasi shu javobdan chiziladi
-      hubSoya();
+    $("cup-back-txt").textContent = T[lang].cupBack;
+    $("hall-back-txt").textContent = T[lang].cupBack;
+    $("feed-back-txt").textContent = T[lang].cupBack;
+    jrRecheck();
+    // Kubok kelgach ball ma'lum bo'ladi - xat kartasi shunga qarab chiqadi (filmOlgan)
+    try { renderWorldBtn(); } catch (e) {}
+    // Qurilmada fakultet saqlanmagan bo'lsa u faqat shu javobdan bilinadi
+    try { nshLoad(); } catch (e) {}
+    // Ilova Xogvartsdan boshlansa - kubok kartasi shu javobdan chiziladi
+    hubSoya();
   }
 
   function initTest() { testBar(); testFreshCheck(); testSarBosh(); testHubBosh(); }
