@@ -3117,6 +3117,17 @@
      7-darsdan oltin SNITCH (tutilsa bahoga +8). Dars oshgani sari halqalar ko'payadi (10 -> 21), torayadi va tezlik oshadi.
      Bot: hpdars.UCHISH_DARS = 36. Bellashuv: shu kungi yo'nalish (urug' - mavzu nomidan), o'tkazilgan halqa va zarba +3 s;
      tez uchgan (ketma-ket halqalar) vaqtdan yutadi. */
+  /* Besh o'yinli dars (uchish, maxluq, astro, osimlik, trans) ekranining holati: "kir" - kirish sahnasi, "oyin" - maydon butun ekranda,
+     "" - natija. Kirish va o'yin paytida dars raqami sarlavha ustidagi yozuvga o'tadi (alohida qator joy olmasin). Uslublar: css/y-oyinlar.css. */
+  function oyHol(scr, p, hol) {
+    var el = $(scr), k = $(p + "-kick"), bugun = $(p + "-today").textContent;
+    el.classList.toggle("oy-kir", hol === "kir");
+    el.classList.toggle("oy-oyin", hol === "oyin");
+    if (!k.getAttribute("data-a")) { k.setAttribute("data-a", k.textContent); }
+    k.textContent = k.getAttribute("data-a") + (hol && bugun ? ", " + bugun.toLowerCase() : "");
+    if (!hol) { k.removeAttribute("data-a"); }
+    try { if (hol) { window.scrollTo(0, 0); } } catch (e) {}
+  }
   var uch = null, UCH_IM = {};
   function uchImg(k) {
     if (!UCH_IM[k]) { var i = new Image(); i.src = IMG_DIR + "uchish/" + k + (k.indexOf("fon") === 0 ? ".jpg" : ".webp"); UCH_IM[k] = i; }
@@ -3195,6 +3206,8 @@
     $("uc-res").classList.add("hidden");
     $("uc-stage").classList.add("hidden");
     $("uc-intro").classList.toggle("hidden", uch.bell || uch.rek);
+    $("uc-kick").removeAttribute("data-a");
+    oyHol("scr-uchish", "uc", "kir");
     if (uch.bell && !uch.eski) { dkXabar("supurgi", "supurgi", dkFoiz("supurgi", "speed")); }
     if (uch.bell || uch.rek) { uchGo(); return; }
     $("uc-intro-t").textContent = (uch.n === 10 || uch.n === 19 || uch.n === 28) ? x.ucMzI[uch.mz] : x.ucIntro[uch.n === 1 ? 0 : uch.n === 4 ? 1 : uch.n === 7 ? 2 : 3];
@@ -3224,13 +3237,13 @@
     try { uy = validHouse(cupMe().house || house) || uy; } catch (e) {}
     uch.rider = "rider-" + uy;
     [uch.rider, "snitch", "bludger", "fon"].forEach(uchImg);
+    $("uc-kick").removeAttribute("data-a");
     $("uc-kick").textContent = o.sarlavha || "";
     $("uc-ttl").textContent = o.ost || "";
     $("uc-today").textContent = "";
     $("uc-res").classList.add("hidden");
     uchGo();
     if (o.gaz0) { uch.gaz = Math.min(uch.gmax, o.gaz0); }
-    $("uc-stage").classList.add("pg");
     // Sanoq: hamma bir vaqtda boshlaydi. Sanoq paytida supurgi joyida turadi (boshqarsa bo'ladi).
     var me = uch, kut = Math.max(0, o.kut || 0), bosh = Date.now() + kut;
     if (kut > 150) {
@@ -3324,9 +3337,15 @@
     var x = drX(), c = $("uc-canvas");
     $("uc-intro").classList.add("hidden");
     $("uc-stage").classList.remove("hidden");
-    $("uc-stage").classList.remove("pg");
+    $("uc-stage").classList.toggle("pg", !!uch.poyga);
+    $("scr-uchish").classList.toggle("oy-poyga", !!uch.poyga);
+    oyHol("scr-uchish", "uc", "oyin");
     $("uc-lives").classList.toggle("hidden", uch.bell || uch.rek || !!uch.poyga);
-    var w = Math.min(c.parentNode.clientWidth || 320, 360), h = Math.round(w * 1.18), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Maydon butun ekran: pastda professor gapi uchun joy qoladi (poygada - yo'q). O'yin o'lchovlari nisbiy - tezlik va qiyinlik o'zgarmaydi
+    var qut = c.parentNode, w = qut.clientWidth || 320, past = 29, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    try { past = 29 + (parseFloat(getComputedStyle(document.body).paddingBottom) || 0); } catch (e) {}
+    var joy = window.innerHeight - (qut.getBoundingClientRect().top + window.pageYOffset) - past - (uch.poyga ? 0 : 86);
+    var h = Math.round(Math.max(w * 1.05, Math.min(w * 1.95, joy)));
     c.style.width = w + "px"; c.style.height = h + "px";
     c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
     uch.w = w; uch.h = h; uch.dpr = dpr;
@@ -3501,7 +3520,7 @@
     var rxp2 = w / 2 + (uch.rx - 0.5) * W, burilish = Math.max(-0.45, Math.min(0.45, (uch.tx - uch.rx) * 2.4));
     im = uchImg(uch.rider);
     g.save(); g.translate(rxp2, ry); g.rotate(burilish);
-    if (uchBor(im)) { var rh = 104, rw = rh * im.naturalWidth / im.naturalHeight; g.drawImage(im, -rw / 2, -rh * 0.55, rw, rh); }
+    if (uchBor(im)) { var rh = Math.min(128, 104 * w / 354), rw = rh * im.naturalWidth / im.naturalHeight; g.drawImage(im, -rw / 2, -rh * 0.55, rw, rh); }
     else { g.fillStyle = "#b5382e"; g.strokeStyle = "#07090d"; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -30); g.lineTo(20, 26); g.lineTo(-20, 26); g.closePath(); g.fill(); g.stroke(); }
     g.restore();
     kor.forEach(function (o) { if (o.y >= ry) { chiz(o); } });
@@ -3545,7 +3564,7 @@
   // Dars oxiri: baho = o'tilgan halqalar ulushi - zarbalar (har biri 8) + Snitch (8); o'tish - kamida «Qoniqarli» (60)
   function uchEnd() {
     var x = drX(), me = uch, daraja = uch.n, box = $("uc-res");
-    $("uc-stage").classList.add("hidden");
+    oyHol("scr-uchish", "uc", ""); $("uc-stage").classList.add("hidden");
     if (uch.poyga) {
       var pg = uch.poyga, nat = { ms: uch.tms || 0, xato: uch.px, pass: uch.pass, R: uch.R, snitch: uch.snitch };
       uch = null;
@@ -3636,6 +3655,8 @@
     $("mx-res").classList.add("hidden");
     $("mx-stage").classList.add("hidden");
     $("mx-intro").classList.toggle("hidden", mx.bell || mx.rek);
+    $("mx-kick").removeAttribute("data-a");
+    oyHol("scr-maxluq", "mx", "kir");
     if (mx.bell || mx.rek) { mxGo(); return; }
     var box = $("mx-new");
     box.innerHTML = "";
@@ -3651,6 +3672,7 @@
       r.appendChild(im2);
       box.appendChild(r);
     });
+    $("mx-intro").classList.toggle("yangi", mx.yangi.length > 0);
     $("mx-intro-t").textContent = mx.yangi.length ? x.mxNew : x.mxOld;
     $("mx-go").textContent = x.mxGo;
     mxKayf("maslahat");
@@ -3660,6 +3682,7 @@
     var x = drX(), me = mx;
     $("mx-intro").classList.add("hidden");
     $("mx-stage").classList.remove("hidden");
+    oyHol("scr-maxluq", "mx", "oyin");
     $("mx-sham").classList.toggle("hidden", mx.bell || !mx.lim);
     $("mx-sham-w").style.width = "100%";
     $("mx-sham").classList.remove("ochdi", "oz");
@@ -3701,11 +3724,12 @@
   }
   function mxRender() {
     var grid = $("mx-grid");
-    grid.className = "mx-grid" + (mx.pairs <= 3 ? " uch" : "");
+    grid.className = "mx-grid" + (mx.pairs <= 3 ? " uch" : "") + " j" + mx.pairs;
     grid.innerHTML = "";
     mx.cards.forEach(function (c, i) {
       var b = drEl("button", "mx-c" + (c.open || c.done ? " ochiq" : "") + (c.done ? " topildi" : "")), ich = drEl("span", "mx-in");
       b.type = "button";
+      b.setAttribute("aria-label", c.open || c.done ? mxTx(c.k)[c.f ? 1 : 0] : String(i + 1));
       var fr = drEl("span", "mx-fr" + (c.f ? " yem" : "")), im = document.createElement("img");
       im.alt = ""; im.src = mxImg(c.k, c.f);
       fr.appendChild(im);
@@ -3749,7 +3773,7 @@
       mx.lock = true; clearInterval(mx.tm);
       a.el.classList.add("xato"); c.el.classList.add("xato");
       try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
-      setTimeout(function () { if (mx === me) { $("mx-stage").classList.add("hidden"); rekEnd("maxluq", mx.rekJami, $("mx-res")); } }, 900);
+      setTimeout(function () { if (mx === me) { oyHol("scr-maxluq", "mx", ""); $("mx-stage").classList.add("hidden"); rekEnd("maxluq", mx.rekJami, $("mx-res")); } }, 900);
       return;
     }
     if (bl && mx.bell) { bl.xato++; }
@@ -3770,7 +3794,7 @@
   function mxEnd() {
     var x = drX(), me = mx, daraja = mx.n, box = $("mx-res");
     clearInterval(mx.tm);
-    $("mx-stage").classList.add("hidden");
+    oyHol("scr-maxluq", "mx", ""); $("mx-stage").classList.add("hidden");
     if (mx.bell) { blFinish(box); return; }
     var otgan = Date.now() - mx.t0, kech = mx.lim && otgan > mx.lim ? (otgan > mx.lim * 2 ? 2 : 1) : 0;
     var erkin = mx.peek > 0 ? mx.pairs : mx.pairs * 2;       // shuncha xato juftlik bahoga ta'sir qilmaydi (izlash tabiiy)
@@ -4252,6 +4276,8 @@
     $("yl-res").classList.add("hidden");
     $("yl-stage").classList.add("hidden");
     $("yl-intro").classList.toggle("hidden", yl.bell || yl.rek);
+    $("yl-kick").removeAttribute("data-a");
+    oyHol("scr-astro", "yl", "kir");
     if (yl.bell || yl.rek) { ylGo(); return; }
     $("yl-intro-t").textContent = x.ylI[yl.n <= 12 ? 0 : yl.n <= 24 ? 1 : 2];
     $("yl-go").textContent = x.ylGo;
@@ -4260,6 +4286,7 @@
   function ylGo() {
     $("yl-intro").classList.add("hidden");
     $("yl-stage").classList.remove("hidden");
+    oyHol("scr-astro", "yl", "oyin");
     $("yl-sham").classList.toggle("hidden", yl.bell);
     yl.i = 0;
     ylStep();
@@ -4276,7 +4303,7 @@
     if (yl.rek) { yl.lim = Math.max(3500, 9000 - yl.i * 250); }
     $("yl-name").textContent = ylTx(q.id)[0];
     $("yl-desc").textContent = "";
-    $("yl-ref").innerHTML = "<small>" + x.ylNam + "</small>" + ylFig(YL[q.id].p, 0, false);
+    $("yl-ref").innerHTML = ylFig(YL[q.id].p, 0, false) + "<span><b>" + ylTx(q.id)[0] + "</b><small>" + x.ylNam + "</small></span>";
     $("yl-hint").textContent = x.ylHint;
     $("yl-hint").classList.remove("bad");
     ylKayf("maslahat");
@@ -4286,6 +4313,7 @@
       var b = drEl("button", "yl-o");
       b.type = "button";
       b.innerHTML = ylFig(o.p, o.rot, o.aks);
+      b.setAttribute("aria-label", String(k + 1));
       b.addEventListener("click", function () { ylPick(k, b); });
       box.appendChild(b);
     });
@@ -4327,7 +4355,7 @@
     }
     setTimeout(function () {
       if (yl !== me) { return; }
-      if (yl.rek && !togri) { ylStop(); $("yl-stage").classList.add("hidden"); rekEnd("astro", yl.ok, $("yl-res")); return; }
+      if (yl.rek && !togri) { ylStop(); oyHol("scr-astro", "yl", ""); $("yl-stage").classList.add("hidden"); rekEnd("astro", yl.ok, $("yl-res")); return; }
       yl.i++;
       if (yl.i >= yl.savol.length) { ylEnd(); return; }
       ylStep();
@@ -4336,7 +4364,7 @@
   function ylEnd() {
     var x = drX(), me = yl, daraja = yl.n, box = $("yl-res"), jami = yl.savol.length;
     ylStop();
-    $("yl-stage").classList.add("hidden");
+    oyHol("scr-astro", "yl", ""); $("yl-stage").classList.add("hidden");
     $("yl-name").textContent = drFan("astro").nom[lang];
     $("yl-desc").textContent = "";
     if (yl.rek) { rekEnd("astro", yl.ok, box); return; }
@@ -4394,6 +4422,8 @@
     $("os-res").classList.add("hidden");
     $("os-stage").classList.add("hidden");
     $("os-intro").classList.toggle("hidden", os.bell || os.rek);
+    $("os-kick").removeAttribute("data-a");
+    oyHol("scr-osimlik", "os", "kir");
     if (os.bell || os.rek) { osGo(); return; }
     $("os-intro-t").textContent = x.osI[os.n === 1 ? 0 : (os.n === 5 || os.n === 13) ? 1 : os.n === 9 ? 2 : 0];
     $("os-go").textContent = x.osGo;
@@ -4404,6 +4434,7 @@
     var x = drX(), me = os, P = os.plan, grid = $("os-grid"), bar = $("os-tools"), i;
     $("os-intro").classList.add("hidden");
     $("os-stage").classList.remove("hidden");
+    oyHol("scr-osimlik", "os", "oyin");
     $("os-lives").classList.toggle("hidden", os.bell || os.rek);
     grid.innerHTML = ""; bar.innerHTML = "";
     grid.className = "os-grid" + (P.tuvak > 4 ? " olti" : "");
@@ -4416,6 +4447,7 @@
         ei.alt = "";
         eh.appendChild(ei); eh.appendChild(ch);
         b.appendChild(im); b.appendChild(eh);
+        b.setAttribute("aria-label", String(k + 1));
         b.addEventListener("click", function () { osPot(k); });
         grid.appendChild(b);
         os.pots.push({ need: -1, t0: 0, el: b, eh: eh, ei: ei, ch: ch });
@@ -4526,7 +4558,7 @@
   function osEnd() {
     var x = drX(), me = os, daraja = os.n, box = $("os-res");
     osStop();
-    $("os-stage").classList.add("hidden");
+    oyHol("scr-osimlik", "os", ""); $("os-stage").classList.add("hidden");
     if (os.rek) { rekEnd("osimlik", os.served, box); return; }
     if (os.bell) { blFinish(box); return; }
     var s = Math.round(100 * os.served / os.jami) - os.wrong * 5, baho = s >= 90 ? 5 : s >= 78 ? 4 : s >= 60 ? 3 : s >= 40 ? 2 : 1;
@@ -4571,7 +4603,7 @@
     for (var i = 0; i < q.n; i++) {
       var im = document.createElement("img");
       im.alt = ""; im.src = IMG_DIR + "trans/" + TF_OBJ[q.o] + ".webp";
-      im.style.height = [26, 38, 50][q.s] + "%";
+      im.style.height = [26, 37, 48][q.s] + "%";        // uchta katta buyum ham katakka sig'sin
       im.style.transform = "rotate(" + q.r * 90 + "deg)";
       d.appendChild(im);
     }
@@ -4629,6 +4661,8 @@
     $("tf-res").classList.add("hidden");
     $("tf-stage").classList.add("hidden");
     $("tf-intro").classList.toggle("hidden", tf.bell || tf.rek);
+    $("tf-kick").removeAttribute("data-a");
+    oyHol("scr-trans", "tf", "kir");
     if (tf.bell || tf.rek) { tfGo(); return; }
     var tur0 = tfTur(tf.n), tx0 = TF_YQ[lang] || TF_YQ.uz;
     $("tf-intro-t").textContent = tur0 ? tx0.tur[tur0] + " " + tx0.qoida : x.tfI[tf.n <= 24 ? 1 : 2];
@@ -4639,6 +4673,7 @@
   function tfGo() {
     $("tf-intro").classList.add("hidden");
     $("tf-stage").classList.remove("hidden");
+    oyHol("scr-trans", "tf", "oyin");
     $("tf-sham").classList.toggle("hidden", tf.bell);
     tf.i = 0;
     tfStep();
@@ -4722,8 +4757,8 @@
     if (tf.rek) { tf.lim = Math.max(4500, 12000 - tf.i * 300); }
     qoida.innerHTML = "";
     var q1 = drEl("div", "tf-qator"), q2 = drEl("div", "tf-qator");
-    q1.appendChild(tfEl(q.a)); q1.appendChild(drEl("span", "tf-ok", "→")); q1.appendChild(tfEl(q.a2));
-    q2.appendChild(tfEl(q.b)); q2.appendChild(drEl("span", "tf-ok", "→")); q2.appendChild(drEl("div", "tf-it savol", "?"));
+    q1.appendChild(tfEl(q.a)); q1.appendChild(drEl("span", "tf-ok")); q1.appendChild(tfEl(q.a2));
+    q2.appendChild(tfEl(q.b)); q2.appendChild(drEl("span", "tf-ok")); q2.appendChild(drEl("div", "tf-it savol", "?"));
     qoida.appendChild(q1); qoida.appendChild(q2);
     box.className = "tf-opts" + (q.opts.length > 4 ? " olti" : "");
     box.innerHTML = "";
@@ -4731,6 +4766,7 @@
       var b = drEl("button", "tf-o");
       b.type = "button";
       b.appendChild(tfEl(o));
+      b.setAttribute("aria-label", String(k + 1));
       b.addEventListener("click", function () { tfPick(k, b); });
       box.appendChild(b);
     });
@@ -4776,7 +4812,7 @@
     }
     setTimeout(function () {
       if (tf !== me) { return; }
-      if (tf.rek && !togri) { tfStop(); $("tf-stage").classList.add("hidden"); rekEnd("trans", tf.ok, $("tf-res")); return; }
+      if (tf.rek && !togri) { tfStop(); oyHol("scr-trans", "tf", ""); $("tf-stage").classList.add("hidden"); rekEnd("trans", tf.ok, $("tf-res")); return; }
       tf.i++;
       if (tf.i >= tf.savol.length) { tfEnd(); return; }
       tfStep();
@@ -4790,7 +4826,7 @@
   function tfEnd() {
     var x = drX(), me = tf, daraja = tf.n, box = $("tf-res"), jami = tf.savol.length;
     tfStop();
-    $("tf-stage").classList.add("hidden");
+    oyHol("scr-trans", "tf", ""); $("tf-stage").classList.add("hidden");
     if (tf.rek) { rekEnd("trans", tf.ok, box); return; }
     if (tf.bell) { blFinish(box); return; }
     var s = Math.round(100 * tf.ok / jami), baho = s >= 90 ? 5 : s >= 78 ? 4 : s >= 60 ? 3 : s >= 40 ? 2 : 1;
@@ -4946,10 +4982,12 @@
       if (uch.yoriq) { yqHodisa("uchish"); }
       try { ev.preventDefault(); } catch (e) {}
     };
-    if (window.PointerEvent) { uc.addEventListener("pointerdown", ucYur); uc.addEventListener("pointermove", ucYur); }
+    // Barmoq maydonning ostida (professor gapi ustida) tursa ham supurgi boshqariladi - bosh barmoq uchuvchini to'smaydi
+    var ucS = $("uc-stage");
+    if (window.PointerEvent) { ucS.addEventListener("pointerdown", ucYur); ucS.addEventListener("pointermove", ucYur); }
     else {
       var ucT = function (ev) { var t = ev.touches && ev.touches[0]; if (t) { ucYur({ clientX: t.clientX, preventDefault: function () { ev.preventDefault(); } }); } };
-      uc.addEventListener("touchstart", ucT, { passive: false }); uc.addEventListener("touchmove", ucT, { passive: false });
+      ucS.addEventListener("touchstart", ucT, { passive: false }); ucS.addEventListener("touchmove", ucT, { passive: false });
     }
     $("tr-back").addEventListener("click", function () { var b = tr && tr.bell; tr = null; blAbort(); if (b) { blOpen("tarix"); } else if (rekFan) { rekQayt(); } else { fanOpen("tarix"); } });
     $("bl-back").addEventListener("click", function () {

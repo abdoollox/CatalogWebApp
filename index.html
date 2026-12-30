@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="css/y-xogvarts.css?v=02d22881">
 <link rel="stylesheet" href="css/y-xonalar.css?v=e36a99ad">
 <link rel="stylesheet" href="css/y-darslar.css?v=4cebdecb">
-<link rel="stylesheet" href="css/y-oyinlar.css?v=1d06d111">
+<link rel="stylesheet" href="css/y-oyinlar.css?v=908fc84a">
 <link rel="stylesheet" href="css/y-turnir.css?v=5fd1e113">
 </head>
 <body>
@@ -1011,6 +1011,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
         <h1 id="gr-title"></h1>
       </div>
       <span></span>
+      <div class="hk-yol" id="gr-yol" aria-hidden="true"></div>
     </div>
     <div id="gr-stage"></div>
   </div>
@@ -1024,6 +1025,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
         <h1 id="trn-title"></h1>
       </div>
       <span></span>
+      <div class="hk-yol" id="trn-yol" aria-hidden="true"></div>
     </div>
     <div id="trn-stage"></div>
   </div>
@@ -1184,8 +1186,17 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
   </div>
 
   <div id="scr-hat" class="screen hidden">
+    <div class="hub-head">
+      <button class="hub-ic" id="hat-back" type="button"></button>
+      <div class="hub-ttl">
+        <span class="kicker" id="hat-kick"></span>
+        <h1 id="hat-title"></h1>
+      </div>
+      <span></span>
+      <div class="hk-yol" id="hat-yol" aria-hidden="true"></div>
+    </div>
     <div class="hat-wrap">
-      <div id="hat-km"></div>
+      <div id="hat-km" class="hk"></div>
       <div class="hat-mark" id="hat-mark">?</div>
       <span class="hat-top" id="hat-top"></span>
       <span class="hat-mid" id="hat-mid"></span>

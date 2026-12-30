@@ -35,28 +35,73 @@
     $("scr-sort").classList.add("hidden");
   }
 
-  // Komiks sahnasi: rasm + (bo'lsa) ostidagi hikoya yozuvi. Uslublar: css "grk-".
-  function kmPanel(src, num, text, ong) {
-    var f = document.createElement("figure");
-    f.className = "grk-p" + (ong ? " grk-r" : "");
-    var im = document.createElement("img");
-    im.alt = "";
-    f.appendChild(im);
-    imgTry(im, rasmTez(src));
-    var n = document.createElement("span");
-    n.className = "grk-n";
-    n.textContent = String(num);
-    f.appendChild(n);
-    if (text) {
-      var c = document.createElement("figcaption");
-      c.className = "grk-c";
-      c.textContent = text;
-      f.appendChild(c);
-    }
-    return f;
-  }
+  /* ---------- HIKOYA SAHNASI (hk*) ----------
+     Yangi kelgan odamning yo'li (Gringotts, Olivander, platforma, saralash, sardor, Patronus) bitta ko'rinishda: har sahna BUTUN EKRAN -
+     tepada rasm chetdan chetgacha (sekin suriladi va asosiy narsada to'xtaydi), ostida hikoya matni, pastda bitta tugma.
+     Oldingi sahnalar tepada qoladi, yangisi faqat odam tugmani bosganda ochiladi (egasi, 2026-10-03). Uslublar: css/y-oyinlar.css. */
+  // Rasmning qayeridan boshlanib, qayerida to'xtaydi (0 - chap chet, 1 - o'ng chet)
+  var HK_FOKUS = { gr1: [.72, .3], gr2: [.8, .42], gr3: [.12, .53], gr4: [.15, .58], ol1: [.12, .62], ol2: [.8, .5], ol3: [.8, .47], ol4: [.3, .53],
+    pl1: [.2, .6], pl2: [.95, .5], pl3: [.9, .42], pl4: [.1, .5], pl5: [.75, .5], gz1: [.8, .54], gz2: [.2, .51], gz3: [.75, .47], pt1: [.85, .5], pt2: [.12, .52], pt3: [.2, .6],
+    sy1: [.8, .5], "sy2-g": [.1, .5], "sy2-h": [.15, .6], "sy2-r": [.8, .45], "sy2-s": [.85, .4] };
+  var HK_ORTGA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.700 5.300a1 1 0 0 1 0 1.400L9.400 12l5.300 5.300a1 1 0 0 1-1.400 1.400l-6-6a1 1 0 0 1 0-1.400l6-6a1 1 0 0 1 1.400 0z"/></svg>';
 
-  // Sayohatda rasmlar bo'lsa (cfg.pics) kirish ekrani komiks bo'ladi: 1-sahna, tugma, 2-sahna
+  // Bo'sh sahna qo'shadi: s - bo'lim, ich - matn joyi, oy - tugmalar joyi. o = {rasm, matn, cls, qimir (false - rasm joyida turadi)}
+  function hkSahna(st, o) {
+    var s = lentaEl("section", "hk-s" + (o.cls ? " " + o.cls : "")), art = lentaEl("div", "hk-art"), im = document.createElement("img");
+    im.alt = "";
+    art.appendChild(im);
+    s.appendChild(art);
+    var ich = lentaEl("div", "hk-ich"), oy = lentaEl("div", "hk-oy");
+    if (o.matn) { o.matn = hkImlo(o.matn); ich.appendChild(lentaEl("p", "hk-m" + (o.matn.length > 210 ? " uzun" : o.matn.length < 70 ? " qisqa" : ""), o.matn)); }
+    s.appendChild(ich);
+    s.appendChild(oy);
+    st.appendChild(s);
+    if (o.rasm) {
+      imgTry(im, rasmTez(o.rasm));
+      hkJoy(im, o.rasm, o.qimir === false);
+    }
+    return { s: s, ich: ich, oy: oy, im: im };
+  }
+  // O'zbekcha imlo bitta bo'lsin: maktub va sarlavhada «Olivander», eski matnlarda «Ollivander»
+  function hkImlo(m) { return lang === "uz" ? String(m).replace(/Ollivander/g, "Olivander") : m; }
+  // Rasm balandlikka sig'dirilib, eni bo'yicha kerakli joyga suriladi (faqat transform)
+  function hkJoy(im, src, tinch) {
+    var k = src.replace(/^.*\/|\.\w+$/g, ""), f = HK_FOKUS[k] || [.5, .5], W = im.parentNode.clientWidth || Math.min(440, window.innerWidth), H = im.parentNode.clientHeight || window.innerHeight * .6;
+    var w = Math.max(W, H * 1024 / 572), joy = function (x) { return Math.round(Math.max(W - w, Math.min(0, W / 2 - x * w))) + "px"; };
+    im.style.width = Math.ceil(w) + "px";
+    im.style.setProperty("--a", joy(tinch ? f[1] : f[0]));
+    im.style.setProperty("--b", joy(f[1]));
+  }
+  // Yangi sahnaga silliq o'tish
+  function hkOt(s, darhol) {
+    setTimeout(function () {
+      try { s.scrollIntoView({ behavior: darhol ? "auto" : "smooth", block: "start" }); } catch (e) { s.scrollIntoView(); }
+    }, darhol ? 0 : 50);
+  }
+  // Sahna tugmasi. Bosilgach (qolsin berilmasa) ko'rinmaydi, lekin joyi qoladi - matn sakramaydi
+  function hkTugma(sh, matn, fn, cls, qolsin) {
+    var b = lentaEl("button", cls || "tr-go grk-go", matn);
+    b.type = "button";
+    b.onclick = function () {
+      if (b.disabled) { return; }
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+      if (!qolsin) { b.disabled = true; sh.oy.classList.add("bosildi"); }
+      fn(b);
+    };
+    sh.oy.appendChild(b);
+    return b;
+  }
+  // Tepadagi yo'l chizig'i: nechta sahna (yoki savol) bor va qayerga keldi. n = 0 - yashirin
+  function hkYol(id, bor, n) {
+    var el = $(id);
+    if (!el) { return; }
+    if (el.children.length !== n) { el.innerHTML = ""; for (var i = 0; i < n; i++) { el.appendChild(document.createElement("i")); } }
+    [].forEach.call(el.children, function (c, k) { c.className = k < bor ? "on" : ""; });
+    el.classList.toggle("hidden", !n);
+  }
+  function hatBosh(kick, title) { $("hat-kick").textContent = kick || ""; $("hat-title").textContent = title || ""; }
+
+  // Sayohatda rasmlar bo'lsa (cfg.pics) kirish ikki sahna bo'ladi: 1-sahna, tugma, 2-sahna, «Tayyorman»
   function questIntroKm(cfg, v) {
     var km = $("hat-km"), go = $("hat-go");
     var pics = cfg.pics && cfg.pics.intro;
@@ -64,29 +109,25 @@
     $("scr-hat").classList.toggle("hat-has-km", !!pics);
     go.classList.remove("hidden");
     if (!pics) { return; }
+    go.classList.add("hidden");
     [cfg.pics.intro[1], cfg.pics.think, cfg.pics.reveal].forEach(function (u) {
       if (u && typeof u === "string") { try { (new Image()).src = rasmTez(u)[0]; } catch (e) {} }
     });
     // 1-sahna yozuvi: sayohat o'zinikini bersa (cap1) o'sha, bo'lmasa ovozning birinchi gapi
     var cap1 = cfg.cap1 ? al(cfg.cap1) : v.introTop;
     var cap2 = (cfg.cap1 ? v.introTop + " " : "") + v.introMid + " " + v.introBot;
-    km.appendChild(kmPanel(pics[0], 1, cap1));
-    go.classList.add("hidden");
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "tr-go grk-go";
-    b.textContent = al(cfg.inKey);
-    b.onclick = function () {
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
-      km.removeChild(b);
-      var f = kmPanel(pics[1], 2, cap2, true);
-      km.appendChild(f);
-      go.classList.remove("hidden");
-      setTimeout(function () {
-        try { f.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
-      }, 60);
-    };
-    km.appendChild(b);
+    $("hat-back").innerHTML = HK_ORTGA;
+    $("hat-back").setAttribute("aria-label", T[lang].back);
+    $("hat-back").onclick = questExit;
+    hatBosh(al(cfg.joyK), al(cfg.joyT));
+    hkYol("hat-yol", 0, cfg.q.length);
+    var s1 = hkSahna(km, { rasm: pics[0], matn: cap1 });
+    hkTugma(s1, al(cfg.inKey), function () {
+      var s2 = hkSahna(km, { rasm: pics[1], matn: cap2 });
+      hkTugma(s2, v.ready, confirmSorting, "", true);
+      hkOt(s2.s);
+    });
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
 
   // 1-bosqich: tanishuv
@@ -100,8 +141,8 @@
     $("hat-mid").textContent = v.introMid;
     $("hat-bot").textContent = v.introBot;
     $("hat-go").textContent = v.ready;
+    $("scr-hat").classList.remove("hidden");       // sahna o'lchami ekran ochiq paytda olinadi
     questIntroKm(cfg, v);
-    $("scr-hat").classList.remove("hidden");
   }
 
   // 2-bosqich: savollar
@@ -113,7 +154,8 @@
     qScore = {};
     // Rasmli sayohat (tayoqcha): savollar alohida ekranda emas, shu lentaning davomida
     if (QUEST.pics) {
-      $("hat-go").classList.add("hidden");
+      var kut = $("hat-km").lastChild;              // «Tayyorman» tugmasi bosildi - sahnasi ortda qoladi
+      if (kut && kut.querySelector) { kut.querySelector(".hk-oy").classList.add("bosildi"); [].forEach.call(kut.querySelectorAll("button"), function (b) { b.disabled = true; }); }
       // Qayta ko'rishda (va javobi allaqachon bor bo'lsa) savollar so'ralmaydi
       if (jrQayta && QUEST !== QUEST_PATRONUS && (QUEST === QUEST_HOUSE || wand)) { lentaThink(); return; }
       lentaQ();
@@ -134,65 +176,70 @@
     return el;
   }
 
-  function lentaShow(el) {
-    $("hat-km").appendChild(el);
-    setTimeout(function () {
-      try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
-    }, 60);
-  }
-
-  function lentaQ() {
-    var v = QUEST.voice[lang];
-    var text = QUEST.q[qIdx][lang];
-    var box = lentaEl("div", "lnt-q");
-    box.appendChild(lentaEl("span", "lnt-n", (qIdx + 1) + " / " + QUEST.q.length));
-    // Olivander gapining ichida savol bo'lsa, u ikki marta yozilmaydi
-    var say = pickOne(v.before[qIdx]);
-    var ichida = say.indexOf(text.q) >= 0;
-    box.appendChild(lentaEl("p", "lnt-say" + (ichida ? " lnt-big" : ""), say));
-    if (!ichida) { box.appendChild(lentaEl("h3", "lnt-t", text.q)); }
+  /* Savol ham sahna: tepada so'rovchining rasmi (hamma savolda AYNAN shu joyda - faqat matn va javoblar almashadi), uning gapi, savol va
+     barmoq ostida katta javoblar. Javob berilgan savol ixcham qatorga yig'ilib tepada qoladi - yuqoriga surib ko'rsa va o'zgartirsa bo'ladi. */
+  function lentaQ(ortdan) {
+    var v = QUEST.voice[lang], text = QUEST.q[qIdx][lang], idx = qIdx, birinchi = !$("hat-km").querySelector(".hk-savol");
+    var sh = hkSahna($("hat-km"), { rasm: QUEST.pics.ask, qimir: false, cls: "hk-savol lnt-q" + (birinchi && !ortdan ? "" : " davom") });
+    // So'rovchining gapida savolning o'zi bo'lsa, u ikki marta yozilmaydi
+    var say = pickOne(v.before[qIdx]), ichida = say.indexOf(text.q) >= 0;
+    if (!ichida) { sh.ich.appendChild(lentaEl("p", "lnt-say", say)); }
+    sh.ich.appendChild(lentaEl("h2", "lnt-t", ichida ? say : text.q));
     var opts = lentaEl("div", "sort-opts");
     text.a.forEach(function (label, i) {
       var b = lentaEl("button", "sort-opt", label);
       b.type = "button";
-      b.onclick = function () { lentaPick(box, opts, b, i); };
+      b.onclick = function () { lentaPick(sh.s, opts, b, i, idx); };
       opts.appendChild(b);
     });
-    box.appendChild(opts);
-    lentaShow(box);
+    sh.ich.appendChild(opts);
+    // Bir qadam orqaga: oxirgi javobni o'zgartirish barmoq yetadigan joyda turadi
+    if (qIdx > 0) {
+      var ol = lentaEl("button", "hk-oldin", al("lntOldin"));
+      ol.type = "button";
+      ol.onclick = function () { var b = $("hat-km").querySelector('.lnt-q[data-q="' + (idx - 1) + '"]'); if (b) { lentaUndo(b, idx - 1); } };
+      sh.oy.appendChild(ol);
+    }
+    sh.s.setAttribute("data-q", String(qIdx));
+    hatBosh(al("hkSavol").replace("%a", qIdx + 1).replace("%b", QUEST.q.length), al(QUEST.joyT));
+    hkYol("hat-yol", qIdx + 1, QUEST.q.length);
+    if (birinchi && !ortdan) { hkOt(sh.s); }
+    else {
+      // Oldingi savollar yig'iladi, yangi savol aynan o'sha joyda paydo bo'ladi
+      [].forEach.call($("hat-km").querySelectorAll(".lnt-q"), function (q) { if (q !== sh.s) { q.classList.add("hk-otgan"); } });
+      window.scrollTo(0, window.pageYOffset + sh.s.getBoundingClientRect().top - hkTepa());
+    }
   }
+  function hkTepa() { try { return parseFloat(getComputedStyle(document.body).paddingTop) || 0; } catch (e) { return 0; } }
 
-  function lentaPick(box, opts, btn, i) {
-    if (qBusy) { return; }
+  function lentaPick(box, opts, btn, i, idx) {
+    if (qBusy || idx !== qIdx) { return; }
     qBusy = true;
     scoreFor(qIdx, i, 1);
     qPicks.push(i);
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
-    // Tanlangan javob qoladi, qolganlari yo'qoladi
-    var all = opts.querySelectorAll(".sort-opt");
-    for (var k = 0; k < all.length; k++) {
-      all[k].disabled = true;
-      if (all[k] !== btn) { all[k].classList.add("hidden"); }
-    }
+    [].forEach.call(opts.children, function (b) { b.disabled = true; });
     btn.classList.add("lnt-on");
     box.classList.add("lnt-done");
-    var re = lentaEl("p", "lnt-re", pickOne(QUEST.voice[lang].after));
-    // Javobni o'zgartirish: shu savolga qaytadi, undan keyingi hamma narsa o'chadi
-    var idx = qIdx;
+    // So'rovchi javobga munosabat bildiradi - o'zining gapi turgan joyda
+    var say = box.querySelector(".lnt-say"), re = pickOne(QUEST.voice[lang].after);
+    if (say) { say.textContent = re; say.classList.add("lnt-re"); }
+    // Javobni o'zgartirish (yig'ilgan qatorda): shu savolga qaytadi, undan keyingi hamma narsa o'chadi
     var ch = lentaEl("button", "lnt-ch", al("lntCh"));
     ch.type = "button";
     ch.onclick = function () { lentaUndo(box, idx); };
-    re.appendChild(ch);
-    box.appendChild(re);
+    box.querySelector(".hk-ich").appendChild(ch);
     qIdx++;
     qTimer = setTimeout(function () {
       qBusy = false;
       if (qIdx < QUEST.q.length) { lentaQ(); } else { lentaThink(); }
-    }, 550);
+    }, 800);
   }
 
+  var lentaUndoAt = 0;          // ustma-ust bosilganda ikki savol birdan qaytib ketmasin
   function lentaUndo(box, idx) {
-    if (qBusy) { return; }
+    if (qBusy || Date.now() - lentaUndoAt < 400) { return; }
+    lentaUndoAt = Date.now();
     stopSortTimer();
     while (qIdx > idx) {
       qIdx--;
@@ -201,28 +248,30 @@
     var km = $("hat-km");
     while (box.nextSibling) { km.removeChild(box.nextSibling); }
     km.removeChild(box);
-    lentaQ();
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.selectionChanged(); } } catch (e) {}
+    lentaQ(true);
   }
 
   // Natija e'lon qilindi - endi javoblar o'zgarmaydi
   function lentaLock() {
-    var chs = $("hat-km").querySelectorAll(".lnt-ch");
+    var chs = $("hat-km").querySelectorAll(".lnt-ch,.hk-oldin");
     for (var k = 0; k < chs.length; k++) { chs[k].parentNode.removeChild(chs[k]); }
   }
 
-  // O'ylanish: ochiq quti sahnasi, tayoqchani odamning o'zi qo'lga oladi
+  // O'ylanish sahnasi: natijani odamning o'zi ochadi (tayoqchani qo'lga oladi, qalpoq qarorini eshitadi)
   function lentaThink() {
-    // O'ylanish rasmi bo'lmasa (Patronus) - faqat hikoya matni
-    var f = QUEST.pics.think ? kmPanel(QUEST.pics.think, 3, QUEST.voice[lang].think.join(" "))
-                             : lentaEl("p", "lnt-say lnt-big lnt-wait", QUEST.voice[lang].think.join(" "));
-    lentaShow(f);
-    var b = lentaEl("button", "tr-go grk-go", al(QUEST.takeKey));
-    b.type = "button";
-    b.onclick = function () {
-      b.parentNode.removeChild(b);
-      QUEST.lenta();
-    };
-    $("hat-km").appendChild(b);
+    [].forEach.call($("hat-km").querySelectorAll(".lnt-q"), function (q) { q.classList.add("hk-otgan"); });
+    var sh = hkSahna($("hat-km"), { rasm: QUEST.pics.think || QUEST.pics.ask, matn: QUEST.voice[lang].think.join(" "), cls: "hk-oylash" });
+    hatBosh(al(QUEST.joyK), al(QUEST.joyT));
+    hkYol("hat-yol", QUEST.q.length, QUEST.q.length);
+    hkTugma(sh, al(QUEST.takeKey), function () { QUEST.lenta(); });
+    if (!jrQayta && qPicks.length) {
+      var idx = QUEST.q.length - 1, ol = lentaEl("button", "hk-oldin", al("lntOldin"));
+      ol.type = "button";
+      ol.onclick = function () { var b = $("hat-km").querySelector('.lnt-q[data-q="' + idx + '"]'); if (b) { lentaUndo(b, idx); } };
+      sh.oy.appendChild(ol);
+    }
+    hkOt(sh.s, !!$("hat-km").querySelector(".lnt-q"));
   }
 
   function scoreFor(idx, opt, sign) {
@@ -236,7 +285,9 @@
   // Sayohatdan chiqish (qalpoqcha ekrani yoki 1-savoldagi "Chiqish")
   function questExit() {
     if (qBusy) { return; }
+    if (syOn) { syTugat(); return; }                                                    // sardor sayohatidan - Xogvartsga
     hideSortScreens();
+    if (QUEST === QUEST_PATRONUS && patHub) { $("hat-km").innerHTML = ""; openHub(); return; }      // qayerdan kelgan bo'lsa - o'sha yerga
     if (journey) { jrQuit(); return; }
     if (leaveSort()) { return; }
     // 9¾ yoki xaritadan kelgan bo'lsa - o'sha yerga qaytadi
@@ -374,7 +425,8 @@
     voice: HAT,
     lastWeight: true,
     // Komiks rasmlari: zal va navbat, qalpoq, o'ylanish; natija - fakultetga qarab
-    pics: { intro: ["img/yol/gz1.jpg", "img/yol/gz2.jpg"], think: "img/yol/gz3.jpg",
+    joyK: "s3p", joyT: "s3t",
+    pics: { intro: ["img/yol/gz1.jpg", "img/yol/gz2.jpg"], ask: "img/yol/gz2.jpg", think: "img/yol/gz3.jpg",
             reveal: { gryffindor: "img/yol/gz-g.jpg", slytherin: "img/yol/gz-s.jpg",
                       ravenclaw: "img/yol/gz-r.jpg", hufflepuff: "img/yol/gz-h.jpg" } },
     cap1: "endS", inKey: "endGo", takeKey: "gzHear",
@@ -448,36 +500,47 @@
     var t = T[lang];
     var h = HOUSES[id];
     lentaLock();
-    lentaShow(kmPanel(QUEST_HOUSE.pics.reveal[id], 4, ""));
-    var r = lentaEl("div", "lnt-rv lnt-house");
+    var sh = hkSahna($("hat-km"), { rasm: QUEST_HOUSE.pics.reveal[id], qimir: false, cls: "hk-natija hk-uy" }), r = sh.ich;
+    hatBosh(t.rvKicker, al(QUEST_HOUSE.joyT));
+    hkYol("hat-yol", 0, 0);
     var cr = lentaEl("div", "reveal-crest");
     paintCrest(cr, id, h.crest);
     r.appendChild(cr);
-    r.appendChild(lentaEl("span", "reveal-kicker", t.rvKicker));
     r.appendChild(lentaEl("span", "rv-place", HAT[lang].place));
-    r.appendChild(lentaEl("span", "reveal-name", h[lang]));
-    r.appendChild(lentaEl("span", "reveal-note", ((h["note_" + lang] || "") + (jrQayta ? "" : " " + t.lockFinal)).trim()));
+    r.appendChild(lentaEl("h2", "reveal-name", h[lang]));
+    r.appendChild(lentaEl("p", "reveal-note", ((h["note_" + lang] || "") + (jrQayta ? "" : " " + t.lockFinal)).trim()));
     // Saralangach SARDOR QASRNI TANISHTIRADI (egasi, 2026-10-11: asardagidek), oxirida birinchi darsga yo'llaydi.
     var ilk = !jrQayta && !jrPreview && !!journey;
-    var b = lentaEl("button", "tr-go grk-go", jrQayta ? al("ltBack") : ilk ? syT("go").replace("%s", syT("ism_" + id)) : journey ? al("rvHouse") : t.rvDone);
-    b.type = "button";
-    b.onclick = function () {
-      if (ilk) { b.parentNode.removeChild(b); journey = null; syBosh(id); return; }
+    hkTugma(sh, jrQayta ? al("ltBack") : ilk ? syT("go").replace("%s", syT("ism_" + id)) : journey ? al("rvHouse") : t.rvDone, function () {
+      if (ilk) { journey = null; syBosh(id); return; }
       $("scr-hat").classList.add("hidden");
       $("hat-km").innerHTML = "";
       if (jrQayta) { jrHome(); return; }
       closeReveal();
-    };
-    r.appendChild(b);
+    });
     // Fakultetni ulashish: ismi va fakulteti yozilgan rasm (Stories yoki chatga)
     var ul = lentaEl("button", "lnt-ul", al("uyShare"));
     ul.type = "button";
     ul.onclick = uyShare;
-    r.appendChild(ul);
-    $("hat-km").appendChild(r);
+    sh.oy.appendChild(ul);
+    hkOt(sh.s);
+    if (!jrQayta) { hkBayram(sh.s, id); }
     try {
       if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); }
     } catch (e) {}
+  }
+  // Fakultet rangidagi qog'oz yulduzchalar bir marta yog'iladi (yutuq lahzasi), keyin o'chiriladi
+  function hkBayram(s, id) {
+    var rang = { gryffindor: ["#c8433a", "#e7c170"], slytherin: ["#3f9b6c", "#cfd6e0"], ravenclaw: ["#5b8def", "#c08a5a"], hufflepuff: ["#e8bd4a", "#f1f4f8"] }[id] || ["#cfd6e0", "#8d97a6"];
+    var q = lentaEl("div", "hk-bayram"), i, p;
+    q.setAttribute("aria-hidden", "true");
+    for (i = 0; i < 26; i++) {
+      p = document.createElement("i");
+      p.style.cssText = "left:" + (i * 37 % 100) + "%;background:" + rang[i % 2] + ";--x:" + ((i * 53 % 90) - 45) + "px;--r:" + (i * 97 % 540 + 180) + "deg;animation-delay:" + (0.5 + (i * 29 % 100) / 90).toFixed(2) + "s;animation-duration:" + (2.2 + (i * 41 % 100) / 80).toFixed(2) + "s";
+      q.appendChild(p);
+    }
+    s.appendChild(q);
+    setTimeout(function () { if (q.parentNode) { q.parentNode.removeChild(q); } }, 5400);
   }
 
   /* ---------- QASR BO'YLAB SAYOHAT (egasi, 2026-10-11) ----------
@@ -497,41 +560,41 @@
     s2: { uz: "«Bu — bizning umumiy xonamiz. Shu yerda fakultetdoshlar bilan suhbatlashasiz. U sizga hozirdan ochiq».",
           ru: "«Это наша общая гостиная. Здесь вы общаетесь со своим факультетом. Она открыта для вас уже сейчас».",
           en: "“This is our common room. Here you talk with your housemates. It is open to you right now.”" },
-    nx: { uz: "Davom etish", ru: "Дальше", en: "Continue" }
+    j1: { uz: "Zinapoyalar", ru: "Лестницы", en: "The staircases" },
+    j2: { uz: "Umumiy xona", ru: "Гостиная", en: "Common room" },
+    nx: { uz: "Umumiy xonaga", ru: "В гостиную", en: "To the common room" }
   };
   function syT(k) { return (SY_TX[k] && (SY_TX[k][lang] || SY_TX[k].uz)) || ""; }
 
+  var syOn = false;             // sayohat ketmoqda: «ortga» ham Xogvartsga olib kiradi
+  function syTugat() { yqKut(); syYop(); enterWorld(); setTimeout(yqBosh, 700); }
   function syBosh(id) {
-    var ul = $("hat-km").querySelector(".lnt-ul");
-    if (ul) { ul.parentNode.removeChild(ul); }
-    var h = HOUSES[id] || HOUSES.none;
+    syOn = true;
+    var h = HOUSES[id] || HOUSES.none, km = $("hat-km");
     var rasm = ["img/yol/sy1.jpg", "img/yol/sy2-" + String(id).charAt(0) + ".jpg"];
-    rasm.forEach(function (u) { var i = new Image(); i.src = u; });
+    rasm.forEach(function (u) { try { (new Image()).src = rasmTez(u)[0]; } catch (e) {} });
     var n = 0;
     function qadam() {
       n++;
       var matn = syT("s" + n).replace("%s", syT("ism_" + id)).replace("%h", h[lang] || "");
-      lentaShow(kmPanel(rasm[n - 1], n, matn, n % 2 === 0));
-      if (n < rasm.length) {
-        var b = lentaEl("button", "tr-go grk-go", syT("nx"));
-        b.type = "button";
-        b.onclick = function () {
-          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
-          b.parentNode.removeChild(b);
-          qadam();
-        };
-        $("hat-km").appendChild(b);
-        return;
-      }
+      var sh = hkSahna(km, { rasm: rasm[n - 1], matn: matn });
+      // So'zlovchi: sardorning rasmi va ismi
+      var kim = lentaEl("div", "hk-kim"), im = document.createElement("img");
+      im.alt = ""; im.src = IMG_DIR + "sardor/" + id + ".webp";
+      kim.appendChild(im);
+      kim.appendChild(lentaEl("b", "", syT("ism_" + id)));
+      sh.ich.insertBefore(kim, sh.ich.firstChild);
+      hatBosh(h[lang] || "", syT("j" + n));
+      hkYol("hat-yol", n, rasm.length);
+      hkOt(sh.s);
+      if (n < rasm.length) { hkTugma(sh, syT("nx"), qadam); return; }
       // Sayohat oxiri: Xogvarts bosh sahifasiga - u yerda sardor EKRANNING O'ZIDA qadam-baqadam tushuntiradi (09-yoriqnoma.js)
-      var go = lentaEl("button", "tr-go grk-go", al("rvHouse"));
-      go.type = "button";
-      go.onclick = function () { yqKut(); syYop(); enterWorld(); setTimeout(yqBosh, 700); };
-      $("hat-km").appendChild(go);
+      hkTugma(sh, al("rvHouse"), syTugat);
     }
     qadam();
   }
   function syYop() {
+    syOn = false;
     $("scr-hat").classList.add("hidden");
     $("scr-reveal").classList.add("hidden");
     $("hat-km").innerHTML = "";
@@ -577,7 +640,8 @@
     voice: OLLI,
     lastWeight: false,
     // Komiks rasmlari (dizayn tizimidagi uslubda): ko'cha, do'kon ichi, quti, uchqun
-    pics: { intro: ["img/yol/ol1.jpg", "img/yol/ol2.jpg"], think: "img/yol/ol3.jpg", reveal: "img/yol/ol4.jpg" },
+    joyK: "s1p", joyT: "s1t",
+    pics: { intro: ["img/yol/ol1.jpg", "img/yol/ol2.jpg"], ask: "img/yol/ol2.jpg", think: "img/yol/ol3.jpg", reveal: "img/yol/ol4.jpg" },
     inKey: "olIn", takeKey: "olTake",
     mark: paintWandMark,
     lenta: lentaWand,
@@ -612,23 +676,22 @@
     var t = T[lang];
     var wd = WOODS[w.wood], cr = CORES[w.core], fl = FLEX[w.flex];
     lentaLock();
-    lentaShow(kmPanel(QUEST_WAND.pics.reveal, 4, ""));
-    var r = lentaEl("div", "lnt-rv");
-    r.appendChild(lentaEl("span", "reveal-kicker", t.wandKicker));
+    var sh = hkSahna($("hat-km"), { rasm: QUEST_WAND.pics.reveal, qimir: false, cls: "hk-natija hk-tayoq" }), r = sh.ich, im = document.createElement("img");
+    hatBosh(hkImlo(t.wandKicker), al(QUEST_WAND.joyT));
+    hkYol("hat-yol", 0, 0);
+    im.className = "hk-tq"; im.alt = ""; im.src = IMG_DIR + "tayoqcha/" + w.wood + ".webp";
+    r.appendChild(im);
     r.appendChild(lentaEl("span", "rv-place", OLLI[lang].place));
-    r.appendChild(lentaEl("span", "reveal-name", wd[lang] + ", " + cr[lang]));
+    r.appendChild(lentaEl("h2", "reveal-name", wd[lang] + ", " + cr[lang]));
     r.appendChild(lentaEl("span", "reveal-sub", fl.len + " " + t.inch + ", " + fl[lang]));
-    r.appendChild(lentaEl("span", "reveal-note", wd["t_" + lang] + ". " + cr["note_" + lang]));
-    var b = lentaEl("button", "tr-go grk-go", jrQayta ? al("ltBack") : journey ? al("rvWand") : t.rvDone);
-    b.type = "button";
-    b.onclick = function () {
+    r.appendChild(lentaEl("p", "reveal-note", wd["t_" + lang].charAt(0).toUpperCase() + wd["t_" + lang].slice(1) + ". " + cr["note_" + lang]));
+    hkTugma(sh, jrQayta ? al("ltBack") : journey ? al("rvWand") : t.rvDone, function () {
       $("scr-hat").classList.add("hidden");
       $("hat-km").innerHTML = "";
       if (jrQayta) { jrHome(); return; }
       closeReveal();
-    };
-    r.appendChild(b);
-    $("hat-km").appendChild(r);
+    });
+    hkOt(sh.s);
     try {
       if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); }
     } catch (e) {}
@@ -887,16 +950,19 @@
     q: PATQ,
     voice: LUPIN,
     lastWeight: false,
-    // Sinf, ko'l bo'yi; o'ylanishda rasm yo'q (faqat matn), natijada kumush nur sahnasi
-    pics: { intro: ["img/yol/pt1.jpg", "img/yol/pt2.jpg"], think: null, reveal: "img/yol/pt3.jpg" },
+    // Sinf, ko'l bo'yi (savollar va o'ylanish ham shu yerda), natijada kumush nur sahnasi
+    joyK: "ptJoy", joyT: "ptNom",
+    pics: { intro: ["img/yol/pt1.jpg", "img/yol/pt2.jpg"], ask: "img/yol/pt2.jpg", think: null, reveal: "img/yol/pt3.jpg" },
     inKey: "ptIn", takeKey: "ptTake",
     lenta: lentaPatronus
   };
 
+  var patHub = false;           // Xogvarts bosh sahifasidan boshlandimi («ortga» shu yerga qaytaradi)
   function startPatronus() {
     if (!patCan()) { return; }
     var x = patX();
     testAsk(x.ask, function () {
+      patHub = !$("scr-hub").classList.contains("hidden");
       $("scr-hub").classList.add("hidden");
       startQuest(QUEST_PATRONUS);
       try { window.scrollTo(0, 0); } catch (e) {}
@@ -913,31 +979,27 @@
     });
     var x = patX(), p = PATRONUS[id];
     lentaLock();
-    lentaShow(kmPanel(QUEST_PATRONUS.pics.reveal, 4, ""));
-    var r = lentaEl("div", "lnt-rv pat-rv");
-    var im = document.createElement("img");
+    var sh = hkSahna($("hat-km"), { rasm: QUEST_PATRONUS.pics.reveal, qimir: false, cls: "hk-natija hk-pat pat-rv" }), r = sh.ich, im = document.createElement("img");
+    hatBosh(x.kick, al(QUEST_PATRONUS.joyT));
+    hkYol("hat-yol", 0, 0);
     im.className = "pat-big"; im.alt = ""; im.src = patImg(id);
     r.appendChild(im);
-    r.appendChild(lentaEl("span", "reveal-kicker", x.kick));
     r.appendChild(lentaEl("span", "rv-place", LUPIN[lang].place));
-    r.appendChild(lentaEl("span", "reveal-name", p[lang]));
-    r.appendChild(lentaEl("span", "reveal-note", p["n_" + lang]));
+    r.appendChild(lentaEl("h2", "reveal-name", p[lang]));
+    r.appendChild(lentaEl("p", "reveal-note", p["n_" + lang]));
     r.appendChild(lentaEl("span", "pat-who", p["w_" + lang]));
     r.appendChild(lentaEl("span", "pat-once", x.once));
-    var b = lentaEl("button", "tr-go grk-go", x.done);
-    b.type = "button";
-    b.onclick = function () {
+    hkTugma(sh, x.done, function () {
       $("scr-hat").classList.add("hidden");
       $("hat-km").innerHTML = "";
       try { nshLoad(true); } catch (e) {}        // "Patronus egasi" nishoni
       pmOpen();
-    };
-    r.appendChild(b);
+    });
     var ul = lentaEl("button", "lnt-ul", x.share);
     ul.type = "button";
     ul.onclick = patShare;
-    r.appendChild(ul);
-    $("hat-km").appendChild(r);
+    sh.oy.appendChild(ul);
+    hkOt(sh.s);
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
   }
 
