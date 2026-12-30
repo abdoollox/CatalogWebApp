@@ -7,19 +7,19 @@
     uz: { nsh: "Nishonlar", qb: "Kolleksiya", qob: "Qobiliyatlar", ttl: "Xaridlar", kick: "Hamyon", gal: function (n) { return n + " galleon"; },
           how: "Galleon qanday olinadi?", sum: function (a, b) { return "Sizda: " + a + " ta albom, " + b + " ta kitob"; },
           s1: "Soundtrack albomlari", s2: "Kitoblar", s3: "Qo'riqxona",
-          own: "Sizniki", free: "Bepul", soon: "Tez orada", price: function (n) { return n + " galleon"; },
+          own: "Sizniki", ochiq: function (a, b) { return a + " / " + b + " sizniki"; }, dok: "Do'kon", dokS: "Supurgi, qozon va damlamalar", free: "Bepul", soon: "Tez orada", price: function (n) { return n + " galleon"; },
           food: "Maxluqlarga yemish", foodS: function (g, n) { return g + " galleon = " + n + " porsiya · Qo'riqxonada olinadi"; },
           none1: "Albomlar hali yuklanmadi.", none2: "Kitoblar hali qo'shilmagan." },
-    ru: { nsh: "Значки", qb: "Коллекция", qob: "Способности", ttl: "Покупки", kick: "Кошелёк", gal: function (n) { return n + " галлеонов"; },
+    ru: { nsh: "Значки", qb: "Коллекция", qob: "Способности", ttl: "Покупки", kick: "Кошелёк", gal: function (n) { return galRu(n); },
           how: "Как получить галлеоны?", sum: function (a, b) { return "У вас: альбомов — " + a + ", книг — " + b; },
           s1: "Альбомы саундтреков", s2: "Книги", s3: "Питомник",
-          own: "Ваше", free: "Бесплатно", soon: "Скоро", price: function (n) { return n + " галлеона"; },
-          food: "Корм для существ", foodS: function (g, n) { return g + " галлеон = " + n + " порций · покупается в Питомнике"; },
+          own: "Ваше", ochiq: function (a, b) { return "у вас " + a + " из " + b; }, dok: "Лавка", dokS: "Мётлы, котлы и зелья", free: "Бесплатно", soon: "Скоро", price: function (n) { return galRu(n); },
+          food: "Корм для существ", foodS: function (g, n) { return galRu(g) + " = " + n + " порций · покупается в Питомнике"; },
           none1: "Альбомы ещё не загрузились.", none2: "Книги пока не добавлены." },
-    en: { nsh: "Badges", qb: "Collection", qob: "Abilities", ttl: "Purchases", kick: "Purse", gal: function (n) { return n + " Galleons"; },
+    en: { nsh: "Badges", qb: "Collection", qob: "Abilities", ttl: "Purchases", kick: "Purse", gal: function (n) { return n + (n === 1 ? " Galleon" : " Galleons"); },
           how: "How do I earn Galleons?", sum: function (a, b) { return "You own " + a + " albums and " + b + " books"; },
           s1: "Soundtrack albums", s2: "Books", s3: "Sanctuary",
-          own: "Yours", free: "Free", soon: "Coming soon", price: function (n) { return n + " Galleons"; },
+          own: "Yours", ochiq: function (a, b) { return a + " of " + b + " yours"; }, dok: "Shop", dokS: "Brooms, cauldrons and potions", free: "Free", soon: "Coming soon", price: function (n) { return n + (n === 1 ? " Galleon" : " Galleons"); },
           food: "Food for creatures", foodS: function (g, n) { return g + " Galleon = " + n + " portions · bought in the Sanctuary"; },
           none1: "Albums have not loaded yet.", none2: "No books yet." }
   };
@@ -27,14 +27,15 @@
 
   /* ---------- Profil: ikkinchi qator. Eski uchta uzun qator (#nsh-sec, #qb-row, #pm-qob) DOMda qoladi va yashirin -
      ular son va rasmlarni to'ldiradi, katak bosilganda ularning o'z ishlovchisi chaqiriladi. ---------- */
-  function pu2Radar() {
-    var v = QOB.map(function (q) { return Math.max(0, Math.min(100, qobBall(q))); }), n = v.length, c = 39, R = 30;
+  // v0 - berilgan ballar (boshqa odam profili); bo'lmasa - o'ziniki
+  function pu2Radar(v0) {
+    var v = (v0 || QOB.map(function (q) { return qobBall(q); })).map(function (b) { return Math.max(0, Math.min(100, b)); }), n = v.length, c = 39, R = 36;
     var nuqta = function (i, r) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return (c + r * Math.cos(a)).toFixed(1) + "," + (c + r * Math.sin(a)).toFixed(1); };
     var tash = [], ich = [], i;
     for (i = 0; i < n; i++) { tash.push(nuqta(i, R)); ich.push(nuqta(i, 5 + (R - 5) * v[i] / 100)); }
-    return '<svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="38" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>' +
-           '<polygon points="' + tash.join(" ") + '" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>' +
-           '<polygon points="' + ich.join(" ") + '" fill="rgba(226,232,240,.3)" stroke="#eef2f7" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    return '<svg viewBox="0 0 78 78" aria-hidden="true"><polygon class="pu2-tur" points="' + tash.join(" ") + '"/>' +
+           '<polygon class="pu2-tur" points="' + tash.map(function (z) { var q = z.split(","); return ((+q[0] + c) / 2).toFixed(1) + "," + ((+q[1] + c) / 2).toFixed(1); }).join(" ") + '"/>' +
+           '<polygon class="pu2-shakl" points="' + ich.join(" ") + '"/></svg>';
   }
   function pu2Render() {
     var box = $("pu2"), pm = $("pm");
@@ -42,39 +43,39 @@
     var bor = pm.classList.contains("uchlik");
     box.classList.toggle("hidden", !bor);
     if (!bor) { return; }
-    var x = xrX(), orta = 0;
-    try { QOB.forEach(function (q) { orta += qobBall(q); }); orta = Math.round(orta / QOB.length); } catch (e) {}
+    var x = xrX(), orta = 0, darsBor = false;
+    try { darsBor = !!drData; QOB.forEach(function (q) { orta += qobBall(q); }); orta = Math.round(orta / QOB.length); } catch (e) {}
     box.innerHTML = "";
-    var katak = function (lbl, rasm, qiymat, manba, svg) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "pu-c";
-      var s = document.createElement("small");
-      s.textContent = lbl;
-      b.appendChild(s);
-      var im = document.createElement("span");
-      im.className = "pu-im" + (svg ? " svg" : "");
-      if (svg) { im.innerHTML = svg; }
-      else { var img = document.createElement("img"); img.alt = ""; img.src = rasm; im.appendChild(img); }
-      b.appendChild(im);
-      var t = document.createElement("b");
-      t.textContent = qiymat;
-      b.appendChild(t);
-      b.addEventListener("click", function () { var e = $(manba); if (e) { e.click(); } });
-      box.appendChild(b);
-    };
-    var ni = document.querySelector("#nsh-mini img"), qi = document.querySelector("#qb-row-im img");
-    katak(x.nsh, ni ? ni.src : IMG_DIR + "nishon/film_1.webp", ($("nsh-cnt").textContent || "—"), "nsh-sec");
-    katak(x.qb, qi ? qi.src : IMG_DIR + "qurbaqa/dumbledore.webp", ($("qb-row-s").textContent || "—"), "qb-row");
-    katak(x.qob, "", orta + " / 100", "pm-qob", pu2Radar());
+    var lst = ((nshData && nshData.list) || []), olin = lst.filter(function (b) { return b.got; }).sort(function (a, c) { return String(c.at).localeCompare(String(a.at)); });
+    var kar = (sqData && sqData.cards) || {}, kb = QB_ORDER.filter(function (c) { return kar[c]; });
+    pu2Katak(box, "nishon", x.nsh, nshData ? olin.length + " / " + lst.length : "", olin.slice(0, 3).map(function (b) { return nshImg(b.code); }), nshOpen);
+    pu2Katak(box, "karta", x.qb, sqData ? kb.length + " / " + (sqData.cards_total || QB_ORDER.length) : "", kb.slice(-3).map(qbImg), function () { qbOpen("pm"); });
+    pu2Katak(box, "qob", x.qob, darsBor ? orta + " / 100" : "", null, function () { qobKel = "pm"; pmHide(); qobOpen(); }, darsBor ? pu2Radar() : "");
     // Hamyon kartasi endi «Xaridlar» sahifasini ochadi (ilgari - kubok)
     $("pm-wal").onclick = function () { pmHide(); xrOpen(); };
+  }
+  /* Kolleksiya katagi: tepada haqiqiy rasmlar uyumi (yoki diagramma), ostida nomi va soni. Soni "" bo'lsa - hali kelmagan (xira chiziq).
+     Boshqa odam profili ham shu bilan chiziladi (js/07-odam.js) */
+  function pu2Katak(box, tur, nom, son, rasmlar, fn, svg) {
+    var b = document.createElement("button"), im = document.createElement("span"), t = document.createElement("b"), s = document.createElement("small");
+    b.type = "button";
+    b.className = "pu2-k " + tur + (rasmlar && !rasmlar.length ? " bosh" : "") + (son ? "" : " kut");
+    im.className = "pu2-im";
+    if (svg != null && rasmlar == null) { im.innerHTML = svg; }
+    else if (!rasmlar.length) { im.innerHTML = tur === "karta" ? "<u>?</u>" : '<img class="r1" alt="" src="' + IMG_DIR + 'nishon/film_1.webp">'; }
+    else { rasmlar.forEach(function (r, i) { var g = document.createElement("img"); g.alt = ""; g.className = "r" + (i + 1); g.src = r; im.appendChild(g); }); im.className += " n" + rasmlar.length; }
+    t.textContent = nom;
+    s.textContent = son;
+    b.appendChild(im); b.appendChild(t); b.appendChild(s);
+    b.addEventListener("click", fn);
+    box.appendChild(b);
+    return b;
   }
   var pu2Kuz = null;
   function pu2Kuzat() {
     if (pu2Kuz || !window.MutationObserver) { return; }
     pu2Kuz = new MutationObserver(function () { clearTimeout(pu2Kuzat.t); pu2Kuzat.t = setTimeout(function () { try { pu2Render(); } catch (e) {} }, 60); });
-    ["nsh-sec", "qb-row", "pm"].forEach(function (id) {
+    ["nsh-sec", "qb-row", "pm-kick", "pm"].forEach(function (id) {
       var e = $(id);
       if (e) { pu2Kuz.observe(e, id === "pm" ? { attributes: true, attributeFilter: ["class"] } : { childList: true, subtree: true, characterData: true }); }
     });
@@ -86,6 +87,7 @@
      qo'shilsa shu sahifaga bo'lim qo'shing. */
   var xrTm = null;
   function xrOpen() {
+    try { pmHide(); } catch (e) {}
     drShowGame("scr-xarid");
     xrRender();
     try { walLoad(function () { if (!$("scr-xarid").classList.contains("hidden")) { xrRender(); } }); } catch (e) {}
@@ -118,7 +120,7 @@
     box.setAttribute("data-i", imzo);
     $("xr-sum").textContent = x.sum(na, nk);
     box.innerHTML = "";
-    var bolim = function (nom) { var h = document.createElement("div"); h.className = "hg-t"; h.textContent = nom; box.appendChild(h); var g = document.createElement("div"); g.className = "xr-grid"; box.appendChild(g); return g; };
+    var bolim = function (nom, izoh) { var h = document.createElement("div"), k = document.createElement("small"); h.className = "hg-t"; h.textContent = nom; k.textContent = izoh || ""; h.appendChild(k); box.appendChild(h); var g = document.createElement("div"); g.className = "xr-grid"; box.appendChild(g); return g; };
     var narsa = function (g, rasm, nom, holat, matn, fn, kitob) {
       var b = document.createElement("button");
       b.type = "button";
@@ -126,6 +128,11 @@
       var ph = document.createElement("span");
       ph.className = "xr-ph";
       ph.style.backgroundImage = "url(" + rasm + ")";
+      // Narx rasmning ustida: tanga va son; o'ziniki bo'lsa - belgisi
+      var nx = document.createElement("i");
+      nx.innerHTML = holat === "sot" ? '<span class="pm-coin"></span>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.6 17.6L4 12l2-2l3.6 3.6L18 5.2l2 2z"/></svg>';
+      if (holat === "sot") { nx.appendChild(document.createTextNode(String(kitob ? ktPrice : msPrice))); }
+      ph.appendChild(nx);
       b.appendChild(ph);
       var t = document.createElement("b");
       t.textContent = nom;
@@ -136,36 +143,60 @@
       b.addEventListener("click", fn);
       g.appendChild(b);
     };
-    var g1 = bolim(x.s1);
+    var g1 = bolim(x.s1, alb.length ? x.ochiq(na, alb.length) : "");
     if (!alb.length) { g1.outerHTML = '<p class="rk-bosh">' + x.none1 + "</p>"; }
     alb.forEach(function (id) {
       var qulf = msLocked(id);
       narsa(g1, msCover(id), msName(id), qulf ? "sot" : "bor", qulf ? x.price(msPrice) : x.own, function () {
-        if (msLocked(id)) { msBuyAsk(id); } else { xrYop(); msOpenAlbum(id); }
+        if (msLocked(id)) { msBuyAsk(id); } else { xrYop(); xrKel = "xarid"; msOpenAlbum(id); }
       });
     });
-    var g2 = bolim(x.s2);
+    var g2 = bolim(x.s2, kit.length ? x.ochiq(nk, kit.length) : "");
     if (!kit.length) { g2.outerHTML = '<p class="rk-bosh">' + x.none2 + "</p>"; }
     kit.forEach(function (id) {
       var st = ktState(id);
       narsa(g2, ktArt(id), ktName(id), st === "lock" ? "sot" : "bor", st === "lock" ? x.price(ktPrice) : x.own, function () {
-        if (ktState(id) === "lock") { ktBuyAsk(id); } else { xrYop(); ktOpen(id); }
+        if (ktState(id) === "lock") { ktBuyAsk(id); } else { xrYop(); xrKel = "xarid"; ktOpen(id); }
       }, true);
     });
-    var h3 = document.createElement("div");
-    h3.className = "hg-t"; h3.textContent = x.s3;
-    box.appendChild(h3);
-    var f = document.createElement("button"), P = (qrData && qrData.prices) || { gal: 1, n: 5 };
-    f.type = "button";
-    f.className = "fn-qr xr-food";
-    f.innerHTML = '<img alt="" src="' + qrImg("gippo", 2) + '"><span><b></b><small></small></span>';
-    f.querySelector("b").textContent = x.food;
-    f.querySelector("small").textContent = x.foodS(P.gal, P.n);
-    f.addEventListener("click", function () { xrYop(); qrHubOpen(); });
-    box.appendChild(f);
+    // Galleon ketadigan boshqa ikki joy: maxluq yemishi (Qo'riqxona, 3-kurs) va do'kon jihozlari (2-kurs)
+    var P = (qrData && qrData.prices) || { gal: 1, n: 5 }, kurs = 4, yana = document.createElement("div");
+    try { kurs = kursN(); } catch (e) {}
+    yana.className = "xr-yana";
+    var qator = function (rasm, nom, izoh, fn) {
+      var f = document.createElement("button");
+      f.type = "button";
+      f.className = "xr-qator";
+      f.innerHTML = '<img alt=""><span><b></b><small></small></span><i class="pm-chev">›</i>';
+      f.querySelector("img").src = rasm;
+      f.querySelector("b").textContent = nom;
+      f.querySelector("small").textContent = izoh;
+      f.addEventListener("click", fn);
+      yana.appendChild(f);
+    };
+    if (kurs >= 2) { qator(IMG_DIR + "hub/dokon.webp", x.dok, x.dokS, function () { xrYop(); dkOpen(); }); }
+    if (kurs >= 3) { qator(IMG_DIR + "hub/qoriq.webp", x.food, x.foodS(P.gal, P.n), function () { xrYop(); qrHubOpen(); }); }
+    if (yana.children.length) { box.appendChild(yana); }
   }
 
+  /* "Ortga" kelgan joyiga: Xaridlardan ochilgan albom yoki kitob - Xaridlarga, Qobiliyatlardan ochilgan fan - Qobiliyatlarga.
+     Bo'limlarning o'z "ortga" ishi avval bajariladi, keyin shu yerdan kerakli sahifa ochiladi. Bosh sahifaga chiqilsa belgi o'chadi. */
+  var xrKel = "";
+  function xrQayt(tugma, belgi, fn) {
+    $(tugma).addEventListener("click", function () {
+      if (xrKel !== belgi) { return; }
+      xrKel = "";
+      ["scr-cat", "scr-dars", "scr-hub"].forEach(function (id) { $(id).classList.add("hidden"); });
+      fn();
+    });
+  }
   function xrSetup() {
+    xrQayt("ms-back", "xarid", xrOpen);
+    xrQayt("kt-back", "xarid", xrOpen);
+    xrQayt("fn-back", "qob", function () { qobOpen(); });
+    document.addEventListener("click", function () {
+      if (xrKel && ["scr-cat", "scr-dars", "scr-hub", "pm"].some(function (id) { return !$(id).classList.contains("hidden"); })) { xrKel = ""; }
+    }, true);
     $("xr-back").addEventListener("click", function () { xrYop(); pmOpen(); });
     $("xr-how").addEventListener("click", function () { gxOch(); });
     pu2Kuzat();

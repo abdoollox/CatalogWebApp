@@ -50,9 +50,11 @@
   function odamOpen(uid, hint) {
     if (odamBusy || !uid || !window.fetch) { return; }
     odamBusy = true;
+    odamKut(uid, hint || {});
     var done = function (res) {
       odamBusy = false;
-      if (!res || !res.ok) { showToast(odamX().fail, "err"); return; }
+      if ($("odam").classList.contains("hidden")) { return; }        // kutmasdan orqaga qaytgan
+      if (!res || !res.ok) { odamClose(); showToast(odamX().fail, "err"); return; }
       odamRender(res);
       $("odam").classList.remove("hidden");
       try { $("odam").scrollTop = 0; } catch (e) {}
@@ -62,6 +64,13 @@
       .then(function (r) { return r.json(); })
       .then(function (res) { done(res && res.ok ? res : (MS_LOCAL ? odamSample(uid, hint) : res)); })
       ["catch"](function () { done(MS_LOCAL ? odamSample(uid, hint) : null); });
+  }
+
+  // Bosilgan zahoti ochiladi: ismi va xonasi ro'yxatdan ma'lum, qolgani kelguncha xira shakllar
+  function odamKut(uid, hint) {
+    odamRender({ uid: uid, me: true, kut: true, name: hint.name, house: hint.house, badges: [], points: {} });
+    $("odam").classList.remove("hidden");
+    try { $("odam").scrollTop = 0; } catch (e) {}
   }
 
   // Ro'yxat qatorini (kubok a'zolari, eng yaxshi uchlik, tasma, do'st taklifi) profilga ulaydi
@@ -97,16 +106,6 @@
     qator.appendChild(b);
     return b;
   }
-  // Sakkiz burchakli kichik diagramma (js/09-xarid.js pu2Radar bilan bir xil chizma, lekin berilgan ballardan)
-  function odamRadar(v) {
-    var n = v.length, c = 39, R = 30;
-    var nuqta = function (i, r) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return (c + r * Math.cos(a)).toFixed(1) + "," + (c + r * Math.sin(a)).toFixed(1); };
-    var tash = [], ich = [], i;
-    for (i = 0; i < n; i++) { tash.push(nuqta(i, R)); ich.push(nuqta(i, 5 + (R - 5) * Math.max(0, Math.min(100, v[i])) / 100)); }
-    return '<svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="38" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>' +
-           '<polygon points="' + tash.join(" ") + '" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>' +
-           '<polygon points="' + ich.join(" ") + '" fill="rgba(226,232,240,.3)" stroke="#eef2f7" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-  }
   // Ochilib-yopiladigan bo'lim (ikkinchi qatordagi katak bosilganda)
   var odamOch = "";
   function odamBolim(kod, el) {
@@ -118,7 +117,7 @@
   function odamToggle(kod) {
     odamOch = odamOch === kod ? "" : kod;
     Array.prototype.forEach.call($("odam-body").querySelectorAll(".od-bolim"), function (e) { e.classList.toggle("hidden", e.getAttribute("data-b") !== odamOch); });
-    Array.prototype.forEach.call($("odam-body").querySelectorAll(".pu-c[data-b]"), function (e) { e.classList.toggle("on", e.getAttribute("data-b") === odamOch); });
+    Array.prototype.forEach.call($("odam-body").querySelectorAll(".pu2-k[data-b]"), function (e) { var on = e.getAttribute("data-b") === odamOch; e.classList.toggle("on", on); e.setAttribute("aria-expanded", on ? "true" : "false"); });
     var o = $("odam-body").querySelector('.od-bolim[data-b="' + odamOch + '"]');
     if (o) { try { o.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }
   }
@@ -147,24 +146,37 @@
     odamOch = "";
     $("odam-box").style.setProperty("--od", hh.accent);
     $("odam-box").style.setProperty("--od-rgb", hh.rgb);
-    $("odam-kick").textContent = d.name || x.anon;
+    $("odam-kick").textContent = "";
     $("odam-title").textContent = x.prof;
+    // Manzara: shu odam fakultetining umumiy xonasi (saralanmagan bo'lsa - zinapoyalar)
+    var uyR = { gryffindor: "uy-g", slytherin: "uy-s", ravenclaw: "uy-r", hufflepuff: "uy-h" }[h] || "zina", sah = $("odam-box").querySelector(".sahna");
+    if (!sah) { sah = odamEl("div", "sahna"); sah.setAttribute("aria-hidden", "true"); $("odam-box").insertBefore(sah, $("odam-box").firstChild); }
+    sah.style.backgroundImage = 'url("' + IMG_DIR + "sahna/" + uyR + '.webp")';
+    var bosh = odamEl("div", "pm-head"), ism = d.name || x.anon;
+    bosh.appendChild(odamEl("b", ism.length > 24 ? "uzun juda" : ism.length > 16 ? "uzun" : "", ism));
+    var kim = odamEl("span", "pm-kim", h ? hh[lang] : x.noHouse);
+    if (d.sardor) { kim.appendChild(srdBelgi(false)); }
+    (d.shogird || []).forEach(function (fan) { kim.appendChild(shgBelgi(fan)); });
+    bosh.appendChild(kim);
+    box.appendChild(bosh);
+    if (d.kut) {
+      if (!h) { kim.textContent = ""; }
+      for (var kk = 0; kk < 3; kk++) { box.appendChild(odamEl("div", "od-kut")); }
+      $("odam-write").classList.add("hidden");
+      return;
+    }
 
     // holat: hozir ilovada / oxirgi marta · Xogvartsda ... dan
     var qism = [];
     if (d.me) { qism.push(x.you); } else { var kor = odamSeen(d); if (kor) { qism.push(kor); } }
     if (h && odamSana(d.since)) { qism.push(x.since(odamSana(d.since))); }
-    if (!h) { qism.push(x.noHouse); }
     if (qism.length) { box.appendChild(odamEl("p", "od-holat" + (d.online && !d.me ? " on" : ""), qism.join(" · "))); }
-    if (d.sardor) { var sp = odamEl("p", "od-srd", ""); sp.appendChild(srdBelgi(false)); box.appendChild(sp); }
-    (d.shogird || []).forEach(function (fan) { var sg = odamEl("p", "od-srd", ""); sg.appendChild(shgBelgi(fan)); box.appendChild(sg); });
-
     // 1-qator: Fakultet / Tayoqcha / Patronus
     var q1 = odamEl("div", "pu");
     if (h) {
       var hx = UY_XAR[lang] || UY_XAR.uz;
       odamKatak(q1, t.houseLbl, IMG_DIR + hh.img, hh[lang], "gerb", function () {
-        nshBox({ x: true, codes: ["x"], srcs: [IMG_DIR + hh.img], crest: true, kick: t.houseLbl, title: hh[lang] || "", text: hx[h] || "" });
+        nshBox({ x: true, codes: ["x"], srcs: [IMG_DIR + hh.img], crest: true, sahna: uyR, kick: t.houseLbl, title: hh[lang] || "", text: hx[h] || (hh.direktor ? hh["note_" + lang] : "") || "" });
       });
     } else {
       odamKatak(q1, t.houseLbl, IMG_DIR + "tayoqcha/quti.webp", "—", "yoq", null);
@@ -181,27 +193,26 @@
     }
     var p = d.patronus && PATRONUS[d.patronus];
     if (p) {
-      odamKatak(q1, x.pat, patImg(d.patronus), p[lang], "", function () {
+      odamKatak(q1, x.pat, patImg(d.patronus), p[lang], "pat", function () {
         nshBox({ x: true, codes: ["x"], srcs: [patImg(d.patronus)], kick: x.pat, title: p[lang], text: p["n_" + lang] });
       });
     } else {
       odamKatak(q1, x.pat, patImg("mist"), "—", "yoq", function () { showToast(x.noPat); });
     }
-    box.appendChild(q1);
+    if (h || w || p) { box.appendChild(q1); }           // saralanmagan odamda uchala chiziqcha ko'rsatilmaydi
 
     // 2-qator: Nishonlar / Kolleksiya / Qobiliyatlar - bosilsa ostida ro'yxati ochiladi
-    var q2 = odamEl("div", "pu od-q2");
+    var q2 = odamEl("div", "pu2-q");
     var nishonlar = NSH_ORDER.filter(function (c) { return d.badges.indexOf(c) >= 0; });
     var kartalar = (d.cards_list || []).filter(function (c) { return !!QB.uz[c]; });
     var ball = (d.skills || []).map(function (q) { return q.score || 0; }), orta = 0;
     ball.forEach(function (b) { orta += b; });
     orta = ball.length ? Math.round(orta / ball.length) : 0;
-    odamKatak(q2, x.nsh, nishonlar.length ? nshImg(nishonlar[nishonlar.length - 1]) : IMG_DIR + "nishon/film_1.webp",
-              nishonlar.length + " / " + (d.badges_total || NSH_ORDER.length), nishonlar.length ? "" : "yoq",
-              function () { if (nishonlar.length) { odamToggle("nsh"); } else { showToast(x.noBadges); } }).setAttribute("data-b", "nsh");
-    odamKatak(q2, x.qb, kartalar.length ? qbImg(kartalar[0]) : IMG_DIR + "qurbaqa/dumbledore.webp", (d.cards || 0) + " / " + QB_ORDER.length,
-              kartalar.length ? "" : "yoq", function () { if (kartalar.length) { odamToggle("qb"); } else { showToast(x.bosh); } }).setAttribute("data-b", "qb");
-    odamKatak(q2, x.qob, "", orta + " / 100", "", function () { odamToggle("qob"); }, odamRadar(ball.length ? ball : [0, 0, 0, 0, 0, 0, 0, 0])).setAttribute("data-b", "qob");
+    pu2Katak(q2, "nishon", x.nsh, nishonlar.length + " / " + (d.badges_total || NSH_ORDER.length), nishonlar.slice(-3).reverse().map(nshImg),
+             function () { if (nishonlar.length) { odamToggle("nsh"); } else { showToast(x.noBadges); } }).setAttribute("data-b", "nsh");
+    pu2Katak(q2, "karta", x.qb, (d.cards || 0) + " / " + QB_ORDER.length, kartalar.slice(0, 3).map(qbImg),
+             function () { if (kartalar.length) { odamToggle("qb"); } else { showToast(x.bosh); } }).setAttribute("data-b", "qb");
+    pu2Katak(q2, "qob", x.qob, orta + " / 100", null, function () { odamToggle("qob"); }, pu2Radar(ball.length ? ball : [0, 0, 0, 0, 0, 0, 0, 0])).setAttribute("data-b", "qob");
     box.appendChild(q2);
 
     // Nishonlar ro'yxati
@@ -214,7 +225,7 @@
       im.alt = ""; im.loading = "lazy"; im.src = nshImg(code);
       b.appendChild(im);
       b.appendChild(odamEl("span", "", (nx[code] || [code])[0]));
-      b.addEventListener("click", function () { nshBox({ codes: [code], names: false, kick: x.badges, title: (nx[code] || [code])[0], text: (nx[code] || ["", ""])[1] }); });
+      b.addEventListener("click", function () { nshBox({ x: true, codes: [code], names: false, kick: x.badges, title: (nx[code] || [code])[0], text: (nx[code] || ["", ""])[1] }); });
       grid.appendChild(b);
     });
     nb.appendChild(grid);
@@ -223,10 +234,12 @@
     var kb = odamBolim("qb", odamEl("div", "od-card"));
     var kg = odamEl("div", "od-nsh");
     kartalar.forEach(function (code) {
-      var k = odamEl("span", "od-n"), im = document.createElement("img");
+      var k = odamEl("button", "od-n od-kr"), im = document.createElement("img"), kt = qbTx(code);
+      k.type = "button";
+      k.addEventListener("click", function () { nshBox({ x: true, codes: ["x"], srcs: [qbImg(code)], card: true, kick: x.qb, title: kt[0], text: kt[1] }); });
       im.alt = ""; im.loading = "lazy"; im.src = qbImg(code);
       k.appendChild(im);
-      k.appendChild(odamEl("span", "", ((QB[lang] || QB.uz)[code] || QB.uz[code] || [code])[0]));
+      k.appendChild(odamEl("span", "", kt[0]));
       kg.appendChild(k);
     });
     kb.appendChild(kg);
@@ -259,8 +272,8 @@
     box.appendChild(st);
 
     // Qo'riqxonasi va Issiqxonasi (faqat saralangan odamda)
-    if (h) {
-      var mx = d.creatures || [], os = d.plants || [];
+    var mx = d.creatures || [], os = d.plants || [];
+    if (h && (mx.length || os.length)) {
       box.appendChild(odamXona(x.qoriq, mx.length, 12, mx, function (c) { return IMG_DIR + "qoriq/" + c.kod + "-" + c.stage + ".webp"; },
                                function (c) { return x.stage[c.stage] || ""; }));
       var ix = odamXona(x.issiq, os.length, 12, os, function (c) { return IMG_DIR + "issiq/" + c.kod + "-" + c.stage + ".webp"; },

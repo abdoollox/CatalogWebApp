@@ -1,1 +1,322 @@
-/* YANGI KO'RINISH: profil (qoida: dizayn-tizimi/YANGI-KORINISH.md) */
+/* YANGI KO'RINISH: profil (qoida: dizayn-tizimi/YANGI-KORINISH.md)
+   Profil - sehrgarning portreti: fakultetining xonasi, katta ism, uchta medalyon, keyin yig'ganlari haqiqiy rasmlar bilan. */
+
+/* --- UMUMIY: kutish shakli, xato matni, to'lish chizig'i --- */
+.pr-kut > i,#scr-qob.kut .qo-n,.pu2-k.kut small{animation:prKut 1.4s ease-in-out infinite alternate}
+@keyframes prKut{to{opacity:.45}}
+.pr-xato{margin:24px 0 0;font:500 var(--f15)/1.5 'Manrope',sans-serif;color:var(--dim);text-align:center}
+.nsh-bar i,.qo-bar i,.od-qb u{background:var(--gold)}
+#scr-nsh .hg-t,#scr-xarid .hg-t,#scr-refs .hg-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 0 14px;font:700 var(--f17)/1.25 'Manrope',sans-serif;color:var(--text);text-align:left}
+#scr-nsh .hg-t small,#scr-xarid .hg-t small{flex:none;font:600 var(--f13)/1 'Manrope',sans-serif;color:var(--dim)}
+
+/* --- PROFIL: manzara va ism (boshqa odam profilida ham shu) --- */
+#pm > .sahna,.od-page .sahna{--sahna-b:430px;opacity:1}
+.od-page .od-box{position:relative;isolation:isolate}
+.od-page .sahna{top:0;left:0;right:0}
+#pm > .sahna::after,.od-page .sahna::after{background:linear-gradient(rgba(11,14,20,.72),rgba(11,14,20,.12) 24%,rgba(11,14,20,0) 40%,rgba(11,14,20,.62) 66%,var(--bg) 96%)}
+#pm .pm-head,.od-page .pm-head{display:block;margin:84px 0 20px;text-shadow:0 2px 16px rgba(11,14,20,.95),0 0 3px rgba(11,14,20,.6)}
+#pm .pm-head > b,.od-page .pm-head > b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:3px;font:600 var(--f46)/1.02 'Cormorant Garamond',serif;letter-spacing:-.01em;color:var(--text);overflow-wrap:anywhere;text-wrap:balance}
+#pm .pm-head > b.uzun,.od-page .pm-head > b.uzun{font-size:var(--f34)}
+#pm .pm-head > b.juda,.od-page .pm-head > b.juda{-webkit-line-clamp:3;font-size:var(--f28)}
+.pm-kim{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin-top:6px;font:600 var(--f15)/1.35 'Manrope',sans-serif;color:#d9e0ea;white-space:pre-wrap}
+#pm .pm-kim .srd-b,.od-page .pm-kim .srd-b{margin-left:10px;padding:4px 10px 4px 8px;border:0;background:rgba(21,26,35,.8);font-size:var(--f12);line-height:1.3;text-shadow:none}
+/* Saralanmagan odam: ism, holati va sozlamalar */
+#pm:not(.uchlik) .pm-head{margin-top:120px;margin-bottom:8px}
+
+/* --- UCHLIK: fakultet, tayoqcha, Patronus - qutisiz medalyonlar --- */
+#pm #pu,.od-page .pu{gap:8px;margin:0}
+.pu .pu-c{display:grid;grid-template-rows:auto auto auto;justify-items:center;gap:0;padding:0;border-radius:var(--r-lg);background:none}
+.pu .pu-c small{order:3;margin-top:4px;font:500 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)}
+.pu .pu-c b{order:2;margin-top:12px;font:600 var(--f20)/1.1 'Cormorant Garamond',serif}
+.pu .pu-im{position:relative;order:1;width:min(27vw,106px);height:min(27vw,106px)}
+.pu .pu-im img{position:relative;width:100%;height:100%;box-shadow:0 0 0 2px #ccd5e1,0 0 0 5px rgba(11,14,20,.7),0 14px 28px rgba(0,0,0,.5)}
+.pu .pu-c.gerb .pu-im img{width:100%;height:100%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+/* Patronus - tirik: kumush nuri sekin nafas oladi (ekrandagi yagona cheksiz harakat) */
+.pu-c.pat .pu-im::before{content:"";position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle,rgba(126,200,255,.55) 46%,rgba(126,200,255,.16) 62%,transparent 71%);animation:patNafas 3.6s ease-in-out infinite alternate}
+.pu .pu-c.pat .pu-im img{box-shadow:0 0 0 2px #bfe2ff,0 0 0 5px rgba(11,14,20,.55)}
+@keyframes patNafas{from{opacity:.3;transform:scale(.94)}to{opacity:.95;transform:scale(1.03)}}
+.pu .pu-c.yoq{border:0}
+.pu .pu-c.yoq .pu-im img{box-shadow:0 0 0 2px rgba(255,255,255,.22);filter:grayscale(.5) brightness(.62)}
+#pm #pu-resort{margin-top:22px}
+
+/* --- YIG'GANLARI: nishon, kartochka, qobiliyat --- */
+#pm #pu2,.od-page .pu2-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0 0}
+#pm #pu2.hidden{display:none}
+.pu2-k{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0 12px 13px;border:0;border-radius:var(--r-lg);background:var(--s1);color:var(--text);text-align:left;cursor:pointer;overflow:hidden;transition:transform .16s var(--ez),background-color .16s}
+.pu2-im{position:relative;display:block;align-self:stretch;height:98px;margin:0 -12px}
+.pu2-im img{position:absolute;display:block;object-fit:cover}
+.pu2-k b{max-width:100%;font:700 var(--f14)/1.2 'Manrope',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pu2-k small{min-width:44px;min-height:16px;margin-top:4px;font:600 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)}
+.pu2-k.kut small{border-radius:var(--r-xs);background:var(--s3)}
+/* nishonlar: oxirgisi oldinda, ikkitasi yelkasidan ko'rinadi */
+.pu2-k.nishon .pu2-im img{left:50%;top:13px;width:72px;height:72px;margin-left:-36px;border-radius:50%;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.pu2-k.nishon .pu2-im img.r2,.pu2-k.nishon .pu2-im img.r3{top:23px;width:52px;height:52px;margin-left:-60px;z-index:1;filter:brightness(.72)}
+.pu2-k.nishon .pu2-im img.r3{margin-left:8px}
+.pu2-k.nishon.bosh .pu2-im img{filter:grayscale(1) brightness(.55)}
+/* kartochkalar: qo'ldagi yelpig'ich */
+.pu2-k.karta .pu2-im img,.pu2-k.karta .pu2-im u{position:absolute;left:50%;top:16px;width:50px;height:68px;margin-left:-25px;border-radius:7px;border:2px solid #e9dfc6;box-shadow:0 5px 14px rgba(0,0,0,.5);transform-origin:50% 130%}
+.pu2-k.karta .pu2-im img.r1{transform:rotate(-17deg)} .pu2-k.karta .pu2-im img.r3{transform:rotate(17deg)}
+.pu2-k.karta .pu2-im.n1 img.r1{transform:none} .pu2-k.karta .pu2-im.n2 img.r1{transform:rotate(-9deg)} .pu2-k.karta .pu2-im.n2 img.r2{transform:rotate(9deg)}
+.pu2-k.karta .pu2-im u{display:grid;place-items:center;border-color:var(--s3);background:var(--s2);font:600 var(--f28)/1 'Cormorant Garamond',serif;color:var(--dim);text-decoration:none}
+.pu2-k.qob .pu2-im svg{display:block;width:84px;height:84px;margin:8px auto 0}
+.pu2-tur{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1}
+.pu2-shakl{fill:rgba(var(--gold-rgb),.4);stroke:var(--gold-hi);stroke-width:1.6;stroke-linejoin:round}
+
+/* --- HAMYON --- */
+#pm .pm-wal{gap:14px;min-height:76px;margin:10px 0 0;padding:14px 14px 14px 16px;border:0;border-radius:var(--r-lg);background:var(--s1)}
+#pm .pm-wal .pm-coin,.xr-bal .pm-coin,.gx-ham .pm-coin{width:44px;height:44px;box-shadow:inset 0 0 0 3px rgba(122,82,14,.38),inset 0 0 0 4px rgba(255,236,178,.5),0 6px 14px rgba(0,0,0,.45)}
+#pm .pm-wal-tx{flex:1}
+#pm .pm-wal-tx b{font-size:var(--f24)}
+#pm .pm-wal-tx small{font-size:var(--f13);line-height:1.35}
+.pm-wal-go{flex:none;font:700 var(--f13)/1 'Manrope',sans-serif;color:var(--text)}
+#pm .pm-wal .pm-chev{margin-left:-6px}
+
+/* --- SOZLAMALAR: nomi ustida, tanlovlar butun enida --- */
+#pm .pm-lbl{margin:34px 0 12px!important;font-size:var(--f17);line-height:1.25}
+#pm .pm-card{padding:4px 16px;border:0;background:var(--s1)}
+#pm .pm-card .pm-row{min-height:60px;padding:14px 0}
+#pm .pm-card div.pm-row{flex-direction:column;align-items:stretch;gap:10px}
+#pm .pm-row-t,#pm .pm-row .hub-row-tx b{font-size:var(--f14)}
+#pm .pm-row .hub-row-tx span{font-size:var(--f13);white-space:normal;overflow:visible}
+#pm .pm-chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:var(--r-md);background:var(--bg)}
+#pm .pm-chips button{justify-content:center;gap:7px;min-height:44px;padding:0 6px;border:0;border-radius:var(--r-sm);font:600 var(--f14)/1 'Manrope',sans-serif;color:var(--dim);transition:background-color .16s,color .16s,transform .16s var(--ez)}
+#pm .pm-chips button svg{width:17px;height:17px}
+#pm .pm-chips button.on{background:var(--s3);color:var(--text)}
+#pm #pm-test-0{color:var(--text)}
+#pm .owl-sw{width:52px;height:32px;border-radius:99px}
+#pm .owl-sw::after{width:26px;height:26px}
+#pm .owl-sw:checked{background:var(--ok)} #pm .owl-sw:checked::after{transform:translateX(20px)}
+
+/* --- MA'LUMOT OYNASI: rasm oynaning o'zi --- */
+.nsh .hpask-box{overflow:hidden;overflow-y:auto;max-height:calc(100vh - 48px);width:100%;max-width:372px;padding:24px 20px 20px;text-align:center}
+.nsh-sah{position:absolute;left:0;right:0;top:0;height:300px;background:#0b0e14 center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent);pointer-events:none}
+.nsh .hpask-box > :not(.nsh-sah):not(.nsh-x){position:relative}
+.nsh .hpask-box.rasmli .nsh-sah{height:372px;background-position:center 38%}
+.nsh .hpask-box.rasmli{padding-top:300px}
+.nsh .rasmli .nsh-row{display:none}
+.nsh .gerbli .nsh-sah{height:270px;background-position:center 30%;opacity:.75}
+.nsh .gerbli{padding-top:44px!important}
+.nsh .gerbli .nsh-kick{position:absolute!important;opacity:0}
+.nsh .nsh-row{margin-bottom:18px}
+.nsh .nsh-row.nsh-crest img{width:172px;height:190px;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6))}
+.nsh .hpask-t{font:600 var(--f32)/1.08 'Cormorant Garamond',serif;color:var(--text)}
+.nsh .hpask-p{margin:10px 0 0;font:500 var(--f15)/1.55 'Manrope',sans-serif;color:#cbd3de;white-space:pre-line}
+.nsh-kick{margin-bottom:12px;font:600 var(--f13)/1.3 'Manrope',sans-serif;color:var(--dim)}
+.nsh .rasmli .nsh-kick{margin-bottom:4px;color:#d9e0ea;text-shadow:0 1px 8px var(--bg)}
+.nsh .rasmli .hpask-t{text-shadow:0 2px 14px var(--s1)}
+.nsh-row img{box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.nsh .nsh-row:not(.many):not(.nsh-card):not(.nsh-crest):not(.nsh-ic) img{width:168px;height:168px}
+.nsh .qulf .nsh-row img{filter:grayscale(1) brightness(.62)}
+.nsh-x{top:12px;right:12px;width:44px;height:44px;border:0;background:rgba(11,14,20,.62);color:var(--text);z-index:3}
+.nsh-more,.nsh-ok{height:auto;min-height:50px;margin-top:20px;font-size:var(--f15)}
+.nsh .xli .nsh-more#nsh-more{background:var(--tgm);color:var(--tgm-ink);box-shadow:var(--sh-tgm)}
+.nsh .xli #nsh-more2{margin-top:10px}
+.nsh .xli #nsh-more2.yolgiz{margin-top:20px}
+.nsh-yol{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:18px}
+.nsh-yol .nsh-bar{grid-column:auto} .nsh-yol em{font:700 var(--f14)/1 'Manrope',sans-serif;font-style:normal;color:var(--text)}
+.nsh .kartali .nsh-row{perspective:900px}
+.nsh .nsh-row.nsh-card img{width:236px;height:290px;object-fit:cover;border-radius:16px;border:6px solid #e9dfc6;box-shadow:0 22px 40px rgba(0,0,0,.6);animation:kartaOch .56s var(--ez) both}
+@keyframes kartaOch{from{transform:rotateY(80deg) scale(.86);opacity:0}}
+.nsh .nsh-row:not(.many):not(.nsh-card):not(.nsh-crest) img{animation:oynaKichik .4s var(--ez) both}
+
+/* --- TAFSILOT: tayoqcha va Patronus --- */
+#scr-detail{position:relative}
+#scr-detail .cat-head{position:relative;z-index:2;margin-bottom:0}
+#scr-detail .cat-head .kicker{font-size:var(--f14)}
+#scr-detail .det-hero{position:relative;z-index:1;padding:min(66vw,276px) 0 26px;text-align:left}
+#scr-detail .det-art{position:absolute;left:-18px;right:-18px;top:calc(-86px - var(--fs,0px));width:auto;height:min(112vw,470px);margin:0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+#scr-detail .det-art::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,14,20,.7),transparent 26%,transparent 56%,rgba(11,14,20,.78) 92%)}
+#scr-detail .det-rasm{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;object-fit:cover}
+#scr-detail .det-title{position:relative;margin:0 0 6px;font-weight:600;font-size:var(--f46);line-height:1;color:var(--text);text-shadow:0 2px 16px rgba(11,14,20,.9)}
+#scr-detail .det-spec{position:relative;font-size:var(--f15);color:#d9e0ea}
+#scr-detail .det-block{margin:0 0 26px;padding:0;background:none;border:0;border-radius:0}
+#scr-detail .det-h{margin-bottom:8px;font:700 var(--f17)/1.25 'Manrope',sans-serif;color:var(--text)}
+#scr-detail .det-p{font-size:var(--f15);line-height:1.62}
+#scr-detail .famous{margin-bottom:26px;padding:16px;border:0;background:var(--s1)}
+#scr-detail .famous .wand-icon{color:var(--dim)}
+#scr-detail .famous-txt small{font-size:var(--f13);line-height:1.35;color:var(--dim)}
+#scr-detail .rare-row{float:left;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px;width:50%;margin:6px 0 26px}
+#scr-detail #det-share{clear:both;margin:0 0 32px}
+#scr-detail .rare-v{font:600 var(--f40)/1 'Cormorant Garamond',serif;color:var(--text)}
+#scr-detail .rare-k{font-size:var(--f14)}
+#scr-detail.pat #det-core{padding:18px 18px 20px;border-radius:var(--r-lg);background:#13233a;color:#dcebfb}
+#scr-detail.pat .det-block:nth-last-child(2){display:none}
+
+/* --- NISHONLAR SAHIFASI --- */
+#scr-nsh .nsh-sum,#scr-qb .nsh-sum{margin:40px 0 0;gap:10px;text-shadow:0 1px 10px rgba(11,14,20,.9)}
+#scr-nsh .nsh-sum b,#scr-qb .nsh-sum b{font-size:var(--f46);font-weight:600}
+#scr-nsh .nsh-sum small{font-size:var(--f15);color:#d9e0ea}
+#scr-nsh .nsh-bar,#scr-qb .nsh-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.16)}
+#scr-nsh.kut .nsh-sum,#scr-qb.kut .nsh-sum{visibility:hidden}
+.nsh-yq{display:flex;flex-direction:column;border-radius:var(--r-lg);background:var(--s1);overflow:hidden}
+.nsh-yq button{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;background:none;color:var(--text);text-align:left;cursor:pointer}
+.nsh-yq button + button{padding-top:4px}
+.nsh-yq img{flex:none;width:60px;height:60px;border-radius:50%;filter:saturate(.5) brightness(.85)}
+.nsh-yq button > span{flex:1;min-width:0}
+.nsh-yq b{display:block;font:700 var(--f15)/1.25 'Manrope',sans-serif}
+.nsh-yq small{display:block;margin:3px 0 9px;font:500 var(--f13)/1.35 'Manrope',sans-serif;color:var(--dim)}
+#scr-nsh .nsh-yq .nsh-bar{display:block;height:6px}
+.nsh-yq em{flex:none;min-width:46px;text-align:right;align-self:flex-end;font:700 var(--f13)/1 'Manrope',sans-serif;font-style:normal;color:var(--text);margin-bottom:-3px}
+#scr-nsh .nsh-grid{gap:18px 8px;margin:0;padding:0;border-radius:0;background:none}
+#scr-nsh .nsh-it{gap:8px;justify-content:flex-start}
+#scr-nsh .nsh-it img{max-width:76px;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+#scr-nsh .nsh-it span{font-size:var(--f12);line-height:1.3;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+#scr-nsh .nsh-it i{margin-top:-4px;font-size:var(--f12);color:var(--dim)}
+#scr-nsh .nsh-it.off img{filter:grayscale(1) brightness(.5);box-shadow:none}
+#scr-nsh .nsh-grid.pr-kut{margin-top:32px}
+#scr-nsh .pr-kut > i{aspect-ratio:1;border-radius:50%;background:var(--s2)}
+#scr-nsh > :last-child{margin-bottom:32px}
+
+/* --- KOLLEKSIYA: haqiqiy kartalar --- */
+.qb-bugun{display:flex;align-items:center;gap:14px;width:100%;margin:24px 0 0;padding:12px 14px 12px 12px;border:0;border-radius:var(--r-lg);background:var(--s1);color:var(--text);text-align:left;cursor:pointer}
+.qb-bugun.hidden{display:none}
+.qb-bugun img{flex:none;width:60px;height:68px;border-radius:10px;object-fit:cover}
+.qb-bugun span{flex:1;min-width:0} .qb-bugun b{display:block;font:700 var(--f15)/1.25 'Manrope',sans-serif}
+.qb-bugun small{display:block;margin-top:4px;font:500 var(--f13)/1.4 'Manrope',sans-serif;color:var(--dim)}
+.qb-grid{gap:12px;margin-top:20px}
+.qb-it,.qb-grid.pr-kut > i{position:relative;display:block;aspect-ratio:5/7;border-radius:12px;overflow:hidden;background:var(--s1)}
+.qb-it{padding:0;transition:transform .16s var(--ez)}
+.qb-it:not(.off){background:#e9dfc6;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.qb-it:not(.off) img{position:absolute;left:4px;right:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 42px);aspect-ratio:auto;border:0;border-radius:8px 8px 3px 3px;box-shadow:none}
+.qb-it:not(.off) span{position:absolute;left:3px;right:3px;bottom:0;display:grid;place-items:center;height:38px;font:700 var(--f12)/1.15 'Manrope',sans-serif;color:#2c2417;overflow-wrap:break-word}
+.qb-it > i{top:9px;right:9px;background:#2c2417;color:#f4ecd8}
+.qb-it.off{background:var(--s1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.qb-it.off::before{content:"";position:absolute;inset:7px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.qb-it.off b{position:absolute;inset:0;display:grid;place-items:center;font:600 var(--f28)/1 'Cormorant Garamond',serif;color:var(--xira)}
+
+/* --- QOBILIYATLAR --- */
+#scr-qob .qo-radar{max-width:none;margin:30px -8px 0}
+#scr-qob .qo-tur,#scr-qob .qo-oq{stroke:rgba(255,255,255,.17)}
+#scr-qob .qo-shakl{fill:rgba(var(--gold-rgb),.36);stroke:var(--gold-hi);stroke-width:1.8;filter:none;transform-origin:110px 110px;animation:qoOch .6s var(--ez) both}
+@keyframes qoOch{from{transform:scale(.2);opacity:0}}
+.qo-nq{fill:var(--gold-hi)}
+#scr-qob .qo-radar text{font:600 var(--f12) 'Manrope',sans-serif;fill:#d9e0ea}
+.qo-osish{margin:14px 0 0;padding:18px 16px 16px;border-radius:var(--r-lg);background:var(--s1)}
+.qo-osish .qo-zaif{margin:0;text-align:left;font:700 var(--f17)/1.3 'Manrope',sans-serif}
+.qo-osish .dr-btn{margin-top:14px;padding:12px 14px;border-radius:var(--r-md)}
+#scr-qob .qo-list{gap:0;margin-top:14px}
+#scr-qob .qo-row{gap:14px;padding:12px 0;border:0;border-radius:0;background:none}
+.qo-row > img{flex:none;width:56px;height:56px;border-radius:var(--r-md);object-fit:cover}
+#scr-qob .qo-tx{gap:3px} #scr-qob .qo-tx b{font:700 var(--f15)/1.25 'Manrope',sans-serif}
+#scr-qob .qo-tx small{font-weight:500;font-size:var(--f13)} #scr-qob .qo-bar{margin-top:6px}
+#scr-qob .qo-n{min-width:62px;font-size:var(--f28)} #scr-qob .qo-n small{display:block;margin-top:3px;font:500 var(--f12)/1.2 'Manrope',sans-serif;color:var(--dim)}
+#scr-qob .qo-note,#scr-qob .qo-esl{margin:18px 0 0;text-align:left;font-size:var(--f13)} #scr-qob .qo-esl{margin:8px 0 32px}
+
+/* --- XARIDLAR --- */
+#scr-xarid .xr-bal{gap:16px;margin:34px 0 0;padding:0;background:none;border-radius:0;text-shadow:0 1px 10px rgba(11,14,20,.9)}
+#scr-xarid .xr-bal .pm-coin{width:58px;height:58px}
+.xr-bal-tx{display:flex;flex-direction:column;gap:5px;min-width:0}
+#scr-xarid .xr-bal b{flex:none;font-size:var(--f40);line-height:.95}
+.xr-bal small{font:500 var(--f14)/1.3 'Manrope',sans-serif;color:#d9e0ea}
+.xr-how{display:block;width:100%;min-height:48px;margin:18px 0 0;border:0;border-radius:var(--r-md);background:var(--s2);color:var(--text);font:700 var(--f15)/1.2 'Manrope',sans-serif;cursor:pointer}
+#scr-xarid .xr-grid{gap:18px 12px}
+#scr-xarid .xr-i{align-items:stretch;gap:0;text-align:left}
+#scr-xarid .xr-ph{position:relative;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+#scr-xarid .xr-i.sot .xr-ph{filter:none}
+.xr-ph i{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;gap:5px;min-height:26px;padding:0 9px 0 6px;border-radius:99px;background:rgba(11,14,20,.86);font:800 var(--f13)/1 'Manrope',sans-serif;font-style:normal;color:var(--tilla-hi)}
+.xr-ph i .pm-coin{width:15px;height:15px} .xr-ph i svg{width:16px;height:16px}
+.xr-i.bor .xr-ph i{width:26px;padding:0;justify-content:center;color:var(--ok)}
+#scr-xarid .xr-i b{margin-top:9px;font:600 var(--f13)/1.3 'Manrope',sans-serif;overflow-wrap:break-word}
+#scr-xarid .xr-i small{margin-top:3px;padding:0;background:none;font:500 var(--f12)/1.3 'Manrope',sans-serif;color:var(--dim)}
+.xr-yana{display:flex;flex-direction:column;gap:10px;margin:32px 0}
+.xr-qator{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px 12px 12px;border:0;border-radius:var(--r-lg);background:var(--s1);color:var(--text);text-align:left;cursor:pointer}
+.xr-qator img{flex:none;width:56px;height:62px;border-radius:10px;object-fit:cover}
+.xr-qator span{flex:1;min-width:0} .xr-qator b{display:block;font:700 var(--f15)/1.25 'Manrope',sans-serif}
+.xr-qator small{display:block;margin-top:4px;font:500 var(--f13)/1.4 'Manrope',sans-serif;color:var(--dim)}
+
+/* --- GALLEON OYNASI --- */
+.gx-h{padding:22px 16px 10px 20px}
+.gx-h button{width:40px;height:40px;background:var(--s2)}
+.gx-b{gap:0;padding:4px 20px calc(28px + var(--sab,0px))}
+.gx-kam{margin:0 0 14px;padding:12px 14px;border:0;border-radius:var(--r-md);background:rgba(240,140,131,.14);font-size:var(--f14);color:#f9c9c4}
+.gx-ham{display:flex;align-items:center;gap:12px;padding:0 0 18px;border:0;background:none}
+.gx-ham .pm-coin{width:36px;height:36px} .gx-ham b{margin:0} .gx-ham small{margin-left:auto;font:500 var(--f13)/1.2 'Manrope',sans-serif}
+.gx-asos,.gx-sar{padding:18px 16px 16px;border:0;border-radius:var(--r-lg);background:var(--s2)}
+.gx-sar{margin-bottom:12px}
+.gx-asos > b,.gx-sar b{display:block;font:600 var(--f22)/1.15 'Cormorant Garamond',serif;color:var(--text)}
+.gx-asos p,.gx-sar p{margin:6px 0 0;font:500 var(--f14)/1.5 'Manrope',sans-serif;color:#cbd3de}
+.gx-fk{display:flex;flex-direction:column;gap:9px;margin:14px 0 0}
+.gx-fk span{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.gx-fk small{font:500 var(--f14)/1.3 'Manrope',sans-serif;color:var(--dim)} .gx-fk b{flex:none;font:700 var(--f14)/1.3 'Manrope',sans-serif;color:var(--tilla-hi)}
+.gx-asos .gx-hafta{margin-top:18px;font-weight:600;color:var(--text)}
+.gx-asos .nsh-bar{display:block;height:8px;margin-top:10px;border-radius:99px} .gx-asos .nsh-bar i{background:var(--tilla)}
+.gx-yana{display:block;margin-top:8px;font:500 var(--f13)/1.3 'Manrope',sans-serif;color:var(--dim)}
+.gx-btn.asos{min-height:50px;margin-top:16px;border:0;border-radius:var(--r-md);background:var(--tgm);color:var(--tgm-ink);font-size:var(--f15)}
+.gx-k{align-items:center;gap:14px;width:100%;padding:14px 0;border:0;border-radius:0;background:none;color:var(--text);text-align:left}
+.gx-asos + .gx-k{margin-top:10px}
+button.gx-k{cursor:pointer}
+.gx-k > img{flex:none;width:60px;height:60px;border-radius:var(--r-md);object-fit:cover;background:var(--s2)}
+.gx-k.xira{opacity:1} .gx-k.xira > img{filter:grayscale(1) brightness(.6)}
+.gx-m{display:block} .gx-m b{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;font:700 var(--f15)/1.3 'Manrope',sans-serif}
+.gx-m b i{flex:none;font-style:normal;color:var(--tilla-hi);font-size:var(--f14)}
+.gx-iz{display:block;margin-top:3px;font:500 var(--f13)/1.45 'Manrope',sans-serif;color:var(--dim)}
+.gx-m .gx-hol{margin:5px 0 0;padding:0;background:none;font:600 var(--f13)/1.4 'Manrope',sans-serif;color:var(--text)} .gx-m .gx-hol.ok{color:var(--ok);background:none}
+.gx-k .pm-chev{margin-left:0}
+.gx-oxir{margin:12px 0 0;text-align:left;font-size:var(--f13)}
+
+/* --- BOSHQA ODAM PROFILI --- */
+.od-page .od-box{min-height:100%;padding-bottom:calc(108px + var(--sab,0px));--gold:var(--od);--gold-hi:var(--od);--gold-rgb:var(--od-rgb);animation:oynaFon .3s ease both}
+.od-page .cat-head{position:relative;z-index:2}
+.od-page .od-holat{margin:-12px 0 20px;text-align:left;font:500 var(--f13)/1.4 'Manrope',sans-serif;color:#cbd3de;text-shadow:0 1px 8px rgba(11,14,20,.95)}
+.od-page .od-holat.on{color:var(--ok)}
+.od-page .pu2-k.on{background:var(--s3)}
+.od-page .od-card{margin-top:28px;padding:0;border:0;border-radius:0;background:none}
+.od-page .od-bolim{margin-top:10px;padding:18px 14px;border-radius:var(--r-lg);background:var(--s1)}
+.od-page .od-bolim{scroll-margin:20px 0 100px}
+.od-page .od-stats{gap:0;margin-top:28px}
+.od-page .od-stat{align-items:flex-start;gap:5px;padding:0;background:none;border-radius:0;text-align:left}
+.od-page .od-stat b{font:600 var(--f32)/1 'Cormorant Garamond',serif} .od-page .od-stat small{font:500 var(--f13)/1.25 'Manrope',sans-serif}
+.od-page .od-lbl{margin-bottom:14px;font:700 var(--f17)/1.25 'Manrope',sans-serif;color:var(--text)}
+.od-page .od-lbl i{font-weight:600;font-size:var(--f13);line-height:1.6;color:var(--dim);letter-spacing:0}
+.od-page .od-xr{display:flex;gap:14px;margin:0 -18px;padding:0 18px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.od-page .od-xr::-webkit-scrollbar{display:none}
+.od-page .od-xi{flex:none;width:76px} .od-page .od-xi img{width:76px;height:76px} .od-page .od-xi small{font-size:var(--f12)}
+.od-page .od-xona.yoq{display:none}
+.od-page .od-n{min-width:0;padding:0;color:var(--text)} .od-page .od-n img{width:100%;max-width:64px;height:auto;aspect-ratio:1;border-radius:50%} .od-page .od-n span{font-size:var(--f12);line-height:1.25}
+.od-page .od-n.od-kr img{height:auto;aspect-ratio:5/6.4;border-radius:7px;border:2px solid #e9dfc6;object-fit:cover}
+.od-page .od-qob{gap:16px 18px;margin:0} .od-page .od-qb small{font-size:var(--f13)}
+.od-page .od-chess{grid-template-columns:1fr;gap:0} .od-page .od-chess .od-lbl{margin-bottom:6px} .od-page .od-chess small{text-align:left;font-size:var(--f14)}
+.od-page .od-write{position:fixed;left:50%;bottom:calc(16px + var(--sab,0px));width:min(calc(100vw - 36px),404px);min-height:52px;margin:0 0 0 calc(min(100vw - 36px,404px) / -2);padding:12px;border-radius:var(--r-md);background:var(--od);color:#0e1117;font:700 var(--f15)/1.2 'Manrope',sans-serif;box-shadow:0 0 0 18px rgba(11,14,20,.0),0 -14px 34px 20px var(--bg)}
+.od-page .od-kut{height:92px;margin-top:20px;border-radius:var(--r-lg);background:var(--s1);animation:prKut 1.4s ease-in-out infinite alternate}
+
+/* --- DO'STLAR --- */
+#scr-refs{--sahna-ochiq:104px}
+#scr-refs .kb-hdr{display:grid;grid-template-columns:var(--btn) 1fr var(--btn);align-items:center;gap:10px}
+#scr-refs .kb-ttl{min-width:0;text-align:center} #scr-refs .cup-title{margin:0;font-size:clamp(20px,6.2vw,26px)!important}
+.rf-bosh{text-shadow:0 2px 14px rgba(11,14,20,.95)}
+.rf-bosh b{display:block;font:600 var(--f34)/1.05 'Cormorant Garamond',serif;color:var(--text);text-wrap:balance}
+.rf-bosh p{margin:8px 0 0;font:600 var(--f15)/1.4 'Manrope',sans-serif;color:#d9e0ea}
+#scr-refs .dr-btn{margin-top:18px;padding:12px 14px;border-radius:var(--r-md)} #scr-refs .dr-btn.ikkinchi{margin-top:10px}
+#scr-refs .refs-me{margin-top:32px;padding:18px 16px;border:0;border-radius:var(--r-lg);background:var(--s1)}
+.rf-tepa small{display:block;font:500 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)} .rf-tepa b{display:block;margin-top:4px;font:600 var(--f28)/1.05 'Cormorant Garamond',serif;color:var(--text)}
+.rf-zina{display:flex;gap:4px;margin-top:16px} .rf-zina i{flex:1;height:8px;border-radius:3px;background:var(--s3);overflow:hidden} .rf-zina i:first-child{border-radius:99px 3px 3px 99px} .rf-zina i:last-child{border-radius:3px 99px 99px 3px}
+.rf-zina u{display:block;height:100%;background:var(--gold);transform-origin:0 50%}
+.rf-keyin{margin:10px 0 0;font:500 var(--f14)/1.4 'Manrope',sans-serif;color:var(--text)}
+.rf-son{display:flex;gap:28px;margin-top:20px} .rf-son b{display:block;font:700 var(--f20)/1 'Manrope',sans-serif;color:var(--text)} .rf-son small{display:block;margin-top:5px;font:500 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)}
+.rf-q{display:grid;grid-template-columns:28px 36px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 12px 6px 6px;border:0;border-radius:var(--r-md);background:none;color:var(--text);text-align:left;cursor:pointer;font:600 var(--f15)/1.25 'Manrope',sans-serif}
+.rf-q:disabled{color:var(--text)}
+.rf-orin{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:700 var(--f14)/1 'Manrope',sans-serif;color:var(--dim)}
+.rf-orin.o1{background:var(--tilla);color:#241a05} .rf-orin.o2{background:#c3cddb;color:#1a2029} .rf-orin.o3{background:#c98d5b;color:#231407}
+.rf-yuz{display:grid;place-items:center;width:36px;height:36px;font:700 var(--f13)/1 'Manrope',sans-serif;color:var(--dim)} .rf-yuz img{width:32px;height:36px;object-fit:contain}
+.rf-ism{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .rf-ism i{margin-left:8px;font:600 var(--f13)/1 'Manrope',sans-serif;font-style:normal;color:var(--gold-hi)}
+.rf-q > b{font:700 var(--f17)/1 'Manrope',sans-serif}
+.rf-q.men{background:var(--s2)} .rf-q.uzoq{margin-top:12px}
+#refs-list.pr-kut > i{display:block;height:44px;margin-bottom:12px;border-radius:var(--r-md);background:var(--s1)}
+#scr-refs .refs-info{margin:32px 0;padding:0;border:0;background:none}
+.rf-yig{margin-top:8px;border-radius:var(--r-lg);background:var(--s1)}
+.rf-yig summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px;font:700 var(--f15)/1.3 'Manrope',sans-serif;cursor:pointer;list-style:none}
+.rf-yig summary::-webkit-details-marker{display:none}
+.rf-yig summary::after{content:"";width:9px;height:9px;margin:-4px 4px 0 0;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s var(--ez)}
+.rf-yig[open] summary::after{transform:translateY(5px) rotate(-135deg)}
+.rf-ich{padding:0 16px 16px} .rf-ich .refs-step p,.rf-ich .refs-rule{font-size:var(--f14)} .rf-ich .refs-step b{background:var(--s3);color:var(--text)}
+.rf-ich .refs-lvl{font-size:var(--f14);border:0!important} .rf-ich .refs-lvl span{font-size:var(--f13)} .rf-ich .refs-lvl.on{color:var(--gold-hi)}
+
+@media (max-width:374px){
+  .pu2-k{padding:0 8px 12px} .pu2-im{margin:0 -8px} .pu2-k b{font-size:var(--f13);letter-spacing:-.025em}
+  .pu .pu-c b{font-size:var(--f17)} #pm #pu2,.od-page .pu2-q{gap:8px}
+  .pm-wal-go{display:none} #scr-xarid .xr-i b{font-size:var(--f12);letter-spacing:-.02em}
+}
+@media (prefers-reduced-motion:reduce){
+  .pu-c.pat .pu-im::before,.pr-kut > i,.pu2-k.kut small,.od-kut,#scr-qob.kut .qo-n{animation:none}
+  .nsh .nsh-row img,#scr-qob .qo-shakl{animation:none!important}
+}

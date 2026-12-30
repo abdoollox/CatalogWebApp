@@ -1247,9 +1247,9 @@
      (alohida sahifa) + «…ni ulashish». Tayoqcha: yog'och ta'rifi (WOOD_LORE) → tafsilot sahifasi; Patronus: xarakter →
      xuddi shu sahifa Patronus ko'rinishida (openPatDetail). */
   var PU_TX = {
-    uz: { wand: "Tayoqcha haqida batafsil", pat: "Patronus haqida batafsil", h1: "Sizning xarakteringiz", h2: "Patronus nima?", h3: "Asarda" },
-    ru: { wand: "Подробнее о палочке", pat: "Подробнее о Патронусе", h1: "Ваш характер", h2: "Что такое Патронус?", h3: "В книгах" },
-    en: { wand: "More about the wand", pat: "More about the Patronus", h1: "Your character", h2: "What is a Patronus?", h3: "In the story" }
+    uz: { tan: "Tanlang", chaq: "Chaqiring", wand: "Tayoqcha haqida batafsil", pat: "Patronus haqida batafsil", h1: "Sizning xarakteringiz", h2: "Patronus nima?", h3: "Asarda" },
+    ru: { tan: "Выберите", chaq: "Вызовите", wand: "Подробнее о палочке", pat: "Подробнее о Патронусе", h1: "Ваш характер", h2: "Что такое Патронус?", h3: "В книгах" },
+    en: { tan: "Choose", chaq: "Cast it", wand: "More about the wand", pat: "More about the Patronus", h1: "Your character", h2: "What is a Patronus?", h3: "In the story" }
   };
   // Har Patronus asarda qanday uchraydi (uz, ru, en) - tafsilot sahifasidagi «Asarda» bo'limi. Yangi Patronus qo'shilsa shu yerga ham yozing.
   var PAT_LORE = {
@@ -1306,6 +1306,8 @@
     $("scr-detail").classList.add("pat");
     $("det-kicker").textContent = px.lbl;
     $("det-back-txt").textContent = T[lang].back;
+    $("det-share").textContent = px.share;
+    $("det-share").onclick = patShare;
     $("det-art").innerHTML = '<img class="det-rasm" alt="" src="' + patImg(patronus) + '">';
     $("det-title").textContent = p[lang];
     $("det-spec").textContent = p["w_" + lang];
@@ -1370,19 +1372,19 @@
                  more: { label: pt.wand, fn: openWandDetail }, more2: { label: TQ_TX[lang] || TQ_TX.uz, fn: tqShare } });
       });
     } else {
-      katak(t.wandLbl, IMG_DIR + "tayoqcha/quti.webp", "—", "yoq", function () {
+      katak(t.wandLbl, IMG_DIR + "tayoqcha/quti.webp", pt.tan, "yoq", function () {
         nshBox({ x: true, codes: ["x"], srcs: [IMG_DIR + "tayoqcha/quti.webp"], kick: t.wandLbl, title: t.wandNone, text: t.wandNote, more: { label: t.wandCta, fn: startWand } });
       });
     }
     // Patronus
     var px = patX(), p = patronus && PATRONUS[patronus];
     if (p) {
-      katak(px.lbl, patImg(patronus), p[lang], "", function () {
+      katak(px.lbl, patImg(patronus), p[lang], "pat", function () {
         nshBox({ x: true, codes: ["x"], srcs: [patImg(patronus)], kick: px.lbl, title: p[lang], text: p["n_" + lang],
                  more: { label: pt.pat, fn: openPatDetail }, more2: { label: px.share, fn: patShare } });
       });
     } else {
-      katak(px.lbl, patImg("mist"), "—", "yoq", function () {
+      katak(px.lbl, patImg("mist"), pt.chaq, "yoq", function () {
         nshBox({ x: true, codes: ["x"], srcs: [patImg("mist")], kick: px.lbl, title: px.none, text: px.noneS, more: { label: px.cta, fn: startPatronus } });
       });
     }
@@ -4417,13 +4419,31 @@
     return Math.round(100 * (0.7 * ul + 0.3 * (son ? ul * (jam / son - 1) / 4 : ul)));
   }
   function qobBall(q) { var j = 0; q.fan.forEach(function (f) { j += qobFanBall(f); }); return Math.round(j / q.fan.length); }
+  /* Darslar hali kelmagan bo'lsa sonlar o'rnida kutish ko'rinishi (soxta 0 emas), kelgach o'zi chiziladi; 12 s da kelmasa - qayta urinish */
+  var qobTm = 0, qobXato = false;
+  function qobKut() {
+    clearInterval(qobTm);
+    if (drData) { return; }
+    var t0 = Date.now();
+    drLoad();
+    qobTm = setInterval(function () {
+      var ochiq = !$("scr-qob").classList.contains("hidden");
+      if (ochiq && !drData && Date.now() - t0 < 12000) { return; }
+      clearInterval(qobTm);
+      qobXato = ochiq && !drData;
+      if (ochiq) { qobRender(); }
+    }, 250);
+  }
   function qobOpen() {
+    try { pmHide(); } catch (e) {}
+    qobXato = false;
     drShowGame("scr-qob");
     qobRender();
+    qobKut();
   }
   function qobRender() {
-    var x = drX(), li = lang === "ru" ? 1 : lang === "en" ? 2 : 0, N = QOB.length, i, a, nuq = "", tur = "", yoz = "", eng = null;
-    var ball = QOB.map(qobBall);
+    var x = drX(), li = lang === "ru" ? 1 : lang === "en" ? 2 : 0, N = QOB.length, i, a, nuq = "", tur = "", yoz = "", eng = null, bor = !!drData;
+    var ball = QOB.map(qobBall), nqt = "";
     $("qo-kick").textContent = x.qobK;
     $("qo-ttl").textContent = x.qobT;
     $("qo-note").textContent = x.qobS;
@@ -4436,33 +4456,54 @@
       a = -Math.PI / 2 + i * 2 * Math.PI / N;
       var r = 70 * Math.max(4, ball[i]) / 100;
       nuq += (i ? "L" : "M") + (110 + Math.cos(a) * r).toFixed(1) + " " + (110 + Math.sin(a) * r).toFixed(1);
+      if (bor) { nqt += '<circle class="qo-nq" cx="' + (110 + Math.cos(a) * r).toFixed(1) + '" cy="' + (110 + Math.sin(a) * r).toFixed(1) + '" r="2.6"/>'; }
       tur += '<path class="qo-oq" d="M110 110L' + (110 + Math.cos(a) * 70).toFixed(1) + " " + (110 + Math.sin(a) * 70).toFixed(1) + '"/>';
       var tx = 110 + Math.cos(a) * 90, ty = 110 + Math.sin(a) * 84;
       yoz += '<text x="' + tx.toFixed(1) + '" y="' + (ty + 3).toFixed(1) + '" text-anchor="' + (Math.abs(Math.cos(a)) < 0.3 ? "middle" : Math.cos(a) > 0 ? "start" : "end") + '">' + QOB[i].nom[li] + "</text>";
       if (eng == null || ball[i] < ball[eng]) { eng = i; }
     }
-    $("qo-radar").innerHTML = '<svg viewBox="-34 0 288 220" aria-hidden="true">' + tur + '<path class="qo-shakl" d="' + nuq + 'Z"/>' + yoz + "</svg>";
+    if (!bor) { nuq = ""; }
+    $("qo-radar").innerHTML = '<svg viewBox="-62 4 344 212" aria-hidden="true">' + tur + (nuq ? '<path class="qo-shakl" d="' + nuq + 'Z"/>' : "") + nqt + yoz + "</svg>";
     var box = $("qo-list");
     box.innerHTML = "";
+    $("scr-qob").classList.toggle("kut", !bor);
+    if (!bor) {
+      $("qo-osish").classList.toggle("hidden", !qobXato);
+      if (qobXato) {
+        var iz = NSH_IZ[lang] || NSH_IZ.uz;
+        $("qo-zaif").textContent = { uz: "Darslar holati yuklanmadi. Internetni tekshiring.", ru: "Данные об уроках не загрузились. Проверьте интернет.", en: "Lesson data didn't load. Check your connection." }[lang];
+        $("qo-go").textContent = iz.qayta;
+        $("qo-go").onclick = function () { qobXato = false; drAt = 0; qobRender(); qobKut(); };
+      }
+    }
+    // Har qator - fanning rasmi, sohaning nomi, darajasi; bosilsa shu fan sahifasi
     QOB.forEach(function (q, j) {
       var row = drEl("button", "qo-row"), fanlar = q.fan.map(function (f) { return drFan(f).nom[lang]; }).join(" · ");
       row.type = "button";
+      var rs = document.createElement("img");
+      rs.alt = ""; rs.src = IMG_DIR + "dars/" + q.fan[0] + ".webp";
+      row.appendChild(rs);
       var t = drEl("span", "qo-tx");
       t.appendChild(drEl("b", "", q.nom[li]));
-      t.appendChild(drEl("small", "", fanlar + " · " + x.qobUn[ball[j] >= 90 ? 4 : ball[j] >= 65 ? 3 : ball[j] >= 35 ? 2 : ball[j] >= 10 ? 1 : 0]));
+      t.appendChild(drEl("small", "", fanlar));
       var bar = drEl("span", "qo-bar"), bi = drEl("i");
-      bi.style.width = ball[j] + "%";
+      bi.style.width = (bor ? ball[j] : 0) + "%";
       bar.appendChild(bi);
       t.appendChild(bar);
       row.appendChild(t);
-      row.appendChild(drEl("span", "qo-n", String(ball[j])));
-      row.addEventListener("click", function () { fanOpen(q.fan[0]); });
+      var sn = drEl("span", "qo-n", bor ? String(ball[j]) : "—");
+      if (bor) { sn.appendChild(drEl("small", "", x.qobUn[ball[j] >= 90 ? 4 : ball[j] >= 65 ? 3 : ball[j] >= 35 ? 2 : ball[j] >= 10 ? 1 : 0])); }
+      row.appendChild(sn);
+      row.addEventListener("click", function () { xrKel = "qob"; fanOpen(q.fan[0]); });
       box.appendChild(row);
     });
-    var zf = QOB[eng], zfan = zf.fan.slice().sort(function (p, q2) { return qobFanBall(p) - qobFanBall(q2); })[0];
-    $("qo-zaif").textContent = x.qobZaif(zf.nom[li]);
-    $("qo-go").textContent = x.qobGo(drFan(zfan).nom[lang]);
-    $("qo-go").onclick = function () { fanOpen(zfan); };
+    if (bor) {
+      var zf = QOB[eng], zfan = zf.fan.slice().sort(function (p, q2) { return qobFanBall(p) - qobFanBall(q2); })[0];
+      $("qo-osish").classList.remove("hidden");
+      $("qo-zaif").textContent = x.qobZaif(zf.nom[li]);
+      $("qo-go").textContent = x.qobGo(drFan(zfan).nom[lang]);
+      $("qo-go").onclick = function () { xrKel = "qob"; fanOpen(zfan); };
+    }
     $("qo-esl").textContent = x.qobEsl;
   }
 
