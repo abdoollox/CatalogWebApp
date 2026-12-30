@@ -236,12 +236,20 @@
   function kbmAvto() {
     if (!hasHouse() || $("kbm")) { return; }
     try { if (kursN() < 2 || kyTabrikda || yq) { return; } } catch (e) {}
+    // Qaror qabul qilingan bo'lsa joriy hafta tugaguncha qayta so'ralmaydi: yangi yopilgan hafta undan oldin paydo bo'lmaydi
+    var gacha = TK("hp_kbm_gacha");
+    try { if (Date.now() < Date.parse(localStorage.getItem(gacha) || "")) { return; } } catch (e) {}
     fetchCupHistory(function (h) {
-      var s = ((h && h.seasons) || []).filter(function (x) { return x.status === "closed" && x.winner; })[0];
-      if (!s || $("kbm") || $("scr-hub").classList.contains("hidden")) { return; }
+      if (!h || $("kbm") || $("scr-hub").classList.contains("hidden")) { return; }
+      var ss = h.seasons || [], s = ss.filter(function (x) { return x.status === "closed" && x.winner; })[0];
+      var faol = ss.filter(function (x) { return x.status === "active"; })[0];
+      var yoz = function () { try { if (faol && faol.ends_at) { localStorage.setItem(gacha, faol.ends_at); } } catch (e) {} };
+      if (!s) { yoz(); return; }
       var tugadi = Date.parse(s.ends_at || "") || 0, kalit = "hp_kbm_" + s.id;
-      if (!tugadi || Date.now() - tugadi > 7 * 864e5) { return; }
-      try { if (localStorage.getItem(kalit)) { return; } localStorage.setItem(kalit, "1"); } catch (e) { return; }
+      if (!tugadi) { return; }
+      if (Date.now() - tugadi > 7 * 864e5) { yoz(); return; }
+      try { if (localStorage.getItem(kalit)) { yoz(); return; } localStorage.setItem(kalit, "1"); } catch (e) { return; }
+      yoz();
       kbmHafta(s.id);
     });
   }

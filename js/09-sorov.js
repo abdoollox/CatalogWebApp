@@ -44,11 +44,14 @@
   function snLoad() {
     snRender();
     if (snKutmoqda || Date.now() - snVaqt < 60000) { return; }
+    // So'rovnoma yo'q bo'lsa 6 soat eslab qolinadi (yangisi ochilsa ko'pi bilan shuncha kechikib chiqadi)
+    try { var yoq = Date.now() - (parseInt(localStorage.getItem(TK("hp_sn_yoq")) || "0", 10) || 0); if (yoq >= 0 && yoq < 6 * 3600000) { return; } } catch (e) {}
     snKutmoqda = true;
     snPost({}, function (res) {
       snKutmoqda = false;
       snVaqt = Date.now();
       if (res && res.ok) { snData = res; snRender(); }
+      if (res && res.ok && res.on === false) { try { localStorage.setItem(TK("hp_sn_yoq"), String(Date.now())); } catch (e) {} }
     });
   }
   function snOvoz(k) {
