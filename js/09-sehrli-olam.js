@@ -114,7 +114,7 @@
     try { pmRender(); } catch (e) {}       // sozlama o'rnida profil tugmasi (galleon bilan)
     try { patPaint(); patLoad(); } catch (e) {}   // Patronus testi taklifi (saralangan, hali olmagan bo'lsa)
     try { drLoad(true); } catch (e) {}            // darslar holati (bosh sahifadagi karta soni)
-    try { sqLoad(true); } catch (e) {}            // kunlik sandiq (har ochilganda yangilanadi - kunlik savol serverda ko'rinadi)
+    try { sqCard(); } catch (e) {}                // Shokolad qurbaqa kartasi - faqat chizish (so'rov openHub da, bir ochilishga bitta)
     $("hub-kick").textContent = HUB_TX.kick[lang];
     $("hub-title").textContent = HUB_TX.title[lang];
 
@@ -516,6 +516,7 @@
     $("scr-hub").classList.remove("hidden");
     try { window.scrollTo(0, 0); } catch (e) {}
     try { dkLoad(function () { if (hubVisible()) { var el = document.querySelector('#hub-grid .hx[data-k="dokon"] small'); if (el && dkGalleon() != null && !el.getAttribute("data-q")) { el.textContent = HUB_TX.dokonG[lang].replace("%a", dkGalleon()); } } }); } catch (e) {}      // do'kon: jihozlar holati (daqiqada bir), bosh sahifani qayta chizmaydi
+    try { sqLoad(true); } catch (e) {}      // Shokolad qurbaqa holati (har ochilganda yangilanadi - kunlik savol serverda ko'rinadi)
     try { goyHub(); } catch (e) {}          // Direktor xonasi katagi (ko'rinishi o'zgarsagina qayta chizadi)
     try { snLoad(); } catch (e) {}          // so'rovnoma kartasi (daqiqada bir martadan ko'p so'ramaydi, bosh sahifani qayta chizmaydi)
     try { qrLoad(); } catch (e) {}          // Qo'riqxona katagidagi son (5 daqiqada bir marta so'raydi)
