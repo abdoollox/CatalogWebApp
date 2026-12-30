@@ -175,7 +175,7 @@
     k.appendChild(kb);
     var och = drEl("button", "dr-btn", t.yoz);
     och.type = "button"; och.id = "goy-och";
-    och.onclick = function () { k.classList.add("ochiq"); setTimeout(function () { try { $("goy-nom").focus(); } catch (e) {} }, 200); };
+    och.onclick = function () { k.classList.add("ochiq"); setTimeout(function () { try { $("goy-nom").focus({ preventScroll: true }); k.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }, 200); };
     k.appendChild(och);
     k.appendChild(goyForma());
     ich.appendChild(k);
@@ -191,11 +191,13 @@
   }
   function goyForma() {
     var t = goyT(), f = drEl("div", "goy-f");
-    f.appendChild(drEl("label", "goy-l", t.nom));
+    var l1 = drEl("label", "goy-l", t.nom), l2 = drEl("label", "goy-l", t.bat);
+    l1.htmlFor = "goy-nom"; l2.htmlFor = "goy-bat";
+    f.appendChild(l1);
     var nom = document.createElement("input");
     nom.id = "goy-nom"; nom.maxLength = 120; nom.placeholder = t.nomP; nom.className = "goy-in";
     f.appendChild(nom);
-    f.appendChild(drEl("label", "goy-l", t.bat));
+    f.appendChild(l2);
     var bat = document.createElement("textarea");
     bat.id = "goy-bat"; bat.maxLength = 1500; bat.rows = 3; bat.placeholder = t.batP; bat.className = "goy-in";
     f.appendChild(bat);
@@ -217,6 +219,7 @@
   function goyYubor() {
     var t = goyT(), nom = $("goy-nom").value.trim(), iz = $("goy-iz"), ok = $("goy-ok");
     if (nom.replace(/[^\p{L}]/gu, "").length < 3) { iz.textContent = t.xNom; iz.classList.remove("hidden"); $("goy-nom").focus(); return; }
+    if (ok.disabled) { return; }
     ok.disabled = true;
     goyPost({ yangi: { nom: nom, batafsil: $("goy-bat").value.trim(), bolim: "boshqa" }, lang: lang }, function (res) {
       ok.disabled = false;
@@ -379,8 +382,7 @@
     c.appendChild(h);
     if (g.batafsil || g.javob) {      // bosilsa batafsil (egasi, 2026-11-05: boshqalarning g'oyasi ham)
       c.classList.add("ochiladi");
-      if (g.javob && tab === "mening") { h.appendChild(drEl("span", "goy-r-nuqta", "")); }
-      if (tab !== "mening") { h.appendChild(drEl("span", "goy-r-och", "›")); }
+      h.appendChild(xnIk("past", "goy-r-och"));
       var ich = drEl("div", "goy-r-ich");
       if (tab !== "mening" && g.vaqt) { ich.appendChild(drEl("span", "goy-c-m", goySana(g.vaqt))); }
       if (g.batafsil) { ich.appendChild(drEl("p", "goy-c-b", g.batafsil)); }
@@ -391,7 +393,8 @@
         ich.appendChild(j);
       }
       c.appendChild(ich);
-      c.onclick = function () { c.classList.toggle("ochiq"); };
+      h.setAttribute("role", "button"); h.tabIndex = 0; h.setAttribute("aria-expanded", "false");
+      h.onclick = function () { h.setAttribute("aria-expanded", c.classList.toggle("ochiq") ? "true" : "false"); };
     }
     return c;
   }

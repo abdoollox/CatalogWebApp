@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/y-suhbat.css?v=d909ebba">
 <link rel="stylesheet" href="css/y-profil.css?v=ced254af">
 <link rel="stylesheet" href="css/y-xogvarts.css?v=02d22881">
-<link rel="stylesheet" href="css/y-xonalar.css?v=7aa91c00">
+<link rel="stylesheet" href="css/y-xonalar.css?v=e36a99ad">
 <link rel="stylesheet" href="css/y-darslar.css?v=4cebdecb">
 <link rel="stylesheet" href="css/y-oyinlar.css?v=1d06d111">
 <link rel="stylesheet" href="css/y-turnir.css?v=5fd1e113">
@@ -600,8 +600,10 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="kb-ttl"><span class="cup-kick" id="qr-kick"></span><span class="cup-title" id="qr-ttl"></span></div>
       <span class="kb-sp" aria-hidden="true"></span>
     </div>
-    <div class="qr-top"><b id="qr-sum"></b><span id="qr-gal"></span></div>
-    <div class="af-fl"><img id="qr-xg" alt=""><p class="dr-hint" id="qr-tip"></p></div>
+    <div class="xn-p">
+      <div class="qr-top"><b id="qr-sum"></b><span id="qr-gal"></span></div>
+      <div class="af-fl"><img id="qr-xg" alt=""><p class="dr-hint" id="qr-tip" aria-live="polite"></p></div>
+    </div>
     <div class="qr-list" id="qr-list"></div>
   </div>
 
@@ -612,11 +614,14 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="kb-ttl"><span class="cup-kick" id="is-kick"></span><span class="cup-title" id="is-ttl"></span></div>
       <span class="kb-sp" aria-hidden="true"></span>
     </div>
-    <div class="qr-top"><b id="is-sum"></b><span id="is-hosil"></span></div>
-    <div class="af-fl"><img id="is-sp" alt=""><p class="dr-hint" id="is-tip"></p></div>
-    <button class="dr-btn" id="is-all" type="button"></button>
-    <button class="dr-btn hidden" id="is-sot" type="button"></button>
+    <div class="xn-p">
+      <div class="qr-top"><b id="is-sum"></b><span id="is-hosil"></span></div>
+      <div class="af-fl"><img id="is-sp" alt=""><p class="dr-hint" id="is-tip" aria-live="polite"></p></div>
+      <button class="dr-btn" id="is-all" type="button"></button>
+    </div>
     <div class="is-grid" id="is-grid"></div>
+    <button class="is-savat hidden" id="is-sot" type="button"></button>
+    <div id="is-qulf"></div>
   </div>
 
   <!-- Jonli viktorina «Oxirgi sehrgar» (js/09-viktorina.js) -->
@@ -1213,23 +1218,28 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <span class="kb-sp" id="cup-emblem" aria-hidden="true"></span>
     </div>
 
-    <div class="cup-head kb-chips">
-      <span class="cup-timer"><i></i><span id="cup-timer-txt"></span></span>
-      <button class="cup-prev hidden" id="cup-prev" type="button"></button>
-    </div>
-
-    <!-- Katta zaldagi to'rtta qum soati. Bosilsa - fakultet sahifasi. -->
-    <div class="glasses" id="cup-glasses"></div>
-    <p class="cup-tap-hint" id="cup-tap-hint"></p>
+    <!-- Poyga: qolgan vaqt, kim oldinda, to'rtta qum soati (bosilsa - fakultet sahifasi) -->
+    <section class="kbk-poyga">
+      <div class="cup-head"><span class="cup-timer"><span id="cup-timer-txt"></span></span></div>
+      <h2 class="kbk-hol" id="kbk-hol"></h2>
+      <p class="kbk-hol-s" id="kbk-hol-s"></p>
+      <div class="glasses" id="cup-glasses"></div>
+      <p class="cup-tap-hint" id="cup-tap-hint"></p>
+    </section>
     <!-- Fakultetsizga: avval saralanish -->
     <button class="cup-cta hidden" id="cup-cta"></button>
 
-    <!-- Fakultet ballari qayerdan kelgan: kino, imtihon, kunlik savol, shaxmat, do'stlar -->
+    <!-- Sizning hissangiz: ball, galleon, yana qayerdan ball olish -->
+    <div class="cup-you hidden" id="cup-you"></div>
+    <!-- Fakultet ballari qayerdan kelgani: gerb tanlanadi, bitta fakultet ko'rsatiladi -->
+    <div class="cup-card" id="cup-src"></div>
     <!-- Hafta sardorlari (renderSardor) -->
     <div class="cup-card srd hidden" id="cup-srd"></div>
-    <div class="cup-card" id="cup-src"></div>
-
-    <div class="cup-you hidden" id="cup-you"></div>
+    <!-- O'tgan hafta kubogi (marosim) va kubok tarixi -->
+    <div class="kbk-otgan">
+      <button class="cup-prev hidden" id="cup-prev" type="button"></button>
+      <button class="cup-more" id="cup-hist-btn" type="button"></button>
+    </div>
 
     <!-- Tugmalar: vazifalar, chat, shaxmat, do'stlar -->
     <div class="cup-tiles">
@@ -1282,11 +1292,10 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="hall-wait hidden" id="hall-wait"></div>
     </div>
 
-    <div class="cup-card cup-rules">
-      <div class="cc-kick" id="cup-rules-kick"></div>
+    <details class="kbk-qoida">
+      <summary><span id="cup-rules-kick"></span></summary>
       <div id="cup-rules-list"></div>
-      <button class="cup-more" id="cup-hist-btn" type="button"></button>
-    </div>
+    </details>
   </div>
 
   <!-- Kubok tarixi: har hafta g'olibi, yakuniy ballar, haftaning sehrgari -->
@@ -1306,9 +1315,10 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <button class="back-btn" id="house-back"><span style="font-size:13px">‹</span> <span id="house-back-txt">Ortga</span></button>
     </div>
     <div class="hh-hero" id="house-hero"></div>
+    <div class="goy-tabs" id="kbk-uy-tab" role="tablist"></div>
     <div class="cup-card" id="house-cup"></div>
-    <div class="cup-card" id="house-people"></div>
     <div class="hall" id="house-members"></div>
+    <div class="cup-card" id="house-people"></div>
   </div>
 
   <!-- Do'stlar reytingi: kim ko'proq do'st taklif qilgan + qanday ishlashi -->
@@ -1894,7 +1904,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/01-asos.js?v=8f61d58c"></script>
 <script src="js/02-saqlash-kubok.js?v=1cca60f3"></script>
 <script src="js/03-dostlar.js?v=e52fbfb8"></script>
-<script src="js/04-kubok-oyna.js?v=7d457092"></script>
+<script src="js/04-kubok-oyna.js?v=05e86d63"></script>
 <script src="js/05-umumiy.js?v=6393a4d6"></script>
 <script src="js/06-soundtrack.js?v=46a66929"></script>
 <script src="js/07-pleyer.js?v=c60fa49e"></script>
@@ -1907,8 +1917,8 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/07-odam.js?v=80456dd6"></script>
 <script src="js/08-saralash.js?v=8e746ca8"></script>
 <script src="js/09-sehrli-olam.js?v=9294309f"></script>
-<script src="js/09-darslar.js?v=ff90ec4a"></script>
-<script src="js/09-issiqxona.js?v=f55af40d"></script>
+<script src="js/09-darslar.js?v=bc648443"></script>
+<script src="js/09-issiqxona.js?v=afb695a3"></script>
 <script src="js/09-duel.js?v=9ba7f887"></script>
 <script src="js/09-viktorina.js?v=6ebd0d08"></script>
 <script src="js/09-poyga.js?v=b85c504c"></script>
@@ -1917,12 +1927,12 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/09-oyin-taklif.js?v=2746db97"></script>
 <script src="js/09-turnir-qolip.js?v=830ebb86"></script>
 <script src="js/09-kubok-marosim.js?v=2c90cc97"></script>
-<script src="js/09-dokon.js?v=06b917e8"></script>
+<script src="js/09-dokon.js?v=78d0287a"></script>
 <script src="js/09-sorov.js?v=56de87c5"></script>
 <script src="js/09-anketa.js?v=8761dbef"></script>
 <script src="js/09-boost.js?v=36ca31f1"></script>
-<script src="js/09-xona-qolip.js?v=d9bd8183"></script>
-<script src="js/09-goya.js?v=e97bd2d6"></script>
+<script src="js/09-xona-qolip.js?v=561d03a6"></script>
+<script src="js/09-goya.js?v=80fe26d3"></script>
 <script src="js/09-gazeta-olam.js?v=bd7408c6"></script>
 <script src="js/09-gazeta.js?v=e7ecf6b4"></script>
 <script src="js/09-yoriqnoma.js?v=ec164cc4"></script>

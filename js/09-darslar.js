@@ -3644,94 +3644,269 @@
     drShowGame("scr-qoriq");
     $("qr-kick").textContent = drFan("maxluq").ust[lang];
     $("qr-ttl").textContent = x.qrT;
-    $("qr-tip").textContent = x.qrTip;
-    $("qr-xg").src = mxXgImg("maslahat");
+    qrTan = "";
+    qrDe(qrSalom(), "maslahat");
     qrRender();
-    qrPost({}, function (res) { if (res && res.list) { qrData = res; qrRender(); } else if (!qrData) { showToast(x.fail, "err"); } });
+    qrPost({}, function (res) {
+      if (res && res.list) { qrData = res; qrTan = ""; qrDe(qrSalom(), "maslahat"); qrRender(); }
+      else if (!qrData) { qrXatoKor(); }
+    });
   }
   function qrDe(matn, kayf) { $("qr-tip").textContent = matn; $("qr-xg").src = mxXgImg(kayf || "zor"); }
+  // Qo'riqxona ko'rinishi matnlari: bitta maxluq katta «qo'rada», pastda hammasi
+  var QR_X = {
+    uz: { ochlar: function (n) { return n + " ta maxluq och. Har birini kuniga bir marta boqing, o'sib boradi."; }, toq: "Bugun hammasi to'ydi. Ertaga yana keling!", yoq: "Hali maxluq yo'q. Birinchisi 3-darsdan keyin keladi.",
+          men: "Maxluqlaringiz", och: "Och", keyT: "Keyingi maxluqlar", keyS: "Har uch darsda bittasi keladi", dars: "Maxluqlar darsiga", hamma: function (n) { return "Hammasini boqish (" + n + ")"; }, hammaOk: function (n) { return n + " ta maxluq to'ydi!"; },
+          keyin: function (nom) { return "Keyingisi: " + nom; }, por: function (n) { return n + " porsiya bor"; }, porY: "Yemishi tugagan", hosil: "Hosil bilan boqish", bor: function (n) { return "Hosil: " + n; }, ol: function (n) { return n + " porsiya olish"; }, jang: "Jangda", qayta: "Qayta urinish" },
+    ru: { ochlar: function (n) { return "Голодных существ: " + n + ". Кормите каждое раз в день, и они вырастут."; }, toq: "Сегодня все сыты. Приходите завтра!", yoq: "Существ пока нет. Первое придёт после 3-го урока.",
+          men: "Ваши существа", och: "Голодно", keyT: "Следующие существа", keyS: "Новое каждые три урока", dars: "На урок о существах", hamma: function (n) { return "Накормить всех (" + n + ")"; }, hammaOk: function (n) { return "Накормлено существ: " + n; },
+          keyin: function (nom) { return "Дальше: " + nom; }, por: function (n) { return "Порций: " + n; }, porY: "Корм закончился", hosil: "Покормить урожаем", bor: function (n) { return "Урожай: " + n; }, ol: function (n) { return "Купить порций: " + n; }, jang: "В битве", qayta: "Повторить" },
+    en: { ochlar: function (n) { return n + (n === 1 ? " creature is" : " creatures are") + " hungry. Feed each one once a day and it will grow."; }, toq: "Everyone is fed today. Come back tomorrow!", yoq: "No creatures yet. The first one arrives after lesson 3.",
+          men: "Your creatures", och: "Hungry", keyT: "Coming next", keyS: "A new one every three lessons", dars: "To the Creatures lesson", hamma: function (n) { return "Feed them all (" + n + ")"; }, hammaOk: function (n) { return n + " creatures fed!"; },
+          keyin: function (nom) { return "Next: " + nom; }, por: function (n) { return n + (n === 1 ? " portion left" : " portions left"); }, porY: "Out of food", hosil: "Feed with harvest", bor: function (n) { return "Harvest: " + n; }, ol: function (n) { return "Buy " + n + " portions"; }, jang: "In battle", qayta: "Try again" }
+  };
+  var qrTan = "";                // qo'rada turgan maxluq
+  function qrX() { return QR_X[lang] || QR_X.uz; }
+  function qrBorlar() { return ((qrData && qrData.list) || []).filter(function (q) { return q.got; }); }
+  function qrOchlar() { return qrBorlar().filter(function (q) { return !q.today; }); }
+  function qrSalom() {
+    var x = qrX();
+    if (!qrData) { return drX().qrTip; }
+    var n = qrOchlar().length;
+    return !qrBorlar().length ? x.yoq : n ? x.ochlar(n) : x.toq;
+  }
+  // Navbatdagi och maxluq: avval yemishi bori
+  function qrKeyingi(bundan) {
+    var o = qrOchlar().filter(function (q) { return q.kod !== bundan; });
+    return o.filter(function (q) { return q.food > 0; })[0] || o[0] || null;
+  }
+  function qrXatoKor() {
+    var box = $("qr-list"), b = drEl("button", "dr-btn ikkinchi", qrX().qayta);
+    box.innerHTML = "";
+    b.type = "button";
+    b.addEventListener("click", qrOpen);
+    box.appendChild(drEl("p", "xn-bosh", drX().fail));
+    box.appendChild(b);
+  }
+  function qrNatija(res, kod) {
+    var x = drX(), nom = mxTx(kod)[0];
+    var sv = res.gift && res.gift.n ? (res.gift.type === "food" ? x.qrGotF(nom, res.gift.n) : x.qrGot(nom, res.gift.n)) : "";
+    qrDe(sv || (res.grew != null ? x.qrGrew(nom, x.qrSt[res.grew]) : x.qrYum(nom)), sv || res.grew != null ? "zor" : "yaxshi");
+    if (sv || res.grew != null) { showToast(sv || x.qrGrew(nom, x.qrSt[res.grew]), "ok"); }
+  }
   function qrAct(body, kod) {
     if (qrBusy) { return; }
-    var x = drX(), nom = mxTx(kod)[0];
+    var x = drX(), kb = $("qr-list").querySelector(".qr-ish button");
     qrBusy = true;
+    if (kb) { kb.classList.add("xn-kut"); }
     qrPost(body, function (res) {
       qrBusy = false;
-      if (!res || !res.list) { showToast(x.fail, "err"); return; }
+      if (!res || !res.list) { if (kb) { kb.classList.remove("xn-kut"); } showToast(x.fail, "err"); return; }
       qrData = res;
-      qrRender();
+      qrTan = kod;
+      qrRender(body.feed && !res.error ? (res.grew != null ? "osdi" : "yedi") : "");
       if (res.error === "pul") { showToast(x.qrPoor, "err"); qrDe(x.qrPoor, "xafa"); return; }
       if (res.error) { return; }
       if (body.feed) {
         try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
-        var sv = res.gift && res.gift.n ? (res.gift.type === "food" ? x.qrGotF(nom, res.gift.n) : x.qrGot(nom, res.gift.n)) : "";
-        qrDe(sv || (res.grew != null ? x.qrGrew(nom, x.qrSt[res.grew]) : x.qrYum(nom)), sv || res.grew != null ? "zor" : "yaxshi");
-        if (sv || res.grew != null) { showToast(sv || x.qrGrew(nom, x.qrSt[res.grew])); }
-        var el = document.querySelector('.qr-c[data-k="' + kod + '"]');
-        if (el) { el.classList.add(res.grew != null ? "osdi" : "yedi"); }
+        qrNatija(res, kod);
       }
     });
   }
-  function qrRender() {
-    var x = drX(), box = $("qr-list"), d = qrData;
-    box.innerHTML = "";
-    if (!d) { $("qr-sum").textContent = ""; $("qr-gal").textContent = ""; return; }
-    var bor = d.list.filter(function (q) { return q.got; }).length, P = d.prices || { gal: 1, n: 5 };
-    $("qr-sum").textContent = x.qrSum(bor, d.list.length);
-    $("qr-gal").textContent = x.qrGal(d.gal) + (d.hosil ? " · " + isX().hosil(d.hosil).toLowerCase() : "");
-    d.list.forEach(function (q) {
-      var t = mxTx(q.kod), c = drEl("div", "qr-c" + (q.got ? "" : " yopiq") + (q.stage === 2 ? " katta" : ""));
-      c.setAttribute("data-k", q.kod);
-      var im = document.createElement("img");
-      im.className = "qr-im"; im.alt = ""; im.src = qrImg(q.kod, q.got ? q.stage : 2);
-      c.appendChild(im);
-      var tx = drEl("div", "qr-tx");
-      tx.appendChild(drEl("b", "", q.got ? t[0] : "???"));
-      if (!q.got) {
-        tx.appendChild(drEl("small", "qr-lock", q.need ? x.qrLock(q.need) : x.qrRare));
-        c.appendChild(tx); box.appendChild(c);
+  // Yemishi bor hamma och maxluq ketma-ket boqiladi (har biri - oddiy bitta so'rov)
+  function qrHammasi() {
+    if (qrBusy) { return; }
+    var q = qrOchlar().filter(function (m) { return m.food > 0; }).map(function (m) { return m.kod; }), n = 0;
+    if (!q.length) { return; }
+    qrBusy = true;
+    (function navbat() {
+      var kod = q.shift();
+      if (!kod) {
+        qrBusy = false;
+        qrRender();
+        if (n) { showToast(qrX().hammaOk(n), "ok"); }
         return;
       }
-      tx.appendChild(drEl("span", "qr-st", x.qrSt[q.stage]));
-      var jami = q.stage === 0 ? 3 : 7, qilingan = q.stage === 0 ? q.fed : q.stage === 1 ? q.fed - 3 : q.gift ? 7 - q.gift : 7;
-      var bar = drEl("span", "qr-bar"), bi = drEl("i");
-      bi.style.width = Math.round(100 * Math.max(0, qilingan) / jami) + "%";
-      bar.appendChild(bi);
-      tx.appendChild(bar);
-      tx.appendChild(drEl("small", "", q.stage === 2 ? (q.gift ? x.qrGift(q.gift) : "") : x.qrNext(q.next, x.qrSt[q.stage + 1])));
-      tx.appendChild(drEl("small", "qr-fy" + (q.stage === 2 ? " on" : ""), (q.stage === 2 ? x.qrFy : x.qrFyK) + ": " + qrFoyda(q.kod).toLowerCase()));
-      tx.appendChild(drEl("small", "qr-jang", mjQrQator(q.kod, q.stage)));      // Maxluqlar jangidagi kuchlari (js/09-mjang.js)
-      var fd = drEl("span", "qr-fd"), fi = document.createElement("img");
-      fi.alt = ""; fi.src = mxImg(q.kod, true);
-      fd.appendChild(fi);
-      fd.appendChild(drEl("small", "", x.qrFood(t[1], q.food)));
-      tx.appendChild(fd);
-      var bt = drEl("div", "qr-bt");
-      if (q.today) { bt.appendChild(drEl("span", "qr-fed", x.qrFed)); }
-      else if (q.food > 0) {
-        var fb = drEl("button", "qr-b asosiy", x.qrFeed);
-        fb.type = "button";
-        fb.addEventListener("click", function () { qrAct({ feed: q.kod }, q.kod); });
-        bt.appendChild(fb);
-      }
-      if (!q.today && q.food < 1 && d.hosil > 0) {       // Issiqxona hosili: 1 hosil = 1 boqish
-        var hb = drEl("button", "qr-b asosiy", isX().qrHosil(d.hosil));
-        hb.type = "button";
-        hb.addEventListener("click", function () { qrAct({ feed: q.kod, hosil: 1 }, q.kod); });
-        bt.appendChild(hb);
-      }
-      if (q.food < 1) {
-        var bb = drEl("button", "qr-b", x.qrBuy(P.gal, P.n));
-        bb.type = "button";
-        bb.addEventListener("click", function () {
-          if (qrData.gal < P.gal) { qrDe(x.qrPoor, "xafa"); gxOch({ narx: P.gal, bor: qrData.gal }); return; }
-          testAsk(x.qrAsk(t[1], P.gal, P.n, qrData.gal), function () { qrAct({ buy: q.kod }, q.kod); });
-        });
-        bt.appendChild(bb);
-      }
-      tx.appendChild(bt);
-      c.appendChild(tx);
-      box.appendChild(c);
+      qrPost({ feed: kod }, function (res) {
+        if (!res || !res.list) { qrBusy = false; qrRender(); showToast(drX().fail, "err"); return; }
+        qrData = res;
+        if (!res.error) {
+          n++;
+          qrTan = kod;
+          qrRender(res.grew != null ? "osdi" : "yedi");
+          qrNatija(res, kod);
+          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+        }
+        setTimeout(navbat, 420);
+      });
+    })();
+  }
+  // Qo'radagi maxluqning ishi: bitta asosiy tugma (boqish / hosil / yemish olish / keyingisi)
+  function qrIsh(q) {
+    var x = drX(), y = qrX(), d = qrData, P = d.prices || { gal: 1, n: 5 }, t = mxTx(q.kod), ish = drEl("div", "qr-ish");
+    var tugma = function (matn, fn, ikki) {
+      var b = drEl("button", "dr-btn" + (ikki ? " ikkinchi" : ""), matn);
+      b.type = "button";
+      b.addEventListener("click", fn);
+      ish.appendChild(b);
+      return b;
+    };
+    var olish = function (ikki) {
+      var b = tugma("", function () {
+        if (qrData.gal < P.gal) { qrDe(x.qrPoor, "xafa"); gxOch({ narx: P.gal, bor: qrData.gal }); return; }
+        testAsk(x.qrAsk(t[1], P.gal, P.n, qrData.gal), function () { qrAct({ buy: q.kod }, q.kod); });
+      }, ikki);
+      xnNarx(b, y.ol(P.n), P.gal);
+    };
+    if (q.today) {
+      var k = qrKeyingi(q.kod);
+      if (k) { tugma(y.keyin(mxTx(k.kod)[0]), function () { if (!qrBusy) { qrTan = k.kod; qrRender("kirdi"); } }); }
+      if (q.food < 1) { olish(true); }
+    } else if (q.food > 0) { tugma(x.qrFeed, function () { qrAct({ feed: q.kod }, q.kod); }); }
+    else {
+      if (d.hosil > 0) { tugma(y.hosil, function () { qrAct({ feed: q.kod, hosil: 1 }, q.kod); }); }      // Issiqxona hosili: 1 hosil = 1 boqish
+      olish(d.hosil > 0);
+    }
+    return ish;
+  }
+  function qrSahna(q, harakat) {
+    var x = drX(), y = qrX(), t = mxTx(q.kod), c = drEl("div", "qr-uy" + (harakat ? " " + harakat : ""));
+    c.setAttribute("data-k", q.kod);
+    var joy = drEl("div", "qr-joy"), im = document.createElement("img");
+    im.alt = ""; im.src = qrImg(q.kod, q.stage);
+    joy.appendChild(im);
+    c.appendChild(joy);
+    var bosh = drEl("div", "qr-nom");
+    bosh.appendChild(drEl("h2", "", t[0]));
+    bosh.appendChild(drEl("span", "", x.qrSt[q.stage]));
+    c.appendChild(bosh);
+    // O'sish: bola 3, o'smir 7, sovg'a keltiradigan katta 7 bo'lak
+    var jami = q.stage === 0 ? 3 : 7, qil = q.stage === 0 ? q.fed : q.stage === 1 ? q.fed - 3 : q.gift ? 7 - q.gift : 0;
+    if (q.stage < 2 || q.gift) {
+      c.appendChild(xnBolak(jami, Math.max(0, qil), harakat === "yedi"));
+      c.appendChild(drEl("p", "qr-osish", q.stage === 2 ? x.qrGift(q.gift) : x.qrNext(q.next, x.qrSt[q.stage + 1])));
+    }
+    // Yemishi va bugungi holati
+    var fd = drEl("div", "qr-yem" + (q.today ? " toq" : q.food < 1 ? " kam" : "")), fi = document.createElement("img");
+    fi.alt = ""; fi.src = mxImg(q.kod, true);
+    fd.appendChild(fi);
+    var ft = drEl("span", "");
+    ft.appendChild(drEl("b", "", t[1]));
+    ft.appendChild(drEl("small", "", q.food > 0 ? y.por(q.food) : y.porY + (qrData.hosil > 0 ? ". " + y.bor(qrData.hosil) : "")));
+    fd.appendChild(ft);
+    if (q.today) { var tq = drEl("em", "", x.qrFed); tq.insertBefore(xnIk("bajar"), tq.firstChild); fd.appendChild(tq); }
+    c.appendChild(fd);
+    c.appendChild(qrIsh(q));
+    // Foydasi va jangdagi kuchlari
+    var sh = drEl("div", "qr-foyda" + (q.stage === 2 ? " on" : ""));
+    sh.appendChild(drEl("small", "", q.stage === 2 ? x.qrFy : x.qrFyK));
+    sh.appendChild(drEl("p", "", qrFoyda(q.kod)));
+    c.appendChild(sh);
+    c.appendChild(qrJang(q));
+    return c;
+  }
+  // Maxluqlar jangidagi kuchlari (js/09-mjang.js MJ_KARTA): unsur va uch son, eng kuchlisiga yoshiga qarab qo'shimcha
+  function qrJang(q) {
+    var m = MJ_KARTA[q.kod], y = mjT(), top = mjTop(q.kod), box = drEl("div", "qr-jangi");
+    var u = drEl("span", "qr-un " + m[0]);
+    u.appendChild(xnIk({ olov: "olov", suv: "tomchi", havo: "havo" }[m[0]]));
+    u.appendChild(drEl("small", "", y.unsur[m[0]]));
+    box.appendChild(u);
+    [["k", "kuch"], ["h", "himoya"], ["c", "chaqqon"]].forEach(function (p) {
+      var qosh = p[0] === top ? (q.stage === 2 ? "+1" : q.stage === 1 ? "+½" : "") : "";
+      var e = drEl("span", p[0] === top ? "top" : "");
+      e.appendChild(xnIk(p[1]));
+      var b = drEl("b", "", String(mjBaza(q.kod, p[0])));
+      if (qosh) { b.appendChild(drEl("i", "", qosh)); }
+      e.appendChild(b);
+      e.appendChild(drEl("small", "", y.kuchlar[p[0]]));
+      box.appendChild(e);
     });
+    var w = drEl("div", "qr-jang2");
+    w.appendChild(drEl("small", "", qrX().jang));
+    w.appendChild(box);
+    return w;
+  }
+  function qrRender(harakat) {
+    var x = drX(), y = qrX(), box = $("qr-list"), d = qrData, bor = qrBorlar(), gl = $("qr-gal");
+    if (!d) { box.innerHTML = ""; $("qr-sum").textContent = ""; gl.textContent = ""; box.appendChild(drEl("div", "xn-soya")); return; }
+    box.innerHTML = "";
+    $("qr-sum").textContent = x.qrSum(bor.length, d.list.length);
+    gl.textContent = "";
+    var g1 = drEl("span", "xn-son");
+    g1.appendChild(drEl("i", "pm-coin")); g1.appendChild(drEl("b", "", String(d.gal)));
+    g1.setAttribute("aria-label", x.qrGal(d.gal));
+    gl.appendChild(g1);
+    if (d.hosil) {
+      var g2 = drEl("span", "xn-son hosil");
+      g2.appendChild(xnIk("barg")); g2.appendChild(drEl("b", "", String(d.hosil)));
+      g2.setAttribute("aria-label", isX().hosil(d.hosil));
+      gl.appendChild(g2);
+    }
+    if (bor.length) {
+      var tan = bor.filter(function (q) { return q.kod === qrTan; })[0] || qrKeyingi("") || bor[bor.length - 1];
+      qrTan = tan.kod;
+      box.appendChild(qrSahna(tan, harakat));
+      var ovqat = qrOchlar().filter(function (q) { return q.food > 0; }).length, h = xonaSek(box, y.men);
+      if (ovqat > 1) {
+        var hb = drEl("button", "xn-kichik", y.hamma(ovqat));
+        hb.type = "button";
+        hb.addEventListener("click", qrHammasi);
+        h.appendChild(hb);
+      }
+      var tor = drEl("div", "qr-tor");
+      bor.forEach(function (q) {
+        var b = drEl("button", "qr-m" + (q.kod === qrTan ? " on" : "") + (q.today ? " toq" : " och")), im = document.createElement("img");
+        b.type = "button";
+        b.setAttribute("data-k", q.kod);
+        b.setAttribute("aria-label", mxTx(q.kod)[0] + ", " + (q.today ? x.qrFed : y.och));
+        im.alt = ""; im.src = qrImg(q.kod, q.stage);
+        b.appendChild(im);
+        b.appendChild(q.today ? xnIk("bajar", "qr-m-b") : drEl("i", "qr-m-b"));
+        b.addEventListener("click", function () {
+          if (qrBusy) { return; }
+          qrTan = q.kod;
+          qrRender("kirdi");
+          var u = box.querySelector(".qr-uy");
+          if (u && u.getBoundingClientRect().top < 0) { u.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        });
+        tor.appendChild(b);
+      });
+      box.appendChild(tor);
+    }
+    qrQulflar(box, d.list.filter(function (q) { return !q.got; }), qrImg, function (q) { return q.need ? x.qrLock(q.need) : x.qrRare; }, y, "maxluq", !bor.length);
+  }
+  // Hali kelmaganlari: qora soya va qaysi darsdan keyin; pastida shu fan darsiga yo'l (Issiqxona ham ishlatadi)
+  function qrQulflar(box, qulf, rasm, izoh, y, fan, bosh) {
+    if (!qulf.length) { return; }
+    var yol = function (cls) {
+      var b = drEl("button", cls, y.dars);
+      b.type = "button";
+      b.addEventListener("click", function () { fanOpen(fan); });
+      return b;
+    };
+    if (bosh) {                                      // hali birortasi yo'q: birinchisi sirli soya bo'lib turadi, asosiy tugma - dars
+      var u = drEl("div", "qr-uy sirli"), jy = drEl("div", "qr-joy"), bi = document.createElement("img"), nm = drEl("div", "qr-nom");
+      bi.alt = ""; bi.src = rasm(qulf[0].kod, 2);
+      jy.appendChild(bi); u.appendChild(jy);
+      nm.appendChild(drEl("h2", "", "???"));
+      nm.appendChild(drEl("span", "", izoh(qulf[0])));
+      u.appendChild(nm);
+      u.appendChild(yol("dr-btn"));
+      box.appendChild(u);
+      qulf = qulf.slice(1);
+    }
+    xonaSek(box, y.keyT, y.keyS);
+    var tor = drEl("div", "xn-qulf");
+    qulf.forEach(function (q) {
+      var c = drEl("div", "xn-qulf-k" + (q.need ? "" : " keng")), im = document.createElement("img");
+      im.alt = ""; im.loading = "lazy"; im.src = rasm(q.kod, 2);
+      c.appendChild(im);
+      c.appendChild(drEl("small", "", izoh(q)));
+      tor.appendChild(c);
+    });
+    box.appendChild(tor);
+    if (!bosh) { box.appendChild(yol("dr-btn ikkinchi")); }
   }
 
   /* ================= ASTRONOMIYA: burilgan turkumni tanish (FAZOVIY TASAVVUR) =================

@@ -1,1 +1,493 @@
-/* YANGI KO'RINISH: xonalar (qoida: dizayn-tizimi/YANGI-KORINISH.md) */
+/* YANGI KO'RINISH: xonalar - kubok, kubok tarixi, fakultet, saralanganlar, direktor xonasi, qo'riqxona, issiqxona, do'kon
+   (qoida: dizayn-tizimi/YANGI-KORINISH.md; prefikslar: xn- umumiy xona, kbk- kubok, qr- qo'riqxona, is- issiqxona, dk- do'kon) */
+
+/* ================= UMUMIY ================= */
+.xn-ik{display:inline-flex;flex:none;width:20px;height:20px}
+.xn-ik svg{width:100%;height:100%;display:block}
+/* Xona egasi paneli: holat qatori va maslahat manzara ustida emas, yuzada turadi */
+.xn-p{padding:16px;border-radius:var(--r-lg);background:var(--s1)}
+.xona .xn-p .qr-top{margin:0}
+.xona .xn-p .qr-top b{flex:none;font-size:var(--f24);font-weight:600;white-space:nowrap}
+#scr-qoriq,#scr-issiq,#scr-dokon{--sahna-b:380px}
+#scr-qoriq > .kb-hdr,#scr-issiq > .kb-hdr,#scr-dokon > .kb-hdr{margin-bottom:92px}
+.xona .xn-p .qr-top > span{display:flex;gap:8px;padding:0;border:0;background:none}
+.xona .xn-p .qr-top .xn-son,.xn-son{border:0;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border-radius:99px;background:var(--s2);color:var(--text)}
+.xona .xn-p .qr-top .xn-son b{font:700 var(--f14)/1 'Manrope',sans-serif}
+.xn-son .pm-coin{width:18px;height:18px}
+.xona .xn-p .xn-son .xn-ik{width:18px;height:18px;padding:0;border:0;border-radius:0;background:none;color:var(--ok)}
+.xona .xn-p .af-fl{max-width:none;margin:12px 0 0;gap:12px}
+.xona .xn-p .af-fl img{width:56px;height:56px;box-shadow:none}
+.xona .xn-p .af-fl .dr-hint{padding:0;border:0;background:none;font:500 var(--f15)/1.45 'Manrope',sans-serif;color:var(--text)}
+.xona .xn-p .af-fl .dr-hint::before{display:none}
+.xona .xn-p .dr-btn{margin:16px 0 0}
+.xona .dr-btn{border-radius:var(--r-md);background:var(--tgm);color:var(--tgm-ink);box-shadow:var(--sh-tgm)}
+.xona .dr-btn.ikkinchi{border:0;background:var(--s2);color:var(--text);box-shadow:none}
+.xn-kut{opacity:.6;pointer-events:none}
+.xona-sek{align-items:center;gap:12px;min-height:44px;margin:24px 0 4px}
+.xona-sek span{font:700 var(--f17)/1.2 'Manrope',sans-serif;color:var(--text)}
+.xona-sek small{font:500 var(--f13)/1.3 'Manrope',sans-serif;color:var(--dim);text-align:right}
+.xn-kichik{position:relative;flex:none;min-height:36px;padding:0 14px;border:0;border-radius:var(--r-sm);background:var(--s2);color:var(--text);font:700 var(--f13)/1.15 'Manrope',sans-serif;cursor:pointer}
+.xn-kichik::after{content:"";position:absolute;inset:-5px}
+/* Narxli tugma: yozuv, tanga, son */
+.xn-narxli{display:flex!important;align-items:center;justify-content:center;gap:10px}
+.xn-narx{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:99px;background:rgba(0,0,0,.22)}
+.xn-narx .pm-coin{width:20px;height:20px}
+.xn-narx b{font:800 var(--f15)/1 'Manrope',sans-serif}
+.dr-btn.ikkinchi .xn-narx{background:rgba(255,255,255,.07)}
+/* O'sish bo'laklari */
+.xn-bolak{display:flex;gap:4px}
+.xn-bolak i{flex:1;height:6px;border-radius:3px;background:var(--s3)}
+.xn-bolak i.on{background:var(--gold-hi)}
+.xn-bolak i.yangi{animation:xnTol .5s .15s var(--ez) both;transform-origin:left}
+@keyframes xnTol{from{transform:scaleX(0)}}
+/* Qulflanganlar: qora soya va dars raqami */
+.xn-qulf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.xn-qulf-k{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:var(--r-md);background:var(--s1);text-align:center}
+.xn-qulf-k img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(1) brightness(.62)}
+.xn-qulf-k small{font:600 var(--f12)/1.3 'Manrope',sans-serif;color:var(--dim)}
+.xn-qulf-k.keng{grid-column:1/-1;flex-direction:row;gap:12px;padding:12px;text-align:left}
+.xn-qulf-k.keng small{font-size:var(--f13);line-height:1.45}
+.xn-qulf + .dr-btn{margin-top:12px}
+.xn-bosh{margin:12px 0 0;padding:28px 20px;border-radius:var(--r-lg);background:var(--s1);text-align:center;font:500 var(--f15)/1.5 'Manrope',sans-serif;color:var(--dim)}
+.xn-soya{height:320px;margin-top:16px;border-radius:var(--r-lg);background:var(--s1);animation:xnSoya 1.2s ease-in-out infinite alternate}
+@keyframes xnSoya{to{opacity:.45}}
+
+/* ================= QO'RIQXONA ================= */
+#scr-qoriq .qr-list{gap:0;margin-top:12px}
+/* Qo'ra: maxluq katta, issiq yorug'lik ichida */
+.qr-uy{position:relative;padding:0 16px 16px;border-radius:var(--r-lg);background:var(--s1);overflow:hidden;scroll-margin-top:calc(var(--fs,0px) + 12px)}
+.qr-joy{position:relative;display:flex;justify-content:center;margin:0 -16px;padding:14px 0 6px;background:radial-gradient(70% 90% at 50% 45%,#5a4227,#2c2219 62%,var(--s1) 100%)}
+.qr-joy::after{content:"";position:absolute;left:50%;bottom:14px;width:150px;height:18px;margin-left:-75px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+.qr-joy img{position:relative;z-index:1;width:196px;height:196px;-webkit-mask-image:radial-gradient(circle closest-side,#000 74%,transparent 99%);mask-image:radial-gradient(circle closest-side,#000 74%,transparent 99%)}
+.qr-uy.kirdi .qr-joy img{animation:qrKirdi .38s var(--ez) both}
+.qr-uy.yedi .qr-joy img{animation:qrYedi2 .7s var(--ez)}
+.qr-uy.osdi .qr-joy img{animation:qrOsdi2 .9s var(--ez)}
+@keyframes qrKirdi{from{opacity:0;transform:translateX(24px)}}
+@keyframes qrYedi2{0%,100%{transform:none}20%{transform:translateY(6px) scale(1.03,.96)}45%{transform:translateY(-12px)}70%{transform:translateY(2px) scale(1.02,.98)}}
+@keyframes qrOsdi2{0%{transform:scale(.72);opacity:.4}55%{transform:scale(1.08);opacity:1}100%{transform:none}}
+.qr-nom{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:6px 0 10px}
+.qr-nom h2{margin:0;font:600 var(--f32)/1.05 'Cormorant Garamond',serif;color:var(--text)}
+.qr-nom span{flex:none;font:600 var(--f14)/1.2 'Manrope',sans-serif;color:var(--dim)}
+.qr-osish{margin:8px 0 0;font:500 var(--f13)/1.4 'Manrope',sans-serif;color:var(--dim)}
+.qr-yem{display:flex;align-items:center;gap:12px;margin-top:14px}
+.qr-yem img{width:44px;height:44px;border-radius:50%}
+.qr-yem > span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.qr-yem b{font:700 var(--f14)/1.3 'Manrope',sans-serif;color:var(--text)}
+.qr-yem small{font:500 var(--f13)/1.35 'Manrope',sans-serif;color:var(--dim)}
+.qr-yem.kam img{filter:grayscale(1);opacity:.55}
+.qr-yem em{display:inline-flex;align-items:center;gap:6px;font:700 var(--f13)/1.2 'Manrope',sans-serif;font-style:normal;color:var(--ok)}
+.qr-ish{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.qr-ish:empty{display:none}
+.qr-ish .dr-btn{margin:0}
+.qr-foyda{margin-top:16px}
+.qr-foyda small,.qr-jang2 > small{display:block;font:500 var(--f13)/1.3 'Manrope',sans-serif;color:var(--dim)}
+.qr-foyda p{margin:3px 0 0;font:600 var(--f14)/1.45 'Manrope',sans-serif;color:var(--dim)}
+.qr-foyda.on p{color:var(--text)}
+.qr-jang2{margin-top:14px}
+.qr-jangi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.qr-jangi > span{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:10px 2px;border-radius:var(--r-sm);background:var(--s2);color:var(--dim)}
+.qr-jangi .xn-ik{width:18px;height:18px}
+.qr-jangi b{font:700 var(--f17)/1 'Manrope',sans-serif;color:var(--text)}
+.qr-jangi b i{margin-left:2px;font-size:var(--f12);font-style:normal;color:var(--ok)}
+.qr-jangi small{font:500 var(--f12)/1.2 'Manrope',sans-serif;color:var(--dim)}
+.qr-jangi .top{color:var(--text);background:var(--s3)}
+.qr-un{justify-content:center}
+.qr-un .xn-ik{width:26px;height:26px}
+.qr-un.olov .xn-ik{color:#ef7640}.qr-un.suv .xn-ik{color:#4aa0ec}.qr-un.havo .xn-ik{color:#96d6c4}
+.qr-uy.sirli{margin-top:12px}
+.qr-uy.sirli .qr-joy img{filter:grayscale(1) brightness(.42);border-radius:50%;object-fit:cover}
+.qr-uy.sirli .dr-btn{margin:4px 0 0}
+/* Hamma maxluqlar: och bo'lsa yorqin nuqta, to'ygani belgi bilan */
+.qr-tor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qr-m{position:relative;padding:4px;border:0;border-radius:var(--r-md);background:var(--s1);cursor:pointer;box-shadow:inset 0 0 0 2px transparent}
+.qr-m img{display:block;width:100%;aspect-ratio:1;height:auto}
+.qr-m.on{background:var(--s2);box-shadow:inset 0 0 0 2px var(--gold)}
+.qr-m.toq img{opacity:.6}
+.qr-m.on img{opacity:1}
+.qr-m-b{position:absolute;right:6px;top:6px;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--s3);color:var(--ok)}
+i.qr-m-b{width:12px;height:12px;padding:0;right:8px;top:8px;background:var(--tilla);box-shadow:0 0 0 3px var(--s1)}
+.qr-m.on i.qr-m-b{box-shadow:0 0 0 3px var(--s2)}
+
+/* ================= ISSIQXONA ================= */
+.is-grid{display:block;margin-top:16px}
+/* Javon: uchta tuvak bitta taxtada */
+.is-javon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:var(--r-lg);overflow:hidden;background:#23190f;box-shadow:inset 0 -6px 0 #160f09}
+.is-javon + .is-javon{margin-top:12px}
+.is-c{gap:7px;padding:0 0 16px;border:0;border-radius:0;background:none;box-shadow:none;cursor:pointer}
+.is-c:not(:disabled):active{transform:none}
+.is-c:active .is-ph img{transform:scale(.95)}
+.is-ph{border-radius:0;background:#1c2420;overflow:hidden}
+.is-ph img{transition:transform .18s var(--ez);transform-origin:50% 88%}
+.is-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(transparent,#23190f)}
+.is-c b{padding:0 6px;font:600 var(--f17)/1.1 'Cormorant Garamond',serif;color:var(--text);min-height:2.2em;display:flex;align-items:center;justify-content:center}
+.is-c small{font:500 var(--f12)/1.2 'Manrope',sans-serif;color:#c3b49f}
+.is-c .xn-bolak{margin:0 12px;gap:3px}
+.is-c .xn-bolak i{height:4px;background:rgba(255,255,255,.14)}
+.is-c .xn-bolak i.on{background:var(--ok)}
+.is-hol{position:absolute;z-index:2;right:8px;top:8px;width:26px;height:26px;padding:5px;border-radius:50%;background:rgba(11,14,20,.66);color:var(--ok)}
+.is-c.chanqoq .is-hol{width:32px;height:32px;padding:6px;right:7px;top:7px;background:#2f7fd0;color:#fff}
+.is-c.chanqoq .is-ph img{filter:saturate(.62) brightness(.86)}
+.is-c.ichdi .is-ph img{animation:isIchdi2 .8s var(--kech,0ms) var(--ez) both}
+.is-c.osdi .is-ph img{animation:isOsdi2 1s var(--kech,0ms) var(--ez) both}
+@keyframes isIchdi2{0%{transform:none}30%{transform:scale(1.05,.93)}60%{transform:scale(.97,1.06)}100%{transform:none}}
+@keyframes isOsdi2{0%{transform:scale(.7);opacity:.5}60%{transform:scale(1.1);opacity:1}100%{transform:none}}
+.is-suv{position:absolute;inset:0;z-index:3;pointer-events:none}
+.is-suv i{position:absolute;top:0;left:50%;width:8px;height:12px;border-radius:50% 50% 50% 50%/66% 66% 34% 34%;background:#8fd0ff;opacity:0;animation:isTomdi .55s var(--kech,0ms) cubic-bezier(.5,0,.9,.6) both}
+.is-suv i:nth-child(1){margin-left:-30px;animation-delay:calc(var(--kech,0ms) + 40ms)}.is-suv i:nth-child(2){margin-left:-14px;animation-delay:calc(var(--kech,0ms) + 160ms)}.is-suv i:nth-child(4){margin-left:14px;animation-delay:calc(var(--kech,0ms) + 220ms)}.is-suv i:nth-child(5){margin-left:26px;animation-delay:calc(var(--kech,0ms) + 100ms)}
+@keyframes isTomdi{0%{opacity:0;transform:translateY(-10px)}20%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(78px)}}
+/* Hosil savati */
+.is-savat.hidden{display:none}
+#scr-issiq .is-savat{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin-top:12px;padding:12px 16px;border:0;border-radius:var(--r-lg);background:var(--s1);color:var(--text);text-align:left;cursor:pointer}
+.is-savat > .xn-ik:first-child{width:28px;height:28px;color:var(--ok)}
+.is-savat > span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.is-savat b{font:700 var(--f15)/1.25 'Manrope',sans-serif}
+.is-savat small{font:500 var(--f13)/1.35 'Manrope',sans-serif;color:var(--dim)}
+.is-savat > .xn-ik:last-child{color:var(--dim)}
+
+/* ================= DO'KON ================= */
+.dk-ham.xn-p{display:flex;align-items:center;gap:12px;margin:0;padding:14px 16px;border:0;background:var(--s1);text-align:left}
+.dk-ham .pm-coin{width:40px;height:40px}
+.dk-ham-s{flex:1;min-width:0}
+.dk-ham-s small{font:500 var(--f13)/1.2 'Manrope',sans-serif}
+.dk-ham-s b{margin-top:2px;font-size:var(--f34);line-height:1}
+.dk-iz{margin:-6px 0 12px;font:500 var(--f13)/1.45 'Manrope',sans-serif;color:var(--dim)}
+/* Tokcha: beshta jihoz yonma-yon */
+.dk-tok{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;border-radius:var(--r-lg) var(--r-lg) 0 0;background:#2a1d12}
+.dk-tok button{position:relative;padding:0 0 9px;border:0;border-radius:var(--r-md);background:#1b130c;overflow:hidden;cursor:pointer}
+.dk-tok img{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover}
+.dk-tok .yoq img{filter:grayscale(.8) brightness(.62)}
+.dk-tok .on{background:var(--gold)}
+.dk-tok .on img{filter:none}
+.dk-tok .dk-pips{justify-content:center;gap:4px;margin-top:9px}
+.dk-tok .dk-pips i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.dk-tok .dk-pips i.on{background:#f1e4cf}
+.dk-tok .on .dk-pips i{background:rgba(0,0,0,.28)}
+.dk-tok .on .dk-pips i.on{background:#fff}
+/* Peshtaxta: uch bosqich rasmi, solishtiruv, tugma */
+.dk-pesh{padding:16px;border-radius:0 0 var(--r-lg) var(--r-lg);background:var(--s1);box-shadow:inset 0 5px 0 #3c2a1a}
+.dk-narvon{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:end;gap:8px;margin-top:6px}
+.dk-narvon.n1{grid-template-columns:1.5fr 1fr 1fr}
+.dk-narvon.n3{grid-template-columns:1fr 1fr 1.5fr}
+.dk-narvon span{position:relative;display:block;border-radius:var(--r-md);overflow:hidden}
+.dk-narvon img{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover}
+.dk-narvon > span:not(.bor):not(.key) img{filter:grayscale(1) brightness(.4)}
+.dk-narvon .key{box-shadow:0 0 0 2px var(--gold)}
+.dk-narvon .xn-ik{position:absolute;right:6px;bottom:6px;width:24px;height:24px;padding:4px;border-radius:50%;background:rgba(11,14,20,.75);color:var(--ok)}
+.dk-pesh.kirdi .dk-narvon,.dk-pesh.kirdi .dk-pesh-h{animation:dkKirdi .3s var(--ez) both}
+@keyframes dkKirdi{from{opacity:0;transform:translateY(8px)}}
+.dk-pesh.olindi .dk-narvon .bor:nth-last-child(1),.dk-pesh.olindi .dk-narvon .bor + .key{animation:qrOsdi2 .8s var(--ez)}
+.dk-pesh-h{margin:16px 0 0}
+.dk-pesh-h h2{margin:0;font:600 var(--f28)/1.08 'Cormorant Garamond',serif;color:var(--text)}
+.dk-pesh-h small{display:block;margin-top:5px;font:500 var(--f13)/1.3 'Manrope',sans-serif;color:var(--dim)}
+.dk-sol{margin-top:12px}
+.dk-sol > div{display:flex;align-items:center;gap:6px;min-height:38px;padding:7px 0}
+.dk-sol > div + div{border-top:1px solid var(--line)}
+.dk-sol span:first-child{flex:1;min-width:0;font:500 var(--f14)/1.35 'Manrope',sans-serif;color:var(--text)}
+.dk-sol s{text-decoration:none;font:600 var(--f14)/1 'Manrope',sans-serif;color:var(--dim);white-space:nowrap}
+.dk-sol .xn-ik{width:16px;height:16px;color:var(--dim)}
+.dk-sol b{min-width:46px;text-align:right;font:800 var(--f17)/1 'Manrope',sans-serif;color:var(--ok);white-space:nowrap}
+.dk-pesh .dk-btn{margin:16px 0 0}
+.dk-toliq{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:12px 0 0;color:var(--ok);font-size:var(--f14)}
+/* Damlamalar */
+.dk-dam{display:grid;grid-template-columns:96px 1fr;gap:0 14px;padding:12px;border-radius:var(--r-lg);background:var(--s1)}
+.dk-dam + .dk-dam{margin-top:12px}
+.dk-tok img,.dk-narvon img{transform:scale(1.05)}
+.dk-dam > img{clip-path:inset(0 0 3px 0 round 14px);width:96px;height:96px;border-radius:var(--r-md);object-fit:cover}
+.dk-dam h3{margin:2px 0 0;font:600 var(--f22)/1.1 'Cormorant Garamond',serif;color:var(--text)}
+.dk-dam p{margin:5px 0 0;font:500 var(--f13)/1.45 'Manrope',sans-serif;color:var(--dim)}
+.dk-dam-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:4px}
+.dk-dam-h > span{font:600 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)}
+.dk-dam.bor .dk-dam-h > span{color:var(--text)}
+.dk-dam .dk-btn{grid-column:1/-1;margin:8px 0 0}
+.xona .dk-dam .dk-btn:not(.ikkinchi){background:var(--s3);color:var(--text);box-shadow:none}
+/* Yoqib-o'chirgich */
+.dk-tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--dim);font:600 var(--f13)/1 'Manrope',sans-serif}
+.dk-tg i{position:relative;width:46px;height:28px;border-radius:99px;background:var(--s3);transition:background-color .2s}
+.dk-tg i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#f1f4f8;transition:transform .22s var(--ez)}
+.dk-tg.on{border:0;background:none;color:var(--text)}
+.dk-tg.on i{background:#3f9c69}
+.dk-tg.on i::after{transform:translateX(18px)}
+
+/* ================= DIREKTOR XONASI ================= */
+.xona-o .xona{position:relative;isolation:isolate}
+/* Xona rasmi sahifa tepasini to'ldiradi, boshqa xonalardagi manzara kabi */
+.xona-o .xona-rasm{position:absolute;z-index:-1;left:0;right:0;top:0;height:340px;margin:0;border:0;border-radius:0;aspect-ratio:auto;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.xona-o .xona-rasm::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,14,20,.84),rgba(11,14,20,.5) 26%,transparent 46%)}
+.xona-o .xona-rasm:not(.hidden) ~ .xona-egasi{margin:150px 0 0!important;align-items:center!important;padding:14px 16px;border-radius:var(--r-lg);background:var(--s1)}
+.xona-o .xona-egasi .dr-hint{margin:0!important;padding:0;border:0;background:none;font:500 var(--f15)/1.45 'Manrope',sans-serif}
+.xona-o .xona-egasi .dr-hint::before{display:none}
+.xona-o .xona-egasi img{width:84px!important;height:84px!important;margin:-40px 0 0;align-self:flex-start;box-shadow:0 0 0 4px var(--s1)!important}
+.xona-o .xona-ich{margin-top:12px}
+.goy-kosa{padding:0;border:0;margin:0 0 24px;overflow:hidden;background:var(--s1);scroll-margin-top:calc(var(--fs,0px) + 12px)}
+.goy-kosa-b{gap:16px;margin:0;padding:16px 16px 14px}
+.goy-kosa-im{width:104px;height:104px;border-radius:var(--r-md);background:#0f141d}
+.goy-kosa-tx{gap:6px}
+.goy-kosa-tx b{font-size:var(--f28);font-weight:600;line-height:1.05}
+.goy-kosa-tx span{font-size:var(--f14)}
+.xona .goy-kosa #goy-och{width:calc(100% - 32px);margin:0 16px 16px}
+.goy-f{gap:8px;padding:0 16px 16px}
+.goy-l{font-size:var(--f14);margin-top:8px}
+.goy-in{min-height:50px;border:0;background:var(--s2);color:var(--text);box-shadow:inset 0 0 0 2px transparent;border-radius:var(--r-md)}
+.goy-in:focus{outline:0;box-shadow:inset 0 0 0 2px var(--gold)}
+.goy-in::placeholder{color:var(--dim);opacity:.85}
+.goy-izoh{font-size:var(--f13)}
+.goy-kosa .ank-ok{min-height:50px;background:var(--tgm);color:var(--tgm-ink);box-shadow:var(--sh-tgm)}
+.goy-kosa .ank-skip{min-height:44px;font-size:var(--f14)}
+.goy-kosa.ip .goy-kosa-im img{animation:goyKosa 1.4s .5s var(--ez)}
+@keyframes goyKosa{30%{transform:scale(1.12)}100%{transform:none}}
+/* Tablar (g'oyalar va fakultet sahifasi) */
+.goy-tabs{gap:0;padding:4px;margin:0 0 12px;border:0;background:var(--s1)}
+.goy-tab{min-height:44px;color:var(--dim);font-size:var(--f14)}
+.goy-tab.on{background:var(--s3);color:var(--text)}
+.goy-tab i,.goy-tab.on i{padding:0;background:none;color:var(--dim);font-size:var(--f13)}
+.goy-list{gap:8px}
+.goy-r{padding:0;border:0;background:var(--s1);border-radius:var(--r-md);overflow:hidden}
+.goy-r-h{min-height:64px;padding:12px 14px}
+.goy-r-tx b{font-size:var(--f15);line-height:1.35}
+.goy-mu{font-size:var(--f13);font-weight:500}
+.goy-gerb{width:20px;height:20px}
+.goy-hl{padding:6px 10px;font-size:var(--f12)}
+.goy-r-och{width:20px;height:20px;color:var(--dim)}
+.goy-r.ochiq .goy-r-och{transform:rotate(180deg)}
+.goy-r-ich{margin:0;padding:0 14px 14px;border:0}
+.goy-c-b{font-size:var(--f14);color:var(--dim)}
+.goy-c-j{padding:12px 14px;border:0;border-radius:var(--r-sm);background:var(--s2)}
+.goy-c-j span{font:500 var(--f13)/1.2 'Manrope',sans-serif}
+.goy-c-j p{font:600 var(--f17)/1.4 'Cormorant Garamond',serif;color:var(--text)}
+.goy-bosh{border:0;padding:28px 20px;font-size:var(--f14);background:var(--s1)}
+.goy-yana{min-height:48px;margin-top:8px;border-radius:var(--r-md);background:var(--s2);color:var(--text)}
+.goy-donat{margin:0 0 24px;padding:16px;border:0;background:var(--s1)}
+.goy-donat-tx b{font-size:var(--f22);font-weight:600}
+.goy-donat-tx span{font-size:var(--f14)}
+.goy-sum-l{font-size:var(--f13)}
+.goy-sum{gap:8px}
+.goy-sum-c{height:46px;border:0;background:var(--s2);color:var(--text)}
+.goy-sum-c.on{background:var(--s3);box-shadow:inset 0 0 0 2px var(--gold)}
+.goy-sum-in{height:48px;border:0;background:var(--s2)}
+.goy-donat-b{height:50px;border:0;background:var(--s3)}
+.goy-donat small{font-size:var(--f13);opacity:1}
+.goy-kim{padding:4px 4px 4px 14px;border:0;background:var(--s2)}
+.goy-kim-b{height:44px;border:0;background:var(--s3)}
+
+/* ================= KUBOK ================= */
+.kbk-sek{margin:0 0 12px}
+.kbk-sek b{display:block;font:700 var(--f17)/1.25 'Manrope',sans-serif;color:var(--text)}
+.kbk-sek small{display:block;margin-top:3px;font:500 var(--f13)/1.4 'Manrope',sans-serif;color:var(--dim)}
+#scr-cup{--sahna-b:400px}
+#scr-cup > .kb-hdr{margin-bottom:104px}
+#scr-cup .cup-you,#scr-cup .cup-card,#scr-cup-hist .cup-card,#scr-house .cup-card,#scr-house .hall{margin-top:12px;padding:16px;border:0;border-radius:var(--r-lg);background:var(--s1)}
+/* Poyga: qolgan vaqt, bir jumla, to'rtta qum soati */
+.kbk-poyga{padding:16px 12px 14px;border-radius:var(--r-xl);background:var(--s1)}
+.kbk-poyga .cup-head{margin:0 4px 10px;text-align:left}
+#scr-cup .cup-timer{padding:0;border:0;background:none;font:600 var(--f13)/1.3 'Manrope',sans-serif;color:var(--tilla-hi)}
+.kbk-hol{margin:0 4px;font:600 var(--f28)/1.08 'Cormorant Garamond',serif;color:var(--text)}
+.kbk-hol-s{margin:6px 4px 0;font:500 var(--f14)/1.45 'Manrope',sans-serif;color:var(--dim)}
+#scr-cup .glasses{gap:4px;margin-top:18px;padding:0;border:0;border-radius:0;background:none;align-items:start}
+#scr-cup .glass{display:flex;flex-direction:column;align-items:center;padding:16px 0 10px;border-radius:var(--r-lg);background:none;opacity:1}
+#scr-cup .glass.mine{background:var(--s2)}
+.kbk-tube{position:relative;display:block;width:100%;max-width:74px;color:var(--hc)}
+.kbk-soat{display:block;width:100%;height:auto}
+.kbk-qop{fill:#59616f}
+.glass.lead .kbk-qop{fill:var(--tilla)}
+.kbk-toj{position:absolute;left:50%;top:-16px;width:24px;height:24px;margin-left:-12px;color:var(--tilla)}
+.kbk-qum{animation:kbkQum .9s calc(var(--i,0)*90ms) var(--ez) both}
+@keyframes kbkQum{from{transform:translateY(60px)}}
+.kbk-oqim{animation:kbkOqim 1.1s linear infinite}
+@keyframes kbkOqim{to{transform:translateY(12px)}}
+.kbk-gerb{display:block;margin:10px 0 0;object-fit:contain}
+#scr-cup .g-val{margin-top:4px;font-size:var(--f28);font-weight:600;line-height:1.05;color:var(--text)}
+#scr-cup .g-name{margin-top:2px;font:600 var(--f12)/1.3 'Manrope',sans-serif;color:var(--dim)}
+#scr-cup .glass.mine .g-name{color:var(--text);font-weight:700}
+#scr-cup .g-need{margin-top:3px;font-size:var(--f11);opacity:1}
+#scr-cup .cup-tap-hint{margin:12px 4px 0;font-size:var(--f13);line-height:1.4;opacity:1;text-align:left}
+#scr-cup .cup-cta{margin-top:12px;background:var(--tgm);color:var(--tgm-ink)}
+/* Sizning hissangiz */
+.kbk-men{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kbk-men > div:first-child > span{display:block;font:500 var(--f14)/1.3 'Manrope',sans-serif;color:var(--dim)}
+.kbk-men > div:first-child > b{display:block;margin-top:2px;font:600 var(--f46)/1 'Cormorant Garamond',serif;color:var(--text)}
+.kbk-men > div:first-child small{font:600 var(--f15)/1 'Manrope',sans-serif;color:var(--dim)}
+.kbk-men-o{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 10px}
+.kbk-men-o img{grid-row:1/3;object-fit:contain}
+.kbk-men-o b{font:700 var(--f17)/1.1 'Manrope',sans-serif;color:var(--text)}
+.kbk-men-o span{font:500 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)}
+.cup-you .gate-msg{margin:12px 0 0;padding:0;border:0;background:none;font:500 var(--f14)/1.5 'Manrope',sans-serif;color:var(--text)}
+.you-gal{width:100%;min-height:60px;margin-top:14px;padding:10px 12px;border:0;border-radius:var(--r-md);background:var(--s2);color:var(--text);text-align:left}
+.you-gal .pm-coin{width:32px;height:32px}
+.you-gal-tx{flex:1;gap:3px}
+.you-gal-tx b{font-size:var(--f14);color:var(--text)}
+.you-gal-tx small{font-size:var(--f13)}
+.you-gal > .xn-ik,.you-src-row > .xn-ik{width:18px;height:18px;color:var(--dim)}
+.cup-you .kbk-sek{margin:20px 0 2px}
+.you-src{margin:0;border:0}
+.you-src-row{grid-template-columns:40px 1fr auto 18px;gap:12px;min-height:64px;padding:8px 0;border:0}
+.you-src-row + .you-src-row{border-top:1px solid var(--line)}
+.you-src-ic{width:40px;height:40px;border-radius:var(--r-sm);background:var(--s2);color:var(--text)}
+.you-src-ic svg{width:22px;height:22px}
+.you-src-mid b{font-size:var(--f15)}
+.you-src-mid small{font-size:var(--f13);line-height:1.4}
+.you-src-num{font:700 var(--f17)/1 'Manrope',sans-serif}
+.you-src-num small{font:500 var(--f13)/1 'Manrope',sans-serif;color:var(--dim)}
+.you-src-num.nol{color:var(--dim);font-weight:500}
+.you-src-row.toldi .xn-ik{color:var(--ok)}
+/* Matnli o'tish tugmasi */
+.kbk-ot{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:var(--r-md);background:var(--s2);color:var(--text);font:700 var(--f14)/1.2 'Manrope',sans-serif;cursor:pointer}
+.kbk-ot .xn-ik{width:18px;height:18px;color:var(--dim)}
+/* Ballar qayerdan keldi */
+.kbk-tab{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kbk-tab button{display:grid;place-items:center;height:52px;border:0;border-radius:var(--r-md);background:var(--s2);cursor:pointer}
+.kbk-tab img{object-fit:contain;opacity:.6}
+.kbk-tab .on{background:var(--s3);box-shadow:inset 0 0 0 2px var(--hc)}
+.kbk-tab .on img{opacity:1}
+.kbk-jami{display:flex;align-items:baseline;gap:6px;margin:16px 0 4px}
+.kbk-jami span{flex:1;font:600 var(--f22)/1.1 'Cormorant Garamond',serif;color:var(--text)}
+.kbk-jami b{font:600 var(--f28)/1 'Cormorant Garamond',serif;color:var(--text)}
+.kbk-jami small{font:500 var(--f13)/1 'Manrope',sans-serif;color:var(--dim)}
+.kbk-mj-r{display:grid;grid-template-columns:20px minmax(0,8.6em) 1fr 40px;align-items:center;gap:10px;min-height:38px;font:500 var(--f14)/1.2 'Manrope',sans-serif;color:var(--text)}
+.kbk-mj-r > svg{width:18px;height:18px;color:var(--dim)}
+.kbk-mj-r > b{text-align:right;font-weight:700}
+.kbk-mj-b{display:block;height:8px;border-radius:4px;background:var(--s2);overflow:hidden}
+.kbk-mj-b i{display:block;height:100%;border-radius:4px;background:var(--hc);transform-origin:left;transition:transform .4s var(--ez)}
+.kbk-mj-0{margin:6px 0 0;font:500 var(--f13)/1.4 'Manrope',sans-serif;color:var(--dim)}
+/* Sardorlar */
+.kbk-srd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kbk-srd-k{display:flex;align-items:center;gap:10px;min-width:0;min-height:60px;padding:8px 10px;border:0;border-radius:var(--r-md);background:var(--s2);color:var(--text);text-align:left}
+.kbk-srd-k img{flex:none;object-fit:contain}
+.kbk-srd-k > span{min-width:0}
+.kbk-srd-k b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 var(--f14)/1.3 'Manrope',sans-serif}
+.kbk-srd-k small{display:block;margin-top:2px;font:500 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)}
+.kbk-srd-k.bosh{opacity:.6}
+/* O'tgan hafta kubogi va tarix */
+.kbk-otgan{margin-top:12px;border-radius:var(--r-lg);background:var(--s1);overflow:hidden}
+#scr-cup .kbk-otgan button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin:0;padding:12px 16px;border:0;border-radius:0;background:none;color:var(--text);text-align:left;cursor:pointer}
+#scr-cup .kbk-otgan .cup-prev{padding:0 16px 0 0}
+#scr-cup .kbk-otgan .cup-prev.hidden{display:none}
+.kbk-otgan .cup-prev + button{border-top:1px solid var(--line)!important}
+.kbk-otgan .cup-prev.hidden + button{border-top:0!important}
+.kbk-otgan button > span:not(.xn-ik){flex:1;min-width:0}
+.kbk-otgan b{display:block;margin:0!important;font:700 var(--f15)/1.3 'Manrope',sans-serif!important;color:var(--text)}
+.kbk-otgan small{display:block;margin-top:3px;font:500 var(--f13)/1.4 'Manrope',sans-serif;color:var(--dim)}
+.kbk-otgan .xn-ik{width:18px;height:18px;color:var(--dim)}
+.kbk-kubok{flex:none;width:92px;height:92px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,#000 65%,transparent);mask-image:linear-gradient(90deg,#000 65%,transparent)}
+.kbk-qoida{margin:12px 0 24px;border-radius:var(--r-lg);background:var(--s1)}
+.kbk-qoida summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px;list-style:none;font:700 var(--f15)/1.3 'Manrope',sans-serif;color:var(--text);cursor:pointer}
+.kbk-qoida summary::-webkit-details-marker{display:none}
+.kbk-qoida summary::after{content:"";width:9px;height:9px;margin:-4px 5px 0 0;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.kbk-qoida[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.kbk-qoida > div{padding:0 16px 16px}
+.kbk-qoida .refs-rule{margin:0 0 10px;font:500 var(--f14)/1.5 'Manrope',sans-serif;color:var(--dim)}
+
+#house-members-list .xn-bosh{margin:0;padding:12px 0 0}
+/* ================= KUBOK TARIXI ================= */
+#hist-wins:empty{display:none}
+.kbk-tok{display:grid;grid-template-columns:32px minmax(0,7em) 1fr auto;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer}
+.kbk-tok img{object-fit:contain}
+.kbk-tok-n{font:600 var(--f15)/1.2 'Manrope',sans-serif}
+.kbk-tok-j{display:flex;flex-wrap:wrap;gap:2px}
+.kbk-tok-j .xn-ik{width:16px;height:16px;color:var(--tilla)}
+.kbk-tok > b{font:600 var(--f24)/1 'Cormorant Garamond',serif}
+.kbk-tok.none{color:var(--dim)}
+.kbk-tok.none img{opacity:.55}
+#hist-list{padding-bottom:16px}
+.hist-card,.hist-card.nowin{margin-top:8px;padding:0;border:0;border-radius:var(--r-lg);background:var(--s1);overflow:hidden}
+.hist-card.live{margin-top:12px}
+.hist-card.focus{box-shadow:0 0 0 2px var(--tilla)}
+.hist-hero{display:grid;grid-template-columns:44px 1fr auto 18px;gap:12px;width:100%;min-height:72px;margin:0;padding:12px 16px;border:0;background:none;color:var(--text);text-align:left;cursor:pointer}
+.hist-hero img{object-fit:contain}
+.hist-hero > .xn-ik{width:18px;height:18px;color:var(--dim);transition:transform .2s}
+.hist-hero > .kbk-golibsiz{width:32px;height:32px;margin:0 6px}
+.hist-card.ochiq .hist-hero > .xn-ik:last-child{transform:rotate(180deg)}
+.hist-hero-txt{gap:4px}
+.hist-hero small{font:500 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)}
+.hist-hero-txt b{font:600 var(--f24)/1.05 'Cormorant Garamond',serif}
+.hist-hero em{font:600 var(--f13)/1.35 'Manrope',sans-serif;font-style:normal;color:var(--dim)}
+.hist-card.live .hist-hero em{color:var(--ok)}
+.hist-hero-b{text-align:right}
+.hist-hero-b b{display:block;font:600 var(--f24)/1 'Cormorant Garamond',serif}
+.hist-hero-b small{display:block;margin-top:3px}
+.hist-tan{display:none;padding:0 16px 16px}
+.hist-card.ochiq .hist-tan{display:block}
+.hist-rows{margin:0;padding:4px 0 0;border:0}
+.hist-row{grid-template-columns:14px minmax(0,6.6em) 1fr 44px;gap:10px;min-height:32px;padding:0}
+.hist-pos{font-size:var(--f13);font-weight:600}
+.hist-rn{font-size:var(--f14)}
+.hist-bar{height:8px;border-radius:4px;background:var(--s2)}
+.hist-bar i{opacity:1;transform-origin:left;border-radius:4px}
+.hist-rp{font:700 var(--f14)/1 'Manrope',sans-serif}
+.hist-top{margin-top:12px;padding-top:14px}
+.hist-top-l{margin-bottom:8px;font:600 var(--f14)/1.3 'Manrope',sans-serif}
+.hist-top-r{grid-template-columns:24px 22px 1fr auto;gap:10px;min-height:44px;padding:0;font-size:var(--f14)}
+.hist-top-r i{width:24px;height:24px;font-size:var(--f12)}
+.hist-top-r em{font:600 var(--f14)/1 'Manrope',sans-serif}
+.kbk-mar{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:var(--r-md);background:var(--s2);color:var(--text);font:700 var(--f14)/1.2 'Manrope',sans-serif;cursor:pointer}
+.kbk-mar .xn-ik{color:var(--tilla)}
+
+/* ================= FAKULTET SAHIFASI ================= */
+#scr-house > .cup-hdr{margin-bottom:0}
+#scr-house.sahnali > .sahna{--sahna-b:420px;opacity:1}
+#scr-house[data-uy="gryffindor"] > .sahna{background-image:url(../img/sahna/uy-g.webp)!important}
+#scr-house[data-uy="slytherin"] > .sahna{background-image:url(../img/sahna/uy-s.webp)!important}
+#scr-house[data-uy="ravenclaw"] > .sahna{background-image:url(../img/sahna/uy-r.webp)!important}
+#scr-house[data-uy="hufflepuff"] > .sahna{background-image:url(../img/sahna/uy-h.webp)!important}
+.hh-hero{margin:44px 0 16px;padding:0;border:0;border-radius:0;background:none;overflow:visible;box-shadow:none}
+.hh-crest{display:block;width:112px;height:112px;margin:0 auto;border:0;background:none;box-shadow:none;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.hh-name{margin:10px 0 0;font-size:var(--f46);line-height:1;color:var(--text);text-shadow:0 2px 16px rgba(11,14,20,.8)}
+.hh-traits{margin:8px 0 0;font:500 var(--f15)/1.4 'Manrope',sans-serif;color:var(--text);letter-spacing:0;text-shadow:0 1px 10px rgba(11,14,20,.9)}
+.hc-big{align-items:center;gap:14px;margin:0 0 12px}
+.hc-big > b{flex:none;white-space:nowrap;font-size:var(--f40);color:var(--text)}
+.hc-big > span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hc-big span b{font:700 var(--f17)/1.2 'Manrope',sans-serif;color:var(--text)}
+.hc-big span small{font:500 var(--f13)/1.35 'Manrope',sans-serif;color:var(--dim)}
+.hh-note{margin:0 0 16px;font:600 var(--f20)/1.35 'Cormorant Garamond',serif;font-style:normal;color:var(--text);text-align:left}
+.hh-facts{gap:0;margin:0 0 8px;padding:14px 0;border:solid var(--line);border-width:1px 0}
+.hh-fact{padding:0 4px;border:0;border-radius:0;background:none;text-align:center}
+.hh-fact + .hh-fact{border-left:1px solid var(--line)}
+.hh-fact span{font:500 var(--f13)/1.2 'Manrope',sans-serif}
+.hh-fact b{display:block;margin-top:5px;font:700 var(--f14)/1.3 'Manrope',sans-serif}
+.hh-fact .hh-sw{display:flex;justify-content:center;margin-top:6px}
+.hh-sw u{width:14px;height:14px}
+.kbk-mudir{display:flex;align-items:flex-start;gap:14px;padding-top:12px}
+.kbk-mudir img{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--s2)}
+.lore-row{display:block;padding:14px 0}
+.kbk-mudir .lore-row{padding:4px 0}
+.kbk-mudir + .lore-row{margin-top:12px;border-top:1px solid var(--line)}
+.lore-lbl{font:500 var(--f13)/1.2 'Manrope',sans-serif}
+.lore-name{font-size:var(--f22)}
+.lore-note{margin-top:5px;font-size:var(--f14)}
+.lore-src{text-align:left;font:500 var(--f13)/1.45 'Manrope',sans-serif;font-style:normal}
+/* A'zolar ro'yxati */
+.hall-row{grid-template-columns:24px 40px 1fr auto;gap:12px;min-height:60px;padding:8px 0}
+.hall-pos{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:var(--f13);font-weight:700}
+.hall-pos.o1{background:var(--tilla);color:#1d1206}.hall-pos.o2{background:#c3cbd6;color:#1d1206}.hall-pos.o3{background:#c98a5a;color:#1d1206}
+.hall-face{width:40px;height:40px;font-size:var(--f15)}
+.hall-row.men{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:var(--r-md);background:var(--s2)}
+.hall-row.men + .hall-row,.hall-row + .hall-row.men{border-top-color:transparent}
+.hall-nm-t{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;white-space:normal;overflow-wrap:anywhere;font-size:var(--f15);line-height:1.35}
+.hall-nm .srd-b,.hall-nm i{margin-left:0}
+.hall-nm i{color:var(--gold-hi);font-weight:600;font-size:var(--f13)}
+.hall-pts{font:700 var(--f17)/1 'Manrope',sans-serif;color:var(--text)}
+#house-members .cup-more{min-height:48px;border:0;background:var(--s2);color:var(--text)}
+
+/* ================= SARALANGANLAR ================= */
+#scr-feed-full .ff-chips{margin:0 -18px 8px;padding:2px 18px 6px}
+.ff-chip{height:44px;border:0;border-radius:var(--r-md);background:var(--s1);color:var(--text);font-size:var(--f14)}
+.ff-chip em{color:var(--dim);font-size:var(--f13);opacity:1}
+.ff-chip.on,.ff-chip.on[style]{background:var(--s3);color:var(--text);box-shadow:inset 0 0 0 2px var(--hc,var(--gold))}
+#scr-feed-full .ff-box{margin:0 0 24px;padding:0;background:none}
+.ff-sana{margin:20px 0 8px;font:700 var(--f15)/1.3 'Manrope',sans-serif;color:var(--text)}
+.ff-guruh{padding:4px 14px;border-radius:var(--r-lg);background:var(--s1)}
+#scr-feed-full .feed-row{min-height:60px;padding:8px 0}
+#scr-feed-full .feed-crest{width:40px;height:40px;border-radius:50%}
+#scr-feed-full .feed-crest img{width:26px!important;height:26px!important}
+#scr-feed-full .feed-txt{font-size:var(--f14);color:var(--dim);overflow-wrap:anywhere}
+#scr-feed-full .feed-txt span{color:var(--text)!important}
+#scr-feed-full .feed-time{font-size:var(--f13)}
+
+@media (max-width:374px){
+  .kbk-hol{font-size:var(--f24)}
+  .xona .xn-p .qr-top b{font-size:var(--f20)}
+  .qr-joy img{width:176px;height:176px}
+  .kbk-men-o span{max-width:7em}
+}
+@media (prefers-reduced-motion:reduce){
+  .kbk-qum,.kbk-oqim,.qr-uy .qr-joy img,.is-c .is-ph img,.is-suv i,.xn-bolak i,.dk-pesh *,.xn-soya{animation:none!important}
+}
