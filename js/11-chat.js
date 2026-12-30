@@ -20,6 +20,7 @@
   var chatFails = 0;
   var chatStick = true;       // ro'yxat pastida turibmizmi
   var chatCounts = {};        // { house: n, global: n } - o'qilmaganlar
+  var chatJami = 0;           // bosh sahifada ko'rsatilgan jami son
   var chatLive = { typing: [], online: 0, until: 0 };   // sarlavha ostidagi yozuv
   var chatLiveTimer = null;
   var chatTypingSent = 0;
@@ -1526,8 +1527,8 @@
   function chatBadge(n) { return n > 99 ? "99+" : String(n); }
 
   function chatCountsUI() {
-    setTimeout(worldRefresh, 0);
     var total = (chatCounts.house || 0) + (chatCounts.global || 0) + (chatCounts.dm || 0);
+    if (total !== chatJami) { chatJami = total; setTimeout(worldRefresh, 0); }      // bosh sahifa faqat son o'zgarsa qayta chiziladi
     var sb = $("chat-strip-n");
     if (sb) { sb.textContent = chatBadge(total); sb.classList.toggle("hidden", !total); }
     ["house", "global", "dm"].forEach(function(room) {

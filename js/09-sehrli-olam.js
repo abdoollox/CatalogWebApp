@@ -99,6 +99,14 @@
     };
   }
 
+  // Bir ochilishda bir necha javob ketma-ket keladi: har biri alohida emas, hammasi bitta chizishda (kataklar qayta-qayta yasalmasin,
+  // barmoq bosgan katak almashib qolmasin). Ochilishdagi birinchi chizish va drApply darhol chizadi.
+  var hubSoyaT = null;
+  function hubSoya() {
+    clearTimeout(hubSoyaT);
+    hubSoyaT = setTimeout(function () { if (hubVisible()) { renderHub(); } }, 120);
+  }
+
   function renderHub() {
     var t = T[lang];
     var c = cupT();
@@ -114,7 +122,7 @@
     try { pmRender(); } catch (e) {}       // sozlama o'rnida profil tugmasi (galleon bilan)
     try { patPaint(); patLoad(); } catch (e) {}   // Patronus testi taklifi (saralangan, hali olmagan bo'lsa)
     try { drLoad(true); } catch (e) {}            // darslar holati (bosh sahifadagi karta soni)
-    try { sqCard(); } catch (e) {}                // Shokolad qurbaqa kartasi - faqat chizish (so'rov openHub da, bir ochilishga bitta)
+    try { sqLoad(); } catch (e) {}                // Shokolad qurbaqa kartasi: faqat chizadi (so'rov openHub da, bir ochilishga bitta)
     $("hub-kick").textContent = HUB_TX.kick[lang];
     $("hub-title").textContent = HUB_TX.title[lang];
 
@@ -519,13 +527,14 @@
     try { sqLoad(true); } catch (e) {}      // Shokolad qurbaqa holati (har ochilganda yangilanadi - kunlik savol serverda ko'rinadi)
     try { goyHub(); } catch (e) {}          // Direktor xonasi katagi (ko'rinishi o'zgarsagina qayta chizadi)
     try { snLoad(); } catch (e) {}          // so'rovnoma kartasi (daqiqada bir martadan ko'p so'ramaydi, bosh sahifani qayta chizmaydi)
-    try { qrLoad(); } catch (e) {}          // Qo'riqxona katagidagi son (5 daqiqada bir marta so'raydi)
-    try { isLoad(function () { if (hubVisible()) { renderHub(); } }); } catch (e) {}   // Issiqxona: sug'orilmaganlar soni (5 daqiqada bir)
+    try { qrLoad(hubSoya); } catch (e) {}   // Qo'riqxona katagidagi son (5 daqiqada bir marta so'raydi)
+    try { isLoad(hubSoya); } catch (e) {}   // Issiqxona: sug'orilmaganlar soni (5 daqiqada bir)
     renderHub();
 
     // Sonlar va reyting fonda yangilanadi
-    cupRefresh(function () { if (hubVisible()) { renderHub(); } });
-    fetchRefs(function () { if (hubVisible()) { renderHub(); } });
+    cupRefresh(hubSoya);
+    var refsN = function () { return (refsData && refsData.me && refsData.me.refs) || 0; }, eskiN = refsN();
+    fetchRefs(function () { if (refsN() !== eskiN) { hubSoya(); } });
     try { chatRefreshCounts(); } catch (e) {}
     try { jrAdminCheck(); } catch (e) {}
     setTimeout(function () { try { yqBosh(); } catch (e) {} }, 800);     // tugallanmagan bosh sahifa yo'riqnomasi (09-yoriqnoma.js)
@@ -2082,7 +2091,7 @@
   function worldRefresh() {
     var w = $("scr-world");
     if (w && !w.classList.contains("hidden")) { renderWorld(); }
-    if (hubVisible()) { renderHub(); }
+    if (hubVisible()) { hubSoya(); }
   }
 
   // ---------------------------------------------------------------- qaytish

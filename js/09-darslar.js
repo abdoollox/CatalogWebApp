@@ -3598,10 +3598,11 @@
     return bor;
   }
   // Qo'riqxona holati darslar uchun (5 daqiqada bir marta, Darslar ochilganda)
-  function qrLoad() {
+  function qrLoad(cb) {
     if (Date.now() - qrAt < 300000) { return; }
     qrAt = Date.now();
-    qrPost({}, function (res) { if (res && res.list) { qrData = res; } });
+    var eski = qrSoni();
+    qrPost({}, function (res) { if (res && res.list) { qrData = res; if (cb && qrSoni() !== eski) { cb(); } } });
   }
   function qrImg(k, st) { return IMG_DIR + "qoriq/" + k + "-" + (st || 0) + ".webp"; }
   function qrSample(body) {
