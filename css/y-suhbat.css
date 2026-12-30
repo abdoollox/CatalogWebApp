@@ -283,3 +283,4 @@
 .ank-gal{border:0;background:var(--s3);box-shadow:none;bottom:-16px;padding:8px 14px} .ank-coin{box-shadow:none}
 @media (max-height:700px){.ank-por{width:104px;height:104px} .ank-v{min-height:44px} .ank-vs{gap:6px}}
 .cm.karta+.cm:not(.first),.cm.karta:not(.first){margin-top:10px}
+.cm.cm-ghost .cm-b.cm-b{max-width:none}
