@@ -15,8 +15,8 @@
         founder: ["Godrik Grifindor", "Jasur duelchi. Uning qilichi haqiqiy grifindorlikka kerak bo'lganda Saralovchi qalpoqdan chiqadi."],
         head: ["Minerva Makgonagall", "Transfiguratsiya ustozi, maktab direktorining o'rinbosari."],
         ghost: ["Deyarli Boshsiz Nik", "Ser Nikolas de Mimsi-Porpington — boshi oxirigacha kesilmay qolgan."],
-        captain: ["Oliver Vud", "1–3-kitoblarda. Keyin Anjelina Jonson (5) va Garri Potter (6)."],
-        prefects: ["Persi Uizli", "Keyin maktabning Bosh o'quvchisi bo'ldi. 5-kitobdan — Ron Uizli va Germiona Greynjer."],
+        captain: ["Oliver Vud", "1–3\u2011kitoblarda. Keyin Anjelina Jonson (5) va Garri Potter (6)."],
+        prefects: ["Persi Uizli", "Keyin maktabning Bosh o'quvchisi bo'ldi. 5\u2011kitobdan — Ron Uizli va Germiona Greynjer."],
         room: "Grifindor minorasida. Kirish — Semiz xonim portreti ortida: parolni aytsangiz, portret ochiladi.",
         famous: ["Garri Potter", "Germiona Greynjer", "Ron Uizli", "Nevill Longbottom", "Jinni Uizli", "Jeyms va Lili Potter", "Sirius Blek"]
       },
@@ -46,10 +46,10 @@
       uz: {
         traits: "Maqsad · zukkolik · tadbirkorlik", symbol: "Ilon", element: "Suv", colors: "Yashil va kumush",
         founder: ["Salazar Slizerin", "Ilonlar tilini bilgan. Qasr ichida Maxfiy hujrani yashirincha qurib ketgan."],
-        head: ["Severus Sneyp", "Damlamalar ustozi. 7-kitobda mudirlik Horas Slaggornga o'tadi."],
+        head: ["Severus Sneyp", "Damlamalar ustozi. 7\u2011kitobda mudirlik Horas Slaggornga o'tadi."],
         ghost: ["Qonli Baron", "Kiyimi kumushrang qon dog'lari bilan qoplangan. Hatto Pivz ham undan qo'rqadi."],
-        captain: ["Markus Flint", "1–3-kitoblarda. 5-kitobda — Grexem Montegyu."],
-        prefects: ["Drako Malfoy va Pensi Parkinson", "5-kitobdan boshlab."],
+        captain: ["Markus Flint", "1–3\u2011kitoblarda. 5\u2011kitobda — Grexem Montegyu."],
+        prefects: ["Drako Malfoy va Pensi Parkinson", "5\u2011kitobdan boshlab."],
         room: "Zindonlarda, Qora ko'l ostida — derazalardan ko'l suvi ko'rinadi, xona yashil tusda tovlanadi. Kirish — tosh devordagi yashirin eshik, parol bilan.",
         famous: ["Tom Ridl (Voldemort)", "Severus Sneyp", "Horas Slaggorn", "Drako Malfoy", "Krabb va Goyl"]
       },
@@ -81,8 +81,8 @@
         founder: ["Rovena Reyvenklo", "O'z davrining eng aqlli sehrgar ayoli. Uning yo'qolgan diademasi taqqanga donolik berardi."],
         head: ["Filius Flitvik", "Afsunlar ustozi. Bo'yi kichkina, lekin kuchli duelchi."],
         ghost: ["Kulrang xonim", "Aslida Xelena Reyvenklo — asoschining qizi. Diadema sirini Garriga aynan u aytgan."],
-        captain: ["Rojer Devis", "4–5-kitoblarda. Yul balida Fler Delakur bilan raqsga tushgan."],
-        prefects: ["Padma Patil va Entoni Goldsteyn", "5-kitobdan. Ulardan oldin — Penelopa Klirvoter."],
+        captain: ["Rojer Devis", "4–5\u2011kitoblarda. Yul balida Fler Delakur bilan raqsga tushgan."],
+        prefects: ["Padma Patil va Entoni Goldsteyn", "5\u2011kitobdan. Ulardan oldin — Penelopa Klirvoter."],
         room: "Reyvenklo minorasida. Parol yo'q: burgut shaklidagi bronza taqillatgich topishmoq so'raydi — to'g'ri javob bergan kiradi.",
         famous: ["Luna Lavgud", "Cho Chang", "Padma Patil", "Terri But", "Maykl Korner"]
       },
@@ -112,10 +112,10 @@
       uz: {
         traits: "Mehnatsevarlik · sadoqat · adolat", symbol: "Bo'rsiq", element: "Yer", colors: "Sariq va qora",
         founder: ["Xelga Xaffelpaff", "Hech kimni ajratmay, hammani o'qitgan. Uning oltin kosasi keyin Voldemort qo'liga tushgan."],
-        head: ["Pomona Spraut", "O'simlikshunoslik ustozi. 2-kitobda mandragora o'stirib, toshga aylanganlarni qutqargan."],
+        head: ["Pomona Spraut", "O'simlikshunoslik ustozi. 2\u2011kitobda mandragora o'stirib, toshga aylanganlarni qutqargan."],
         ghost: ["Semiz rohib", "Xushchaqchaq arvoh — hammani, hatto Pivzni ham kechirishga tayyor."],
-        captain: ["Sedrik Diggori", "3-kitobda sardor va izlovchi — Grifindorni yenggan."],
-        prefects: ["Erni Makmillan va Xanna Ebbot", "5-kitobdan. Ulardan oldin — Sedrik Diggori."],
+        captain: ["Sedrik Diggori", "3\u2011kitobda sardor va izlovchi — Grifindorni yenggan."],
+        prefects: ["Erni Makmillan va Xanna Ebbot", "5\u2011kitobdan. Ulardan oldin — Sedrik Diggori."],
         room: "Oshxona yaqinida, yerto'lada. Kirish — bochkalar uyumi ortida: kerakli bochkani maxsus ritmda taqillatish kerak.",
         famous: ["Sedrik Diggori", "Nyut Skamander («Fantastik maxluqlar»)", "Xanna Ebbot", "Erni Makmillan", "Jastin Finch-Fletchli", "Syuzan Bouns"]
       },
@@ -176,17 +176,17 @@
       src: { film: "Kino", exam: "Imtihon", daily: "Kunlik savol", bell: "Kunlik bellashuv", rek: "Rekord", tur: "Turnirlar", lesson: "Darslar", chess: "Shaxmat", chest: "Qurbaqa", friends: "Do'stlar" },
       rule: { film: "Har film uchun +5 · mavsumda bir marta", exam: "Har to'g'ri javob uchun +10",
               daily: "Kuniga bitta savol · +10", chess: "Jonli g'alaba +10 · durang +5 · 5 o'yin",
-              bell: "Har kuni, har fanda: 1–10-o'rinlar", rek: "Har kuni, har fanda: 1–3-o'rinlar", tur: "Haftalik turnirlar g'oliblari",
+              bell: "Har kuni, har fanda: 1–10\u2011o'rinlar", rek: "Har kuni, har fanda: 1–3\u2011o'rinlar", tur: "Haftalik turnirlar g'oliblari",
               chest: "Kuniga 6 ta topshiriq · quti +10",
               friends: "Har do'st uchun +20 · cheklanmagan" },
       histKick: "Xogvarts kubogi", histTitle: "Kubok tarixi", histLink: "Kubok tarixi", histAll: "Barcha haftalar tarixi",
-      histWins: "Kim nechta kubok olgan", cups: "kubok", week: "%d-hafta", live: "Davom etmoqda",
+      histWins: "Kim nechta kubok olgan", cups: "kubok", week: "%d\u2011hafta", live: "Davom etmoqda",
       winner: "G'olib", leading: "Hozir oldinda", noWinner: "G'olib yo'q", noWinnerZero: "Bu hafta hech bir fakultet ball to'plamadi.", noWinnerSet: "Bu hafta g'olib e'lon qilinmagan.",
       best: "Haftaning sehrgari", bestLive: "Hozircha eng ko'p ball", top3: "Haftaning eng yaxshi uch sehrgari",
       months: ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"],
       srcKick: "Ballar qayerdan keldi", srcNote: "Shu hafta ball to'plagan har bir sehrgarning ballari.",
       tapHint: "Fakultetni bosing — asoschisi, mudiri, arvohi va a'zolari",
-      prevWin: "O'tgan hafta kubogi: %s", place: "%d-o'rin", total: "Jami", none: "Bu hafta hali ball yo'q",
+      prevWin: "O'tgan hafta kubogi: %s", place: "%d\u2011o'rin", total: "Jami", none: "Bu hafta hali ball yo'q",
       tasksT: "Vazifalar", tasksS: "Kunlik savol", tasksNew: "%d ta yangi", tasksDone: "Bajarildi",
       chatT: "Umumiy xona", chatS: "Fakultetdoshlar bilan suhbat",
       chessT: "Sehrgar shaxmati", chessS: "Botlar va do'stlar bilan jang",
@@ -199,7 +199,7 @@
       showAll: "Hammasini ko'rish (%d)", loading: "Yuklanmoqda…", empty: "Bu hafta hali hech kim ball to'plamagan.",
       lore: "Ma'lumotlar J. K. Rouling kitoblari va uning rasmiy yozuvlari asosida.",
       rulesKick: "Kubok qoidalari",
-      galGet: "Hafta yakunida %d galleon olasiz", galNone: "Birinchi galleongacha yana %d ball",
+      galGet: function (n) { return "Hafta yakunida " + n + " galleon olasiz"; }, galNone: function (n) { return "Birinchi galleongacha yana " + n + " ball"; },
       galNote: "10 ballga 1 galleon · g'olib fakultetga ikki baravar",
       rules: ["Mavsum — bir hafta: dushanba 00:00 dan yakshanba 23:59 gacha (Toshkent vaqti).",
               "Fakultet bali — a'zolari to'plagan barcha ballar yig'indisi: har bir ball hisobga kiradi.",
@@ -235,7 +235,7 @@
       showAll: "Показать всех (%d)", loading: "Загрузка…", empty: "На этой неделе очков пока ни у кого нет.",
       lore: "По книгам Дж. К. Роулинг и её официальным материалам.",
       rulesKick: "Правила кубка",
-      galGet: "В конце недели вы получите %d галлеонов", galNone: "До первого галлеона ещё %d очков",
+      galGet: function (n) { return "В конце недели вы получите " + galRu(n); }, galNone: function (n) { return "До первого галлеона ещё " + n + " " + cupSoz(n); },
       galNote: "1 галлеон за 10 очков · победителям вдвое больше",
       rules: ["Сезон длится неделю: с понедельника 00:00 до воскресенья 23:59 (по Ташкенту).",
               "Очки факультета — сумма очков всех его участников: засчитывается каждое очко.",
@@ -271,7 +271,7 @@
       showAll: "Show all (%d)", loading: "Loading…", empty: "Nobody has scored yet this week.",
       lore: "Based on J.K. Rowling's books and her official writing.",
       rulesKick: "Cup rules",
-      galGet: "You get %d Galleons at the end of the week", galNone: "%d more points to your first Galleon",
+      galGet: function (n) { return "You get " + galEn(n) + " at the end of the week"; }, galNone: function (n) { return n + " more " + cupSoz(n) + " to your first Galleon"; },
       galNote: "1 Galleon per 10 points · double for the winning house",
       rules: ["A season is one week: Monday 00:00 to Sunday 23:59 (Tashkent time).",
               "A house's score is the sum of all its members' points — every point counts.",
@@ -283,25 +283,27 @@
   };
 
   function cupT() { return CUP_T[lang] || CUP_T.uz; }
+  // Sondan keyingi «ball» so'zi: 1 очко, 2 очка, 5 очков / 1 point, 2 points
+  function cupSoz(n) { return lang === "ru" ? ruSoz(n, "очко", "очка", "очков") : lang === "en" && n === 1 ? "point" : T[lang].cupPts; }
 
   // Yangi kubok sahifasi matnlari (qisqa jumlalar: poyga holati, ball yig'ish, tarix, fakultet sahifasi)
   var KBK_TX = {
     uz: { boshi: "Yangi hafta boshlandi", boshiS: "Birinchi ballni kim oladi?", old: "%s oldinda", teng: "Kuchlar teng",
-          men1: function (n, h) { return "Ikkinchi o'rindagi " + h + " bilan farq " + n + " ball"; }, men: function (o, n) { return "Fakultetingiz " + o + "-o'rinda, yetakchiga yetish uchun " + n + " ball kerak"; },
+          men1: function (n, h) { return "Ikkinchi o'rindagi " + h + " bilan farq " + n + " ball"; }, men: function (o, n) { return "Fakultetingiz " + o + "\u2011o'rinda, yetakchiga yetish uchun " + n + " ball kerak"; },
           chet: function (n, h) { return "Ortidan " + h + " kelmoqda, farq " + n + " ball"; }, tengS: "Bitta ball hammasini hal qiladi",
           yig: "Ball yig'ish", yigS: "Bosilsa, o'sha joyga olib boradi", hammasi: "Barcha yo'llar", keyG: function (n) { return "Yana " + n + " ball yig'sangiz, galleon ko'payadi"; },
           uyS: "%s sahifasi", golS: "G'alaba marosimini ko'rish", tarS: "Har hafta kim yutgani va eng yaxshi sehrgarlar",
           bu: "Bu hafta", haq: "Fakultet haqida", mar: "Marosimni ko'rish", jami: function (n) { return n + " ta kubok"; }, kecha: "Bu hafta", oy: "Bu oy", avval: "Avvalroq" },
     ru: { boshi: "Началась новая неделя", boshiS: "Кто получит первое очко?", old: "Впереди %s", teng: "Силы равны",
-          men1: function (n, h) { return "Отрыв от второго места (" + h + "): " + n + " очк."; }, men: function (o, n) { return "Ваш факультет на " + o + "-м месте, до лидера " + n + " очк."; },
+          men1: function (n, h) { return "Отрыв от второго места (" + h + "): " + n + " очк."; }, men: function (o, n) { return "Ваш факультет на " + o + "\u2011м месте, до лидера " + n + " очк."; },
           chet: function (n, h) { return "Следом " + h + ", разница " + n + " очк."; }, tengS: "Всё решит одно очко",
           yig: "Как набрать очки", yigS: "Нажмите, чтобы перейти", hammasi: "Все способы", keyG: function (n) { return "Ещё " + n + " очк., и галлеонов станет больше"; },
           uyS: "Страница: %s", golS: "Посмотреть церемонию", tarS: "Победители каждой недели и лучшие волшебники",
           bu: "Эта неделя", haq: "О факультете", mar: "Посмотреть церемонию", jami: function (n) { return "Кубков: " + n; }, kecha: "На этой неделе", oy: "В этом месяце", avval: "Раньше" },
     en: { boshi: "A new week has begun", boshiS: "Who will score first?", old: "%s in the lead", teng: "All square",
-          men1: function (n, h) { return n + " points ahead of " + h + " in second place"; }, men: function (o, n) { return "Your house is in place " + o + ", " + n + " points behind the leader"; },
-          chet: function (n, h) { return h + " is chasing, " + n + " points behind"; }, tengS: "A single point will decide it",
-          yig: "Earn points", yigS: "Tap to go there", hammasi: "All the ways", keyG: function (n) { return n + " more points and you get more Galleons"; },
+          men1: function (n, h) { return n + " " + cupSoz(n) + " ahead of " + h + " in second place"; }, men: function (o, n) { return "Your house is in place " + o + ", " + n + " " + cupSoz(n) + " behind the leader"; },
+          chet: function (n, h) { return h + " is chasing, " + n + " " + cupSoz(n) + " behind"; }, tengS: "A single point will decide it",
+          yig: "Earn points", yigS: "Tap to go there", hammasi: "All the ways", keyG: function (n) { return n + " more " + cupSoz(n) + " and you get another Galleon"; },
           uyS: "%s page", golS: "Watch the ceremony", tarS: "Every week's winner and the best wizards",
           bu: "This week", haq: "About the house", mar: "Watch the ceremony", jami: function (n) { return n + (n === 1 ? " cup" : " cups"); }, kecha: "This week", oy: "This month", avval: "Earlier" }
   };
@@ -371,7 +373,7 @@
       if (cr) { row.appendChild(cr); }
       var nm = cupEl("span", "");
       nm.appendChild(cupEl("b", "", x ? x.name : t.yoq));
-      nm.appendChild(cupEl("small", "", x ? x.ball + " " + t.ball : cupHouseName(h)));
+      nm.appendChild(cupEl("small", "", x ? x.ball + " " + cupSoz(x.ball) : cupHouseName(h)));
       row.appendChild(nm);
       tor.appendChild(x ? odamLink(row, x, h) : row);
     });
@@ -432,20 +434,7 @@
 
   /* ---------- qum soatlari ---------- */
 
-  // Qum soati: pastki idishda yig'ilgan ball (yetakchiga nisbatan), tepada qolgan toshlar. Fakultet rangidagi qimmatbaho toshlar - asardagidek.
-  function kbkSoat(ulush, id, oqim) {
-    var past = (138 - 58 * ulush).toFixed(1), tepa = (72 - 50 * (1 - ulush * .82)).toFixed(1), n = "kbk-s" + id;
-    var shisha = "M12 13c0 30 19 44 21 59 .4 3 .4 5 0 8-2 15-21 28-21 58h48c0-30-19-43-21-58-.4-3-.4-5 0-8 2-15 21-29 21-59H12Z";
-    return '<svg class="kbk-soat" viewBox="0 0 72 152" aria-hidden="true"><defs><clipPath id="' + n + '"><path d="' + shisha + '"/></clipPath>' +
-      '<pattern id="' + n + 'p" width="9" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.500" fill="#fff" fill-opacity=".34"/><circle cx="6.500" cy="6" r="1.700" fill="#000" fill-opacity=".2"/></pattern></defs>' +
-      '<path d="' + shisha + '" fill="#0b0e14" fill-opacity=".62"/><g clip-path="url(#' + n + ')">' +
-      '<path d="M0 ' + tepa + 'q36 7 72 0V78H0Z" fill="currentColor" fill-opacity=".5"/>' +
-      (oqim ? '<g class="kbk-oqim" fill="currentColor"><circle cx="36" cy="80" r="1.800"/><circle cx="35.500" cy="92" r="1.500"/><circle cx="36.500" cy="104" r="1.800"/><circle cx="36" cy="116" r="1.500"/></g>' : "") +
-      '<g class="kbk-qum"><path d="M0 ' + (+past + 5) + "Q36 " + (past - 5) + " 72 " + (+past + 5) + 'V142H0Z" fill="currentColor"/><path d="M0 ' + (+past + 5) + "Q36 " + (past - 5) + " 72 " + (+past + 5) + 'V142H0Z" fill="url(#' + n + 'p)"/></g></g>' +
-      '<path d="M18 20c1 20 11 32 15 42" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.500" stroke-linecap="round"/><path d="M18 131c1-14 7-24 12-31" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.500" stroke-linecap="round"/>' +
-      '<path d="' + shisha + '" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.500"/><rect x="5" y="4" width="62" height="10" rx="3.500" class="kbk-qop"/><rect x="5" y="138" width="62" height="10" rx="3.500" class="kbk-qop"/></svg>';
-  }
-
+  // Qum soati - Xogvarts bosh sahifasidagining o'zi (hubSoat, js/09-sehrli-olam.js), bu yerda kattaroq
   var kbkIz = "";       // bir xil ma'lumotda qum soatlar qayta chizilmaydi (harakati takrorlanmasin)
   function renderGlasses(list, me) {
     var box = $("cup-glasses"), t = T[lang], x = kbkT(), top = list.length ? (list[0].total_points || 0) : 0, k2 = list[1] || {}, ikki = k2.total_points || 0, men = -1;
@@ -469,10 +458,10 @@
       var cell = cupEl("button", "glass" + (row.house === me.house ? " mine" : "") + (row.qualified ? "" : " out") + (idx === 0 && top > 0 ? " lead" : ""));
       cell.type = "button";
       cell.style.setProperty("--hc", h.accent || "#97a1ae");
-      cell.style.setProperty("--i", idx);
+      cell.style.setProperty("--nav", idx);
       cell.addEventListener("click", function () { openHouse(row.house); });
       var tube = cupEl("span", "kbk-tube");
-      tube.innerHTML = kbkSoat(bal ? Math.max(.08, bal / Math.max(top, SCALE_FLOOR) * .94) : .03, idx, idx === 0 && top > 0);
+      tube.innerHTML = hubSoat(row.house, bal / Math.max(top, SCALE_FLOOR), true);
       if (idx === 0 && top > 0) { tube.appendChild(xnIk("toj", "kbk-toj")); }
       cell.appendChild(tube);
       var img = cupCrestImg(row.house, 34);
@@ -480,7 +469,7 @@
       cell.appendChild(cupEl("span", "g-val", cupPts(bal)));
       cell.appendChild(cupEl("span", "g-name", cupHouseName(row.house)));
       cell.appendChild(cupEl("span", "g-need", cupT().hActive.replace("%d", row.active_members || 0)));
-      cell.setAttribute("aria-label", t.cupPlace.replace("%d", idx + 1) + ": " + cupHouseName(row.house) + ", " + cupPts(bal) + " " + t.cupPts);
+      cell.setAttribute("aria-label", t.cupPlace.replace("%d", idx + 1) + ": " + cupHouseName(row.house) + ", " + cupPts(bal) + " " + cupSoz(bal));
       box.appendChild(cell);
     });
   }
@@ -516,7 +505,7 @@
     var jm = cupEl("div", "kbk-jami");
     jm.appendChild(cupEl("span", "", cupHouseName(kbkUy)));
     jm.appendChild(cupEl("b", "", cupPts(row.total_points)));
-    jm.appendChild(cupEl("small", "", T[lang].cupPts));
+    jm.appendChild(cupEl("small", "", cupSoz(row.total_points || 0)));
     box.appendChild(jm);
     if (srcSum(row.by) > 0) { box.appendChild(srcJadval(row.by)); } else { box.appendChild(cupEl("p", "cc-note", c.none)); }
     var uy = cupEl("button", "kbk-ot", x.uyS.replace("%s", cupHouseName(kbkUy)));
@@ -527,33 +516,6 @@
   }
 
   /* ---------- fakultet zali va jonli tasma ---------- */
-
-  // Ism va fakultetdan barqaror rang: bir odam har safar bir xil doira oladi.
-  function faceColor(name, houseId) {
-    var hh = HOUSES[houseId] || {};
-    if (hh.accent) { return hh.accent; }
-    var s = String(name || "?"), n = 0;
-    for (var i = 0; i < s.length; i++) { n = (n * 31 + s.charCodeAt(i)) % 360; }
-    return "hsl(" + n + ",42%,66%)";
-  }
-
-  // Telegram ismlarida emoji tez uchraydi. charAt(0) emojini ikkiga bo'lib
-  // buzuq belgi chiqaradi, shuning uchun avval birinchi HARFNI qidiramiz.
-  function initialOf(name) {
-    var s = String(name || "").trim();
-    if (!s) { return "?"; }
-    var letter = s.match(/[\p{L}\p{N}]/u);
-    if (letter) { return letter[0].toUpperCase(); }
-    return "?";
-  }
-
-  function faceEl(cls, name, houseId) {
-    var el = document.createElement("span");
-    el.className = cls;
-    el.textContent = initialOf(name);
-    el.style.background = faceColor(name, houseId);
-    return el;
-  }
 
   // "45 daqiqa" / "3 soat" / "2 kun"
   function agoText(mins, t) {
@@ -569,7 +531,7 @@
     var t = T[lang];
     var row = cupEl("div", "hall-row" + (m.active === false ? " idle" : "") + (m.me ? " men" : ""));
     row.appendChild(cupEl("div", "hall-pos" + (idx < 3 ? " o" + (idx + 1) : ""), String(idx + 1)));
-    row.appendChild(faceEl("hall-face", m.name, houseId));
+    row.appendChild(chatAv({ name: m.name, house: houseId }, true, "hall-yuz"));      // chatdagi odam belgisi bilan bir xil
 
     var who = cupEl("div", "hall-nm");
     var nm = cupEl("span", "hall-nm-t", m.name || "");
@@ -662,11 +624,11 @@
 
   var API_CUP_FEED = "https://bot.tizimshunos.uz/api/cup/feed";
   var FF_TX = {
-    uz: { kick: "Xogvarts", title: "Saralanganlar", all: "Hammasi", wait: "Yuklanmoqda…", none: "Bu fakultetga hali hech kim tushmagan" },
-    ru: { kick: "Хогвартс", title: "Распределение", all: "Все", wait: "Загрузка…", none: "На этот факультет пока никто не попал" },
-    en: { kick: "Hogwarts", title: "The Sorting", all: "All", wait: "Loading…", none: "No one has been sorted into this house yet" }
+    uz: { kick: "Xogvarts", title: "Saralanganlar", all: "Hammasi", none: "Bu fakultetga hali hech kim tushmagan" },
+    ru: { kick: "Хогвартс", title: "Распределение", all: "Все", none: "На этот факультет пока никто не попал" },
+    en: { kick: "Hogwarts", title: "The Sorting", all: "All", none: "No one has been sorted into this house yet" }
   };
-  var ffAll = null, ffHouse = "", ffBusy = false;
+  var ffAll = null, ffHouse = "", ffBusy = false, ffXato = false;      // ffAll null - to'liq ro'yxat hali kelmagan
 
   // Faqat to'rt fakultet: direktor «saralangan» emas
   function ffList() { return (ffAll || (cupData && cupData.feed) || []).filter(function (ev) { return HOUSE_ORDER.indexOf(ev.house) >= 0; }); }
@@ -691,7 +653,7 @@
         if (im) { b.appendChild(im); }
       }
       b.appendChild(cupEl("span", "", h ? cupHouseName(h) : x.all));
-      b.appendChild(cupEl("em", "", String(h ? (soni[h] || 0) : all.length)));
+      if (ffAll) { b.appendChild(cupEl("em", "", String(h ? (soni[h] || 0) : all.length))); }      // to'liq ro'yxat kelmaguncha son aytilmaydi
       b.addEventListener("click", function () { ffHouse = h; ffRender(); });
       chips.appendChild(b);
     });
@@ -700,7 +662,9 @@
     list.innerHTML = "";
     var rows = ffHouse ? all.filter(function (ev) { return ev.house === ffHouse; }) : all;
     if (!rows.length) {
-      list.appendChild(cupEl("p", "cc-note hist-wait", ffBusy ? x.wait : x.none));
+      if (ffAll) { list.appendChild(cupEl("p", "cc-note hist-wait", x.none)); }
+      else if (ffXato) { kbkAloqa(list, ffQayta); }
+      else { list.appendChild(cupEl("div", "xn-soya")); }
       return;
     }
     var frag = document.createDocumentFragment(), guruh = "", q = null, k = kbkT();
@@ -710,20 +674,24 @@
       q.appendChild(feedRow(ev, t));
     });
     list.appendChild(frag);
+    if (!ffAll && ffXato) { kbkAloqa(list, ffQayta); }        // so'nggilari bor, qolgani kelmadi
   }
+  function ffQayta() { ffFetch(); ffRender(); }
 
   function ffFetch() {
     var initData = "";
     try { initData = (tg && tg.initData) || ""; } catch (e) {}
-    if (!initData || !window.fetch || ffBusy) { return; }
+    if (ffBusy) { return; }
+    ffXato = false;
+    if (!initData || !window.fetch) { if (MS_LOCAL) { ffAll = cupData && cupData.feed; } ffXato = !ffAll; ffRender(); return; }
     ffBusy = true;
+    var tugadi = function () { ffBusy = false; ffXato = !ffAll; if (!$("scr-feed-full").classList.contains("hidden")) { ffRender(); } };
     hpOqi(API_CUP_FEED, { headers: { "X-Telegram-Init-Data": initData } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        ffBusy = false;
         if (d && d.ok && d.feed) { ffAll = d.feed; }
-        if (!$("scr-feed-full").classList.contains("hidden")) { ffRender(); }
-      })["catch"](function () { ffBusy = false; });
+        tugadi();
+      })["catch"](tugadi);
   }
 
   function openFeedFull() {
@@ -738,7 +706,9 @@
   /* ---------- shaxsiy blok ---------- */
 
   // Manba qatorini bosganda - o'sha ballni olish joyiga
+  var SRC_EKRAN = { exam: "scr-blh", daily: "scr-blh", lesson: "scr-blh", bell: "scr-blh", rek: "scr-blh", chess: "scr-chess-hub", friends: "scr-refs", chest: "scr-sq" };
   function srcGo(key) {
+    if (SRC_EKRAN[key]) { kelQoy([SRC_EKRAN[key]], openCup); }      // u yerdagi «Ortga» shu sahifaning shu joyiga qaytaradi
     if (key === "exam" || key === "daily" || key === "lesson" || key === "bell") { blHomeOpen(); }     // «Bellashuv» bo'limi
     else if (key === "rek") { rekHomeOpen(); }
     else if (key === "chess") { openChessHub(); }
@@ -764,7 +734,7 @@
     var chap = cupEl("div", "");
     chap.appendChild(cupEl("span", "", t.cupYourPts));
     var son = cupEl("b", "", String(bal));
-    son.appendChild(cupEl("small", "", " " + t.cupPts));
+    son.appendChild(cupEl("small", "", " " + cupSoz(bal)));
     chap.appendChild(son);
     bosh.appendChild(chap);
     if (me.is_active && me.house_rank) {
@@ -784,7 +754,7 @@
     gal.type = "button";
     gal.appendChild(cupEl("i", "pm-coin"));
     var gt = cupEl("span", "you-gal-tx");
-    gt.appendChild(cupEl("b", "", g ? c.galGet.replace("%d", g) : c.galNone.replace("%d", 10 - bal % 10)));
+    gt.appendChild(cupEl("b", "", g ? c.galGet(g) : c.galNone(10 - bal % 10)));
     gt.appendChild(cupEl("small", "", g ? x.keyG(10 - bal % 10) : c.galNote));
     gal.appendChild(gt);
     gal.appendChild(xnIk("ong"));
@@ -926,7 +896,7 @@
     var n = d.getUTCDate();
     if (lang === "en") { return m + " " + n; }
     if (lang === "ru") { return n + " " + m; }
-    return n + "-" + m;
+    return n + "\u2011" + m;
   }
 
   function fetchCupHistory(cb) {
@@ -1084,7 +1054,7 @@
           var im3 = cupCrestImg(p.house, 22);
           if (im3) { r.appendChild(im3); }
           r.appendChild(cupEl("b", "", p.name));
-          r.appendChild(cupEl("em", "", p.points + " " + t.cupPts));
+          r.appendChild(cupEl("em", "", p.points + " " + cupSoz(p.points)));
           best.appendChild(odamLink(r, p));
         });
         tan.appendChild(best);
@@ -1232,7 +1202,7 @@
       var big = cupEl("div", "hc-big");
       big.appendChild(cupEl("b", "", t.cupPlace.replace("%d", idx + 1)));
       var bg = cupEl("span", "");
-      bg.appendChild(cupEl("b", "", cupPts(row.total_points) + " " + t.cupPts));
+      bg.appendChild(cupEl("b", "", cupPts(row.total_points) + " " + cupSoz(row.total_points || 0)));
       bg.appendChild(cupEl("small", "", c.hCup + ", " + c.hActive.replace("%d", row.active_members || 0)));
       big.appendChild(bg);
       cupBox.appendChild(big);

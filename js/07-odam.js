@@ -170,7 +170,12 @@
     var qism = [];
     if (d.me) { qism.push(x.you); } else { var kor = odamSeen(d); if (kor) { qism.push(kor); } }
     if (h && odamSana(d.since)) { qism.push(x.since(odamSana(d.since))); }
-    if (qism.length) { box.appendChild(odamEl("p", "od-holat" + (d.online && !d.me ? " on" : ""), qism.join(" · "))); }
+    if (qism.length) {
+      var hol = odamEl("p", "od-holat"), hoz = d.online && !d.me;      // yashil faqat «hozir ilovada»
+      if (hoz) { hol.appendChild(odamEl("span", "od-hoz", qism.shift())); }
+      hol.appendChild(document.createTextNode((hoz && qism.length ? " · " : "") + qism.join(" · ")));
+      box.appendChild(hol);
+    }
     // 1-qator: Fakultet / Tayoqcha / Patronus
     var q1 = odamEl("div", "pu");
     if (h) {

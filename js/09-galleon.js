@@ -21,15 +21,15 @@
           h1n: "Bu hafta hali ball yo'q. Birinchi 10 ball — birinchi galleon.",
           b1: "Ball qayerdan olinadi",
           k2: "Har kuni", t2: "Shokolad qurbaqa",
-          m2: "6 topshiriqni bajarib qutini oching. 7 kun ketma-ket ochsangiz, yana +3.", q2: "+1 kuniga",
+          m2: "6 topshiriqni bajarib qutini oching. 7 kun ketma\u2011ket ochsangiz, yana +3.", q2: "+1 kuniga",
           h2o: "Bugungi quti ochildi", h2: function (n, j) { return "Bugun: " + n + " / " + j + " topshiriq bajarildi"; },
-          h2s: function (n) { return "ketma-ket " + n + " kun"; }, b2: "Qurbaqaga o'tish",
+          h2s: function (n) { return "ketma\u2011ket " + n + " kun"; }, b2: "Qurbaqaga o'tish",
           k3: "Maxluqlaringiz", t3: "Niffler va Ajdar bolasi",
-          m3: "Har kuni boqing: har 7-boqishda Niffler 1, Ajdar bolasi 2 galleon keltiradi.", q3: "+1 yoki +2",
-          nif: "Niffler", ajd: "Ajdar bolasi", bor: "sizda bor", dars: function (n) { return n + "-darsdan keyin"; },
+          m3: "Har kuni boqing: har 7\u2011boqishda Niffler 1, Ajdar bolasi 2 galleon keltiradi.", q3: "+1 yoki +2",
+          nif: "Niffler", ajd: "Ajdar bolasi", bor: "sizda bor", dars: function (n) { return n + "\u2011darsdan keyin"; },
           ajdQ: "Maxluqlar bellashuvida birinchi uchlikka kiring", b3: "Qo'riqxona",
           k4: "O'simliklaringiz", t4: "Issiqxona hosili", m4: "Yetilgan o'simliklar hosil beradi, 5 ta hosil 1 galleonga almashadi.", q4: "5 hosil = 1", h4: function (n) { return "Hosil: " + n; }, b4: "Issiqxona",
-          kurs: function (n) { return n + "-kursda ochiladi"; },
+          kurs: function (n) { return n + "\u2011kursda ochiladi"; },
           oxir: "Nimaga ishlatiladi: soundtrack albomlari, kitoblar, maxluqlarga yemish va do'kondagi jihozlar.",
           kut: function (g) { return "Yakshanba kechasi: yana ~" + g + " galleon keladi"; } },
     ru: { ttl: "Как получить галлеоны?", ham: "В кошельке", gal: function (n) { return galRu(n); },
@@ -52,18 +52,18 @@
           nif: "Нюхлер", ajd: "Дракончик", bor: "уже есть", dars: function (n) { return "после урока " + n; },
           ajdQ: "войдите в тройку лучших в состязании по существам", b3: "Питомник",
           k4: "Ваши растения", t4: "Урожай теплицы", m4: "Взрослые растения дают урожай, 5 единиц меняются на 1 галлеон.", q4: "5 = 1 галл.", h4: function (n) { return "Урожай: " + n; }, b4: "Теплица",
-          kurs: function (n) { return "Откроется на " + n + "-м курсе"; },
+          kurs: function (n) { return "Откроется на " + n + "\u2011м курсе"; },
           oxir: "На что тратить: альбомы саундтреков, книги, корм для существ и снаряжение в лавке.",
           kut: function (g) { return "В ночь на понедельник: ещё ~" + g + " галл."; } },
-    en: { ttl: "How do I earn Galleons?", ham: "In your purse", gal: function (n) { return n + " Galleons"; },
-          kam: function (narx, bor) { return "This costs " + narx + " Galleons, you have " + bor + ". You need " + (narx - bor) + " more."; },
+    en: { ttl: "How do I earn Galleons?", ham: "In your purse", gal: function (n) { return galEn(n); },
+          kam: function (narx, bor) { return "This costs " + galEn(narx) + ", you have " + bor + ". You need " + (narx - bor) + " more."; },
           sarT: "Get sorted first",
           sar: "Only Hogwarts students receive Galleons. Open the letter the owl brought and follow the path to the Sorting Hat — 5 minutes.",
           sarB: "Open the letter",
           k1: "Every week", t1: "Points turn into Galleons",
           m1: "On Sunday night your points turn into Galleons.", f1: ["10 points", "1 Galleon"], f2: ["Your house wins", "doubled"], f3: ["Week's top three", "+15 / +10 / +5"],
-          h1: function (b, g) { return "This week " + b + " points: " + g + " Galleons coming, " + (g * 2) + " if your house wins"; },
-          h1q: function (n) { return n + " more points make 1 more Galleon"; },
+          h1: function (b, g) { return "This week " + b + " " + cupSoz(b) + ": " + galEn(g) + " coming, " + (g * 2) + " if your house wins"; },
+          h1q: function (n) { return n + (n === 1 ? " more point makes" : " more points make") + " 1 more Galleon"; },
           h1n: "No points yet this week. Your first 10 points make your first Galleon.",
           b1: "Where points come from",
           k2: "Every day", t2: "Chocolate Frog",
@@ -73,11 +73,11 @@
           k3: "Your creatures", t3: "Niffler and baby dragon",
           m3: "Feed them daily: every 7th feeding the Niffler brings 1 Galleon, the dragon 2.", q3: "+1 or +2",
           nif: "Niffler", ajd: "Baby dragon", bor: "yours", dars: function (n) { return "after lesson " + n; },
-          ajdQ: "finish top three in the Creatures contest", b3: "Sanctuary",
+          ajdQ: "finish top three in the Creatures contest", b3: "Menagerie",
           k4: "Your plants", t4: "Greenhouse harvest", m4: "Grown plants give a harvest, 5 of it trade for 1 Galleon.", q4: "5 = 1", h4: function (n) { return "Harvest: " + n; }, b4: "Greenhouse",
           kurs: function (n) { return "Opens in year " + n; },
           oxir: "Spend Galleons on soundtrack albums, books, creature food and gear in the shop.",
-          kut: function (g) { return "Sunday night: ~" + g + " more Galleons"; } }
+          kut: function (g) { return "Sunday night: ~" + g + " more Galleon" + (g === 1 ? "" : "s"); } }
   };
   function gxX() { return GX_TX[lang] || GX_TX.uz; }
   function gxEl(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
@@ -121,7 +121,7 @@
       var n = 0, tm = setInterval(function () { if (drKurs || !$("gx") || ++n > 30) { clearInterval(tm); if (drKurs) { qayta(); } } }, 200);
     }
     try { cupRefresh(qayta); } catch (e) {}
-    try { walLoad(qayta); } catch (e) {}
+    try { walOl(qayta); } catch (e) {}
   }
   function gxYop() { var e = $("gx"); if (e && e.parentNode) { e.parentNode.removeChild(e); } }
 
@@ -140,15 +140,14 @@
   function gxChiz() {
     var orqa = $("gx");
     if (!orqa) { return; }
-    var box = orqa.querySelector(".gx-b"), x = gxX(), ich = gxIchkarida(), kurs = 4, gal = 0;
+    var box = orqa.querySelector(".gx-b"), x = gxX(), ich = gxIchkarida(), kurs = 4;
     try { kurs = kursN(); } catch (e) {}
-    try { gal = pmGal(); } catch (e) {}
     box.innerHTML = "";
 
     if (gxOpt.narx && gxOpt.bor < gxOpt.narx) { box.appendChild(gxEl("p", "gx-kam", x.kam(gxOpt.narx, gxOpt.bor))); }
     var ham = gxEl("div", "gx-ham");
     ham.appendChild(gxEl("i", "pm-coin"));
-    ham.appendChild(gxEl("b", "", x.gal(gal)));
+    galYoz(ham.appendChild(gxEl("b")), x.gal);
     ham.appendChild(gxEl("small", "", x.ham));
     box.appendChild(ham);
 

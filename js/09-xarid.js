@@ -9,19 +9,19 @@
           s1: "Soundtrack albomlari", s2: "Kitoblar", s3: "Qo'riqxona",
           own: "Sizniki", ochiq: function (a, b) { return a + " / " + b + " sizniki"; }, dok: "Do'kon", dokS: "Supurgi, qozon va damlamalar", free: "Bepul", soon: "Tez orada", price: function (n) { return n + " galleon"; },
           food: "Maxluqlarga yemish", foodS: function (g, n) { return g + " galleon = " + n + " porsiya · Qo'riqxonada olinadi"; },
-          none1: "Albomlar hali yuklanmadi.", none2: "Kitoblar hali qo'shilmagan." },
+          none1: "Albomlar hali yuklanmadi.", none0: "Kitoblar hali yuklanmadi.", none2: "Kitoblar hali qo'shilmagan." },
     ru: { nsh: "Значки", qb: "Коллекция", qob: "Способности", ttl: "Покупки", kick: "Кошелёк", gal: function (n) { return galRu(n); },
           how: "Как получить галлеоны?", sum: function (a, b) { return "У вас: альбомов — " + a + ", книг — " + b; },
           s1: "Альбомы саундтреков", s2: "Книги", s3: "Питомник",
           own: "Ваше", ochiq: function (a, b) { return "у вас " + a + " из " + b; }, dok: "Лавка", dokS: "Мётлы, котлы и зелья", free: "Бесплатно", soon: "Скоро", price: function (n) { return galRu(n); },
           food: "Корм для существ", foodS: function (g, n) { return galRu(g) + " = " + n + " порций · покупается в Питомнике"; },
-          none1: "Альбомы ещё не загрузились.", none2: "Книги пока не добавлены." },
+          none1: "Альбомы ещё не загрузились.", none0: "Книги ещё не загрузились.", none2: "Книги пока не добавлены." },
     en: { nsh: "Badges", qb: "Collection", qob: "Abilities", ttl: "Purchases", kick: "Purse", gal: function (n) { return n + (n === 1 ? " Galleon" : " Galleons"); },
           how: "How do I earn Galleons?", sum: function (a, b) { return "You own " + a + " albums and " + b + " books"; },
-          s1: "Soundtrack albums", s2: "Books", s3: "Sanctuary",
+          s1: "Soundtrack albums", s2: "Books", s3: "Menagerie",
           own: "Yours", ochiq: function (a, b) { return a + " of " + b + " yours"; }, dok: "Shop", dokS: "Brooms, cauldrons and potions", free: "Free", soon: "Coming soon", price: function (n) { return n + (n === 1 ? " Galleon" : " Galleons"); },
-          food: "Food for creatures", foodS: function (g, n) { return g + " Galleon = " + n + " portions · bought in the Sanctuary"; },
-          none1: "Albums have not loaded yet.", none2: "No books yet." }
+          food: "Food for creatures", foodS: function (g, n) { return g + " Galleon = " + n + " portions · bought in the Menagerie"; },
+          none1: "Albums have not loaded yet.", none0: "The books have not loaded yet.", none2: "No books yet." }
   };
   function xrX() { return XR_TX[lang] || XR_TX.uz; }
 
@@ -90,7 +90,7 @@
     try { pmHide(); } catch (e) {}
     drShowGame("scr-xarid");
     xrRender();
-    try { walLoad(function () { if (!$("scr-xarid").classList.contains("hidden")) { xrRender(); } }); } catch (e) {}
+    try { walOl(function () { if (!$("scr-xarid").classList.contains("hidden")) { xrRender(); } }); } catch (e) {}
     clearInterval(xrTm);
     xrTm = setInterval(function () {
       var s = $("scr-xarid");
@@ -104,21 +104,20 @@
   }
   function xrYop() { clearInterval(xrTm); $("scr-xarid").classList.add("hidden"); }
   function xrRender() {
-    var x = xrX(), box = $("xr-list"), gal = 0;
-    try { gal = pmGal(); } catch (e) {}
+    var x = xrX(), box = $("xr-list"), gal = pmGal(), xato = gal === null && walXato, a = CUP_ALOQA[lang] || CUP_ALOQA.uz;
     $("xr-kick").textContent = x.kick;
     $("xr-ttl").textContent = x.ttl;
-    $("xr-gal").textContent = x.gal(gal);
-    $("xr-how").textContent = x.how;
+    galYoz($("xr-gal"), x.gal);
+    $("xr-how").textContent = xato ? a[1] : x.how;
     var alb = [], kit = [], na = 0, nk = 0;
     try { alb = msAlbums(); } catch (e) {}
     try { kit = KT_ORDER.filter(function (id) { return ktState(id) !== "soon"; }); } catch (e) {}
     alb.forEach(function (id) { if (!msLocked(id)) { na++; } });
     kit.forEach(function (id) { if (ktState(id) === "") { nk++; } });
-    var imzo = [lang, gal, alb.map(function (id) { return id + (msLocked(id) ? 0 : 1); }).join(""), kit.map(function (id) { return id + ktState(id); }).join("")].join("|");
+    var imzo = [lang, gal, xato, !!msData, !!ktData, alb.map(function (id) { return id + (msLocked(id) ? 0 : 1); }).join(""), kit.map(function (id) { return id + ktState(id); }).join("")].join("|");
     if (box.getAttribute("data-i") === imzo) { return; }          // o'zgarmagan bo'lsa qayta chizilmaydi
     box.setAttribute("data-i", imzo);
-    $("xr-sum").textContent = x.sum(na, nk);
+    $("xr-sum").textContent = xato ? a[0] : msData && ktData ? x.sum(na, nk) : "";
     box.innerHTML = "";
     var bolim = function (nom, izoh) { var h = document.createElement("div"), k = document.createElement("small"); h.className = "hg-t"; h.textContent = nom; k.textContent = izoh || ""; h.appendChild(k); box.appendChild(h); var g = document.createElement("div"); g.className = "xr-grid"; box.appendChild(g); return g; };
     var narsa = function (g, rasm, nom, holat, matn, fn, kitob) {
@@ -152,7 +151,7 @@
       });
     });
     var g2 = bolim(x.s2, kit.length ? x.ochiq(nk, kit.length) : "");
-    if (!kit.length) { g2.outerHTML = '<p class="rk-bosh">' + x.none2 + "</p>"; }
+    if (!kit.length) { g2.outerHTML = '<p class="rk-bosh">' + (ktData ? x.none2 : x.none0) + "</p>"; }
     kit.forEach(function (id) {
       var st = ktState(id);
       narsa(g2, ktArt(id), ktName(id), st === "lock" ? "sot" : "bor", st === "lock" ? x.price(ktPrice) : x.own, function () {
@@ -174,8 +173,8 @@
       f.addEventListener("click", fn);
       yana.appendChild(f);
     };
-    if (kurs >= 2) { qator(IMG_DIR + "hub/dokon.webp", x.dok, x.dokS, function () { xrYop(); dkOpen(); }); }
-    if (kurs >= 3) { qator(IMG_DIR + "hub/qoriq.webp", x.food, x.foodS(P.gal, P.n), function () { xrYop(); qrHubOpen(); }); }
+    if (kurs >= 2) { qator(IMG_DIR + "hub/dokon.webp", x.dok, x.dokS, function () { kelQoy(["scr-dokon"], xrOpen); xrYop(); dkOpen(); }); }
+    if (kurs >= 3) { qator(IMG_DIR + "hub/qoriq.webp", x.food, x.foodS(P.gal, P.n), function () { kelQoy(["scr-qoriq"], xrOpen); xrYop(); qrHubOpen(); }); }
     if (yana.children.length) { box.appendChild(yana); }
   }
 
@@ -198,7 +197,7 @@
       if (xrKel && ["scr-cat", "scr-dars", "scr-hub", "pm"].some(function (id) { return !$(id).classList.contains("hidden"); })) { xrKel = ""; }
     }, true);
     $("xr-back").addEventListener("click", function () { xrYop(); pmOpen(); });
-    $("xr-how").addEventListener("click", function () { gxOch(); });
+    $("xr-how").addEventListener("click", function () { if (pmGal() === null && walXato) { walOl(xrRender); xrRender(); } else { gxOch(); } });
     /* Ikki marta tez bosish: birinchisi sahifani almashtirgan bo'lsa, ikkinchisi yangi sahifadagi tasodifiy narsaga tushmasin.
        Faqat shu bo'lim sahifalaridagi bosishdan keyin (o'yinlardagi tez bosishga tegmaydi) */
     var oxB = null, oxT = 0;

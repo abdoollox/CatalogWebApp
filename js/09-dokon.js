@@ -14,7 +14,7 @@
     uz: { kick: "Xogvarts", ttl: "Do'kon", hamyon: "Hamyoningizda",
           jihoz: "Jihozlar", jihozS: "Doimiy. Har bosqich oldingisidan kuchliroq", damlama: "Damlamalar",
           ol: "Sotib olish", kuchaytir: "Kuchaytirish", toliq: "Eng yuqori bosqich", sizda: function (n) { return "Sizda: " + n + " ta"; },
-          bosqich: function (a, b) { return a + " / " + b + "-bosqich"; },
+          bosqich: function (a, b) { return a + " / " + b + "\u2011bosqich"; },
           so: function (nom, narx) { return nom + "\n\n" + narx + " galleonga sotib olasizmi?"; }, ha: "Sotib olish", yoqJ: "Yo'q",
           pul: function (n) { return "Galleon yetmaydi — yana " + n + " ta kerak"; }, olindi: function (nom) { return nom + " — sizniki!"; }, aloqa: "Aloqa yo'q — qayta urinib ko'ring",
           yoqilgan: "Yoqilgan", ochirilgan: "O'chirilgan", qanday: "Qanday yig'iladi?", kam: function (n) { return "Yana " + n + " galleon kerak"; }, yoqdi: "Bir martalik. Bor va yoqilgan bo'lsa, o'zi ishlaydi", qayta: "Qayta urinish",
@@ -66,7 +66,7 @@
   function dkT() { return DK_T[lang] || DK_T.uz; }
 
   var DK_QOIDA = { prices: [15, 35, 80], speed: [4, 8, 12], candle: [10, 20, 30], danger: [8, 16, 24], duel: 2, penalty: [2.6, 2.2, 1.8] };
-  var dkData = null, dkVaqt = 0, dkKutmoqda = false, dkLocal = null;
+  var dkData = null, dkVaqt = 0, dkKutmoqda = false, dkNavbat = [], dkLocal = null;
   try { dkData = JSON.parse(localStorage.getItem("hp_dokon") || "null"); } catch (e) { dkData = null; }
 
   function dkQoida() { return (dkData && dkData.rules) || DK_QOIDA; }
@@ -123,13 +123,15 @@
   }
   // Bosh sahifa ochilganda: daqiqada bir martadan ko'p so'ralmaydi, bosh sahifani qayta chizmaydi
   function dkLoad(cb) {
-    if (dkKutmoqda || Date.now() - dkVaqt < 60000) { if (cb) { cb(); } return; }
+    if (!dkKutmoqda && Date.now() - dkVaqt < 60000) { if (cb) { cb(); } return; }
+    if (cb) { dkNavbat.push(cb); }
+    if (dkKutmoqda) { return; }                    // ketayotgan so'rov tugaganda hamma kutayotganga aytiladi
     dkKutmoqda = true;
     dkPost({}, function (res) {
       dkKutmoqda = false;
       dkVaqt = Date.now();
       if (res && res.gear) { dkQabul(res); }
-      if (cb) { cb(); }
+      dkNavbat.splice(0).forEach(function (f) { f(); });
     });
   }
   function dkGalleon() { return dkData && dkData.galleons != null ? dkData.galleons : null; }
@@ -144,6 +146,7 @@
     dkLoad(function () {
       if ($("scr-dokon").classList.contains("hidden")) { return; }
       if (dkData && dkData.gear) { dkRender(); return; }
+      dkRender();
       var box = $("dk-body"), b = drEl("button", "dr-btn ikkinchi", dkT().qayta);
       b.type = "button";
       b.addEventListener("click", dkOpen);
