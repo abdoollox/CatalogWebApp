@@ -5,13 +5,15 @@
 
 /* ===== TIL TANLASH: birinchi taassurot ===== */
 #scr-lang{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 50px);min-height:calc(100dvh - 50px - var(--fs,0px) - var(--sab,0px))}
-.kx-devor{position:absolute;z-index:-1;left:-18px;right:-18px;top:-22px;height:72%;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 8px;
+/* Devor faqat yozuvdan ortgan joyni oladi: past ekran va to'liq ekranda ham sarlavha rasm ustiga chiqmaydi */
+.kx-devor{flex:1 1 0;min-height:0;margin:-22px -18px 0;overflow:hidden;align-content:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 8px;
   -webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+.tg-fs .kx-devor{-webkit-mask-image:linear-gradient(transparent,#000 28px 52%,transparent);mask-image:linear-gradient(transparent,#000 28px 52%,transparent)}
 .kx-devor span{display:flex;flex-direction:column;gap:8px;animation:kxDevor .9s var(--ez) both}
 .kx-devor span:nth-child(1){margin-top:-14px} .kx-devor span:nth-child(2){margin-top:-58px;animation-delay:.07s} .kx-devor span:nth-child(3){margin-top:-30px;animation-delay:.14s}
 .kx-devor img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 0;border-radius:var(--r-md);background:var(--s1)}
 @keyframes kxDevor{from{opacity:0;transform:translateY(46px)}}
-.lang-head{gap:0;padding:0 0 20px}
+.lang-head{flex:none;gap:0;padding:0 0 20px}
 .lang-head h1{margin:0;font:600 var(--f40)/1.02 'Cormorant Garamond',serif;letter-spacing:-.01em;color:#fff;max-width:300px}
 .lang-head p{margin:12px 0 0;font:500 var(--f13)/1.5 'Manrope',sans-serif;color:var(--kx-izoh);white-space:pre-line}
 .lang-list{gap:8px}
@@ -30,6 +32,7 @@
 .kv-title,.pl-title{font-weight:600;font-size:clamp(34px,11.4vw,46px);line-height:.98}
 .kv-b2,.pl-tgbtn{background:var(--kx-ikki)}
 .kv-hero .kv-tug button:active,.pl-cta:active,.pl-tgbtn:active{transform:scale(.97);opacity:1}
+@media (max-width:389px){#scr-cat .cat-head h1{font-size:var(--f15);letter-spacing:.04em}}
 /* Kartalar: so'rovnoma, boost, xat - bir xil sokin qator */
 #scr-cat .ankc,#scr-cat .hogc{height:auto;min-height:68px;margin-bottom:12px;border:0;border-radius:var(--r-lg);background:var(--s1);box-shadow:none}
 #scr-cat .ankc-k,#scr-cat .hogc-k,.bstc-b{font:500 var(--f13)/1.3 'Manrope',sans-serif}
@@ -103,6 +106,8 @@
 .pl-chev{color:var(--xira)}
 .pl-glass,.pl-skip,.pl-fs{border:0;background:rgba(11,14,20,.62)}
 .pl-pos.on small{color:var(--text)}
+/* Boshlanguncha tepa qator bosishni to'smaydi: sozlama tugmasi hali yo'q, o'sha joy ham rasmning o'zi («Ko'rish») */
+.pl-box.bosh .pl-topbar{pointer-events:none} .pl-box.bosh #pl-back{pointer-events:auto}
 .pl-meta u{border:0;background:rgba(255,255,255,.14);color:#fff}
 .pl-msg{border:0;background:var(--s2)}
 .pl-note{margin:32px 0 0;color:var(--dim)}
@@ -195,11 +200,12 @@
 .ms-yopiq .ms-tr{opacity:1} .ms-yopiq .ms-tr-t{color:var(--dim)} .ms-yopiq .ms-tr-dl{display:none}
 
 /* Kichik pleyer: tekis, yozuvlar ustini yopmaydi (sahifa ostida joyi bor) */
-.mp{bottom:calc(8px + var(--sab));width:calc(100% - 16px);grid-template-columns:minmax(0,1fr) auto auto auto;gap:0;padding:8px 6px 10px 8px;border-radius:var(--r-lg);background:var(--s3);box-shadow:var(--sh-ust);-webkit-backdrop-filter:none;backdrop-filter:none}
+.mp{bottom:calc(8px + var(--sab));width:calc(100% - 16px);grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;gap:0;padding:8px 6px 10px 8px;border-radius:var(--r-lg);background:var(--s3);box-shadow:var(--sh-ust);-webkit-backdrop-filter:none;backdrop-filter:none}
 .mp-main{gap:12px;min-height:48px}
 .mp-main img{width:48px;height:48px;border-radius:var(--r-sm)}
 .mp-tx b{font-size:var(--f14)} .mp-tx span{color:var(--kx-izoh)}
 .mp-btn{width:44px;height:48px;color:#fff} .mp-btn.pp svg{width:28px;height:28px} .mp-btn.pp,.mp-btn.lk{color:#fff}
+#mp-main{order:-2} #mp-x{order:-1;color:var(--kx-izoh)}
 .mp-bar{top:auto;bottom:0;height:3px;background:rgba(255,255,255,.12)} .mp-bar i{background:#fff}
 body.mp-on .shell{padding-bottom:calc(104px + var(--sab))}
 body.mp-on .notes{bottom:calc(92px + var(--sab))}
@@ -273,6 +279,8 @@ body.kr-on{background:#0c0f14}
 .kr-spin{border-color:var(--oq-chiz);border-top-color:var(--oq-toliq)}
 .km-sec-nav{padding:32px 24px 8px} .km-sec-nav button{min-height:50px;border:0;border-radius:var(--r-md);background:var(--oq-bosim);font:600 var(--f14)/1.2 'Manrope',sans-serif}
 
+body.kr-on .notes{bottom:calc(76px + var(--sab))}   /* bet va bob qatori ustini yopmasin */
+
 /* O'qish oynalari. Sozlamada matn ortda KO'RINIB turadi: o'zgarish darhol bilinadi */
 #km-set{background:rgba(5,7,12,.18);-webkit-backdrop-filter:none;backdrop-filter:none}
 #km-set .km-box{box-shadow:0 -18px 50px rgba(0,0,0,.45);overflow-y:auto}
@@ -318,5 +326,5 @@ body.kr-on{background:#0c0f14}
 
 .yq.zamon .yq-nx,.yq.zamon .yq-yoq{min-height:44px;padding-left:20px;padding-right:20px;background:var(--kx-oq)} .yq.zamon .yq-yoq{background:none}
 @media (max-width:370px){.ms-tr-lk,.ms-tr-dl{min-width:40px}.kv-tug button,.pl-cta,.pl-tgbtn b{font-size:var(--f14)}.kt-hero{gap:18px}.km-q{grid-template-columns:minmax(0,34%) minmax(0,1fr)}}
-@media (min-width:480px){.kx-devor{left:0;right:0}}
+@media (min-width:480px){.kx-devor{margin-left:0;margin-right:0}}
 @media (prefers-reduced-motion:reduce){.kx-devor span{animation:none}.ms-vinyl,.ms-stage .ms-shine{transition:none}}

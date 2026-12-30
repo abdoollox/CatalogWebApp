@@ -17,21 +17,21 @@
           kechaT: "Kechagi turnir", bugunT: function (a) { return "Bugun " + a; }, golib: function (t, g) { return t + ": g'olib " + g; },
           golibP: function (n, b) { return (n ? n + " sehrgar qatnashdi. " : "") + (b ? "G'olib +" + b + " ball oldi." : ""); },
           bugunH: function (t) { return t + " bugun kechqurun"; }, bugunP: "Yozilish turnir sahifasida.", kir: "Turnir sahifasi",
-          tez: "Kecha fanlarning eng tezlari", yangi: "Qasrga yangi kelganlar", yangiP: "sehrgar kecha Saralovchi qalpoq oldiga chiqdi.",
+          tez: "Kecha fanlarning eng tezlari", yangi: "Qasrga yangi kelganlar", yangiP: function () { return "sehrgar kecha Saralovchi qalpoq oldiga chiqdi."; },
           star: "Kunning sehrgari", starP: function (g) { return g + " bir kunda shuncha fanda birinchi bo'ldi."; },
           yoq: "Aloqa yo'q. Keyinroq qayta oching.", oqi: "Gazetani o'qish" },
     ru: { nom: "Ежедневный пророк", sub: "Вчерашние события в замке", owl: "Доставила сова", kun: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"],
           oy: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
           sana: function (k, o, h) { return k + " " + o + ", " + h; },
           kubok: "Гонка за кубок", yuti: function (u) { return u + " забирает Кубок Хогвартса"; },
-          yutiP: function (u, p, v) { return "Неделя закрыта. " + u + ": " + p + " баллов" + (v ? ", на втором месте " + v + "." : "."); },
+          yutiP: function (u, p, v) { return "Неделя закрыта. " + u + ": " + p + " " + gztRu(p, GZT_BALL) + (v ? ", на втором месте " + v + "." : "."); },
           kop: [function (u, n, j) { return u + " берёт " + n + " состязаний из " + j; }, function (u, n) { return "Вчера день за " + u + ": первое место в " + n + " предметах"; }],
           old: function (u) { return u + " лидирует в гонке за кубок"; }, tinch: "Началась новая неделя", tinchP: "Баллов пока ни у кого нет.",
-          farq: function (u, f) { return "Впереди " + u + ", разрыв " + f + " баллов."; }, yopil: " Сегодня в 23:59 неделя закроется.",
+          farq: function (u, f) { return "Впереди " + u + ", разрыв " + f + " " + gztRu(f, GZT_BALL) + "."; }, yopil: " Сегодня в 23:59 неделя закроется.",
           kechaT: "Вчерашний турнир", bugunT: function (a) { return "Сегодня в " + a; }, golib: function (t, g) { return t + ": победил(а) " + g; },
-          golibP: function (n, b) { return (n ? "Участников: " + n + ". " : "") + (b ? "Победителю +" + b + " баллов." : ""); },
+          golibP: function (n, b) { return (n ? "Участников: " + n + ". " : "") + (b ? "Победителю +" + b + " " + gztRu(b, GZT_BALL) + "." : ""); },
           bugunH: function (t) { return t + " сегодня вечером"; }, bugunP: "Запись на странице турнира.", kir: "Страница турнира",
-          tez: "Самые быстрые вчера", yangi: "Новички в замке", yangiP: "волшебников вчера вышли к Распределяющей шляпе.",
+          tez: "Самые быстрые вчера", yangi: "Новички в замке", yangiP: function (n) { return gztRu(n, ["волшебник вчера вышел", "волшебника вчера вышли", "волшебников вчера вышли"]) + " к Распределяющей шляпе."; },
           star: "Волшебник дня", starP: function (g) { return g + ": столько первых мест за день."; },
           yoq: "Нет связи. Откройте позже.", oqi: "Читать газету" },
     en: { nom: "The Daily Prophet", sub: "Yesterday at the castle", owl: "Delivered by owl", kun: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -41,11 +41,11 @@
           yutiP: function (u, p, v) { return "The week is closed. " + u + " scored " + p + " points" + (v ? ", with " + v + " in second." : "."); },
           kop: [function (u, n, j) { return u + " takes " + n + " of " + j + " contests"; }, function (u, n) { return "Yesterday belonged to " + u + ": first in " + n + " subjects"; }],
           old: function (u) { return u + " leads the race for the Cup"; }, tinch: "A new week begins", tinchP: "Nobody has scored yet.",
-          farq: function (u, f) { return u + " leads by " + f + " points."; }, yopil: " The week closes today at 23:59.",
+          farq: function (u, f) { return u + " leads by " + f + (f === "1" ? " point." : " points."); }, yopil: " The week closes today at 23:59.",
           kechaT: "Yesterday's tournament", bugunT: function (a) { return "Today at " + a; }, golib: function (t, g) { return t + ": " + g + " wins"; },
-          golibP: function (n, b) { return (n ? n + " wizards took part. " : "") + (b ? "The winner earned +" + b + " points." : ""); },
+          golibP: function (n, b) { return (n ? n + (n === 1 ? " wizard" : " wizards") + " took part. " : "") + (b ? "The winner earned +" + b + " points." : ""); },
           bugunH: function (t) { return t + " tonight"; }, bugunP: "Sign up on the tournament page.", kir: "Tournament page",
-          tez: "Yesterday's fastest", yangi: "New at the castle", yangiP: "wizards met the Sorting Hat yesterday.",
+          tez: "Yesterday's fastest", yangi: "New at the castle", yangiP: function (n) { return (n === 1 ? "wizard" : "wizards") + " met the Sorting Hat yesterday."; },
           star: "Wizard of the day", starP: function (g) { return g + ": that many first places in a day."; },
           yoq: "No connection. Please open it later.", oqi: "Read the paper" }
   };
@@ -58,6 +58,13 @@
   var gztData = null, gztVaqt = 0, gztKut = false;
 
   function gztUy(h) { var u = HOUSES[h]; return u ? (u[lang] || u.uz) : ""; }
+  // Ruscha son bilan so'z shakli: 1 волшебник, 2 волшебника, 5 волшебников. n matn ham bo'lishi mumkin («4 138»)
+  var GZT_BALL = ["балл", "балла", "баллов"];
+  function gztRu(n, uch) {
+    return msPlural(+String(n).replace(/\s/g, ""), uch[0], uch[1], uch[2]);
+  }
+  // «1742-yilda» satr oxirida chiziqchadan bo'linmasin
+  function gztBogla(s) { return String(s).replace(/(\d)-(?=[a-z\u0430-\u044f])/gi, "$1\u2011"); }
   function gztSon(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
   var GZT_TUR = { poyga: { uz: "Poyga", ru: "Гонка", en: "Race" }, tosh: { uz: "Toshchalar", ru: "Плюй-камни", en: "Gobstones" }, chess: { uz: "Shaxmat", ru: "Шахматы", en: "Chess" }, vik: { uz: "Viktorina", ru: "Викторина", en: "Quiz" }, mjang: { uz: "Maxluqlar jangi", ru: "Битва существ", en: "Creature Battle" }, duel: { uz: "Duel", ru: "Дуэль", en: "Duel" } };
   function gztTurNom(k) { var n = GZT_TUR[k]; return n ? (n[lang] || n.uz) : ""; }
@@ -198,13 +205,13 @@
     [GZT_OLAM[bir % GZT_OLAM.length], GZT_OLAM[(bir + 1) % GZT_OLAM.length]].forEach(function (m) {
       var a = document.createElement("article");
       a.appendChild(drEl("h3", "", m[ti * 2]));
-      a.appendChild(drEl("p", "", m[ti * 2 + 1]));
+      a.appendChild(drEl("p", "", gztBogla(m[ti * 2 + 1])));
       ust.appendChild(a);
     });
     ol.appendChild(ust);
     var el = drEl("div", "gzt-elon");
     el.appendChild(drEl("b", "", gztMatn(GZT_ELON_S)));
-    el.appendChild(drEl("span", "", GZT_ELON[(d.no - 1) % GZT_ELON.length][ti]));
+    el.appendChild(drEl("span", "", gztBogla(GZT_ELON[(d.no - 1) % GZT_ELON.length][ti])));
     ol.appendChild(el);
     box.appendChild(ol);
 
@@ -233,7 +240,7 @@
         var y = document.createElement("article");
         y.appendChild(drEl("div", "gzt-kick", x.yangi));
         y.appendChild(drEl("b", "gzt-son", String(d["new"])));
-        y.appendChild(drEl("p", "", x.yangiP));
+        y.appendChild(drEl("p", "", x.yangiP(d["new"])));
         pas.appendChild(y);
       }
       if (d.star) {

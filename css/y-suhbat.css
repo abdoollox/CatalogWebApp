@@ -9,6 +9,8 @@
 .cf-fon::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,14,20,.72),rgba(11,14,20,.5) 34%,rgba(11,14,20,.86) 68%,var(--bg))}
 #scr-chat.cf-shaxsiy .cf-fon{height:120px;background:linear-gradient(rgba(var(--peer-rgb,151,161,174),.2),rgba(var(--peer-rgb,151,161,174),0))}
 #scr-chat.cf-shaxsiy .cf-fon::after{display:none}
+.tg-fs .cf-fon{-webkit-mask-image:linear-gradient(transparent,#000 28px);mask-image:linear-gradient(transparent,#000 28px)}   /* Telegram qatori ostidan yumshoq chiqadi */
+#scr-chat.cf-shaxsiy .cf-bosh{padding-bottom:8px}
 #scr-chat .cup-hdr{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0;padding:14px 14px 0}
 #scr-chat .hub-ic{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer}
 #scr-chat .hub-ic svg{width:22px;height:22px}
@@ -17,6 +19,7 @@
 .chat-people .chat-head{flex-direction:column;gap:0;cursor:default}
 #scr-chat .chat-title{font:600 var(--f24)/1.1 'Cormorant Garamond',serif;letter-spacing:.02em;text-transform:uppercase;color:var(--text);text-shadow:0 1px 14px rgba(11,14,20,.8)}
 .chat-sub{margin-top:3px;font:500 var(--f12)/1.25 'Manrope',sans-serif;color:#c3ccd9;min-height:15px}
+.cf-bosh-tx .chat-sub:empty{display:none}   /* izoh yo'q xonada sarlavha tugmalar bilan bir chiziqda */
 .chat-sub.typing{color:var(--ok)}
 .cf-shaxsiy .chat-head{justify-content:flex-start;text-align:left}
 #scr-chat.cf-shaxsiy .cf-bosh .chat-title{font:700 var(--f17)/1.2 'Manrope',sans-serif;letter-spacing:0;text-transform:none}
