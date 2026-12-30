@@ -173,6 +173,7 @@
     return d;
   }
 
+  var owlVaqt = 0;      // ro'yxat oxirgi marta qachon olingan
   function owlApi(action, extra, done) {
     var body = { action: action };
     if (extra) { for (var k in extra) { body[k] = extra[k]; } }
@@ -186,6 +187,7 @@
     hpPost(API_POCHTA, body).then(function (r) { return r.json(); })
       .then(function (res) {
         if (res && res.ok) { owlSet(res); }
+        if (res && res.ok && (action === "list" || action === "came")) { owlVaqt = Date.now(); }
         done && done(res);
       })["catch"](function () { done && done(null); });
   }
@@ -525,7 +527,7 @@
     });
     // Ilova ochiq turganda ham yangi xat kelishi mumkin
     setInterval(function () { if (!document.hidden && !owlVisible()) { owlApi("list"); } }, 180000);
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) { owlApi("list"); } });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - owlVaqt > 60000) { owlApi("list"); } });      // bir lahza chiqib qaytganda qayta so'ralmaydi
   }
 
   if (document.readyState === "loading") {

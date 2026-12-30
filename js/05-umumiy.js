@@ -4,7 +4,7 @@
    narsani chaqirmang - tekshiruv: tools/tartib.js */
 "use strict";
   /* ---------- ONLAYN ----------
-     Ilova ochiq turganda serverga har 20 soniyada "shu yerdaman" yuboriladi.
+     Ilova ochiq turganda serverga har 30 soniyada "shu yerdaman" yuboriladi.
      Chatdagi onlayn belgisi shunga qaraydi - odam chatga kirmagan bo'lsa ham
      ilovada bo'lsa, onlayn ko'rinadi. Ilova yashirilsa/yopilsa - darhol oflayn.
      text/plain - brauzer oldindan "ruxsat so'rovi" yubormasin (keepalive bilan
@@ -52,7 +52,7 @@
     presencePing(false);
     presenceTimer = setInterval(function () {
       if (!document.hidden) { presencePing(false); }
-    }, 20000);
+    }, 30000);
     document.addEventListener("visibilitychange", function () { presencePing(document.hidden); });
     window.addEventListener("pagehide", function () { presencePing(true); });
   }

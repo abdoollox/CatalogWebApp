@@ -151,6 +151,11 @@
     wand = readLocalWand();
     applyHouse(house);
 
+    // Birinchi ekranga kerakli ikki so'rov (kubok va hamyon) kutubxonanikidan OLDIN yuboriladi.
+    // Mahalliy ko'rikda (Telegram'siz) javob darhol keladi - u avvalgidek, sahifa chizilgandan keyin.
+    var birinchi = !!(tg && tg.initData);
+    if (birinchi) { fetchCup(cupKeldi); initWallet(); }
+
     var settled = false;
     function show(saved) {
       if (settled) { return; }
@@ -178,18 +183,22 @@
     // Ilova ochiq - chatdagi "onlayn" belgisi shunga qaraydi
     presenceStart();
 
+    if (!birinchi) { fetchCup(cupKeldi); initWallet(); }
+  }
+
     // Reyting fon rejimida yuklanadi - kechiksa yoki xato bo'lsa,
     // katalog baribir ochiladi, tasma shunchaki ko'rinmaydi.
-    fetchCup(function () {
+  function cupKeldi() {
       $("cup-back-txt").textContent = T[lang].cupBack;
       $("hall-back-txt").textContent = T[lang].cupBack;
       $("feed-back-txt").textContent = T[lang].cupBack;
       jrRecheck();
       // Kubok kelgach ball ma'lum bo'ladi - xat kartasi shunga qarab chiqadi (filmOlgan)
       try { renderWorldBtn(); } catch (e) {}
+      // Qurilmada fakultet saqlanmagan bo'lsa u faqat shu javobdan bilinadi
+      try { nshLoad(); } catch (e) {}
       // Ilova Xogvartsdan boshlansa - kubok kartasi shu javobdan chiziladi
       hubSoya();
-    });
   }
 
   function initTest() { testBar(); testFreshCheck(); testSarBosh(); testHubBosh(); }
@@ -205,9 +214,8 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { init(); initTest(); initWallet(); });
+    document.addEventListener("DOMContentLoaded", function () { init(); initTest(); });
   } else {
     init();
     initTest();
-    initWallet();
   }

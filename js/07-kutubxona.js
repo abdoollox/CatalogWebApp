@@ -432,7 +432,8 @@
   }
 
   function nshLoad(force) {
-    if (nshAsked && !force) { return; }
+    // Saralanmagan odamga nishonlar ko'rinmaydi - serverda og'ir hisob bekorga qilinmasin; saralangach o'zi so'raladi
+    if (!force && (nshAsked || !hasHouse() || hpErta(nshLoad))) { return; }
     nshAsked = true;
     nshPost({}, function (res) {
       nshData = res;

@@ -64,6 +64,16 @@
     return window.fetch(url, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(b), signal: signal || undefined });
   }
 
+  /* Ilova ochilgan zahoti birinchi ekranga kerak bo'lmagan so'rovlar 3 soniya kutadi (telefon bitta manzilga birdaniga 6 tagina
+     so'rov yuboradi - hamyon va kubok navbatda qolmasin). true - hali erta, fn vaqti kelganda o'zi chaqiriladi. */
+  var HP_BOSHI = Date.now();
+  function hpErta(fn) {
+    var q = HP_BOSHI + 3000 - Date.now();
+    if (q <= 0 || q > 3000) { return false; }
+    if (!fn.kut) { fn.kut = true; setTimeout(function () { fn.kut = false; fn(); }, q + 20); }
+    return true;
+  }
+
   var KEY = TK("watched_movies");
   var LANG_KEY = "pref_lang";
   var HOUSE_KEY = TK("house");
