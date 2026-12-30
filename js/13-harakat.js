@@ -60,7 +60,7 @@
   /* O'TISH: sahifa almashtiradigan tugma bosilganda eski va yangi ko'rinish silliq ulanadi. Bosish bir lahza ushlab turilib,
      o'tish ichida QAYTA yuboriladi - shuning uchun hech bir bo'limning kodi o'zgarmaydi. */
   var vtIch = false, vtHubY = 0;
-  var VT_ICHKARI = ".hx:not(.qulf),.dr-card,.hub-cup,.hub-sq,.hub-dost,.hub-jd-r,.pm-btn,#owl-cat,#hub-owl,#world-btn,#hub-back,.kv-f,.kt-ochish,.nsh-go,.pm-wal";
+  var VT_ICHKARI = ".hx:not(.qulf),.bg-r,.jd-och,.hub-kurs-fb,.hub-pat,.dr-card,.hub-cup,.hub-sq,.hub-dost,.hub-jd-r,.pm-btn,#owl-cat,#hub-owl,#world-btn,#hub-back,.kv-f,.kt-ochish,.nsh-go,.pm-wal";
   var VT_ORTGA = ".back-btn,.hub-ic[id$=-back]";
   function vtInit() {
     if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion:reduce)").matches || (navigator.deviceMemory && navigator.deviceMemory < 3)) { return; }
