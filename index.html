@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="css/y-xogvarts.css?v=02d22881">
 <link rel="stylesheet" href="css/y-xonalar.css?v=7aa91c00">
 <link rel="stylesheet" href="css/y-darslar.css?v=4cebdecb">
-<link rel="stylesheet" href="css/y-oyinlar.css?v=1d06d111">
+<link rel="stylesheet" href="css/y-oyinlar.css?v=908fc84a">
 <link rel="stylesheet" href="css/y-turnir.css?v=5fd1e113">
 </head>
 <body>
@@ -992,6 +992,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
         <h1 id="gr-title"></h1>
       </div>
       <span></span>
+      <div class="hk-yol" id="gr-yol" aria-hidden="true"></div>
     </div>
     <div id="gr-stage"></div>
   </div>
@@ -1005,6 +1006,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
         <h1 id="trn-title"></h1>
       </div>
       <span></span>
+      <div class="hk-yol" id="trn-yol" aria-hidden="true"></div>
     </div>
     <div id="trn-stage"></div>
   </div>
@@ -1162,8 +1164,17 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
   </div>
 
   <div id="scr-hat" class="screen hidden">
+    <div class="hub-head">
+      <button class="hub-ic" id="hat-back" type="button"></button>
+      <div class="hub-ttl">
+        <span class="kicker" id="hat-kick"></span>
+        <h1 id="hat-title"></h1>
+      </div>
+      <span></span>
+      <div class="hk-yol" id="hat-yol" aria-hidden="true"></div>
+    </div>
     <div class="hat-wrap">
-      <div id="hat-km"></div>
+      <div id="hat-km" class="hk"></div>
       <div class="hat-mark" id="hat-mark">?</div>
       <span class="hat-top" id="hat-top"></span>
       <span class="hat-mid" id="hat-mid"></span>
@@ -1905,9 +1916,9 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/07-kitoblar.js?v=06a07af9"></script>
 <script src="js/07-kitob-matn.js?v=f838df33"></script>
 <script src="js/07-odam.js?v=80456dd6"></script>
-<script src="js/08-saralash.js?v=8e746ca8"></script>
-<script src="js/09-sehrli-olam.js?v=9294309f"></script>
-<script src="js/09-darslar.js?v=ff90ec4a"></script>
+<script src="js/08-saralash.js?v=00af34c7"></script>
+<script src="js/09-sehrli-olam.js?v=91bb5e7a"></script>
+<script src="js/09-darslar.js?v=3402075e"></script>
 <script src="js/09-issiqxona.js?v=f55af40d"></script>
 <script src="js/09-duel.js?v=9ba7f887"></script>
 <script src="js/09-viktorina.js?v=6ebd0d08"></script>

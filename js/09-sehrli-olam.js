@@ -775,6 +775,10 @@
     trBoard: { uz: "Poyezdga chiqish", ru: "Сесть в поезд", en: "Board the train" },
     trOn: { uz: "Bekatgacha borish", ru: "Ехать до станции", en: "Ride to the station" },
     trIn: { uz: "Qasrga kirish", ru: "Войти в замок", en: "Enter the castle" },
+    lntOldin: { uz: "Oldingi javobni o'zgartirish", ru: "Изменить прошлый ответ", en: "Change my last answer" },
+    hkSavol: { uz: "Savol %a / %b", ru: "Вопрос %a / %b", en: "Question %a / %b" },
+    ptJoy: { uz: "Himoya darsi", ru: "Урок защиты", en: "Defence class" },
+    ptNom: { uz: "Patronus", ru: "Патронус", en: "Patronus" },
     lntCh: { uz: "Javobni o'zgartirish", ru: "Изменить ответ", en: "Change answer" },
     gzHear: { uz: "Qalpoq qarorini eshitish", ru: "Услышать решение шляпы", en: "Hear the Hat's decision" },
     ltRe: { uz: "Qayta ko'rish", ru: "Посмотреть снова", en: "Watch again" },
@@ -1295,7 +1299,10 @@
   }
 
   // ---------------------------------------------------------------- maktub
+  var ltVaqt = 0;               // maktub ochilgan payt: ustma-ust bosilgan ikkinchi barmoq darhol keyingi joyga olib ketmasin
+  function ltErta() { return Date.now() - ltVaqt < 450; }
   function openLetter(readOnly) {
+    ltVaqt = Date.now();
     // Qayta o'qish (readOnly) emas, haqiqiy yo'l boshlanishi - voronkaning
     // birinchi qadami. Davom etganlar "alley" bilan ajraladi.
     if (!readOnly) { onbStep("letter"); }
@@ -1456,6 +1463,7 @@
       if ((on || st.done) && st.sub) { tx.appendChild(jrEl("span", "lt-st-s", st.sub)); }
       el.appendChild(tx);
       el.onclick = function () {
+        if (ltErta()) { return; }
         if (on) { jrSet(LETTER_KEY); st.go(); return; }
         if (st.re) { jrQayta = true; closeLetter(); try { closeOwl(); } catch (e) {} st.re(); return; }
         if (st.done) { return; }
@@ -1481,6 +1489,7 @@
       // Tugma qayerga olib borishini aytadi; birinchi qadamda - "Diagon xiyoboniga yo'l olish"
       go.textContent = walHas("vault") ? jrNextLabel() : al("go");
       go.onclick = function () {
+        if (ltErta()) { return; }
         jrSet(LETTER_KEY);
         next.go();
       };
@@ -1568,81 +1577,53 @@
     jrHideAll();
     $("scr-vault").classList.remove("hidden");
     $("gr-back").innerHTML = hubSvg(AL_ICONS.back);
+    $("gr-back").setAttribute("aria-label", al("title"));
     $("gr-kick").textContent = al("grKick");
     $("gr-title").textContent = al("grTitle");
     try { window.scrollTo(0, 0); } catch (e) {}
     var st = $("gr-stage");
-    st.className = "grk";
+    st.className = "hk";
     st.innerHTML = "";
     if (walHas("vault") && !jrQayta) { grVault(false); return; }
     GR_IMG.forEach(function (u) { var im = new Image(); im.src = rasmTez(u)[0]; });
-    grPanel(0, al("grP1"));
-    grBtn(al("grGo"), function () {
-      grPanel(1, al("grP2"));
-      grBtn(al("grGo2"), function () {
-        grPanel(2, al("grP3"));
-        grBtn(al("grOpen"), function (b) {
+    hkTugma(grSahna(0, al("grP1")), al("grGo"), function () {
+      hkTugma(grSahna(1, al("grP2")), al("grGo2"), function () {
+        hkTugma(grSahna(2, al("grP3")), al("grOpen"), function (b) {
+          if (jrQayta) { b.disabled = true; grVault(true); return; }
           b.disabled = true;
-          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
-          if (jrQayta) { grVault(true); return; }
+          b.classList.add("kut");
           walSorov("vault", null, function (res) {
+            b.classList.remove("kut");
+            if ($("scr-vault").classList.contains("hidden")) { return; }
             if (!walOtdi(res)) { b.disabled = false; return; }
+            try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
             onbStep("gringotts");
             grVault(true);
           });
-        }, true);
+        }, "", true);
       });
     });
   }
 
-  // Bitta sahna: rasm + ostidagi hikoya yozuvi
-  function grPanel(i, text) {
-    var st = $("gr-stage");
-    var f = jrEl("figure", "grk-p" + (i % 2 ? " grk-r" : ""));
-    var im = document.createElement("img");
-    im.alt = "";
-    f.appendChild(im);
-    imgTry(im, rasmTez(GR_IMG[i]));
-    f.appendChild(jrEl("span", "grk-n", String(i + 1)));
-    var c = jrEl("figcaption", "grk-c", text);
-    f.appendChild(c);
-    st.appendChild(f);
-    if (st.children.length > 1) {
-      setTimeout(function () {
-        try { f.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
-      }, 60);
-    }
-    return c;
-  }
-
-  // Sahna ostidagi tugma: bosilganda o'zi yo'qoladi va keyingi sahna ochiladi
-  function grBtn(text, fn, qolsin) {
-    var st = $("gr-stage");
-    var b = jrEl("button", "tr-go grk-go", text);
-    b.type = "button";
-    b.onclick = function () {
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
-      if (!qolsin) { st.removeChild(b); }
-      fn(b);
-    };
-    st.appendChild(b);
-    return b;
+  // Bitta sahna (hk* dvigateli - js/08-saralash.js) va tepadagi yo'l chizig'i
+  function grSahna(i, text, cls) {
+    var sh = hkSahna($("gr-stage"), { rasm: GR_IMG[i], matn: text, cls: cls });
+    hkYol("gr-yol", i + 1, GR_IMG.length);
+    if ($("gr-stage").children.length > 1) { hkOt(sh.s); }
+    return sh;
   }
 
   // Oxirgi sahna: ochiq xona va galleonlar (qayta kirganda faqat shu ko'rinadi)
   function grVault(yangi) {
     grStop();
-    var st = $("gr-stage");
-    var eski = st.querySelector(".grk-go");
-    if (eski) { st.removeChild(eski); }
-    var c = grPanel(3, "");
-    var jami = walSum();
+    var sh = grSahna(3, "", "hk-xazina"), c = sh.ich, jami = walSum();
+    if (!yangi) { hkYol("gr-yol", 0, 0); }
     var sum = jrEl("div", "gr-sum", yangi ? "0" : String(jami));
     var num = sum.firstChild;
     sum.appendChild(jrEl("small", "", al("grGot")));
     // Qayta ko'rishda xonasi yo'q (eski) odamga "0 galleon" ko'rsatilmaydi
     if (!(jrQayta && !walHas("vault"))) { c.appendChild(sum); }
-    c.appendChild(jrEl("span", "grk-t", al("grDone")));
+    c.appendChild(jrEl("p", "hk-m qisqa", al("grDone")));
     if (yangi && jami > 0) {
       // Tangalar sanaladi: 0 dan jamigacha
       var n = 0;
@@ -1653,15 +1634,10 @@
       }, Math.max(30, Math.round(1300 / jami)));
     }
     var narx = wal && wal.prices && wal.prices.wand;
-    if (narx && !jrWandNow() && !jrQayta) {
-      st.appendChild(jrEl("p", "tr-note grk-note", al("grWand").replace("{n}", narx)));
-    }
+    if (narx && !jrWandNow() && !jrQayta) { c.appendChild(jrEl("p", "hk-izoh", al("grWand").replace("{n}", narx))); }
     // Ish bitdi - maktubdagi ro'yxatga qaytiladi, odam u yerdan o'zi davom etadi
     // (egasi, 2026-10-03: uzluksiz o'tish shoshirib qo'ydi).
-    var b = jrEl("button", "tr-go grk-go", al("ltBack"));
-    b.type = "button";
-    b.onclick = jrHome;
-    st.appendChild(b);
+    hkTugma(sh, al("ltBack"), jrHome);
     if (yangi) { renderWorldBtn(); }
   }
 
@@ -1673,34 +1649,13 @@
   // Komiks kabi: sahnalar odam bosganda birin-ketin ochiladi (rasmlar img/yol/pl1..5.jpg)
   var TR_IMG = ["img/yol/pl1.jpg", "img/yol/pl2.jpg", "img/yol/pl3.jpg", "img/yol/pl4.jpg", "img/yol/pl5.jpg"];
 
-  function trPanel(i, text) {
-    var st = $("trn-stage");
-    var f = kmPanel(TR_IMG[i], i + 1, text, i % 2);
-    st.appendChild(f);
-    if (i > 0) {
-      setTimeout(function () {
-        try { f.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
-      }, 60);
-    }
-  }
-
-  // Sahna ostidagi tugma (ixtiyoriy izoh bilan); keyingi sahna ochilganda ikkalasi ham yo'qoladi
-  function trBtn(text, fn, izoh) {
-    var st = $("trn-stage");
-    if (izoh) { st.appendChild(jrEl("p", "tr-note grk-note", izoh)); }
-    var b = jrEl("button", "tr-go grk-go", text);
-    b.type = "button";
-    b.onclick = function () {
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
-      fn(b);
-    };
-    st.appendChild(b);
-  }
-
-  function trClear() {
-    var st = $("trn-stage");
-    var eski = st.querySelectorAll(".grk-go, .grk-note");
-    for (var i = 0; i < eski.length; i++) { st.removeChild(eski[i]); }
+  // Sahna va uning tugmasi; tugma ustida ixtiyoriy izoh
+  function trSahna(i, text, tugma, fn, izoh, qolsin) {
+    var sh = hkSahna($("trn-stage"), { rasm: TR_IMG[i], matn: text });
+    if (izoh) { sh.ich.appendChild(jrEl("p", "hk-izoh", izoh)); }
+    hkYol("trn-yol", i + 1, TR_IMG.length);
+    hkTugma(sh, tugma, fn, "", qolsin);
+    if (i > 0) { hkOt(sh.s); }
   }
 
   function openTrain() {
@@ -1715,21 +1670,23 @@
     $("trn-kick").textContent = al("s2p");
     $("trn-title").textContent = al("s2t");
     var stage = $("trn-stage");
-    stage.className = "grk";
+    stage.className = "hk";
     stage.innerHTML = "";
     TR_IMG.forEach(function (u) { try { (new Image()).src = rasmTez(u)[0]; } catch (e) {} });
     var lines = TR_LINES[lang] || TR_LINES.uz;
     var bilet = walHas("ticket") && !jrQayta;     // qayta ko'rishda Xagrid sahnasi yana ko'rsatiladi
 
     // 1) Kings Kross: bilet alohida ekran emas - Xagrid uni shu yerda beradi
-    trPanel(0, bilet ? al("trP1") : al("tkSay"));
-    trBtn(bilet ? al("trGo") : al("trTake"), function (b) {
-      if (bilet || jrQayta) { poyezd(); return; }
+    trSahna(0, bilet ? al("trP1") : al("tkSay"), bilet ? al("trGo") : al("trTake"), function (b) {
       b.disabled = true;
+      if (bilet || jrQayta) { poyezd(); return; }
+      b.classList.add("kut");
       // "wand" - tayoqcha qo'lda: xarid so'rovi yo'lda yo'qolgan bo'lsa, server uni shu yerda yozib qo'yadi
       walSorov("ticket", "wand", function (res) {
-        b.disabled = false;
+        b.classList.remove("kut");
+        if ($("scr-train").classList.contains("hidden")) { return; }
         if (!walOtdi(res)) {
+          b.disabled = false;
           if (res && (res.error === "tayoqcha" || res.error === "vault")) { jrHome(); }
           return;
         }
@@ -1737,34 +1694,20 @@
         renderWorldBtn();
         poyezd();
       });
-    }, bilet ? al("trP2") : al("trP1"));
+    }, bilet ? al("trP2") : al("trP1"), true);
 
     // 2) Devor ortida - qirmizi paravoz
-    function poyezd() {
-      trClear();
-      trPanel(1, lines[0] + " " + lines[1]);
-      trBtn(al("trBoard"), kupe);
-    }
+    function poyezd() { trSahna(1, lines[0] + " " + lines[1], al("trBoard"), kupe); }
     // 3) Kupe: deraza ortida tog'lar, shirinlik aravachasi
-    function kupe() {
-      trClear();
-      trPanel(2, lines[2]);
-      trBtn(al("trOn"), kol);
-    }
+    function kupe() { trSahna(2, lines[2], al("trOn"), kol); }
     // 4) Qora ko'l va qayiqlar
-    function kol() {
-      trClear();
-      trPanel(3, lines[3] + " " + lines[4]);
-      trBtn(al("trIn"), zal);
-    }
+    function kol() { trSahna(3, lines[3] + " " + lines[4], al("trIn"), zal); }
     // 5) Katta zal: yo'l shu yerda tugaydi, saralanish - maktubdagi keyingi qadam
     function zal() {
-      trClear();
       if (!jrQayta) { jrSet(TRAIN_KEY); onbStep("train"); }
       $("trn-kick").textContent = al("s3p");
       $("trn-title").textContent = al("s3t");
-      trPanel(4, lines[5]);
-      trBtn(al("ltBack"), jrHome, al("arrS"));
+      trSahna(4, lines[5], al("ltBack"), jrHome, al("arrS"));
       try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
     }
   }
