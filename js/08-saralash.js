@@ -922,28 +922,41 @@
   }
 
   // Serverdagi qiymat asosiy: boshqa qurilmada olingan bo'lsa shu yerga ham keladi
-  function patApi(body, done) {
+  function patApi(body, done, xato) {
     var init = "";
     try { init = (tg && tg.initData) || ""; } catch (e) {}
-    if (!init || !window.fetch) { return; }
+    if (!init || !window.fetch) { if (xato) { xato(); } return; }
     window.fetch(API_PATRONUS, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": init },
                                  body: JSON.stringify(body || {}) })
       .then(function (r) { return r.json(); })
-      .then(function (res) { if (res && res.ok && done) { done(res); } })["catch"](function () {});
+      .then(function (res) { if (!res || !res.ok) { throw new Error("patronus"); } if (done) { done(res); } })["catch"](function () { if (xato) { xato(); } });
   }
 
-  var patAsked = false;
-  function patLoad() {
-    if (patAsked) { return; }
+  // patHol: "" - so'ralyapti, "bor" - server javob berdi (yoki shu qurilmada ma'lum), "xato" - aloqa yo'q.
+  // Javob kelmaguncha «Patronusingizni chaqiring» deyilmaydi: Patronusi bor o'quvchiga noto'g'ri gap bo'lardi.
+  var patAsked = false, patXatoVaqt = 0, patHol = patronus || !(tg && tg.initData) ? "bor" : "";
+  function patLoad(tayyor) {
+    if (patAsked || (!tayyor && Date.now() - patXatoVaqt < 15000)) { return; }      // aloqa yo'q paytda ketma-ket so'ralmasin (o'quvchi o'zi bossa - darrov)
     patAsked = true;
+    if (patHol === "xato") { patHol = ""; }
     patApi({}, function (res) {
-      if (res.code && res.code !== patronus) { patSet(res.code); patPaint(); }
+      var yangi = patHol !== "bor";
+      patHol = "bor";
+      if (res.code && res.code !== patronus) { patSet(res.code); yangi = true; }
+      if (yangi) { patPaint(); }
+      if (tayyor) { tayyor(); }
+      if (res.code) { return; }
       // Shu qurilmada olingan, lekin serverga yetmagan bo'lsa - qayta yuboramiz
-      else if (!res.code && patronus) { patApi({ code: patronus }, function () {}); }
+      if (patronus) { patApi({ code: patronus }); }
+    }, function () {
+      patAsked = false;
+      patXatoVaqt = Date.now();            // keyingi ochilishda qayta so'raladi
+      if (patHol !== "bor") { patHol = "xato"; patPaint(); }
+      if (tayyor) { showToast(dqX().xato, "err"); }
     });
   }
 
-  function patCan() { return !!validHouse(cupMe().house || house) && !patronus; }
+  function patCan() { return !!validHouse(cupMe().house || house) && !patronus && patHol === "bor"; }
 
   var QUEST_PATRONUS = {
     id: "patronus",
@@ -959,6 +972,7 @@
 
   var patHub = false;           // Xogvarts bosh sahifasidan boshlandimi («ortga» shu yerga qaytaradi)
   function startPatronus() {
+    if (patHol !== "bor") { patLoad(function () { if (patCan()) { startPatronus(); } }); return; }
     if (!patCan()) { return; }
     var x = patX();
     testAsk(x.ask, function () {

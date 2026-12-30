@@ -68,7 +68,7 @@
           prizes: function (a, b, c, d) { return "1-o'rin +" + a + " · 2-o'rin +" + b + " · 3-o'rin +" + c + " · 4–10-o'rin +" + d + " ball"; },
           rule: function (s) { return "Vaqt «Boshlash» bosilgandan hisoblanadi. Har xato +" + s + " soniya. Eng yaxshi urinishingiz hisobga olinadi."; },
           topT: "Bugungi jadval", topNone: "Hali hech kim qatnashmadi — birinchi bo'ling!", yest: "Kechagi g'oliblar",
-          yestMe: function (n, p) { return "Siz kecha " + n + "-o'rin" + (p ? " · +" + p + " ball" : ""); }, sec: function (ms) { return (ms / 1000).toFixed(1) + " s"; },
+          yestMe: function (n, p) { return "Siz kecha " + n + "-o'rin" + (p ? " · +" + p + " ball" : ""); }, sec: function (ms) { return dqSon((ms / 1000).toFixed(1)) + " s"; },
           leftT: function (h, m) { return "Tugashiga " + (h ? h + " soat " : "") + m + " daqiqa qoldi"; }, ptsW: "ball", meK: "Sizning natijangiz", meBest: "Eng yaxshi natijangiz",
           you: "siz", resT: function (t) { return "Natijangiz: " + t; }, resBest: function (t) { return "Eng yaxshi natijangiz: " + t; }, saqlandi: "Natijangiz saqlandi",
           bellBack: "Jadvalga qaytish", timer: "Vaqt ketyapti",
@@ -137,7 +137,7 @@
           qobZaif: function (nom) { return "Eng ko'p o'sish imkoni: " + nom; }, qobGo: function (fan) { return "«" + fan + "» darsiga o'tish"; }, qobEsl: "Qobiliyatlaringiz profilingizda boshqa sehrgarlarga ham ko'rinadi.",
           rekTileS: "Xatosiz kim uzoqqa boradi", rekHomeS: "Fanni tanlang. Bu yerda tezlik emas, chidam muhim: birinchi xatoda o'yin tugaydi. Kun oxirida har fanning birinchi uch rekordchisi ball oladi.", rekPrize: function (p) { return "Har kuni yarim tunda rekordchilarga ball: 1-o'rin +" + p[0] + ", 2-o'rin +" + p[1] + ", 3-o'rin +" + p[2] + "."; }, fnBell: "Bugungi bellashuv", fnRek: "Rekord", navHome: "Bosh sahifa", navMen: "Men", navChat: "Chat", pmQrS: function (n) { return n ? n + " ta maxluq" : "Maxluqlar darsidan olinadi"; },
           rekTag: "Xatosiz kim uzoqqa boradi?", rekQ1: "Birinchi xatoda o'yin tugaydi", rekQ2: "Eng yaxshi natijangiz jadvalda qoladi. Natija teng bo'lsa, oxirgi yetgan yuqorida turadi",
-          rekPzT: "Kunlik sovrin · har kuni yarim tunda", rekPzO: "-o'rin", rekPzB: "ball",
+          rekPzT: "Kunlik sovrin · har kuni yarim tunda",
           bhKut: "bugun kutilayotgan ball", bhQat: "qatnashdingiz", bhVaqt: function (s, d) { return "Tugashiga " + s + " soat " + d + " daqiqa"; },
           bhYana: function (n, m) { return "Yana " + n + " ta bellashuv kutmoqda — har biri +" + m + " gacha"; }, bhHamma: "Bugun hamma bellashuvda qatnashdingiz",
           bhYaqin: function (fan, n) { return fan + ": ballga " + n + " pog'ona qoldi"; }, bhGacha: "gacha", bhHozir: "hozircha",
@@ -172,7 +172,7 @@
           prizes: function (a, b, c, d) { return "1-е место +" + a + " · 2-е +" + b + " · 3-е +" + c + " · 4–10-е +" + d + " очков"; },
           rule: function (s) { return "Время идёт с нажатия «Начать». Каждая ошибка +" + s + " с. Засчитывается лучшая попытка."; },
           topT: "Таблица дня", topNone: "Пока никто не участвовал — будьте первым!", yest: "Вчерашние победители",
-          yestMe: function (n, p) { return "Вчера вы на " + n + "-м месте" + (p ? " · +" + p + " очков" : ""); }, sec: function (ms) { return (ms / 1000).toFixed(1) + " с"; },
+          yestMe: function (n, p) { return "Вчера вы на " + n + "-м месте" + (p ? " · +" + p + " очков" : ""); }, sec: function (ms) { return dqSon((ms / 1000).toFixed(1)) + " с"; },
           leftT: function (h, m) { return "До конца " + (h ? h + " ч " : "") + m + " мин"; }, ptsW: "очков", meK: "Ваш результат", meBest: "Ваш лучший результат",
           you: "вы", resT: function (t) { return "Ваш результат: " + t; }, resBest: function (t) { return "Лучший результат: " + t; }, saqlandi: "Результат сохранён",
           bellBack: "К таблице", timer: "Время идёт",
@@ -238,7 +238,7 @@
           qobZaif: function (nom) { return "Больше всего можно вырасти: " + nom; }, qobGo: function (fan) { return "К уроку «" + fan + "»"; }, qobEsl: "Ваши способности видны другим волшебникам в вашем профиле.",
           rekTileS: "Кто пройдёт дальше без ошибок", rekHomeS: "Выберите предмет. Здесь важна не скорость, а выдержка: игра заканчивается на первой ошибке. В конце дня трое лучших по каждому предмету получают очки.", rekPrize: function (p) { return "Каждую полночь рекордсмены получают очки: 1-е место +" + p[0] + ", 2-е +" + p[1] + ", 3-е +" + p[2] + "."; }, fnBell: "Состязание дня", fnRek: "Рекорд", navHome: "Главная", navMen: "Я", navChat: "Чат", pmQrS: function (n) { return n ? "Существ: " + n : "Появляются на уроках ухода"; },
           rekTag: "Кто пройдёт дальше без ошибок?", rekQ1: "Игра заканчивается на первой ошибке", rekQ2: "Ваш лучший результат остаётся в таблице. При равном результате выше тот, кто достиг его последним",
-          rekPzT: "Ежедневный приз · каждый день в полночь", rekPzO: " место", rekPzB: "очк.",
+          rekPzT: "Ежедневный приз · каждый день в полночь",
           bhKut: "ожидаемые очки за сегодня", bhQat: "участий", bhVaqt: function (s, d) { return "До конца " + s + " ч " + d + " мин"; },
           bhYana: function (n, m) { return "Ещё состязаний: " + n + " — в каждом до +" + m; }, bhHamma: "Сегодня вы участвовали во всех состязаниях",
           bhYaqin: function (fan, n) { return fan + ": до очков " + n + " мест"; }, bhGacha: "до", bhHozir: "пока",
@@ -274,7 +274,7 @@
           prizes: function (a, b, c, d) { return "1st +" + a + " · 2nd +" + b + " · 3rd +" + c + " · 4th–10th +" + d + " points"; },
           rule: function (s) { return "The clock starts when you press Start. Each mistake adds " + s + " seconds. Your best attempt counts."; },
           topT: "Today's table", topNone: "Nobody has taken part yet — be the first!", yest: "Yesterday's winners",
-          yestMe: function (n, p) { return "Yesterday you were " + n + (p ? " · +" + p + " points" : ""); }, sec: function (ms) { return (ms / 1000).toFixed(1) + " s"; },
+          yestMe: function (n, p) { return "Yesterday you were " + n + (p ? " · +" + p + " points" : ""); }, sec: function (ms) { return dqSon((ms / 1000).toFixed(1)) + " s"; },
           leftT: function (h, m) { return "Ends in " + (h ? h + " h " : "") + m + " min"; }, ptsW: "points", meK: "Your result", meBest: "Your best result",
           you: "you", resT: function (t) { return "Your result: " + t; }, resBest: function (t) { return "Your best: " + t; }, saqlandi: "Your result was saved",
           bellBack: "Back to the table", timer: "The clock is running",
@@ -340,7 +340,7 @@
           qobZaif: function (nom) { return "Most room to grow: " + nom; }, qobGo: function (fan) { return "Go to " + fan; }, qobEsl: "Other wizards can see your abilities in your profile.",
           rekTileS: "Who gets furthest without a mistake", rekHomeS: "Pick a subject. This is about endurance, not speed: the game ends on your first mistake. At the end of each day the top three in every subject earn points.", rekPrize: function (p) { return "Every midnight the record holders earn points: 1st +" + p[0] + ", 2nd +" + p[1] + ", 3rd +" + p[2] + "."; }, fnBell: "Today's contest", fnRek: "Record", navHome: "Home", navMen: "Me", navChat: "Chat", pmQrS: function (n) { return n ? n + " creatures" : "Earned in Care of Magical Creatures"; },
           rekTag: "Who gets furthest without a mistake?", rekQ1: "The game ends on your first mistake", rekQ2: "Your best result stays on the table. On a tie, whoever reached it last ranks higher",
-          rekPzT: "Daily prize · every day at midnight", rekPzO: " place", rekPzB: "pts",
+          rekPzT: "Daily prize · every day at midnight",
           bhKut: "points expected today", bhQat: "entered", bhVaqt: function (s, d) { return s + " h " + d + " min left"; },
           bhYana: function (n, m) { return n + " more contests waiting — up to +" + m + " each"; }, bhHamma: "You entered every contest today",
           bhYaqin: function (fan, n) { return fan + ": " + n + " places from points"; }, bhGacha: "up to", bhHozir: "so far",
@@ -364,23 +364,25 @@
   var DQ_TX = {
     uz: { bosh: function (n) { return n + "-darsni boshlash"; }, tez: function (n) { return n + "-dars"; }, fanlar: "To'qqiz fan", topsh: "Bugungi topshiriq",
           qat: "Qatnashgansiz", bob: function (a, b) { return a + "–" + b + "-darslar"; }, xato: "Ma'lumot kelmadi. Internetni tekshirib, qayta urinib ko'ring.",
-          hisob: "Natijangiz hisoblanmoqda…", saqXato: "Natija saqlanmadi. Internetni tekshirib, qayta yuboring.", saqla: "Natijani saqlash", yana: function (n) { return "Yana urinish · " + n + " ta qoldi"; },
+          hisob: "Natijangiz hisoblanmoqda…", saqXato: "Natija saqlanmadi. Internetni tekshirib, qayta yuboring.", saqVaqt: "Shoshiling: kutilgan vaqt natijangizga qo'shilishi mumkin.", saqla: "Natijani saqlash", yana: function (n) { return "Yana urinish · " + n + " ta qoldi"; },
           kutB: function (n) { return "Hozircha +" + n + " ball"; }, kutY: "Birinchi o'ntalik ball oladi", rek: "Endi rekord o'rnating", yangi: "Yangi:", bugun: "Mavzu:",
           tanla: "Vaziyatni o'qing va mos afsunni tanlang" },
     ru: { bosh: function (n) { return "Начать урок " + n; }, tez: function (n) { return "Урок " + n; }, fanlar: "Девять предметов", topsh: "Задание дня",
           qat: "Вы участвовали", bob: function (a, b) { return "Уроки " + a + "–" + b; }, xato: "Данные не пришли. Проверьте интернет и попробуйте ещё раз.",
-          hisob: "Считаем ваш результат…", saqXato: "Результат не сохранён. Проверьте интернет и отправьте снова.", saqla: "Сохранить результат", yana: function (n) { return "Ещё попытка · осталось " + n; },
+          hisob: "Считаем ваш результат…", saqXato: "Результат не сохранён. Проверьте интернет и отправьте снова.", saqVaqt: "Поторопитесь: время ожидания может добавиться к результату.", saqla: "Сохранить результат", yana: function (n) { return "Ещё попытка · осталось " + n; },
           kutB: function (n) { return "Пока +" + n + " " + dqBall(n); }, kutY: "Очки получает первая десятка", rek: "Теперь поставьте рекорд", yangi: "Новое:", bugun: "Тема:",
           tanla: "Прочитайте ситуацию и выберите заклинание" },
     en: { bosh: function (n) { return "Start lesson " + n; }, tez: function (n) { return "Lesson " + n; }, fanlar: "Nine subjects", topsh: "Today's task",
           qat: "Already entered", bob: function (a, b) { return "Lessons " + a + "–" + b; }, xato: "Nothing came back. Check your connection and try again.",
-          hisob: "Working out your result…", saqXato: "Your result was not saved. Check your connection and send it again.", saqla: "Save the result", yana: function (n) { return "Try again · " + n + " left"; },
+          hisob: "Working out your result…", saqXato: "Your result was not saved. Check your connection and send it again.", saqVaqt: "Be quick: the waiting time may be added to your result.", saqla: "Save the result", yana: function (n) { return "Try again · " + n + " left"; },
           kutB: function (n) { return "+" + n + " " + dqBall(n) + " so far"; }, kutY: "The top ten earn points", rek: "Now set a record", yangi: "New:", bugun: "Topic:",
           tanla: "Read the situation and pick the right spell" }
   };
   // «ball» so'zi songa mos: 1 очко, 2 очка, 5 очков
   function dqBall(n) { return lang === "ru" ? (n % 10 === 1 && n % 100 !== 11 ? "очко" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20) ? "очка" : "очков") : lang === "en" ? (n === 1 ? "point" : "points") : "ball"; }
   function dqX() { return DQ_TX[lang] || DQ_TX.uz; }
+  // Kasr son: o'zbek va rus tilida vergul (60,4), ingliz tilida nuqta (60.4)
+  function dqSon(n) { return lang === "en" ? String(n) : String(n).replace(".", ","); }
   // Fan yo'lining boblari: har bobda nechta dars va unda nima o'zgaradi (qoidalar - har o'yinning Plan funksiyasida)
   var DQ_BOB = {
     tarix: { n: 12, t: [] },
@@ -1023,7 +1025,7 @@
       var d = drEl("span", "bl-pz o" + (i + 1));
       d.appendChild(drEl("i", "", String(i + 1)));
       d.appendChild(drEl("b", "", "+" + ball));
-      d.appendChild(drEl("small", "", (i + 1) + x.rekPzO + " · " + x.rekPzB));
+      d.appendChild(drEl("small", "", dqBall(ball)));
       pz.appendChild(d);
     });
     $("rk-me").classList.toggle("yoq", !r.all);
@@ -1174,11 +1176,11 @@
     var dots = $("bl-dots");
     dots.innerHTML = "";
     for (var k = 0; k < (c.max || 3); k++) { dots.appendChild(drEl("i", k < (c.tries || 0) ? "on" : "")); }
-    $("bl-dots-l").textContent = qoldi > 0 ? x.tries(qoldi) : x.bellNo;
+    $("bl-dots-l").textContent = qoldi > 0 ? x.tries(qoldi) : "";      // tugaganini pastdagi tugma aytadi
     var go = $("bl-go");
     go.textContent = qoldi > 0 ? x.bellGo : x.bellNo;
     go.disabled = qoldi < 1;
-    $("bl-rule").textContent = x.rule(Math.round(((c && c.penalty) || 3000) / 100) / 10);      // jarima serverdan (tarixda 10 s)
+    $("bl-rule").textContent = x.rule(dqSon(Math.round(((c && c.penalty) || 3000) / 100) / 10));      // jarima serverdan (tarixda 10 s)
 
     // Jadval: birinchi uchlik shohsupada, qolganlari ro'yxatda
     $("bl-top-t").textContent = x.topT + (c.n ? " · " + c.n : "");
@@ -1256,13 +1258,13 @@
     bl = null;
     clearTimeout(b.tm);
     dqKutish(box, b.fan);
-    var body = { finish: b.fan, xato: b.xato, answers: b.answers, cms: Date.now() - b.t0 }, urindi = 0;
+    var body = { finish: b.fan, xato: b.xato, answers: b.answers, cms: Date.now() - b.t0 }, urindi = 0, qayta = false;
     function yubor() {
       urindi++;
       drPost(body, function (res) {
         if (!res && urindi < 3) { setTimeout(yubor, 1500 * urindi); return; }
         // Qayta yuborishda «boshlanmagan» - demak birinchi so'rov serverga yetgan, natija saqlangan
-        if (res && !res.ok && res.error === "not_started" && urindi > 1) { res = { ok: true, saved: true, lessons: res.lessons }; }
+        if (res && !res.ok && res.error === "not_started" && (urindi > 1 || qayta)) { res = { ok: true, saved: true, lessons: res.lessons }; }
         tayyor(res);
       });
     }
@@ -1271,7 +1273,7 @@
       var yaxshi = !!(res && res.ok), y = dqX(), c = drData && drData[b.fan] && drData[b.fan].contest, qoldi = c ? Math.max(0, (c.max || 3) - (c.tries || 0)) : 0, ball = blBall(c);
       dqNatija(box, b.fan, !yaxshi ? "xafa" : ball ? "zor" : "yaxshi");
       box.appendChild(drEl("small", "af-baho-k", x.bellOf(drFan(b.fan).nom[lang])));
-      if (!yaxshi) { box.appendChild(drEl("p", "dr-res-t", res ? x.fail : y.saqXato)); }
+      if (!yaxshi) { box.appendChild(drEl("p", "dr-res-t", res ? x.fail : y.saqXato)); if (!res) { box.appendChild(drEl("small", "dr-res-s", y.saqVaqt)); } }
       else {
         box.appendChild(drEl("b", "dq-son", res.saved ? (c.ms ? x.sec(c.ms) : x.saqlandi) : x.sec(res.ms)));
         if (res.saved) { box.appendChild(drEl("small", "dr-res-s", x.saqlandi)); }
@@ -1287,7 +1289,7 @@
       if (!res) {      // aloqa yo'q: natija yo'qolmasin - o'sha so'rov yana yuboriladi
         var sq = drEl("button", "dr-btn", y.saqla);
         sq.type = "button";
-        sq.addEventListener("click", function () { sq.disabled = true; dqKutish(box, b.fan); urindi = 0; yubor(); });
+        sq.addEventListener("click", function () { sq.disabled = true; dqKutish(box, b.fan); urindi = 0; qayta = true; yubor(); });
         box.appendChild(sq);
       }
       var bt = drEl("button", "dr-btn" + (res ? "" : " ikkinchi"), x.bellBack);
@@ -1465,9 +1467,9 @@
      (alohida sahifa) + «…ni ulashish». Tayoqcha: yog'och ta'rifi (WOOD_LORE) → tafsilot sahifasi; Patronus: xarakter →
      xuddi shu sahifa Patronus ko'rinishida (openPatDetail). */
   var PU_TX = {
-    uz: { tan: "Tanlang", chaq: "Chaqiring", wand: "Tayoqcha haqida batafsil", pat: "Patronus haqida batafsil", h1: "Sizning xarakteringiz", h2: "Patronus nima?", h3: "Asarda" },
-    ru: { tan: "Выберите", chaq: "Вызовите", wand: "Подробнее о палочке", pat: "Подробнее о Патронусе", h1: "Ваш характер", h2: "Что такое Патронус?", h3: "В книгах" },
-    en: { tan: "Choose", chaq: "Cast it", wand: "More about the wand", pat: "More about the Patronus", h1: "Your character", h2: "What is a Patronus?", h3: "In the story" }
+    uz: { tan: "Tanlang", chaq: "Chaqiring", kut: "Yuklanmoqda", aloqa: "Qayta urinish", wand: "Tayoqcha haqida batafsil", pat: "Patronus haqida batafsil", h1: "Sizning xarakteringiz", h2: "Patronus nima?", h3: "Asarda" },
+    ru: { tan: "Выберите", chaq: "Вызовите", kut: "Загрузка", aloqa: "Повторить", wand: "Подробнее о палочке", pat: "Подробнее о Патронусе", h1: "Ваш характер", h2: "Что такое Патронус?", h3: "В книгах" },
+    en: { tan: "Choose", chaq: "Cast it", kut: "Loading", aloqa: "Try again", wand: "More about the wand", pat: "More about the Patronus", h1: "Your character", h2: "What is a Patronus?", h3: "In the story" }
   };
   // Har Patronus asarda qanday uchraydi (uz, ru, en) - tafsilot sahifasidagi «Asarda» bo'limi. Yangi Patronus qo'shilsa shu yerga ham yozing.
   var PAT_LORE = {
@@ -1601,6 +1603,8 @@
         nshBox({ x: true, codes: ["x"], srcs: [patImg(patronus)], kick: px.lbl, title: p[lang], text: p["n_" + lang],
                  more: { label: pt.pat, fn: openPatDetail }, more2: { label: px.share, fn: patShare } });
       });
+    } else if (patHol !== "bor") {                  // server hali javob bermagan: «Chaqiring» deyilmaydi (Patronusi bo'lishi mumkin)
+      katak(px.lbl, patImg("mist"), patHol === "xato" ? pt.aloqa : pt.kut, "yoq", function () { patLoad(function () {}); puRender(); });
     } else {
       katak(px.lbl, patImg("mist"), pt.chaq, "yoq", function () {
         nshBox({ x: true, codes: ["x"], srcs: [patImg("mist")], kick: px.lbl, title: px.none, text: px.noneS, more: { label: px.cta, fn: startPatronus } });
@@ -1712,6 +1716,7 @@
     $("tr-kick").textContent = f.nom[lang];
     $("tr-ttl").textContent = f.ust[lang];
     $("tr-today").textContent = x.lvl(n);
+    dqBosh4("tr");
     $("tr-timer").classList.add("hidden");
     $("tr-res").classList.add("hidden");
     $("tr-q").textContent = x.loadQ;
@@ -1732,6 +1737,7 @@
     $("tr-kick").textContent = drFan("tarix").nom[lang];
     $("tr-ttl").textContent = drFan("tarix").ust[lang];
     $("tr-today").textContent = x.rekT;
+    dqBosh4("tr");
     $("tr-timer").classList.add("hidden");
     $("tr-res").classList.add("hidden");
     $("tr-q").textContent = x.loadQ;
@@ -1753,6 +1759,7 @@
       $("tr-kick").textContent = drFan("tarix").nom[lang];
       $("tr-ttl").textContent = drFan("tarix").ust[lang];
       $("tr-today").textContent = x.bell;
+      dqBosh4("tr");
       $("tr-res").classList.add("hidden");
     }
     $("tr-timer").classList.toggle("hidden", !bell);
@@ -2043,6 +2050,7 @@
     $("af-kick").textContent = f.nom[lang];
     $("af-ttl").textContent = f.ust[lang];
     $("af-today").textContent = af.rek ? x.rekT : af.bell ? x.bell : x.lvl(af.n) + (af.mode === "vaz" ? " · " + x.afVazK : af.mode === "zan" ? " · " + x.afZanK : "");
+    dqBosh4("af");
     $("af-res").classList.add("hidden");
     $("af-stage").classList.remove("hidden");
     $("af-show").textContent = x.afShow;
@@ -2692,6 +2700,7 @@
     $("ik-kick").textContent = f.nom[lang];
     $("ik-ttl").textContent = f.ust[lang];
     $("ik-today").textContent = ik.rek ? x.rekT : ik.bell ? x.bell : x.lvl(ik.n) + (bq.yop ? " · " + x.ikImt : "");
+    dqBosh4("ik");
     $("ik-timer").classList.toggle("hidden", !ik.bell);
     $("ik-name").textContent = IK[id][lang] || IK[id].uz;
     $("ik-qanday").classList.toggle("hidden", ik.bell || ik.rek);
@@ -2960,7 +2969,8 @@
     $("hm-kick").textContent = { uz: "Himoya darsi", ru: "Урок защиты", en: "Defence class" }[lang] || f.nom[lang];
     $("hm-ttl").textContent = f.ust[lang];
     $("hm-today").textContent = hm.rek ? x.rekT : hm.bell ? x.bell : x.lvl(hm.n);
-    $("hm-name").textContent = f.nom[lang];
+    dqBosh4("hm");
+    $("hm-name").textContent = "";                 // sarlavhada fan nomi bor; bu yerda faqat xavf nomi turadi
     $("hm-desc").textContent = "";
     $("hm-res").classList.add("hidden");
     $("hm-stage").classList.add("hidden");
@@ -3093,7 +3103,7 @@
     var x = drX(), me = hm, daraja = hm.n, box = $("hm-res");
     clearInterval(hm.tm);
     $("hm-stage").classList.add("hidden");
-    $("hm-name").textContent = drFan("himoya").nom[lang];
+    $("hm-name").textContent = "";
     $("hm-desc").textContent = "";
     if (hm.rek) { rekEnd("himoya", hm.i, box); return; }
     if (hm.bell) { blFinish(box); return; }
@@ -3116,16 +3126,32 @@
      Bot: hpdars.UCHISH_DARS = 36. Bellashuv: shu kungi yo'nalish (urug' - mavzu nomidan), o'tkazilgan halqa va zarba +3 s;
      tez uchgan (ketma-ket halqalar) vaqtdan yutadi. */
   /* Besh o'yinli dars (uchish, maxluq, astro, osimlik, trans) ekranining holati: "kir" - kirish sahnasi, "oyin" - maydon butun ekranda,
-     "" - natija. Kirish va o'yin paytida dars raqami sarlavha ustidagi yozuvga o'tadi (alohida qator joy olmasin). Uslublar: css/y-oyinlar.css. */
+     "" - natija. Dars raqami sarlavha ustidagi yozuvda (alohida qator joy olmasin). Uslublar: css/y-oyinlar.css. */
   function oyHol(scr, p, hol) {
     var el = $(scr), k = $(p + "-kick"), bugun = $(p + "-today").textContent;
     el.classList.toggle("oy-kir", hol === "kir");
     el.classList.toggle("oy-oyin", hol === "oyin");
-    if (!k.getAttribute("data-a")) { k.setAttribute("data-a", k.textContent); }
-    k.textContent = k.getAttribute("data-a") + (hol && bugun ? ", " + bugun.toLowerCase() : "");
-    if (!hol) { k.removeAttribute("data-a"); }
+    dqBosh(k, bugun);
     try { if (hol) { window.scrollTo(0, 0); } } catch (e) {}
   }
+  // Dars o'yini ochiq turganda xabar (toast) sarlavha ostida chiqadi: pastdagi javoblar va asosiy tugmani to'smasin.
+  // Afsun chizilayotganda esa pastda qoladi - tepada afsun nomi va sham turadi (css: body.dq-tepa).
+  function dqXabarJoy() {
+    var idlar = ["scr-tarix", "scr-afsun", "scr-iksir", "scr-himoya", "scr-uchish", "scr-maxluq", "scr-astro", "scr-osimlik", "scr-trans"];
+    var yangila = function () {
+      var bor = idlar.some(function (id) { var c = $(id).classList; return !c.contains("hidden") && (id !== "scr-afsun" || c.contains("sorov") || c.contains("natija")); });
+      if (document.body.classList.contains("dq-tepa") !== bor) { document.body.classList.toggle("dq-tepa", bor); }
+    };
+    var mo = new MutationObserver(yangila);
+    idlar.forEach(function (id) { mo.observe($(id), { attributes: true, attributeFilter: ["class"] }); });
+  }
+  try { dqXabarJoy(); } catch (e) {}
+  // To'qqiz fanda bitta sarlavha: «Fan, 3-dars» va ostida professor (dars raqamiga alohida qator yo'q)
+  function dqBosh(k, bugun) {
+    if (!k.getAttribute("data-a")) { k.setAttribute("data-a", k.textContent); }
+    k.textContent = k.getAttribute("data-a") + (bugun ? ", " + bugun.toLowerCase() : "");
+  }
+  function dqBosh4(p) { var k = $(p + "-kick"); k.removeAttribute("data-a"); dqBosh(k, $(p + "-today").textContent); }
   var uch = null, UCH_IM = {};
   function uchImg(k) {
     if (!UCH_IM[k]) { var i = new Image(); i.src = IMG_DIR + "uchish/" + k + (k.indexOf("fon") === 0 ? ".jpg" : ".webp"); UCH_IM[k] = i; }
@@ -3360,7 +3386,7 @@
     var x = drX(), el = $("uc-lives"), mult = uch.slow > 0 ? 0.6 : 1 + uch.gaz;
     el.innerHTML = "";
     for (var i = 0; i < (uch.jon || 3); i++) { el.appendChild(drEl("i", i < uch.lives ? "on" : "")); }
-    $("uc-step").textContent = (uch.rek ? x.rekT + " · " + uch.pass : (uch.poyga && !uch.poyga.mashq ? x.pgHalqa(uch.seen) : x.ucStep(Math.min(uch.seen + 1, uch.R), uch.R)) + (mult > 1.02 || mult < 1 ? " · ×" + mult.toFixed(2) : "")) +
+    $("uc-step").textContent = (uch.rek ? x.rekT + " · " + uch.pass : (uch.poyga && !uch.poyga.mashq ? x.pgHalqa(uch.seen) : x.ucStep(Math.min(uch.seen + 1, uch.R), uch.R)) + (mult > 1.02 || mult < 1 ? " · ×" + dqSon(mult.toFixed(2)) : "")) +
       (bl && uch.bell ? " · " + x.sec(Date.now() - bl.t0 + bl.xato * blJarima(bl.fan)) : "") +
       (uch.poyga ? " · " + x.sec(uch.t0 ? Date.now() - uch.t0 : 0) : "");
   }
@@ -4601,7 +4627,7 @@
     for (var i = 0; i < q.n; i++) {
       var im = document.createElement("img");
       im.alt = ""; im.src = IMG_DIR + "trans/" + TF_OBJ[q.o] + ".webp";
-      im.style.height = [26, 37, 48][q.s] + "%";        // uchta katta buyum ham katakka sig'sin
+      im.style.height = [25, 34, 43][q.s] + "%";        // uchta katta buyum ham katak chetiga tegmasin; hajmlar farqi hamma sonda bir xil
       im.style.transform = "rotate(" + q.r * 90 + "deg)";
       d.appendChild(im);
     }

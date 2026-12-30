@@ -45,7 +45,7 @@
           hm5: function (a, b) { return "«" + a + "»ga qarshi «" + b + "» yordam beradi. Uni bosing."; },
           uc1: "Supurgi o'zi oldinga uchadi — siz faqat yo'nalishni boshqarasiz: barmog'ingizni maydonda o'ngga-chapga suring. Hozir sinab ko'rsangiz bo'ladi.",
           uc2: "Oltin halqalardan o'ting. Halqa o'rtasidagi nuqtaga qanchalik yaqin o'tsangiz, supurgi shunchalik tezlashadi.",
-          uc3: "Bu yerda nechanchi halqa ekani va tezligingiz (masalan, ×1.16) ko'rinadi. Tezlik o'zi asta so'nadi — aniq uchib tursangiz saqlanadi; halqani o'tkazib yuborsangiz, keskin tushadi.",
+          uc3: "Bu yerda nechanchi halqa ekani va tezligingiz (masalan, ×1,16) ko'rinadi. Tezlik o'zi asta so'nadi — aniq uchib tursangiz saqlanadi; halqani o'tkazib yuborsangiz, keskin tushadi.",
           uc4: "Bugun maydonda BLADJERLAR — qora to'plar. Ularga urilsangiz, supurgi sekinlashadi.",
           uc5: "Har zarba bitta yurakni oladi. Uchta yurak ketsa — dars tugaydi.",
           uc6: "Oltin SNITCH ham uchib o'tadi — u o'ngga-chapga tebranib yuradi. Tutib olsangiz, bahoyingiz oshadi.",
@@ -107,7 +107,7 @@
           hm5: function (a, b) { return "Против «" + a + "» поможет «" + b + "». Нажмите на него."; },
           uc1: "Метла летит вперёд сама — вы только направляете её: ведите пальцем по полю влево и вправо. Можно попробовать прямо сейчас.",
           uc2: "Пролетайте через золотые кольца. Чем ближе к точке в центре кольца — тем сильнее ускоряется метла.",
-          uc3: "Здесь видно, какое это кольцо и ваша скорость (например, ×1.16). Скорость понемногу гаснет — держите её точными пролётами; пропустите кольцо — она резко упадёт.",
+          uc3: "Здесь видно, какое это кольцо и ваша скорость (например, ×1,16). Скорость понемногу гаснет — держите её точными пролётами; пропустите кольцо — она резко упадёт.",
           uc4: "Сегодня на поле БЛАДЖЕРЫ — чёрные мячи. Столкнётесь — метла замедлится.",
           uc5: "Каждый удар отнимает одно сердце. Кончатся три — урок окончен.",
           uc6: "Мимо пролетит золотой СНИТЧ — он виляет влево-вправо. Поймаете — оценка будет выше.",
@@ -204,6 +204,28 @@
   function fyQoy(fan, tur) { try { window.localStorage.setItem(fyKalit(fan, tur), "1"); } catch (e) {} }
   function fyOchir(fan) { (FY_TURLAR[fan] || []).forEach(function (t) { try { window.localStorage.removeItem(fyKalit(fan, t)); } catch (e) {} }); }
   function fyEl(sel) { return function () { return document.querySelector(sel); }; }
+  /* Baland element (chizish maydoni) uchun nishon: past telefonda sahifa element ekran tepasiga taqalguncha suriladi - izoh oynasi
+     ostiga sig'adi va chiziladigan shaklni to'smaydi. Sahifa kalta bo'lsa pastiga vaqtincha joy qo'shiladi (fyJoyOl olib tashlaydi). */
+  function fyBaland(sel, ekran) {
+    return function () {
+      var e = document.querySelector(sel);
+      if (!e) { return null; }
+      return {
+        getClientRects: function () { return e.getClientRects(); },
+        getBoundingClientRect: function () { return e.getBoundingClientRect(); },
+        contains: function (t) { return e.contains(t); },
+        scrollIntoView: function () {
+          var r = e.getBoundingClientRect(), vh = window.innerHeight, scr = $(ekran), fs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fs")) || 0;
+          if (vh / 2 - r.height / 2 >= FY_OYNA) { e.scrollIntoView({ block: "center" }); return; }
+          var y = r.top + window.pageYOffset - 14 - fs, kam = y + vh - document.documentElement.scrollHeight;
+          if (kam > 0) { scr.style.paddingBottom = (parseFloat(getComputedStyle(scr).paddingBottom) || 0) + Math.ceil(kam) + "px"; }
+          window.scrollTo(0, y);
+        }
+      };
+    };
+  }
+  var FY_OYNA = 236;           // izoh oynasi va oraliqlar (px)
+  function fyJoyOl(ekran) { $(ekran).style.paddingBottom = ""; $(ekran).classList.remove("fy-joy"); }
   // Kerakli bosqichlar ro'yxati (ko'rilmaganlari) - darhol «ko'rildi» deb belgilanadi
   function fyKerakli(fan, turlar) {
     var kerak = turlar.filter(function (t) { return t && fyKerak(fan, t); });
@@ -227,6 +249,12 @@
   }
 
   /* ---------- Sehrgarlik tarixi (Professor Binns): birinchi savol ustida ---------- */
+  // Javoblar ekran pastida tursin: ustida savol ham, izoh oynasi ham sig'sin
+  function fyJavob() {
+    var e = $("tr-opts");
+    return { getClientRects: function () { return e.getClientRects(); }, getBoundingClientRect: function () { return e.getBoundingClientRect(); }, contains: function (t) { return e.contains(t); },
+             scrollIntoView: function () { var past = e.getBoundingClientRect().bottom - window.innerHeight + 16; if (past > 0) { window.scrollBy(0, past); } } };
+  }
   function fyTarix(majbur) {
     if (!tr || tr.bell || tr.rek || tr.lock || tr.yoriq) { return; }
     if (!majbur && !fyKerakli("tarix", ["asos"]).length) { return; }
@@ -234,9 +262,10 @@
     fyOch(tr, "scr-tarix", x.binns, IMG_DIR + "binns/maslahat.webp", [
       { el: fyEl("#tr-prog"), m: x.tr1 },
       { el: fyEl("#scr-tarix .tr-karta"), m: x.tr2 },
-      { el: fyEl("#tr-opts"), m: x.tr3, tap: true },
-      { el: fyEl("#tr-opts"), m: x.tr4 }
-    ]);
+      // Barmoq ishorasi yo'q: u bitta javobni ko'rsatib, adashtirardi. fy-joy (css) savol bilan javoblar orasida izohga joy ochadi
+      { el: fyJavob, m: x.tr3, tap: true, qolsiz: true, on: function () { $("scr-tarix").classList.add("fy-joy"); } },
+      { el: fyJavob, m: x.tr4 }
+    ], function () { fyJoyOl("scr-tarix"); });
   }
 
   /* ---------- Afsunlar (Professor Flitvik): 1-24 o'rganish, 25-36 vaziyat, 37-48 ketma-ket ---------- */
@@ -248,11 +277,11 @@
     if (!af || af.bell || af.rek || af.yoriq) { return; }
     var tur = af.mode === "vaz" ? "vaz" : af.mode === "zan" ? "zan" : "asos";
     if (majbur) { fyQoy("afsun", tur); } else if (!fyKerakli("afsun", [tur]).length) { return; }
-    var x = fyX(), q = [], chiz = function (m) { return { el: fyEl("#scr-afsun .af-box"), m: m, kut: "afsun", b: x.chiz, nuqta: fyAfNuqta }; };
+    var x = fyX(), q = [], maydon = fyBaland("#scr-afsun .af-box", "scr-afsun"), chiz = function (m) { return { el: maydon, m: m, kut: "afsun", b: x.chiz, nuqta: fyAfNuqta }; };
     var nom = function (id) { return (AF[id][lang] || AF[id].uz)[0]; };
     if (tur === "asos") {
       q = [{ el: fyEl("#scr-afsun .dr-head"), m: x.af1(nom(af.id)) },
-           { el: fyEl("#scr-afsun .af-box"), m: x.af2 },
+           { el: maydon, m: x.af2 },
            { el: fyEl("#af-step"), m: x.af3 },
            { el: fyEl("#af-sham"), m: x.af4 },
            chiz(x.af5),
@@ -268,7 +297,7 @@
            { el: fyEl("#af-sham"), m: x.zn2 },
            chiz(x.zn3)];
     }
-    fyOch(af, "scr-afsun", drX().afFlN, afFlImg("maslahat"), q);
+    fyOch(af, "scr-afsun", drX().afFlN, afFlImg("maslahat"), q, function () { fyJoyOl("scr-afsun"); });
   }
 
   /* ---------- Damlamalar (Professor Sneyp): retsept -> pishirish; 25-darsdan imtihon ---------- */
