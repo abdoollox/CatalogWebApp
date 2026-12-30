@@ -12,15 +12,15 @@
           kutadi: "kutadi", jonli: "JONLI", kelmadi: "kelmadi", durang: "durang", ball: function (n) { return "+" + n + " ball"; },
           raqib: function (n) { return "Raqibingiz: " + n; }, boshlandi: "O'yin boshlandi — kiring!", kir: "O'yinga kirish", dan: function (v) { return v + " dan keyin boshlanadi"; },
           aniq: "Raqibingiz aniqlanmoqda…", oq: "Siz oq donalar bilan", qora: "Siz qora donalar bilan", champ: "Siz turnir chempionisiz!", out: "Turnir siz uchun tugadi. Keyingi chorshanba yana urinib ko'ring!",
-          mashq: "Mashq", mashqS: "Turnirdan tashqari o'yinlar", kick: "Chorshanba turniri", ttl: "Shaxmat", botT: "Bot bilan", botS: "5 daraja", seekT: "Tasodifiy", seekS: "Jonli raqib", kodT: "Kod bilan", kodS: "Ulanish", turnirdan: "Turnirdan tashqari", q1: function (m) { return "Har o'yinchiga " + m + " daqiqa — kim yutsa, keyingi bosqichga o'tadi"; }, q2: "Birinchi yurishni 1 daqiqada qilmagan yutqazadi", q3: "Durangda qora bilan o'ynagan o'tadi", temaT: "Taxta ko'rinishi", yoq: "Aloqa yo'q — qayta urinib ko'ring" },
+          mashq: "Mashq", mashqS: "Turnirdan tashqari o'yinlar", kick: "Chorshanba turniri", ttl: "Shaxmat", botT: "Bot bilan", botS: "5 daraja", seekT: "Tasodifiy", seekS: "Jonli raqib", kodT: "Kod bilan", kodS: "Ulanish", izoh: { seek: "Shu vaqtni tanlagan raqibni topamiz. G'alaba fakultetingizga ball keltiradi.", dost: "Do'stingizga havola yuboring yoki chatga e'lon qiling. G'alaba fakultetingizga ball keltiradi.", kod: "Do'stingiz yuborgan 8 belgili kodni yozing." }, turnirdan: "Turnirdan tashqari", q1: function (m) { return "Har o'yinchiga " + m + " daqiqa — kim yutsa, keyingi bosqichga o'tadi"; }, q2: "Birinchi yurishni 1 daqiqada qilmagan yutqazadi", q3: "Durangda qora bilan o'ynagan o'tadi", temaT: "Taxta ko'rinishi", yoq: "Aloqa yo'q — qayta urinib ko'ring" },
     ru: { turT: "Шахматный турнир", kunlar: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"], qoldi: "осталось",
           soni: function (n) { return "Записалось: " + n; }, qat: "Участвую", bor: "Вы записаны — сова напомнит", chiq: "Выйти", yopiq: "Запись закрыта — составляется сетка",
-          kam: "В этот раз участников не хватило — турнир не состоялся.", yozing: "Запишитесь, чтобы участвовать", hist: "История партий",
+          kam: "В этот раз участников не хватило — турнир не состоялся.", yozing: "Запишитесь, чтобы участвовать", hist: "История игр",
           qatT: "Записались", yozS: "Более сильные шахматисты пропускают первый круг", torT: "Сетка турнира", surish: "Листайте вбок — следующие круги",
           kutadi: "ждёт", jonli: "LIVE", kelmadi: "не пришёл", durang: "ничья", ball: function (n) { return "+" + n + " очк."; },
           raqib: function (n) { return "Ваш соперник: " + n; }, boshlandi: "Партия началась — заходите!", kir: "Войти в партию", dan: function (v) { return "начнётся через " + v; },
           aniq: "Ваш соперник определяется…", oq: "Вы играете белыми", qora: "Вы играете чёрными", champ: "Вы чемпион турнира!", out: "Турнир для вас окончен. Попробуйте в следующую среду!",
-          mashq: "Тренировка", mashqS: "Партии вне турнира", kick: "Турнир среды", ttl: "Шахматы", botT: "С ботом", botS: "5 уровней", seekT: "Случайный", seekS: "Живой соперник", kodT: "По коду", kodS: "Подключиться", turnirdan: "Вне турнира", q1: function (m) { return "У каждого " + m + " минут — победитель проходит дальше"; }, q2: "Кто не сделал первый ход за 1 минуту — проиграл", q3: "При ничьей проходит игравший чёрными", temaT: "Вид доски", yoq: "Нет связи — попробуйте ещё раз" },
+          mashq: "Тренировка", mashqS: "Партии вне турнира", kick: "Турнир среды", ttl: "Шахматы", botT: "С ботом", botS: "5 уровней", seekT: "Случайный", seekS: "Живой соперник", kodT: "По коду", kodS: "Подключиться", izoh: { seek: "Найдём соперника, который выбрал то же время. Победа принесёт очки факультету.", dost: "Отправьте другу ссылку или объявите в чате. Победа принесёт очки факультету.", kod: "Введите код из 8 знаков, который прислал друг." }, turnirdan: "Вне турнира", q1: function (m) { return "У каждого " + m + " минут — победитель проходит дальше"; }, q2: "Кто не сделал первый ход за 1 минуту — проиграл", q3: "При ничьей проходит игравший чёрными", temaT: "Вид доски", yoq: "Нет связи — попробуйте ещё раз" },
     en: { turT: "Chess tournament", kunlar: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], qoldi: "left",
           soni: function (n) { return n + " signed up"; }, qat: "I'm in", bor: "You are signed up — an owl will remind you", chiq: "Leave", yopiq: "Sign-up closed — drawing the bracket",
           kam: "Not enough players this time — no tournament.", yozing: "Sign up to take part", hist: "Game history",
@@ -28,7 +28,7 @@
           kutadi: "bye", jonli: "LIVE", kelmadi: "no-show", durang: "draw", ball: function (n) { return "+" + n + " pts"; },
           raqib: function (n) { return "Your opponent: " + n; }, boshlandi: "Your game has started — come in!", kir: "Enter the game", dan: function (v) { return "starts in " + v; },
           aniq: "Your opponent is being decided…", oq: "You play white", qora: "You play black", champ: "You are the tournament champion!", out: "The tournament is over for you. Try again next Wednesday!",
-          mashq: "Practice", mashqS: "Games outside the tournament", kick: "Wednesday tournament", ttl: "Chess", botT: "With a bot", botS: "5 levels", seekT: "Random", seekS: "Live opponent", kodT: "By code", kodS: "Join", turnirdan: "Outside the tournament", q1: function (m) { return m + " minutes each — the winner goes through"; }, q2: "No first move within 1 minute — you lose", q3: "In a draw, the player with black goes through", temaT: "Board style", yoq: "No connection — please try again" }
+          mashq: "Practice", mashqS: "Games outside the tournament", kick: "Wednesday tournament", ttl: "Chess", botT: "With a bot", botS: "5 levels", seekT: "Random", seekS: "Live opponent", kodT: "By code", kodS: "Join", izoh: { seek: "We will find an opponent who chose the same time. A win brings points to your house.", dost: "Send your friend a link or post it in the chat. A win brings points to your house.", kod: "Type the 8-character code your friend sent you." }, turnirdan: "Outside the tournament", q1: function (m) { return m + " minutes each — the winner goes through"; }, q2: "No first move within 1 minute — you lose", q3: "In a draw, the player with black goes through", temaT: "Board style", yoq: "No connection — please try again" }
   };
   function shtT() { return SHT_T[lang] || SHT_T.uz; }
 
@@ -74,7 +74,7 @@
     if ($("scr-chess-hub").classList.contains("hidden")) { return; }
     shtPost({}, function (res) {
       if (res && res.tour) { shtData = res; shtRender(); }
-      else if (!shtData) { shtRender(); }
+      else if (!shtData) { tpKelmagan($("sht-hero"), true, function () { shtHero(); shtLoad(); }); }
       var d = shtData, tez = d && ((d.cup && d.cup.size > 0 && d.cup.stages && d.cup.stages[d.cup.stages.length - 1].matches[0].state !== "tugadi") || (d.tour && d.tour.ts - d.now < 900 && d.tour.ts - d.now > -600));
       if (!$("scr-chess-hub").classList.contains("hidden")) { shtTm = setTimeout(shtLoad, tez ? 4000 : 60000); }
     });
@@ -112,6 +112,7 @@
   function shtHero() {
     var box = $("sht-hero"), d = shtData, t = shtT(), tp = tpT();
     if (!box) { return; }
+    if (!d) { tpKelmagan(box, false); shtQoida(); return; }
     box.innerHTML = "";
     var c = d && d.cup, tr = d && d.tour, men = shtMen(), o = { sar: t.turT, tarix: [t.hist, function () { openChessStats("hist"); }] };
     if (c && c.size) {
@@ -162,6 +163,8 @@
     if (sh.parentNode !== document.body) { document.body.appendChild(sh); }      // .screen ichida fixed oyna sahifa pastiga yopishadi
     sh.className = "du-info ch-sh m-" + rejim;
     $("ch-sh-t").textContent = rejim === "bot" ? t.botT : rejim === "seek" ? t.seekT : rejim === "kod" ? t.kodT : tpT().dost;
+    if (t.izoh[rejim]) { sh.querySelector("#ch-pvp-k > .ch-note").textContent = t.izoh[rejim]; }
+    $("input-join-code").placeholder = "9A3F2B1C";
     renderChessHub();
   }
   function shtShYop() { var sh = $("ch-sh"); if (sh) { sh.classList.add("hidden"); } }

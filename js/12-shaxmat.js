@@ -818,6 +818,7 @@
     $("scr-chess-hub").classList.add("hidden");
     $("scr-chess-stats").classList.add("hidden");
     $("scr-chess-game").classList.remove("hidden");
+    chessTepaga();
     pvpApply(g);
     pvpStartPoll();
     if (review) {
@@ -1669,11 +1670,12 @@
 
   var CHESS_IC = {
     swords: chatSvg('<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/>'),
-    send: chatSvg('<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>'),
+    // sahifadagi boshqa tugmalar kabi to'la bo'yalgan (ijro, yuborish, chat, qidiruv)
+    send: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 20.85 12.92a1 1 0 0 0 0-1.84L3.4 3.6a.99.99 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>',
     bot: chatSvg('<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>'),
-    play: chatSvg('<path d="M7 4.5v15l12-7.5Z"/>'),
-    search: chatSvg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
-    chat: chatSvg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>'),
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 3a6.500 6.500 0 0 1 4.930 10.730l.270.270h.800l5 5-1.500 1.500-5-5v-.800l-.270-.270A6.500 6.500 0 1 1 9.500 3zm0 2a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.500 3 2 6.600 2 11c0 2.200 1.100 4.200 2.900 5.600L4 21l4.800-2.500c1 .300 2.100.500 3.200.500 5.500 0 10-3.600 10-8s-4.500-8-10-8z"/></svg>',
     wand: chatSvg('<path d="m3 21 12-12"/><path d="M15 4V2M15 16v-2M8 9H6M22 9h-2M17.8 11.8 19 13M17.8 6.2 19 5M12.2 6.2 11 5"/>')
   };
   var chessHubDrawn = false;
@@ -1792,6 +1794,8 @@
     })["catch"](function () {});
   }
 
+  // Yangi ochilgan sahifa tepadan boshlansin (oldingi sahifaning surilgan joyi qolib ketmasin)
+  function chessTepaga() { try { window.scrollTo(0, 0); } catch (e) {} }
   function openChessHub() {
     applyXT();
     chessSoundUnlock();     // bosishdan keyin - iPhone ovozni shunda ruxsat beradi; fayllar oldindan yuklanadi
@@ -1802,7 +1806,7 @@
     $("scr-cat").classList.add("hidden");
     $("scr-chess-game").classList.add("hidden");
     $("scr-chess-stats").classList.add("hidden");
-    $("scr-chess-hub").classList.remove("hidden");
+    if ($("scr-chess-hub").classList.contains("hidden")) { $("scr-chess-hub").classList.remove("hidden"); chessTepaga(); }
     renderChessHub();
     renderBotBadges();
     chessRefreshMine();
@@ -2022,6 +2026,7 @@
     $("chess-board-overlay").classList.add("hidden");
     $("scr-chess-hub").classList.add("hidden");
     $("scr-chess-game").classList.remove("hidden");
+    chessTepaga();
 
     renderChessBoard();
     updateChessClocks();

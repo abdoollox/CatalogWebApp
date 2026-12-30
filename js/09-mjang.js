@@ -18,7 +18,7 @@
           q3v2: "Hujum navbat bilan: siz, raqib, raqib, siz, siz, raqib — 4 raund yutgan g'olib",
           mashq: "Mashq", mashqS: "Ball berilmaydi", daraja: ["Oson", "O'rta", "Qiyin"], stat: function (a, b) { return a + " jang · " + b + " g'alaba"; },
           dost: "Do'st bilan", dostS: "Telegram orqali", kartalar: "Kartalar", kartalarS: "O'z maxluqingiz eng kuchli tomoniga qo'shimcha oladi: o'smir +½ (teng bo'lsa yutadi), katta +1",
-          ozim: "Sizniki", osmir: "o'smir · +½", katta: "katta · +1", bola: "bola", yoq: "sizda yo'q",
+          ozim: "Sizniki", osmir: "o'smir", katta: "katta", bola: "bola", yoq: "sizda yo'q",
           tor: "Turnir to'ri", bosq: { 2: "Final", 4: "Yarim final", 8: "Chorak final", 16: "1/8 final", 32: "1/16 final" }, jonli: "JONLI", kutadi: "kutadi",
           ball: function (p) { return "g'alabaga +" + p; }, sinov: "Sinov jangi", sinovS: "Faqat adminga ko'rinadi · kompyuter bilan, turnir oqimi",
           siz: "Siz", kuchlar: { k: "Kuch", h: "Himoya", c: "Chaqqonlik" }, unsur: { olov: "olov", suv: "suv", havo: "havo" },
@@ -30,7 +30,7 @@
           yutadi: "yutadi", yutqazadi: "yutqazadi", teng: "teng",
           rYutdi: "Raundni siz oldingiz!", rYutqazdi: "Raundni raqib oldi", rTeng: "Teng — raund hech kimga", rOldi: function (n) { return n + " raundni oldi"; },
           yutdi: "Siz yutdingiz!", yutqazdi: "Siz yutqazdingiz", durang: "Durang", golibi: function (n) { return n + " yutdi"; },
-          kelmadi: "Raqib kelmadi", tengT: "Teng — to'rda yuqori turgan o'tdi", yana: "Yana o'ynash", ortga: "Ortga", aloqa: "Aloqa yo'q — qayta urinib ko'ring",
+          tengT: "Teng — to'rda yuqori turgan o'tdi", yana: "Yana o'ynash", ortga: "Ortga", aloqa: "Aloqa yo'q — qayta urinib ko'ring",
           galaba: "G'alaba", maglub: "Mag'lubiyat", yakunK: "Jang tugadi", raund: function (n) { return n + "-raund"; }, ishlatildi: "ishlatildi",
           kutT: "Do'stingizni kutyapmiz", kutS: "Kartani Telegram chatiga yuboring — do'stingiz bosishi bilan jang boshlanadi",
           muddat: function (v) { return "Taklif yana " + v + " amal qiladi"; }, tgB: "Telegram chatiga yuborish", bekorB: "Bekor qilish",
@@ -43,7 +43,7 @@
           q3v2: "Атака по очереди: вы, соперник, соперник, вы, вы, соперник — 4 раунда для победы",
           mashq: "Тренировка", mashqS: "Без очков", daraja: ["Легко", "Средне", "Сложно"], stat: function (a, b) { return "Битв: " + a + " · побед: " + b; },
           dost: "С другом", dostS: "через Telegram", kartalar: "Карты", kartalarS: "Ваше существо получает прибавку к самой сильной стороне: подросток +½ (побеждает при равенстве), взрослое +1",
-          ozim: "Ваше", osmir: "подросток · +½", katta: "взрослое · +1", bola: "малыш", yoq: "нет у вас",
+          ozim: "Ваше", osmir: "подросток", katta: "взрослое", bola: "малыш", yoq: "нет у вас",
           tor: "Сетка турнира", bosq: { 2: "Финал", 4: "Полуфинал", 8: "Четвертьфинал", 16: "1/8 финала", 32: "1/16 финала" }, jonli: "LIVE", kutadi: "ждёт",
           ball: function (p) { return "за победу +" + p; }, sinov: "Тестовая битва", sinovS: "Только для админа · с компьютером, как в турнире",
           siz: "Вы", kuchlar: { k: "Сила", h: "Защита", c: "Ловкость" }, unsur: { olov: "огонь", suv: "вода", havo: "воздух" },
@@ -55,7 +55,7 @@
           yutadi: "побеждает", yutqazadi: "проигрывает", teng: "ничья",
           rYutdi: "Раунд ваш!", rYutqazdi: "Раунд взял соперник", rTeng: "Ничья — раунд никому", rOldi: function (n) { return n + " взял раунд"; },
           yutdi: "Вы победили!", yutqazdi: "Вы проиграли", durang: "Ничья", golibi: function (n) { return "Победил " + n; },
-          kelmadi: "Соперник не пришёл", tengT: "Ничья — прошёл тот, кто выше в сетке", yana: "Ещё раз", ortga: "Назад", aloqa: "Нет связи — попробуйте ещё раз",
+          tengT: "Ничья — прошёл тот, кто выше в сетке", yana: "Ещё раз", ortga: "Назад", aloqa: "Нет связи — попробуйте ещё раз",
           galaba: "Победа", maglub: "Поражение", yakunK: "Битва окончена", raund: function (n) { return "Раунд " + n; }, ishlatildi: "сыграна",
           kutT: "Ждём вашего друга", kutS: "Отправьте карточку в чат Telegram — друг нажмёт, и битва начнётся",
           muddat: function (v) { return "Приглашение действует ещё " + v; }, tgB: "Отправить в чат Telegram", bekorB: "Отменить",
@@ -68,7 +68,7 @@
           q3v2: "Attacks take turns: you, rival, rival, you, you, rival — 4 rounds to win",
           mashq: "Practice", mashqS: "No points", daraja: ["Easy", "Medium", "Hard"], stat: function (a, b) { return a + " battles · " + b + " wins"; },
           dost: "With a friend", dostS: "via Telegram", kartalar: "Cards", kartalarS: "Your own creature gets a bonus on its strongest side: young +½ (wins ties), adult +1",
-          ozim: "Yours", osmir: "young · +½", katta: "adult · +1", bola: "baby", yoq: "not yours",
+          ozim: "Yours", osmir: "young", katta: "adult", bola: "baby", yoq: "not yours",
           tor: "Tournament bracket", bosq: { 2: "Final", 4: "Semi-final", 8: "Quarter-final", 16: "Round of 16", 32: "Round of 32" }, jonli: "LIVE", kutadi: "waiting",
           ball: function (p) { return "+" + p + " for a win"; }, sinov: "Test battle", sinovS: "Admin only · against the computer, tournament flow",
           siz: "You", kuchlar: { k: "Power", h: "Defence", c: "Agility" }, unsur: { olov: "fire", suv: "water", havo: "air" },
@@ -80,7 +80,7 @@
           yutadi: "wins", yutqazadi: "loses", teng: "tie",
           rYutdi: "You took the round!", rYutqazdi: "The rival took the round", rTeng: "Tie — nobody takes the round", rOldi: function (n) { return n + " took the round"; },
           yutdi: "You won!", yutqazdi: "You lost", durang: "Draw", golibi: function (n) { return n + " won"; },
-          kelmadi: "The opponent did not come", tengT: "Tie — the higher seed goes through", yana: "Play again", ortga: "Back", aloqa: "No connection — please try again",
+          tengT: "Tie — the higher seed goes through", yana: "Play again", ortga: "Back", aloqa: "No connection — please try again",
           galaba: "Victory", maglub: "Defeat", yakunK: "Battle over", raund: function (n) { return "Round " + n; }, ishlatildi: "played",
           kutT: "Waiting for your friend", kutS: "Send the card to a Telegram chat — the battle starts as soon as your friend taps it",
           muddat: function (v) { return "The invite is valid for " + v + " more"; }, tgB: "Send to a Telegram chat", bekorB: "Cancel",
@@ -354,12 +354,19 @@
     $("mj-game").classList.remove("hidden");
     tpOyinda("scr-mjang", true);
     $("mj-info-b").classList.add("hidden");
+    mjJoy();
     $("mj-end").setAttribute("data-k", "");
     tpNatijaYop($("mj-end"));
     mj = { id: id, g: null, sel: null, tm: 0, korildi: null, rev: null, olingan: Date.now(), ver: 0, iz: "" };
     mj.soat = setInterval(mjVaqt, 250);
     if (g0) { mjQabul(g0); }
     mjSor();
+  }
+  // Ekran balandligiga qarab: hamma narsa (o'z qo'lim ham) surilmasdan ko'rinsin - tanlovga atigi 30 soniya
+  function mjJoy() {
+    var b = tpBoy(), e = $("mj-game");
+    e.classList.toggle("past", b < 780);
+    e.classList.toggle("tor", b < 640);
   }
   function mjSor() {
     if (!mj) { return; }
@@ -431,7 +438,7 @@
     };
     oyinchi(men, $("mj-p1"));
     oyinchi(u, $("mj-p2"), true);
-    $("mj-z").textContent = t.raund(Math.min(g.rounds || 5, g.hist.length + (g.state === "ketmoqda" && !(mj.rev && Date.now() - mj.rev.t < 4000) ? 1 : 0)) || 1);
+    $("mj-kick").textContent = t.raund(Math.min(g.rounds || 5, g.hist.length + (g.state === "ketmoqda" && !(mj.rev && Date.now() - mj.rev.t < 4000) ? 1 : 0)) || 1);
     // raqib qo'li
     var oq = $("mj-opp");
     oq.innerHTML = "";
@@ -594,7 +601,7 @@
     tug.push([t.ortga, function () { mjStop(); mjKorsat(); }]);
     tpNatija(box, { res: yutdi || (!g.me && g.winner) ? "g" : yutqazdi ? "m" : "d", golib: g.winner ? (g.winner === men ? 0 : 1) : null,
       sar: yutdi ? t.yutdi : yutqazdi ? t.yutqazdi : g.winner ? t.golibi(tpBotNom("mjang", g[g.winner])) : t.durang, ost: "", a: yon(men), b: yon(u), qosh: g.hist.length ? iz : null,
-      izoh: [g.why === "kelmadi" ? t.kelmadi : g.why === "teng" ? t.tengT : g.winner && g.wins[0] === g.wins[1] ? t.yigindi : ""], tugma: tug });
+      izoh: [g.why === "kelmadi" || g.why === "ikkalasi" ? tpKelmadi(g.why, yutqazdi ? "m" : "g", true) : g.why === "teng" ? t.tengT : g.winner && g.wins[0] === g.wins[1] ? t.yigindi : ""], tugma: tug });
     if (yutdi) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} }
   }
 
@@ -650,6 +657,7 @@
       mjYop();
     });
     $("mj-info-b").addEventListener("click", mjInfo);
+    window.addEventListener("resize", function () { if (mj) { mjJoy(); } });
   }
 
   mjSetup();

@@ -13,7 +13,7 @@
           torIz: "Har bosqichdagi g'alaba uchun", orin: function (n) { return n + "-o'rin"; },
           bosq: { 2: "Final", 4: "Yarim final", 8: "Chorak", 16: "1/8 final", 32: "1/16 final" }, dost: "Do'st bilan", dostS: "Chat yoki Telegram",
           kunT: function (k) { return k + " turniri"; }, tarix: "O'yinlar tarixi", tarixBosh: "Hali tugagan o'yin yo'q — mashqdan boshlang",
-          tur: { mashq: "Mashq", dost: "Do'stona", turnir: "Turnir" }, gal: "G'alaba", mag: "Mag'lubiyat", dur: "Durang", kelmadi: "raqib kelmadi",
+          tur: { mashq: "Mashq", dost: "Do'stona", turnir: "Turnir" }, gal: "G'alaba", mag: "Mag'lubiyat", dur: "Durang", kelmadi: ["raqib kelmadi", "siz kelmadingiz", "ikkalangiz ham kelmadingiz"],
           vaqt: ["kun", "soat", "daqiqa", "soniya"], yozildi: function (n) { return n + " kishi yozildi"; }, aloqa: "Turnir ma'lumoti kelmadi. Internetni tekshiring.", qayta: "Qayta urinish", yop: "Yopish", mashqB: "Mashqni boshlash", daraja: ["Oson", "O'rta", "Qiyin"],
           siz: "Siz", torT: "Turnir to'ri", surish: "Yonga suring", kutadi: "kutadi", jonli: "JONLI", ball: function (n) { return "+" + n + " ball"; }, tgT: "Telegram" },
     ru: { keyingi: "Следующий турнир", ketmoqda: "Турнир идёт", mashq: "Тренировка", ballsiz: "Без очков", qoida: "Правила и призы",
@@ -21,7 +21,7 @@
           torIz: "За победу на каждом этапе", orin: function (n) { return n + "-е место"; },
           bosq: { 2: "Финал", 4: "1/2 финала", 8: "1/4 финала", 16: "1/8 финала", 32: "1/16 финала" }, dost: "С другом", dostS: "Чат или Telegram",
           kunT: function (k) { return "Турнир: " + k; }, tarix: "История игр", tarixBosh: "Пока нет сыгранных игр — начните с тренировки",
-          tur: { mashq: "Тренировка", dost: "Дружеская", turnir: "Турнир" }, gal: "Победа", mag: "Поражение", dur: "Ничья", kelmadi: "соперник не пришёл",
+          tur: { mashq: "Тренировка", dost: "Дружеская", turnir: "Турнир" }, gal: "Победа", mag: "Поражение", dur: "Ничья", kelmadi: ["соперник не пришёл", "вы не пришли", "вы оба не пришли"],
           vaqt: ["дн.", "ч", "мин", "сек"], yozildi: function (n) { return "Записалось: " + n; }, aloqa: "Не удалось загрузить турнир. Проверьте интернет.", qayta: "Повторить", yop: "Закрыть", mashqB: "Начать тренировку", daraja: ["Легко", "Средне", "Сложно"],
           siz: "Вы", torT: "Сетка турнира", surish: "Листайте вбок", kutadi: "ждёт", jonli: "ИДЁТ", ball: function (n) { return "+" + n + " очк."; }, tgT: "Telegram" },
     en: { keyingi: "Next tournament", ketmoqda: "Tournament in progress", mashq: "Practice", ballsiz: "No points", qoida: "Rules and prizes",
@@ -29,11 +29,25 @@
           torIz: "For a win at each stage", orin: function (n) { return ["1st", "2nd", "3rd"][n - 1] + " place"; },
           bosq: { 2: "Final", 4: "Semi-final", 8: "Quarter-final", 16: "Round of 16", 32: "Round of 32" }, dost: "With a friend", dostS: "Chat or Telegram",
           kunT: function (k) { return k + " tournament"; }, tarix: "Game history", tarixBosh: "No finished games yet — start with practice",
-          tur: { mashq: "Practice", dost: "Friendly", turnir: "Tournament" }, gal: "Win", mag: "Loss", dur: "Draw", kelmadi: "no-show",
+          tur: { mashq: "Practice", dost: "Friendly", turnir: "Tournament" }, gal: "Win", mag: "Loss", dur: "Draw", kelmadi: ["the opponent did not come", "you did not show up", "neither of you showed up"],
           vaqt: ["days", "hours", "min", "sec"], yozildi: function (n) { return n + " signed up"; }, aloqa: "Could not load the tournament. Check your connection.", qayta: "Try again", yop: "Close", mashqB: "Start practising", daraja: ["Easy", "Medium", "Hard"],
           siz: "You", torT: "Tournament bracket", surish: "Swipe sideways", kutadi: "bye", jonli: "LIVE", ball: function (n) { return "+" + n + " pts"; }, tgT: "Telegram" }
   };
   function tpT() { return TP_T[lang] || TP_T.uz; }
+  // Kelmagan o'yin izohi: kim kelmagani natijadan bilinadi (yutqazgan - kelmagan); bosh = true - gap boshida
+  function tpKelmadi(why, res, bosh) {
+    var m = tpT().kelmadi[why === "ikkalasi" ? 2 : res === "m" ? 1 : 0];
+    return bosh ? m.charAt(0).toUpperCase() + m.slice(1) : m;
+  }
+  // O'yin uchun bo'sh balandlik: ekran minus Telegram tugmalari (tepada) va telefon chizig'i (pastda)
+  function tpBoy(past) {                               // past = true - foydalansa bo'ladigan pastki chet (yuqoridan)
+    var e = drEl("i", ""), b;
+    e.style.cssText = "position:fixed;visibility:hidden;width:0;padding-top:" + (past ? "0" : "var(--fs,0px)") + ";padding-bottom:var(--sab,0px)";
+    document.body.appendChild(e);
+    b = window.innerHeight - e.offsetHeight;
+    document.body.removeChild(e);
+    return b;
+  }
 
   // Bo'lim sarlavhasi: chapda nom, o'ngda qisqa izoh
   function tpSek(nom, ong) {
@@ -99,6 +113,9 @@
 
   /* TURNIR AFISHASI (2026-12-31): manzara ustida kun va soat, jonli sanoq, kim kelayotgani va bitta asosiy tugma.
      o = {jonli (turnir ketmoqda), lab, sar, vaqt (qolgan soniya), iz (matn), players, n, holat: {matn, ok, tugma: [matn, fn]} | {asosiy: [matn, fn]}, tarix: [matn, fn]} */
+  // «Chiqish» o'rniga darhol «Qatnashaman» (va aksincha) chiqadi: ikki marta bosilganda ikkinchisi teskarisini bajarmasin
+  var tpYozBosdi = null, tpYozT = 0;
+  function tpErta() { return Date.now() - tpYozT < 600; }
   var tpYozdi = 0;                 // hozirgina yozildi - chipta «muhri» bir marta jonlanadi
   function tpHero(o) {
     var t = tpT(), box = drEl("div", "tp-hero" + (o.jonli ? " jonli" : "")), h = o.holat;
@@ -121,7 +138,7 @@
     if (h && h.asosiy) {
       var gb = drEl("button", "dr-btn tp-h-t", h.asosiy[0]);
       gb.type = "button";
-      gb.addEventListener("click", function () { if (h.kutadi) { gb.disabled = true; setTimeout(function () { gb.disabled = false; }, 5000); } h.asosiy[1](); });
+      gb.addEventListener("click", function () { if (tpErta()) { return; } if (h.kutadi) { gb.disabled = true; setTimeout(function () { gb.disabled = false; }, 5000); } h.asosiy[1](); });
       box.appendChild(gb);
     } else if (h && h.matn) {
       var yb = drEl("div", "tp-chipta" + (h.ok ? " ok" : "") + (h.ok && Date.now() - tpYozdi < 2500 ? " yangi" : "")), m = h.matn.split(" — "), tx = drEl("span", "tp-ch-t");
@@ -132,7 +149,7 @@
       if (h.tugma) {
         var ch = drEl("button", "", h.tugma[0]);
         ch.type = "button";
-        ch.addEventListener("click", function () { ch.disabled = true; setTimeout(function () { ch.disabled = false; }, 5000); h.tugma[1](); });
+        ch.addEventListener("click", function () { if (tpErta()) { return; } ch.disabled = true; setTimeout(function () { ch.disabled = false; }, 5000); h.tugma[1](); });
         yb.appendChild(ch);
       }
       box.appendChild(yb);
@@ -160,9 +177,10 @@
   // Yozilish holati - hamma turnirda bir xil: yozilgan / yozilmagan / yopiq
   function tpYozHolat(tr, bor, chiq, qat, yopiq, fn) {
     if (!tr) { return null; }
+    if (tpYozBosdi !== null && tpYozBosdi !== !!tr.joined) { tpYozBosdi = null; tpYozT = Date.now(); }       // holat hozir o'zgardi
     if (!tr.open) { return { matn: tr.joined ? bor : yopiq, ok: !!tr.joined }; }
-    if (tr.joined) { return { matn: bor, ok: true, tugma: [chiq, function () { fn(false); }] }; }
-    return { asosiy: [qat, function () { tpYozdi = Date.now(); fn(true); }], kutadi: true };
+    if (tr.joined) { return { matn: bor, ok: true, tugma: [chiq, function () { tpYozBosdi = true; fn(false); }] }; }
+    return { asosiy: [qat, function () { tpYozBosdi = false; tpYozdi = Date.now(); fn(true); }], kutadi: true };
   }
 
   /* Mashq raqiblari - portretlar. k = {rasm (manzil) | av (element), nom, sub, daraja (1..3), fn, cls, dost, keng}; keng - butun enli (poyga), dost - do'st bilan. */
@@ -281,13 +299,13 @@
   // «Kim kimni yengadi» zanjiri (afsun turlari, unsurlar): rows = [[belgi (html yoki TP_IC nomi), rgb, nom], ...] - aylana, oxirgisi birinchisini yengadi
   function tpZanjir(rows, izoh) {
     var w = drEl("div", "tp-zan"), q = drEl("div", "tp-zan-q");
-    rows.forEach(function (r) {
-      var c = drEl("span", "");
+    rows.concat([rows[0]]).forEach(function (r, n) {         // oxirida birinchisi yana (xira) - aylana yopiladi
+      if (n) { q.appendChild(tpIc("ong", "tp-zan-o")); }
+      var c = drEl("span", n === rows.length ? "qayta" : "");
       c.style.setProperty("--tr", r[1]);
       if (r[0].charAt(0) === "<") { var i2 = drEl("span", "tp-i"); i2.innerHTML = r[0]; c.appendChild(i2); } else { c.appendChild(tpIc(r[0])); }
       c.appendChild(drEl("b", "", r[2]));
       q.appendChild(c);
-      q.appendChild(tpIc("ong", "tp-zan-o"));
     });
     w.appendChild(q);
     if (izoh) { w.appendChild(drEl("p", "tp-iz", izoh)); }
@@ -434,7 +452,7 @@
     rows.forEach(function (g) {
       var op = g.opp || {}, yoq = g.why === "kelmadi" || g.why === "ikkalasi", sana = tpSana(g.ts);
       var tur = g.kind === "turnir" ? (t.bosq[g.stage] || t.tur.turnir) : (t.tur[g.kind] || "");
-      list.appendChild(tpQator({ rasm: op.bot ? o.bot(op.bot) : cupCrestImg(op.house, 0), gerb: !op.bot, nom: tpBotNom(o.n, op), sub: tur + (yoq ? " · " + t.kelmadi : "") + (sana ? " · " + sana : ""),
+      list.appendChild(tpQator({ rasm: op.bot ? o.bot(op.bot) : cupCrestImg(op.house, 0), gerb: !op.bot, nom: tpBotNom(o.n, op), sub: tur + (yoq ? " · " + tpKelmadi(g.why, g.res) : "") + (sana ? " · " + sana : ""),
         hisob: yoq ? "" : g.score[0] + " : " + g.score[1], res: g.res, fn: function () { o.och(g.id); } }));
     });
     box.appendChild(list);
