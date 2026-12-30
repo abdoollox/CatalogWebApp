@@ -120,19 +120,24 @@
      O'ng tepadagi tugma: fakultet gerbi + galleon soni. Bosilsa pastdan menyu:
      hamyon, profil (fakultet va tayoqcha), til, bot xabarlari. Til bayrog'i tugmasi
      shu menyuga ko'chdi (#back-btn yashirin qoldi - eski kod unga tayanadi). */
+  // Rus tilida son bilan: 1 галлеон, 3 галлеона, 5 галлеонов
+  function galRu(n) {
+    var a = n % 10, b = n % 100;
+    return n + " " + (a === 1 && b !== 11 ? "галлеон" : a >= 2 && a <= 4 && (b < 12 || b > 14) ? "галлеона" : "галлеонов");
+  }
   var PM_TX = {
     uz: { guest: "Sehrgar", noHouse: "Hali saralanmagan", gal: function (n) { return n + " galleon"; },
-          walS: "Xaridlar: albomlar, kitoblar, yemish. Galleon har hafta kubok ballari uchun beriladi.",
+          walS: "Galleon har hafta kubok ballari uchun beriladi", xar: "Xaridlar", tillar: { uz: "O'zbekcha", ru: "Русский", en: "English" },
           prof: "Profil", profS: "Fakultet, tayoqcha va nishonlar", lang: "Til",
           sec1: "Sehrgar", sec2: "Sozlamalar", me: "Mening sehrgarim",
           bot: "Bot xabarlari", botS: "Boyo'g'li xatlari Telegram'da ham kelsin", close: "Yopish" },
-    ru: { guest: "Волшебник", noHouse: "Ещё не распределён", gal: function (n) { return n + " галлеонов"; },
-          walS: "Покупки: альбомы, книги, корм. Галлеоны выдаются каждую неделю за очки Кубка.",
+    ru: { guest: "Волшебник", noHouse: "Ещё не распределён", gal: galRu,
+          walS: "Галлеоны выдаются каждую неделю за очки Кубка", xar: "Покупки",
           prof: "Профиль", profS: "Факультет, палочка и значки", lang: "Язык",
           sec1: "Волшебник", sec2: "Настройки", me: "Мой волшебник",
           bot: "Сообщения бота", botS: "Присылать письма совы и в Telegram", close: "Закрыть" },
     en: { guest: "Wizard", noHouse: "Not sorted yet", gal: function (n) { return n + " Galleons"; },
-          walS: "Purchases: albums, books, food. Galleons are paid each week for your Cup points.",
+          walS: "Galleons are paid each week for your Cup points", xar: "Purchases",
           prof: "Profile", profS: "House, wand and badges", lang: "Language",
           sec1: "Wizard", sec2: "Settings", me: "My wizard",
           bot: "Bot messages", botS: "Also send owl letters in Telegram", close: "Close" }
@@ -184,6 +189,7 @@
     $("pm-house").textContent = h ? HOUSES[h][lang] : x.noHouse;
     $("pm-wal-n").textContent = x.gal(pmGal());
     $("pm-wal-s").textContent = x.walS;
+    $("pm-wal-go").textContent = x.xar;
     try { var kut = gxKutilMatn(); if (kut) { $("pm-wal-s").textContent = kut; } } catch (e) {}     // js/09-galleon.js
     $("pm-sec2").textContent = x.sec2;
     try { testPm(); } catch (e) {}           // sinov o'quvchisi boshqaruvi (js/09-sehrli-olam.js)
@@ -200,7 +206,8 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = code === lang ? "on" : "";
-      b.textContent = flagOf(code) + " " + code.toUpperCase();
+      b.textContent = PM_TX.uz.tillar[code];
+      b.setAttribute("aria-pressed", code === lang ? "true" : "false");
       b.onclick = function () {
         if (code === lang) { return; }
         openCatalog(code, true);          // tilni saqlaydi va hamma matnni yangilaydi
@@ -220,19 +227,30 @@
     $("house-label").parentNode.classList.toggle("hidden", !ichkarida);
     $("hub-set-title").parentNode.classList.toggle("hidden", !ichkarida);
     if (!ichkarida) { $("nsh-sec").classList.add("hidden"); $("qb-row").classList.add("hidden"); }
+    pmKim();
   }
 
   /* Profil ALOHIDA SAHIFA (egasi, 2026-10-04: modal emas). Qayerdan ochilgani eslab qolinadi -
      "ortga" o'sha yerga qaytaradi (kutubxona yoki Xogvarts). */
   var pmFrom = "cat";
 
+  // Ism ostidagi qator: fakultet · kurs va unvon (hafta sardori yoki professor shogirdi)
+  function pmKim() {
+    var k = $("pm-kick"), nm = $("pm-name").textContent;
+    k.textContent = "";
+    k.appendChild(document.createTextNode($("pm-house").textContent));
+    $("pm-name").className = nm.length > 24 ? "uzun juda" : nm.length > 16 ? "uzun" : "";
+    try { if (cupMe().sardor) { k.appendChild(srdBelgi(false)); } else if ((cupMe().shogird || [])[0]) { k.appendChild(shgBelgi(cupMe().shogird[0])); } } catch (e) {}
+    try { pmKursQoy(); } catch (e) {}
+  }
+
   function pmShow() {
     ["scr-cat", "scr-hub", "scr-prof", "scr-detail", "scr-nsh"].forEach(function (id) { $(id).classList.add("hidden"); });
+    try { drLoad(); } catch (e) {}           // qobiliyatlar darslardan hisoblanadi: kutubxonadan ochilganda ham kerak
     pmFill();
     try { pmDarsRows(); } catch (e) {}
     try { puRender(); } catch (e) {}
     try { pu2Render(); } catch (e) {}
-    try { $("pm-kick").textContent = $("pm-name").textContent; if (cupMe().sardor) { $("pm-kick").appendChild(srdBelgi(false)); } else if ((cupMe().shogird || [])[0]) { $("pm-kick").appendChild(shgBelgi(cupMe().shogird[0])); } pmKursQoy(); } catch (e) {}      // ism - sarlavha tepasida (alohida qator olib tashlandi)
     $("pm").classList.remove("hidden");
   }
 
@@ -388,22 +406,50 @@
   };
   // Toifalar (egasi: nishonlar ko'payadi, guruhlarga bo'linsin). Yangi nishon -> shu ro'yxatga.
   var NSH_GROUPS = [
-    ["kino", ["film_1", "film_8", "fb_3", "poliglot", "serial_1"], { uz: "Kino", ru: "Кино", en: "Films" }],
-    ["xogvarts", ["oquvchi", "tayoqcha", "patronus"], { uz: "Xogvarts yo'li", ru: "Путь в Хогвартс", en: "Road to Hogwarts" }],
-    ["kubok", ["ball_1", "sandiq_1", "sandiq_7", "streak_7", "perfect_week", "kubok_golib", "top_3", "sardor", "shogird"], { uz: "Fakultetlar kubogi", ru: "Кубок школы", en: "House Cup" }],
-    ["shaxmat", ["shaxmat"], { uz: "Shaxmat", ru: "Шахматы", en: "Chess" }],
-    ["musiqa", ["albom"], { uz: "Musiqa", ru: "Музыка", en: "Music" }],
-    ["dostlik", ["dost_1", "dost_5"], { uz: "Do'stlik", ru: "Дружба", en: "Friendship" }],
-    ["maxluq", ["maxluq_1", "maxluq_katta", "maxluq_12"], { uz: "Qo'riqxona", ru: "Питомник", en: "Menagerie" }],
-    ["issiq", ["issiq_1", "issiq_yetilgan", "issiq_hosil", "issiq_12"], { uz: "Issiqxona", ru: "Теплица", en: "Greenhouse" }],
-    ["kitob", ["kitob_1", "kitob_7"], { uz: "Kitoblar", ru: "Книги", en: "Books" }],
-    ["maydon", ["duel_golib", "rekord_top"], { uz: "Duel va rekordlar", ru: "Дуэль и рекорды", en: "Duel and records" }],
-    ["kurslar", ["kurs_5", "kurs_6", "kurs_7"], { uz: "Yuqori kurslar", ru: "Старшие курсы", en: "Senior years" }],
+    ["kutub", ["film_1", "film_8", "fb_3", "poliglot", "serial_1", "albom", "kitob_1", "kitob_7"], { uz: "Kutubxona", ru: "Библиотека", en: "Library" }],
+    ["xogvarts", ["oquvchi", "tayoqcha", "patronus", "kurs_5", "kurs_6", "kurs_7"], { uz: "Xogvarts yo'li", ru: "Путь в Хогвартсе", en: "Road through Hogwarts" }],
+    ["kubok", ["ball_1", "sandiq_1", "sandiq_7", "streak_7", "perfect_week", "kubok_golib", "top_3", "sardor"], { uz: "Fakultetlar kubogi", ru: "Кубок школы", en: "House Cup" }],
+    ["oyin", ["shaxmat", "duel_golib", "rekord_top", "shogird"], { uz: "O'yinlar va bellashuvlar", ru: "Игры и состязания", en: "Games and contests" }],
+    ["xona", ["maxluq_1", "maxluq_katta", "maxluq_12", "issiq_1", "issiq_yetilgan", "issiq_hosil", "issiq_12"], { uz: "Qo'riqxona va Issiqxona", ru: "Питомник и теплица", en: "Menagerie and Greenhouse" }],
     // Donat (2026-11-08): olinmaganlarda qulflangan nishon bo'lib turadi (egasi)
-    ["homiy", ["homiy", "boost"], { uz: "Homiylar", ru: "Покровители", en: "Patrons" }]
+    ["dost", ["dost_1", "dost_5", "homiy", "boost"], { uz: "Do'stlar va homiylar", ru: "Друзья и покровители", en: "Friends and patrons" }]
   ];
+  // Olinmagan nishon oynasidagi yo'l: qayerga borish kerak [kurs, funksiya, uz, ru, en]
+  var NSH_YOL = {
+    kut: [0, function () { openCatalog(lang, false); }, "Kutubxonaga o'tish", "В библиотеку", "Go to the library"],
+    pat: [0, function () { startPatronus(); }, "Patronusni chaqirish", "Вызвать Патронуса", "Cast your Patronus"],
+    dars: [0, function () { drOpen(); }, "Darslarga o'tish", "К урокам", "Go to lessons"],
+    sq: [2, function () { sqOpen(); }, "Shokolad qurbaqaga o'tish", "К шоколадной лягушке", "Go to the Chocolate Frog"],
+    cup: [2, function () { openCup(); }, "Kubok sahifasiga o'tish", "К Кубку школы", "Go to the House Cup"],
+    bell: [2, function () { blHomeOpen(); }, "Bellashuvlarga o'tish", "К состязаниям", "Go to contests"],
+    rek: [3, function () { rekHomeOpen(); }, "Rekordlarga o'tish", "К рекордам", "Go to records"],
+    qoriq: [3, function () { qrHubOpen(); }, "Qo'riqxonaga o'tish", "В питомник", "Go to the Menagerie"],
+    issiq: [3, function () { isHubOpen(); }, "Issiqxonaga o'tish", "В теплицу", "Go to the Greenhouse"],
+    duel: [4, function () { duOpen(); }, "Duelga o'tish", "К дуэлям", "Go to duels"],
+    chess: [4, function () { openChessHub(); }, "Shaxmatga o'tish", "К шахматам", "Go to chess"],
+    dost: [0, function () { openRefs(); }, "Do'st taklif qilish", "Пригласить друга", "Invite a friend"]
+  };
+  var NSH_QAYER = { film_1: "kut", film_8: "kut", fb_3: "kut", poliglot: "kut", serial_1: "kut", albom: "kut", kitob_1: "kut", kitob_7: "kut", patronus: "pat", kurs_5: "dars", kurs_7: "dars",
+                    ball_1: "bell", sandiq_1: "sq", sandiq_7: "sq", streak_7: "bell", perfect_week: "bell", kubok_golib: "cup", top_3: "cup", sardor: "cup", shogird: "bell",
+                    shaxmat: "chess", duel_golib: "duel", kurs_6: "duel", rekord_top: "rek", maxluq_1: "qoriq", maxluq_katta: "qoriq", maxluq_12: "qoriq",
+                    issiq_1: "issiq", issiq_yetilgan: "issiq", issiq_hosil: "issiq", issiq_12: "issiq", dost_1: "dost", dost_5: "dost" };
+  // Profildan boshqa bo'limga: ochiq sahifalar yopiladi, "ortga" - Xogvartsga
+  function nshBor(fn) {
+    Array.prototype.forEach.call(document.querySelectorAll(".screen"), function (e) { e.classList.add("hidden"); });
+    worldFrom = "hub";
+    try { fn(); } catch (e) {}
+    var ochiq = Array.prototype.some.call(document.querySelectorAll(".screen"), function (e) { return !e.classList.contains("hidden"); });
+    if (!ochiq || !$("scr-cat").classList.contains("hidden")) { worldFrom = null; }
+    if (!ochiq) { pmShow(); }          // bo'lim ochilmadi (ma'lumot yo'q yoki tasdiq so'ralyapti) - profil joyida qoladi
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  var NSH_IZ = {
+    uz: { yaqin: "Oz qoldi", bosh: "Boshlagan nishonlaringiz", fail: "Nishonlar yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.", qayta: "Qayta urinish", qanday: "Qanday olinadi" },
+    ru: { yaqin: "Осталось немного", bosh: "Вы уже начали", fail: "Значки не загрузились. Проверьте интернет и попробуйте ещё раз.", qayta: "Попробовать снова", qanday: "Как получить" },
+    en: { yaqin: "Almost there", bosh: "Already started", fail: "Badges didn't load. Check your connection and try again.", qayta: "Try again", qanday: "How to earn it" }
+  };
   var NSH_SUM = { uz: "nishon olingan", ru: "значков получено", en: "badges earned" };
-  var nshData = null, nshAsked = false, nshSampleSeen = false;
+  var nshData = null, nshAsked = false, nshSampleSeen = false, nshXato = false;
 
   function nshX() { return NSH_TX[lang] || NSH_TX.uz; }
   function nshImg(code) { return IMG_DIR + "nishon/" + code + ".webp"; }
@@ -422,13 +468,13 @@
     }) };
   }
 
-  function nshPost(body, done) {
+  function nshPost(body, done, xato) {
     if (!window.fetch) { return; }
     (body && body.seen ? window.fetch : hpOqi)(API_NISHON, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": srInit() },
                                body: JSON.stringify(body || {}) })
       .then(function (r) { return r.json(); })
-      .then(function (res) { if (res && res.ok) { done(res); } else if (nshLocal()) { done(nshSample()); } })
-      ["catch"](function () { if (nshLocal()) { done(nshSample()); } });
+      .then(function (res) { if (res && res.ok) { done(res); } else if (nshLocal()) { done(nshSample()); } else if (xato) { xato(); } })
+      ["catch"](function () { if (nshLocal()) { done(nshSample()); } else if (xato) { xato(); } });
   }
 
   function nshLoad(force) {
@@ -436,10 +482,11 @@
     if (!force && (nshAsked || !hasHouse() || hpErta(nshLoad))) { return; }
     nshAsked = true;
     nshPost({}, function (res) {
+      nshXato = false;
       nshData = res;
       nshRender();
       nshFresh();
-    });
+    }, function () { nshXato = true; if (!nshData) { nshRender(); } });
   }
 
   // Profildagi qator (nechta olingan + oxirgilari) va nishonlar sahifasi (toifalar bo'yicha)
@@ -449,7 +496,9 @@
     var x = nshX(), lst = (nshData && nshData.list) || [], by = {};
     lst.forEach(function (b) { by[b.code] = b; });
     var olingan = lst.filter(function (b) { return b.got; });
-    go.classList.toggle("hidden", !lst.length);
+    var uyda = false;
+    try { uyda = hasHouse(); } catch (e) {}
+    go.classList.toggle("hidden", !lst.length || !uyda);       // saralanmagan odamga nishonlar ko'rinmaydi (egasi, 2026-10-04)
     go.onclick = nshOpen;
     $("nsh-lbl").textContent = x.sec;
     $("nsh-cnt").textContent = olingan.length + " / " + lst.length;
@@ -463,26 +512,65 @@
 
     $("nsh-title").textContent = x.sec;
     $("nsh-sum-n").textContent = olingan.length + " / " + lst.length;
+    $("scr-nsh").classList.toggle("kut", !lst.length);
     $("nsh-sum-s").textContent = NSH_SUM[lang] || NSH_SUM.uz;
     $("nsh-bar").style.width = (lst.length ? Math.round(olingan.length * 100 / lst.length) : 0) + "%";
+    var yaq = $("nsh-yaqin"), iz = NSH_IZ[lang] || NSH_IZ.uz, i;
+    if (yaq) { yaq.innerHTML = ""; }
     box.innerHTML = "";
-    var korildi = {};
+    box.className = "";
+    if (!lst.length) {
+      // Hali kelmadi: joyini egallagan xira doiralar; xato bo'lsa - sababi va qayta urinish
+      if (nshXato) {
+        var p = document.createElement("p"), q = document.createElement("button");
+        p.className = "pr-xato"; p.textContent = iz.fail;
+        q.type = "button"; q.className = "dr-btn ikkinchi"; q.textContent = iz.qayta;
+        q.onclick = function () { nshXato = false; nshRender(); nshLoad(true); };
+        box.appendChild(p); box.appendChild(q);
+      } else {
+        box.className = "nsh-grid pr-kut";
+        for (i = 0; i < 12; i++) { box.appendChild(document.createElement("i")); }
+      }
+      return;
+    }
+    // Eng yaqin uchta nishon: boshlangan, lekin oxiriga yetmagan
+    var yaqin = lst.filter(function (b) { return !b.got && b.need > 1 && b.have > 0 && b.have < b.need && x.n[b.code]; })
+                   .sort(function (a, c) { return c.have / c.need - a.have / a.need; }).slice(0, 3);
+    if (yaq && yaqin.length) {
+      var yl = document.createElement("div"), ro = document.createElement("div");
+      yl.className = "hg-t"; yl.textContent = yaqin[0].have / yaqin[0].need >= 0.5 ? iz.yaqin : iz.bosh;
+      ro.className = "nsh-yq";
+      yaqin.forEach(function (b) {
+        var el = document.createElement("button"), t = x.n[b.code];
+        el.type = "button";
+        el.innerHTML = '<img alt=""><span><b></b><small></small><span class="nsh-bar"><i></i></span></span><em></em>';
+        el.querySelector("img").src = nshImg(b.code);
+        el.querySelector("b").textContent = t[0];
+        el.querySelector("small").textContent = t[1];
+        el.querySelector(".nsh-bar i").style.width = Math.round(b.have * 100 / b.need) + "%";
+        el.querySelector("em").textContent = x.prog(b.have, b.need);
+        el.onclick = function () { nshOne(b); };
+        ro.appendChild(el);
+      });
+      yaq.appendChild(yl); yaq.appendChild(ro);
+    }
     function guruh(nom, kodlar) {
       var bs = kodlar.map(function (c) { return by[c]; }).filter(function (b) { return b && x.n[b.code]; });
       if (!bs.length) { return; }
-      var lb = document.createElement("span");
-      lb.className = "pm-lbl";
-      lb.textContent = nom + " · " + bs.filter(function (b) { return b.got; }).length + " / " + bs.length;
+      var lb = document.createElement("div"), son = document.createElement("small");
+      lb.className = "hg-t";
+      lb.textContent = nom;
+      son.textContent = bs.filter(function (b) { return b.got; }).length + " / " + bs.length;
+      lb.appendChild(son);
       var g = document.createElement("div");
       g.className = "nsh-grid";
       bs.forEach(function (b) {
-        korildi[b.code] = 1;
         var t = x.n[b.code];
         var el = document.createElement("button");
         el.type = "button";
         el.className = "nsh-it" + (b.got ? "" : " off");
         var im = document.createElement("img");
-        im.alt = ""; im.src = nshImg(b.code);
+        im.alt = ""; im.loading = "lazy"; im.src = nshImg(b.code);
         var nm = document.createElement("span");
         nm.textContent = t[0];
         el.appendChild(im);
@@ -504,6 +592,7 @@
   function nshOpen() {
     $("pm").classList.add("hidden");
     nshRender();
+    if (!nshData) { nshLoad(true); }
     $("scr-nsh").classList.remove("hidden");
     $("nsh-back").onclick = function () { $("scr-nsh").classList.add("hidden"); pmShow(); try { window.scrollTo(0, 0); } catch (e) {} };
     try { window.scrollTo(0, 0); } catch (e) {}
@@ -519,6 +608,17 @@
   function nshBox(o) {
     var box = $("nsh");
     if (!box) { return; }
+    /* Oyna ko'rinishi: rasmli (tayoqcha, Patronus - rasm butun enida), gerb (orqasida o'sha fakultet xonasi: o.sahna), karta, nishon.
+       o.yol = [bor, kerak] - olinmagan nishonning yo'li */
+    var ich = box.querySelector(".hpask-box"), sah = $("nsh-sah"), rasmli = !!(o.srcs && o.codes.length === 1 && !o.crest && !o.card);
+    ich.className = "hpask-box" + (rasmli ? " rasmli" : o.crest ? " gerbli" : o.card ? " kartali" : "") + (o.x ? " xli" : "") + (o.off ? " qulf" : "");
+    var manz = rasmli ? o.srcs[0] : o.crest ? (o.sahna && o.sahna !== "uy" ? IMG_DIR + "sahna/" + o.sahna + ".webp" : sahnaRasm("uy")) : "";
+    sah.style.backgroundImage = manz ? 'url("' + manz + '")' : "";
+    sah.classList.toggle("hidden", !manz);
+    var yolE = $("nsh-yol");
+    yolE.classList.toggle("hidden", !o.yol);
+    if (o.yol) { yolE.querySelector("i").style.width = Math.round(o.yol[0] * 100 / o.yol[1]) + "%"; yolE.querySelector("em").textContent = o.yol[0] + " / " + o.yol[1]; }
+    try { ich.scrollTop = 0; } catch (e) {}
     $("nsh-kick").textContent = o.kick || "";
     $("nsh-kick").classList.toggle("hidden", !o.kick);
     $("nsh-t").textContent = o.title || "";
@@ -549,6 +649,7 @@
     var more2 = $("nsh-more2");                  // uchinchi tugma (profil kataklari: «Ulashish»)
     if (more2) {
       more2.classList.toggle("hidden", !o.more2);
+      more2.classList.toggle("yolgiz", !o.more);
       if (o.more2) { more2.textContent = o.more2.label; more2.onclick = function () { box.classList.add("hidden"); o.more2.fn(); }; }
     }
     $("nsh-ok").onclick = yop;
@@ -561,9 +662,13 @@
   }
 
   function nshOne(b) {
-    var x = nshX(), t = x.n[b.code];
-    nshBox({ codes: [b.code], off: !b.got, title: t[0], text: t[1],
-             kick: b.got ? x.got + (b.at ? " · " + nshDate(b.at) : "") : x.lock + (b.need > 1 ? " · " + x.prog(b.have, b.need) : "") });
+    var x = nshX(), t = x.n[b.code], iz = NSH_IZ[lang] || NSH_IZ.uz, y = !b.got && NSH_YOL[NSH_QAYER[b.code]], kurs = 4;
+    try { kurs = kursN(); } catch (e) {}
+    if (y && y[0] > kurs) { y = null; }               // bo'lim hali yopiq - bosib bo'lmaydigan joyga chorlanmaydi
+    nshBox({ x: true, codes: [b.code], off: !b.got, title: t[0], text: t[1],
+             kick: b.got ? x.got + (b.at ? " · " + nshDate(b.at) : "") : iz.qanday,
+             yol: !b.got && b.need > 1 ? [b.have, b.need] : null,
+             more: y ? { label: y[lang === "ru" ? 3 : lang === "en" ? 4 : 2], fn: function () { nshBor(y[1]); } } : null });
   }
 
   // Yangi nishonlar tabrigi: faqat kutubxona, Xogvarts yoki profil ochiq turganda
@@ -1008,45 +1113,74 @@
   /* --- Kolleksiya sahifasi: 24 ta kartochka, borlari rangli, yo'qlari qorong'i --- */
   var qbFrom = "sq";
 
+  var QB_IZ = {
+    uz: { bugun: "Bugungi kartochka", b0: function (n, t) { return "Qutini ochish uchun: " + n + " / " + t + " topshiriq bajarildi"; }, b1: "Quti tayyor. Oching!", b2: "Bugungisi olindi, ertaga yangisi keladi",
+          kurs: "Kartochkalar Shokolad qurbaqa qutisidan chiqadi. U 2-kursda ochiladi.", bor: "Shokolad qurbaqaga o'tish" },
+    ru: { bugun: "Карточка дня", b0: function (n, t) { return "Чтобы открыть коробку: заданий " + n + " / " + t; }, b1: "Коробка готова. Откройте!", b2: "Сегодняшняя получена, завтра будет новая",
+          kurs: "Карточки лежат в коробках с шоколадными лягушками. Они откроются на 2-м курсе.", bor: "К шоколадной лягушке" },
+    en: { bugun: "Today's card", b0: function (n, t) { return "To open the box: " + n + " / " + t + " tasks done"; }, b1: "The box is ready. Open it!", b2: "Today's is yours, a new one comes tomorrow",
+          kurs: "Cards come from Chocolate Frog boxes. They open in year 2.", bor: "Go to the Chocolate Frog" }
+  };
+  function qbErta() { try { return kursN() < 2; } catch (e) { return false; } }
+  function qbSandiq() { $("scr-qb").classList.add("hidden"); worldFrom = "hub"; sqOpen(); }
+
   function qbRender() {
-    var x = sqX(), d = sqData || {}, bor = d.cards || {};
+    var x = sqX(), z = QB_IZ[lang] || QB_IZ.uz, d = sqData || {}, bor = d.cards || {}, i;
     $("qb-kick").textContent = x.collK;
     $("qb-title").textContent = x.coll;
     var n = qbCount(), t = d.cards_total || QB_ORDER.length;
     $("qb-sum-n").textContent = n + " / " + t;
+    $("scr-qb").classList.toggle("kut", !sqData);
     $("qb-bar").style.width = Math.round(n * 100 / t) + "%";
+    // Keyingi kartochka qayerdan keladi
+    var bg = $("qb-bugun"), erta = qbErta();
+    bg.classList.toggle("hidden", !sqData);
+    bg.disabled = erta;
+    bg.innerHTML = '<img alt="" src="' + IMG_DIR + 'hub/sq.webp"><span><b></b><small></small></span>' + (erta ? "" : '<i class="pm-chev">›</i>');
+    bg.querySelector("b").textContent = z.bugun;
+    bg.querySelector("small").textContent = erta ? z.kurs : d.opened ? z.b2 : d.can_open ? z.b1 : z.b0(d.n || 0, d.total || 6);
+    bg.onclick = qbSandiq;
     var g = $("qb-grid");
     g.innerHTML = "";
-    QB_ORDER.forEach(function (code) {
+    g.classList.toggle("pr-kut", !sqData);
+    if (!sqData) { for (i = 0; i < 9; i++) { g.appendChild(document.createElement("i")); } return; }
+    QB_ORDER.forEach(function (code, k0) {
       var kt = qbTx(code), soni = bor[code] || 0;
       var el = document.createElement("button");
       el.type = "button";
       el.className = "qb-it" + (soni ? "" : " off");
-      var im = document.createElement("img");
-      im.alt = ""; im.loading = "lazy"; im.src = qbImg(code);
-      el.appendChild(im);
-      var nm = document.createElement("span");
-      nm.textContent = soni ? kt[0] : "?";
-      el.appendChild(nm);
+      if (soni) {
+        var im = document.createElement("img");
+        im.alt = ""; im.loading = "lazy"; im.src = qbImg(code);
+        el.appendChild(im);
+        var nm = document.createElement("span");
+        nm.textContent = kt[0];
+        el.appendChild(nm);
+      } else {                                         // olinmagani - kartaning orqa tomoni, faqat raqami
+        var rq = document.createElement("b");
+        rq.textContent = k0 + 1;
+        el.appendChild(rq);
+        el.setAttribute("aria-label", x.unknown + " · " + (k0 + 1));
+      }
       if (soni > 1) { var k = document.createElement("i"); k.textContent = "×" + soni; el.appendChild(k); }
       el.onclick = function () {
-        if (soni) { nshBox({ codes: ["x"], srcs: [qbImg(code)], card: true, kick: x.have(soni), title: kt[0], text: kt[1] }); }
-        else { nshBox({ codes: [], kick: x.unknown, title: "?", text: x.sirS }); }
+        if (soni) { nshBox({ x: true, codes: ["x"], srcs: [qbImg(code)], card: true, kick: x.have(soni), title: kt[0], text: kt[1] }); }
+        else { nshBox({ x: true, codes: [], kick: x.unknown, title: x.sir, text: erta ? z.kurs : x.sirS, more: erta ? null : { label: z.bor, fn: qbSandiq } }); }
       };
       g.appendChild(el);
     });
   }
 
   function qbOpen(from) {
-    if (!sqData) { return; }
     qbFrom = from || "sq";
     ["scr-sq", "scr-hub", "pm"].forEach(function (id) { $(id).classList.add("hidden"); });
     $("scr-qb").classList.remove("hidden");
     $("qb-back").onclick = function () {
       $("scr-qb").classList.add("hidden");
-      if (qbFrom === "pm") { try { pmShow(); } catch (e) {} } else { sqOpen(); }
+      if (qbFrom === "pm") { try { pmShow(); window.scrollTo(0, 0); } catch (e) {} } else { sqOpen(); }
     };
     qbRender();
+    if (!sqData) { sqLoad(true); }
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -1516,6 +1650,8 @@
     $("det-b3").classList.add("hidden");
     $("det-kicker").textContent = t.detKicker;
     $("det-back-txt").textContent = t.back;
+    $("det-share").textContent = TQ_TX[lang] || TQ_TX.uz;
+    $("det-share").onclick = tqShare;
 
     $("det-art").innerHTML = '<img class="det-rasm" alt="" src="' + IMG_DIR + "tayoqcha/" + wand.wood + '.webp">';
     $("det-title").textContent = wd[lang];
@@ -1545,7 +1681,9 @@
 
     hideSortScreens();
     $("scr-prof").classList.add("hidden");
+    pmHide();                                // profil ustida qolib ketmasin
     $("scr-detail").classList.remove("hidden");
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
 
   function closeWandDetail() {

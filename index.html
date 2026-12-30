@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/asos.css?v=b042d596">
 <link rel="stylesheet" href="css/y-kutubxona.css?v=912b469a">
 <link rel="stylesheet" href="css/y-suhbat.css?v=d909ebba">
-<link rel="stylesheet" href="css/y-profil.css?v=ced254af">
+<link rel="stylesheet" href="css/y-profil.css?v=436078ea">
 <link rel="stylesheet" href="css/y-xogvarts.css?v=02d22881">
 <link rel="stylesheet" href="css/y-xonalar.css?v=7aa91c00">
 <link rel="stylesheet" href="css/y-darslar.css?v=4cebdecb">
@@ -244,9 +244,11 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
   <!-- Profil sahifasi (o'ng tepadagi tugma): hamyon, sehrgar, sozlamalar. Alohida sahifa, modal emas. js/07 pm* -->
   <div id="pm" class="screen hidden">
     <div class="cat-head">
-      <div style="display:flex;flex-direction:column;gap:2px"><span class="kicker" id="pm-kick"></span><h1 id="pm-title"></h1></div>
+      <div style="display:flex;flex-direction:column;gap:2px"><h1 id="pm-title"></h1></div>
       <button class="back-btn" id="pm-close" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
     </div>
+    <!-- Kim: ism katta, ostida fakulteti, kursi va unvoni (manzara - fakultetining umumiy xonasi) -->
+    <div class="pm-head"><b id="pm-name"></b><span class="pm-kim" id="pm-kick"></span><span class="hidden"><span class="pm-av big" id="pm-av2"></span><small id="pm-house"></small></span></div>
     <!-- Fakultet, tayoqcha, Patronus - bitta qatorda uchta katak (egasi, 2026-10-09); bosilsa ma'lumot oynasi (puRender).
          Pastdagi uchta eski panel saralangan odamda yashirin (#pm.uchlik) - ular holat va tugmalarni saqlab turadi. -->
     <div class="pu hidden" id="pu"></div>
@@ -254,8 +256,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <!-- Ikkinchi qator: Nishonlar / Kolleksiya / Qobiliyatlar (js/09-xarid.js pu2Render) -->
     <div class="pu hidden" id="pu2"></div>
 
-    <div class="pm-head"><span class="pm-av big" id="pm-av2"></span><span class="pm-who"><b id="pm-name"></b><small id="pm-house"></small></span></div>
-    <button class="pm-wal" id="pm-wal" type="button"><span class="pm-coin"></span><span class="pm-wal-tx"><b id="pm-wal-n"></b><small id="pm-wal-s"></small></span><i class="pm-chev">›</i></button>
+    <button class="pm-wal" id="pm-wal" type="button"><span class="pm-coin"></span><span class="pm-wal-tx"><b id="pm-wal-n"></b><small id="pm-wal-s"></small></span><span class="pm-wal-go" id="pm-wal-go"></span><i class="pm-chev">›</i></button>
 
     <!-- Nishonlar: to'r js/07 da to'ldiriladi (nshRender) -->
     <button class="nsh-go hidden" id="nsh-sec" type="button"><span class="nsh-go-tx"><b id="nsh-lbl"></b><small id="nsh-cnt"></small></span><span class="nsh-go-im" id="nsh-mini"></span><i class="pm-chev">›</i></button>
@@ -362,6 +363,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <span class="kb-sp" aria-hidden="true"></span>
     </div>
     <div class="nsh-sum"><b id="qb-sum-n"></b><small></small><span class="nsh-bar"><i id="qb-bar"></i></span></div>
+    <button class="qb-bugun hidden" id="qb-bugun" type="button"></button>
     <div class="qb-grid" id="qb-grid"></div>
   </div>
 
@@ -372,6 +374,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <button class="back-btn" id="nsh-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
     </div>
     <div class="nsh-sum"><b id="nsh-sum-n"></b><small id="nsh-sum-s"></small><span class="nsh-bar"><i id="nsh-bar"></i></span></div>
+    <div id="nsh-yaqin"></div>
     <div id="nsh-grid"></div>
   </div>
 
@@ -740,8 +743,8 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="kb-ttl"><span class="cup-kick" id="xr-kick"></span><span class="cup-title" id="xr-ttl"></span></div>
       <span class="kb-sp" aria-hidden="true"></span>
     </div>
-    <div class="xr-bal"><span class="pm-coin"></span><b id="xr-gal"></b><button class="qr-b" id="xr-how" type="button"></button></div>
-    <span class="xr-sum" id="xr-sum"></span>
+    <div class="xr-bal"><span class="pm-coin"></span><span class="xr-bal-tx"><b id="xr-gal"></b><small id="xr-sum"></small></span></div>
+    <button class="xr-how" id="xr-how" type="button"></button>
     <div id="xr-list"></div>
   </div>
 
@@ -815,11 +818,10 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="kb-ttl"><span class="cup-kick" id="qo-kick"></span><span class="cup-title" id="qo-ttl"></span></div>
       <span class="kb-sp" aria-hidden="true"></span>
     </div>
-    <p class="qo-note" id="qo-note"></p>
     <div class="qo-radar" id="qo-radar"></div>
+    <div class="qo-osish" id="qo-osish"><p class="qo-zaif" id="qo-zaif"></p><button class="dr-btn" id="qo-go" type="button"></button></div>
     <div class="qo-list" id="qo-list"></div>
-    <p class="qo-zaif" id="qo-zaif"></p>
-    <button class="dr-btn" id="qo-go" type="button"></button>
+    <p class="qo-note" id="qo-note"></p>
     <p class="qo-esl" id="qo-esl"></p>
   </div>
 
@@ -1045,11 +1047,13 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
   <!-- Nishon oynasi: tafsilot, yangi nishon tabrigi, boshqa odamning nishonlari -->
   <div id="nsh" class="hpask nsh hidden" role="dialog" aria-modal="true">
     <div class="hpask-box">
+      <div class="nsh-sah" id="nsh-sah" aria-hidden="true"></div>
       <button class="nsh-x hidden" id="nsh-x" type="button" aria-label="Yopish">×</button>
       <span class="nsh-kick" id="nsh-kick"></span>
       <div class="nsh-row" id="nsh-row"></div>
       <b class="hpask-t" id="nsh-t"></b>
       <p class="hpask-p" id="nsh-p"></p>
+      <span class="nsh-yol hidden" id="nsh-yol"><span class="nsh-bar"><i></i></span><em></em></span>
       <button class="nsh-more hidden" id="nsh-more" type="button"></button>
       <button class="nsh-more hidden" id="nsh-more2" type="button"></button>
       <button class="hpask-ok nsh-ok" id="nsh-ok" type="button"></button>
@@ -1162,6 +1166,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="rare-row"><span class="rare-k" id="det-rk1"></span><span class="rare-v" id="det-rv1"></span></div>
       <div class="rare-row"><span class="rare-k" id="det-rk2"></span><span class="rare-v" id="det-rv2"></span></div>
     </div>
+    <button class="dr-btn ikkinchi" id="det-share" type="button"></button>
   </div>
 
   <div id="scr-hat" class="screen hidden">
@@ -1316,18 +1321,18 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 
   <!-- Do'stlar reytingi: kim ko'proq do'st taklif qilgan + qanday ishlashi -->
   <div id="scr-refs" class="screen hidden">
-    <div class="cup-hdr">
+    <div class="cup-hdr kb-hdr">
       <button class="back-btn" id="refs-back"><span style="font-size:13px">‹</span> <span id="refs-back-txt" data-xt="back">Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-title" id="refs-head"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
     </div>
-    <div class="cup-head">
-      <span class="cup-kick" id="refs-kick"></span>
-      <span class="cup-title" id="refs-head"></span>
-    </div>
+    <!-- Avval taklif va mukofoti, keyin o'z darajasi, ro'yxat; qoidalar yig'iq -->
+    <div class="rf-bosh"><b id="refs-kick"></b><p id="rf-mukofot"></p></div>
+    <button class="dr-btn" id="refs-share" type="button"></button>
+    <button class="dr-btn ikkinchi" id="refs-promo" type="button"></button>
     <div class="refs-me" id="refs-me"></div>
-    <button class="cup-cta" id="refs-share"></button>
-    <button class="cup-cta" id="refs-promo" style="margin-top:8px;background:transparent;"></button>
-    <div class="hall" id="refs-board">
-      <div class="feed-kick" id="refs-top-kick"></div>
+    <div class="rf-taxta" id="refs-board">
+      <div class="hg-t" id="refs-top-kick"></div>
       <div id="refs-list"></div>
     </div>
     <div class="refs-info" id="refs-info"></div>
@@ -1905,7 +1910,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 
 <script src="js/01-asos.js?v=8f61d58c"></script>
 <script src="js/02-saqlash-kubok.js?v=1cca60f3"></script>
-<script src="js/03-dostlar.js?v=e52fbfb8"></script>
+<script src="js/03-dostlar.js?v=4bb4fe37"></script>
 <script src="js/04-kubok-oyna.js?v=7d457092"></script>
 <script src="js/05-umumiy.js?v=b5277e60"></script>
 <script src="js/06-soundtrack.js?v=d97eee72"></script>
@@ -1919,7 +1924,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/07-odam.js?v=80456dd6"></script>
 <script src="js/08-saralash.js?v=8e746ca8"></script>
 <script src="js/09-sehrli-olam.js?v=9294309f"></script>
-<script src="js/09-darslar.js?v=ff90ec4a"></script>
+<script src="js/09-darslar.js?v=243c43ea"></script>
 <script src="js/09-issiqxona.js?v=f55af40d"></script>
 <script src="js/09-duel.js?v=9ba7f887"></script>
 <script src="js/09-viktorina.js?v=6ebd0d08"></script>

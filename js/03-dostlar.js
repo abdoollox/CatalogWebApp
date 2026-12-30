@@ -13,7 +13,8 @@
 
   var REF_T = {
     uz: {
-      kick: "Do'stlar reytingi", head: "Taklif qilganlar",
+      kick: "Do'stingizni chaqiring", head: "Do'stlar", muk: "Har bir yangi do'st uchun fakultetingizga +%d ball", qisqa: "Reyting", ishlaydi: "Qanday ishlaydi?", kutish: "Yuklanmoqda",
+      fail: "Reyting yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.",
       rankLbl: "Sizning darajangiz",
       friends: "Do'stlar", place: "O'rin", cup: "Kubok bali",
       next: "Keyingi daraja — %s: yana %f", top: "Eng yuqori darajadasiz!",
@@ -43,7 +44,8 @@
       fr: function (n) { return n + " ta do'st"; }
     },
     ru: {
-      kick: "Рейтинг друзей", head: "Пригласившие",
+      kick: "Позовите друга", head: "Друзья", muk: "За каждого нового друга ваш факультет получает +%d очков", qisqa: "Рейтинг", ishlaydi: "Как это работает?", kutish: "Загрузка",
+      fail: "Рейтинг не загрузился. Проверьте интернет и попробуйте ещё раз.",
       rankLbl: "Ваш уровень",
       friends: "Друзья", place: "Место", cup: "Очки кубка",
       next: "Следующий уровень — %s: ещё %f", top: "У вас высший уровень!",
@@ -77,7 +79,8 @@
       }
     },
     en: {
-      kick: "Friends leaderboard", head: "Top inviters",
+      kick: "Invite a friend", head: "Friends", muk: "+%d points for your house for every new friend", qisqa: "Leaderboard", ishlaydi: "How does it work?", kutish: "Loading",
+      fail: "The leaderboard didn't load. Check your connection and try again.",
       rankLbl: "Your rank",
       friends: "Friends", place: "Place", cup: "Cup points",
       next: "Next rank — %s: %f more", top: "You have the highest rank!",
@@ -164,7 +167,7 @@
 
   function renderRefsStrip() {
     var r = refT();
-    $("refs-kicker").textContent = r.kick;
+    $("refs-kicker").textContent = r.qisqa;
     $("refs-title").textContent = cupT().refsS;
     var me = refsData && refsData.me;
     if (me && me.refs > 0) {
@@ -183,21 +186,32 @@
   }
 
   function refsRow(m, t) {
-    var row = refsEl("div", "hall-row");
-    row.appendChild(refsEl("div", "hall-pos", String(m.pos)));
-    row.appendChild(faceEl("hall-face", m.name, m.house));
-    var who = refsEl("div", "hall-nm");
-    who.appendChild(document.createTextNode(m.name || ""));
-    if (m.me) {
-      var tag = refsEl("i", "", t.you);
-      tag.style.color = "var(--accent)";
-      who.appendChild(tag);
-    }
+    var row = refsEl("button", "rf-q" + (m.me ? " men" : ""));
+    row.type = "button";
+    row.appendChild(refsEl("span", "rf-orin" + (m.pos <= 3 ? " o" + m.pos : ""), String(m.pos)));
+    var yuz = refsEl("span", "rf-yuz"), hh = HOUSES[validHouse(m.house) || ""];
+    if (hh && hh.img) { var im = document.createElement("img"); im.alt = ""; im.src = IMG_DIR + hh.img; yuz.appendChild(im); }
+    else { yuz.textContent = initials(m.name || ""); }
+    row.appendChild(yuz);
+    var who = refsEl("span", "rf-ism", m.name || "");
+    if (m.me) { who.appendChild(refsEl("i", "", t.you)); }
     row.appendChild(who);
-    row.appendChild(refsEl("div", "hall-pts", String(m.refs || 0)));
+    row.appendChild(refsEl("b", "", String(m.refs || 0)));
+    if (!m.uid) { row.disabled = true; }
     return odamLink(row, m);
   }
 
+  // Yig'iq bo'lim: qoidalar o'qimoqchi bo'lganga ochiladi
+  function refsYig(nom, bolalar) {
+    var d = refsEl("details", "rf-yig");
+    d.appendChild(refsEl("summary", "", nom));
+    var ich = refsEl("div", "rf-ich");
+    bolalar.forEach(function (b) { ich.appendChild(b); });
+    d.appendChild(ich);
+    return d;
+  }
+
+  var refsXato = false;
   function renderRefs() {
     var t = refT();
     var d = refsData || {};
@@ -207,81 +221,98 @@
     $("refs-back-txt").textContent = T[lang].cupBack;
     $("refs-kick").textContent = t.kick;
     $("refs-head").textContent = t.head;
+    $("rf-mukofot").textContent = t.muk.replace("%d", pts);
     $("refs-share").textContent = t.share;
     $("refs-promo").textContent = t.promo;
+    $("refs-top-kick").textContent = t.topKick;
 
-    // --- sizning holatingiz
-    var box = $("refs-me");
+    var box = $("refs-me"), list = $("refs-list"), info = $("refs-info");
+    // Ma'lumot kelmagan: joyini egallagan xira qatorlar; xato bo'lsa - sababi va qayta urinish
+    box.classList.toggle("hidden", !refsData);
+    list.classList.toggle("pr-kut", !refsData && !refsXato);
+    if (!refsData) {
+      list.innerHTML = "";
+      info.innerHTML = "";
+      if (refsXato) {
+        list.appendChild(refsEl("p", "pr-xato", t.fail));
+        var q = refsEl("button", "dr-btn ikkinchi", (NSH_IZ[lang] || NSH_IZ.uz).qayta);
+        q.type = "button";
+        q.onclick = function () { refsXato = false; renderRefs(); refsSora(); };
+        list.appendChild(q);
+      } else { for (var k = 0; k < 5; k++) { list.appendChild(refsEl("i")); } }
+      return;
+    }
+
+    // --- sizning darajangiz va keyingisigacha yo'l
+    var ranks = d.ranks || [], prev = 0, n = me.refs || 0;
+    ranks.forEach(function (x) { if (x.need <= n) { prev = x.need; } });
     box.innerHTML = "";
-    box.appendChild(refsEl("div", "refs-lbl", t.rankLbl));
-    box.appendChild(refsEl("div", "refs-rank", me.rank_name || ""));
-    var nums = refsEl("div", "refs-nums");
-    [[me.refs || 0, t.friends], [me.place ? me.place + (d.total ? " / " + d.total : "") : "—", t.place],
-     [me.cup_points || 0, t.cup]].forEach(function (n) {
-      var c = refsEl("div", "refs-num");
-      c.appendChild(refsEl("b", "", String(n[0])));
-      c.appendChild(refsEl("span", "", n[1]));
+    var tepa = refsEl("div", "rf-tepa"), nm = refsEl("span");
+    nm.appendChild(refsEl("small", "", t.rankLbl));
+    nm.appendChild(refsEl("b", "", me.rank_name || ""));
+    tepa.appendChild(nm);
+    var nums = refsEl("span", "rf-son");
+    [[n, t.friends], [me.place || "—", t.place], [me.cup_points || 0, t.cup]].forEach(function (z) {
+      var c = refsEl("span");
+      c.appendChild(refsEl("b", "", String(z[0])));
+      c.appendChild(refsEl("small", "", z[1]));
       nums.appendChild(c);
     });
+    box.appendChild(tepa);
+    // Darajalar zinapoyasi: har bo'lak bitta daraja, to'lgani o'tilgan
+    if (ranks.length > 1) {
+      var zn = refsEl("div", "rf-zina");
+      ranks.slice(1).forEach(function (x, i) {
+        var bosh = ranks[i].need, u = refsEl("i"), w = Math.max(0, Math.min(1, (n - bosh) / Math.max(1, x.need - bosh)));
+        var ic = refsEl("u"); ic.style.transform = "scaleX(" + w.toFixed(3) + ")";
+        u.appendChild(ic); zn.appendChild(u);
+      });
+      box.appendChild(zn);
+    }
+    box.appendChild(refsEl("p", "rf-keyin", me.next_need
+      ? t.next.replace("%s", me.next_name || "").replace("%f", t.fr(me.next_need - n))
+      : t.top));
     box.appendChild(nums);
 
-    // Keyingi darajagacha qancha qolgani
-    var ranks = d.ranks || [];
-    var prev = 0;
-    ranks.forEach(function (x) { if (x.need <= (me.refs || 0)) { prev = x.need; } });
-    var bar = refsEl("div", "refs-bar");
-    var fill = refsEl("i");
-    if (me.next_need) {
-      var pct = Math.round(((me.refs || 0) - prev) / Math.max(1, me.next_need - prev) * 100);
-      fill.style.width = Math.max(4, Math.min(100, pct)) + "%";
-    } else {
-      fill.style.width = "100%";
-    }
-    bar.appendChild(fill);
-    box.appendChild(bar);
-    box.appendChild(refsEl("div", "refs-next", me.next_need
-      ? t.next.replace("%s", me.next_name || "").replace("%f", t.fr(me.next_need - (me.refs || 0)))
-      : t.top));
-
     // --- TOP 10 (+ o'z qatori, agar tashqarida bo'lsa)
-    $("refs-top-kick").textContent = t.topKick;
-    var list = $("refs-list");
     list.innerHTML = "";
     var top = d.top || [];
     if (!top.length) {
-      list.appendChild(refsEl("div", "refs-empty", t.empty));
+      list.appendChild(refsEl("p", "refs-empty", t.empty));
     }
     top.forEach(function (m) { list.appendChild(refsRow(m, t)); });
-    if (me.place && me.place > top.length) {
-      list.appendChild(refsEl("div", "refs-gap", "···"));
+    if (me.place && me.place > top.length && !top.some(function (m) { return m.me; })) {
       var u = tgUser();
-      list.appendChild(refsRow({pos: me.place, name: (u && u.first_name) || "—",
-        house: cupMe().house, refs: me.refs, me: true}, t));
+      var o = refsRow({pos: me.place, name: (u && u.first_name) || "—",
+        house: cupMe().house, refs: me.refs, me: true}, t);
+      o.classList.add("uzoq");
+      list.appendChild(o);
     }
 
-    // --- qanday ishlaydi
-    var info = $("refs-info");
+    // --- qoidalar: yig'iq
+    var ochiq = Array.prototype.map.call(info.querySelectorAll("details"), function (e) { return e.open; });
     info.innerHTML = "";
-    info.appendChild(refsEl("h3", "", t.howTitle));
-    t.steps.forEach(function (txt, i) {
+    info.appendChild(refsYig(t.ishlaydi, t.steps.map(function (txt, i) {
       var st = refsEl("div", "refs-step");
       st.appendChild(refsEl("b", "", String(i + 1)));
       st.appendChild(refsEl("p", "", txt.replace("%d", pts)));
-      info.appendChild(st);
-    });
-    info.appendChild(refsEl("h4", "", t.rulesTitle));
-    t.rules.forEach(function (txt) { info.appendChild(refsEl("p", "refs-rule", txt)); });
-    info.appendChild(refsEl("h4", "", t.ratingTitle));
-    t.rating.forEach(function (txt) { info.appendChild(refsEl("p", "refs-rule", txt)); });
+      return st;
+    })));
     if (ranks.length) {
-      info.appendChild(refsEl("h4", "", t.ranksTitle));
-      ranks.forEach(function (x) {
+      info.appendChild(refsYig(t.ranksTitle, ranks.map(function (x) {
         var lv = refsEl("div", "refs-lvl" + (x.code === me.rank ? " on" : ""));
         lv.appendChild(document.createTextNode(x.name));
         lv.appendChild(refsEl("span", "", t.fr(x.need)));
-        info.appendChild(lv);
-      });
+        return lv;
+      })));
     }
+    info.appendChild(refsYig(t.rulesTitle, t.rules.concat(t.rating).map(function (txt) { return refsEl("p", "refs-rule", txt); })));
+    Array.prototype.forEach.call(info.querySelectorAll("details"), function (e, i) { e.open = !!ochiq[i]; });
+  }
+
+  // Eng yangi holat - ochilganda so'raladi
+  function refsSora() {
+    fetchRefs(function (d) { refsXato = !d; renderRefs(); renderRefsStrip(); });
   }
 
   function openRefs() {
@@ -289,8 +320,7 @@
     $("scr-cup").classList.add("hidden");
     $("scr-refs").classList.remove("hidden");
     try { window.scrollTo(0, 0); } catch (e) {}
-    // Eng yangi holat - ochilganda qayta so'raymiz
-    fetchRefs(function () { renderRefs(); renderRefsStrip(); });
+    refsSora();
   }
 
   function closeRefs() {
