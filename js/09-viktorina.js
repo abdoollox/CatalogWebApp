@@ -18,7 +18,7 @@
           kech: "Kechikdingiz — bu safar faqat tomosha qilasiz", tugadi: "Viktorina tugadi", golib: "G'olib", yutdingiz: "Siz yutdingiz!", siz: "siz", orningiz: function (n) { return "Sizning o'rningiz: " + n; },
           ball: function (n) { return "+" + n + " ball kubokka"; }, bolmadi: "Bu safar ishtirokchi yetmadi — viktorina o'tmadi.", ortga: "Xogvartsga qaytish",
           togriN: function (n) { return n + " ta to'g'ri"; }, yoq: "Aloqa yo'q — qayta urinib ko'ring", m: " daq ", h: " soat ", kunQ: "kun" },
-    ru: { kick: "Пятничный турнир", ttl: "Викторина", nom: "Последний волшебник", kunlar: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"], qoldi: "осталось",
+    ru: { kick: "Турнир пятницы", ttl: "Викторина", nom: "Последний волшебник", kunlar: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"], qoldi: "осталось",
           soni: function (n) { return "Записалось: " + n; }, qat: "Участвую", bor: "Вы записаны — сова напомнит", chiq: "Выйти",
           q1: "Все одновременно отвечают на один вопрос", q2: "Ошибся или не успел — выбыл", q3: "Побеждает тот, кто останется последним",
           sov: "Призы", orin: function (n) { return n + "-е место"; }, yaxshi: function (n, p) { return n + " верных ответов — +" + p + " очк."; },
@@ -185,6 +185,7 @@
     var yur = function () {
       var otdi = (Date.now() - olingan) / 1000;
       ost.classList.toggle("matn", natija);
+      ost.parentNode.classList.toggle("yozuv", natija);
       if (natija) { chiziq.style.transform = "scaleX(0)"; ost.textContent = d.phase === "natija" ? t.keyingi(Math.max(0, Math.ceil((d.next_in || 0) - otdi))) : t.tugadi; }
       else { var q = Math.max(0, (d.left || 0) - otdi); chiziq.style.transform = "scaleX(" + Math.min(1, q / jami).toFixed(3) + ")"; chiziq.parentNode.parentNode.classList.toggle("oz", q < 5); ost.textContent = String(Math.ceil(q)); }
     };

@@ -27,7 +27,7 @@
           pick: function (r) { return r + "-raund. Nima qilasiz?"; }, draw: function (nom) { return nom + " — afsunni chizing!"; }, wait: "Afsunlar to'qnashmoqda…",
           you: "Siz", w1: "Zarbangiz yetdi!", w0: "Durang — afsunlar bir-birini so'ndirdi.", wm: "Raqib ustun keldi.", fail: "afsun chiqmadi", next: "Keyingi raund",
           won: "G'alaba!", lost: "Mag'lubiyat", score: function (n) { return "Saralash bali: " + n; }, again: "Yana duel", back: "Raqiblar", acc: "aniqlik" },
-    ru: { ttl: "Дуэль", kick: "Воскресный турнир", note: "Выберите соперника. У каждого по 5 жизней: у кого закончатся первыми — тот проиграл.",
+    ru: { ttl: "Дуэль", kick: "Турнир воскресенья", note: "Выберите соперника. У каждого по 5 жизней: у кого закончатся первыми — тот проиграл.",
           tur: { hujum: "Атака", himoya: "Защита", hiyla: "Уловка" }, raq: ["Первокурсник", "Старшекурсник", "Мастер дуэлей"], lvl: ["Легко", "Средне", "Сложно"],
           best: function (n) { return "Рейтинг " + n; }, rdelta: function (n) { return "Рейтинг " + (n >= 0 ? "+" : "−") + Math.abs(n); }, rule: "Сила = точность рисунка. Преимущество типа +25: атака › уловка › защита › атака. Побеждает более сильное.", kuch: "сила",
           planT: "Дуэльный турнир", plan: "Раз в неделю, в воскресенье в 22:00 — и победитель определяется в тот же вечер. Отбора нет: играет каждый, кто нажал «Участвую». Дуэлянты с высоким рейтингом пропускают первый круг. На дуэль 5 минут, между кругами перерыв 1 минута; кто не пришёл за минуту — проигрывает.",
@@ -243,7 +243,13 @@
     drShowGame("scr-duel");
     duStop();
     duHome();
-    duPost({}, function (res) { if (res && res.mine) { duData = res; if (!du) { duHome(); } } else if (!duData) { showToast(drX().fail, "err"); } });
+    duYukla();
+  }
+  function duYukla() {
+    duPost({}, function (res) {
+      if (res && res.mine) { duData = res; if (!du) { duHome(); } }
+      else if (!duData) { tpKelmagan($("du-hero"), true, function () { duHero(); duYukla(); }); }
+    });
   }
   function duStop() { if (du) { clearTimeout(du.tm); clearTimeout(du.poll); cancelAnimationFrame(du.raf || 0); } du = null; }
 
@@ -298,6 +304,7 @@
   function duHero() {
     var box = $("du-hero"), d = duData, t = duT(), tp = tpT();
     if (!box) { return; }
+    if (!d) { tpKelmagan(box, false); return; }
     box.innerHTML = "";
     var c = d && d.cup, tr = d && d.tour, meId = duMen(), o = { sar: t.turT, tarix: [t.hist, duHist] };
     if (c && c.size) {
@@ -502,7 +509,7 @@
         try { sana = csDate(g.time); } catch (e) { sana = ""; }
         q.appendChild(tpQator({ rasm: g.k === "o" ? tpRasm(duRaqImg(g.level)) : cupCrestImg((g.opp || {}).house, 0), gerb: g.k !== "o",
           nom: g.k === "o" ? x.raq[g.level - 1] : (g.opp || {}).name,
-          sub: (g.k === "m" ? (g.friend ? t.dostQ : duBosq(g.stage)) + " · " : "") + (yoq ? t.kelmadiQ : t.rnd(g.rounds)) + (sana ? " · " + sana : ""),
+          sub: (g.k === "m" ? (g.friend ? t.dostQ : duBosq(g.stage)) + " · " : "") + (yoq ? tpKelmadi(g.why, g.won ? "g" : "m") : t.rnd(g.rounds)) + (sana ? " · " + sana : ""),
           hisob: yoq ? "" : g.lives[0] + " : " + g.lives[1], res: g.won ? "g" : "m", fn: function () { duRep(g.k, g.id, "hist"); } }));
       });
       box.appendChild(q);
@@ -578,6 +585,7 @@
     av.innerHTML = "";
     if (ci) { av.appendChild(ci); }
     duHearts();
+    duJoy();
     try { window.scrollTo(0, 0); } catch (e) {}
     duArTick();
   }
@@ -675,6 +683,7 @@
       if (ci) { av.appendChild(ci); }
       tpNatijaYop($("du-res"));
       $("du-kick").textContent = tpT().mashq;
+      duJoy();
       duPick();
       try { window.scrollTo(0, 0); } catch (e) {}
     });
@@ -734,9 +743,11 @@
     du.pts = du.yol[0];
     $("du-turs").classList.add("hidden");
     $("du-draw").classList.remove("hidden");
+    $("du-iz").classList.add("hidden");               // chizish paytida faqat maydon va vaqt
     $("du-draw").style.setProperty("--tu", DU_RGB[tur]);
     $("du-msg").textContent = x.draw((a[lang] || a.uz)[0]);
     duSize();
+    try { window.scrollTo(0, 0); } catch (e) {}
     du.t0 = Date.now();
     clearTimeout(du.tm);
     du.vaqt = du.mode === "ar" && du.ar ? Math.max(3000, Math.min(DU_VAQT, du.ar.deadline_in * 1000 - 2500)) : DU_VAQT;
@@ -744,8 +755,19 @@
     du.tm = setTimeout(function () { duSend(); }, du.vaqt);
     duLoop();
   }
+  // Past ekranda duelchilar ixcham (.past): afsun maydoni va vaqt chizig'i ekranga to'liq sig'sin
+  function duJoy() {
+    var b = tpBoy(), g = $("du-game");
+    g.classList.toggle("past", b < 780);
+    g.style.setProperty("--pr", Math.max(60, Math.min(88, Math.round(60 + (b - 640) / 2))) + "px");      // duelchi rasmi
+  }
+  // Afsun maydoni qolgan balandlikka moslanadi: avval usiz qancha joy ketgani o'lchanadi
   function duSize() {
-    var c = $("du-canvas"), w = Math.min(300, ($("du-draw").clientWidth || 300)), r = window.devicePixelRatio || 1;
+    var c = $("du-canvas"), g = $("du-game"), w = Math.min(300, ($("du-draw").clientWidth || 300)), r = window.devicePixelRatio || 1, bosh;
+    c.style.height = "0px"; g.style.minHeight = "0px";
+    bosh = c.getBoundingClientRect().top + window.pageYOffset;
+    g.style.minHeight = "";
+    w = Math.max(200, Math.min(w, Math.floor(tpBoy(true) - bosh - 10)));
     c.style.width = w + "px"; c.style.height = w + "px";
     c.width = Math.round(w * r); c.height = Math.round(w * r);
     du.w = w; du.r = r;

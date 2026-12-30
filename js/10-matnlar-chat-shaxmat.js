@@ -258,7 +258,7 @@
       ratingsBtn: "Таблица",
       rateSub: "%r-е место · игр: %g",
       rateNew: "Рейтинг появится после первой живой партии",
-      statsTitle: "История партий",
+      statsTitle: "История игр",
       titleLine: "Звание: %s",
       rankLine: "%r-е место · лучший %b",
       statGames: "Игры",

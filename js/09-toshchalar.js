@@ -21,7 +21,7 @@
           qaytH: "bekor qilish — barmoqni ✕ ga qaytaring", bekorH: "Qo'yib yuborsangiz — zarba bekor bo'ladi", bekorX: "Zarba bekor qilindi — joyni o'zgartirsangiz bo'ladi", zarba: function (a, b) { return a + " / " + b + " zarba"; },
           chiqdi: function (n) { return n > 0 ? "+" + n + " toshcha!" : "Toshcha chiqmadi"; }, otkazdi: "Zarba yonib ketdi — vaqt tugadi",
           yutdi: "Siz yutdingiz!", yutqazdi: "Siz yutqazdingiz", durang: "Durang", golibi: function (n) { return n + " yutdi"; }, sepdi: function (n) { return "Toshchalar " + n + "ga sassiq suyuqlik sepdi!"; }, sepSiz: "Toshchalar sizga sassiq suyuqlik sepdi!",
-          kelmadi: "Raqib kelmadi", teng: "Teng — to'rda yuqori turgan o'tdi", yana: "Yana o'ynash", ortga: "Ortga", aloqa: "Aloqa yo'q — qayta urinib ko'ring",
+          teng: "Teng — to'rda yuqori turgan o'tdi", yana: "Yana o'ynash", ortga: "Ortga", aloqa: "Aloqa yo'q — qayta urinib ko'ring",
           qoshimcha: "Teng! Qo'shimcha zarbalar",
           r2: ["1-raund", "2-raund", "Penalti"], r2X: ["", "2-raund — yangi toshchalar", "Teng! Penalti"],
           q3v2: function (z, n) { return "Ikki raund: har raundda " + n + " ta yangi toshcha, har kimga " + z + " tadan zarba. 2-raundni raqib boshlaydi"; },
@@ -42,7 +42,7 @@
           qaytH: "отмена — верните палец к ✕", bekorH: "Отпустите — удар отменится", bekorX: "Удар отменён — можно сменить место", zarba: function (a, b) { return "Удар " + a + " из " + b; },
           chiqdi: function (n) { return n > 0 ? "+" + n + "!" : "Мимо"; }, otkazdi: "Удар сгорел — время вышло",
           yutdi: "Вы победили!", yutqazdi: "Вы проиграли", durang: "Ничья", golibi: function (n) { return "Победил " + n; }, sepdi: function (n) { return "Камни обрызгали " + n + " вонючей жидкостью!"; }, sepSiz: "Камни обрызгали вас вонючей жидкостью!",
-          kelmadi: "Соперник не пришёл", teng: "Ничья — прошёл тот, кто выше в сетке", yana: "Ещё раз", ortga: "Назад", aloqa: "Нет связи — попробуйте ещё раз",
+          teng: "Ничья — прошёл тот, кто выше в сетке", yana: "Ещё раз", ortga: "Назад", aloqa: "Нет связи — попробуйте ещё раз",
           qoshimcha: "Ничья! Дополнительные удары",
           r2: ["1-й раунд", "2-й раунд", "Пенальти"], r2X: ["", "2-й раунд — новые камешки", "Ничья! Пенальти"],
           q3v2: function (z, n) { return "Два раунда: в каждом " + n + " новых камешков и по " + z + " удара. Второй раунд начинает соперник"; },
@@ -63,7 +63,7 @@
           qaytH: "to cancel, bring your finger back to ✕", bekorH: "Let go now and the shot is cancelled", bekorX: "Shot cancelled — you can change the spot", zarba: function (a, b) { return "Shot " + a + " of " + b; },
           chiqdi: function (n) { return n > 0 ? "+" + n + "!" : "No stone out"; }, otkazdi: "Shot lost — time ran out",
           yutdi: "You won!", yutqazdi: "You lost", durang: "Draw", golibi: function (n) { return n + " won"; }, sepdi: function (n) { return "The Gobstones squirted " + n + " with stinky liquid!"; }, sepSiz: "The Gobstones squirted you with stinky liquid!",
-          kelmadi: "The opponent did not come", teng: "Tie — the higher seed goes through", yana: "Play again", ortga: "Back", aloqa: "No connection — please try again",
+          teng: "Tie — the higher seed goes through", yana: "Play again", ortga: "Back", aloqa: "No connection — please try again",
           qoshimcha: "Tie! Extra shots",
           r2: ["Round 1", "Round 2", "Penalty shots"], r2X: ["", "Round 2 — new stones", "Tie! Penalties"],
           q3v2: function (z, n) { return "Two rounds: " + n + " new stones and " + z + " shots each per round. Your rival starts round 2"; },
@@ -622,7 +622,7 @@
     tpNatija(box, { res: yutdi || (!g.me && g.winner) ? "g" : yutqazdi ? "m" : "d", golib: g.winner ? (g.winner === men ? 0 : 1) : null,
       sar: yutdi ? t.yutdi : yutqazdi ? t.yutqazdi : g.winner ? t.golibi(tpBotNom("tosh", g[g.winner])) : t.durang,
       ost: g.winner ? (yutqazdi ? t.sepSiz : t.sepdi(tpBotNom("tosh", g[g.winner === "a" ? "b" : "a"]))) : "", a: yon(men), b: yon(u),
-      izoh: [g.why === "kelmadi" ? t.kelmadi : g.why === "teng" ? t.teng : ""], tugma: tug });
+      izoh: [g.why === "kelmadi" || g.why === "ikkalasi" ? tpKelmadi(g.why, yutqazdi ? "m" : "g", true) : g.why === "teng" ? t.teng : ""], tugma: tug });
     if (yutdi) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} }
   }
 
