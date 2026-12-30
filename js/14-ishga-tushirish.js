@@ -187,9 +187,8 @@
       jrRecheck();
       // Kubok kelgach ball ma'lum bo'ladi - xat kartasi shunga qarab chiqadi (filmOlgan)
       try { renderWorldBtn(); } catch (e) {}
-      fetchTasks(function() {
-        renderTasksStrip();
-      });
+      // Ilova Xogvartsdan boshlansa - kubok kartasi shu javobdan chiziladi
+      if (hubVisible()) { renderHub(); }
     });
   }
 

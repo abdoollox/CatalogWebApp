@@ -363,6 +363,10 @@
     $("tasks-back-txt").textContent = T[lang].cupBack;
     $("quiz-back-txt").textContent = lang === "uz" ? "Vazifalar" : lang === "ru" ? "Задачи" : "Tasks";
 
+    // Vazifalar faqat shu sahifa ochilganda olinadi (boshqa joyda ko'rinmaydi)
+    if (!tasksData && !tasksBusy) {
+      fetchTasks(function () { if (tasksData && !$("scr-tasks").classList.contains("hidden")) { openTasks(); } });
+    }
     // Til almashgan bo'lsa - savollarni yangi tilda qayta olamiz
     if (tasksData && tasksLang && tasksLang !== lang && !tasksBusy) {
       var want = lang;
