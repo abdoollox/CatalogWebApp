@@ -73,14 +73,20 @@
     return window.fetch(url, opts).then(function (r) { clearTimeout(t); return r; }, function (e) { clearTimeout(t); throw e; });
   }
 
-  /* Ilova ochilgan zahoti birinchi ekranga kerak bo'lmagan so'rovlar 3 soniya kutadi (telefon bitta manzilga birdaniga 6 tagina
-     so'rov yuboradi - hamyon va kubok navbatda qolmasin). true - hali erta, fn vaqti kelganda o'zi chaqiriladi. */
-  var HP_BOSHI = Date.now();
+  /* Ilova ochilganda og'ir so'rov (nishonlar) birinchi ekranga kerakli ikkitasi - kubok va hamyon - javobini kutadi, ko'pi bilan
+     3 soniya. true - hali erta, fn vaqti kelganda o'zi chaqiriladi. Vaqtning o'zini kutish yaramaydi: tabrik yo'riqnomadan (2 s)
+     keyinga qolib ketadi. */
+  var hpKut = [], hpQoldi = 2, hpTm = setTimeout(function () { hpQoldi = 1; hpBirinchi(); }, 3000);
   function hpErta(fn) {
-    var q = HP_BOSHI + 3000 - Date.now();
-    if (q <= 0 || q > 3000) { return false; }
-    if (!fn.kut) { fn.kut = true; setTimeout(function () { fn.kut = false; fn(); }, q + 20); }
+    if (hpQoldi <= 0) { return false; }
+    if (hpKut.indexOf(fn) < 0) { hpKut.push(fn); }
     return true;
+  }
+  // Kubok yoki hamyon javobi keldi
+  function hpBirinchi() {
+    if (--hpQoldi !== 0) { return; }
+    clearTimeout(hpTm);
+    hpKut.splice(0).forEach(function (f) { try { f(); } catch (e) {} });
   }
 
   var KEY = TK("watched_movies");

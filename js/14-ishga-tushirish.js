@@ -199,6 +199,7 @@
     try { renderWorldBtn(); } catch (e) {}
     // Qurilmada fakultet saqlanmagan bo'lsa u faqat shu javobdan bilinadi
     try { nshLoad(); } catch (e) {}
+    hpBirinchi();
     // Ilova Xogvartsdan boshlansa - kubok kartasi shu javobdan chiziladi
     hubSoya();
   }
@@ -209,6 +210,7 @@
   // tugmasi (xat/9¾) shunga qarab chiziladi.
   function initWallet() {
     walLoad(function () {
+      hpBirinchi();
       try { renderWorldBtn(); } catch (e) {}
       try { pmRender(); } catch (e) {}
       if (!$("lt").classList.contains("hidden")) { ltPath(false); ltFit(); }
