@@ -73,7 +73,7 @@
   };
   function goyT() { return GOY_T[lang] || GOY_T.uz; }
 
-  var goyData = null, goyVaqt = 0, goyKut = false, goyLocal = null, goyHubOn = false, goyHubN = 0;
+  var goyData = null, goyVaqt = 0, goyKut = false, goyNavbat = [], goyXato = false, goyLocal = null, goyHubOn = false, goyHubN = 0;
   var goySp = false;
   try {
     var goyS = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "";
@@ -110,12 +110,13 @@
   // 2 daqiqada bir martadan ko'p so'ralmaydi; kutilmoqda bo'lsa cb keyin chaqiriladi
   function goyLoad(cb) {
     if (goyData && Date.now() - goyVaqt < 120000) { cb && cb(); return; }
+    if (cb) { goyNavbat.push(cb); }
     if (goyKut) { return; }
     goyKut = true;
     goyPost({}, function (res) {
       goyKut = false; goyVaqt = Date.now();
       if (res && res.ok) { goyData = res; }
-      cb && cb();
+      goyNavbat.splice(0).forEach(function (f) { f(); });
     });
   }
   // Xogvarts bosh sahifasi (openHub): katak ko'rinishi o'zgarsagina bosh sahifa bir marta qayta chiziladi
@@ -151,9 +152,17 @@
     goyX = xonaQur({ id: "goy", kick: t.egasi, ttl: t.ttl, ortga: goyYop, rasm: GOY_RASM.xona,
                      egasi: { matn: t.salom, rasm: ANK_RASM.salom, ustida: true } });
     goyHolatYoz();
+    goyXato = false;
     xonaOch(goyX);
     goyChiz();
-    goyPost({}, function (res) { if (res && res.ok) { goyData = res; goyVaqt = Date.now(); goyHolatYoz(); goyBolimlar(); } });
+    goySora();
+  }
+  function goySora() {
+    goyXato = false;
+    goyPost({}, function (res) {
+      if (res && res.ok) { goyData = res; goyVaqt = Date.now(); goyHolatYoz(); } else { goyXato = !goyData; }
+      goyBolimlar();
+    });
   }
   function goyYop() { xonaYop(goyX); }
   function goyChiz() {
@@ -336,6 +345,11 @@
     var bl = $("goy-bl"), t = goyT(), d = goyData || {};
     goyDonat();
     if (!bl) { return; }
+    if (!goyData) {               // hali kelmagan yoki aloqa yo'q: «0 ta g'oya» deyilmasin
+      bl.innerHTML = "";
+      if (goyXato) { kbkAloqa(bl, function () { goySora(); goyBolimlar(); }); } else { bl.appendChild(drEl("div", "xn-soya")); }
+      return;
+    }
     var r = { stol: d.stol || [], devor: d.devor || [], mening: d.list || [] };
     if (!goyTab) { goyTab = r.mening.length ? "mening" : "devor"; }
     bl.innerHTML = "";

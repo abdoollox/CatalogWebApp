@@ -4,18 +4,18 @@
    narsani chaqirmang - tekshiruv: tools/tartib.js */
 "use strict";
   /* ---------- DO'STLAR REYTINGI ---------- */
-  // Ma'lumot /api/referrals dan keladi. Daraja NOMLARI ham serverdan (bot
-  // xabari bilan bir xil bo'lsin) - bu yerda faqat oyna matnlari.
+  // Ma'lumot /api/referrals dan keladi, daraja nomlari ham. Faqat first_year ning nomi shu yerda (REF_BIR): server uni
+  // «Birinchi kurs talabasi» deydi, Xogvarts kurslari bilan adashtirardi (4-kurs o'quvchisi «birinchi kurs» bo'lib ko'rinardi).
   var API_REFERRALS = "https://bot.tizimshunos.uz/api/referrals";
   var refsData = null;
-  var refsBusy = false;
+  var refsBusy = false, refsNavbat = [];      // so'rov ketayotganda so'raganlar javobni kutadi
   var refsVaqt = 0, refsTil = null;      // oxirgi javob qachon va qaysi tilda olingan
 
   var REF_T = {
     uz: {
       kick: "Do'stingizni chaqiring", head: "Do'stlar", muk: "Har bir yangi do'st uchun fakultetingizga +%d ball", qisqa: "Reyting", ishlaydi: "Qanday ishlaydi?", kutish: "Yuklanmoqda",
       fail: "Reyting yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.",
-      rankLbl: "Sizning darajangiz",
+      rankLbl: "Do'stlar bo'yicha darajangiz",
       friends: "Do'stlar", place: "O'rin", cup: "Kubok bali",
       next: "Keyingi daraja — %s: yana %f", top: "Eng yuqori darajadasiz!",
       share: "Filmni do'stga ulashish", promo: "Kolleksiyani taklif qilish", topKick: "Eng ko'p do'st taklif qilganlar",
@@ -46,7 +46,7 @@
     ru: {
       kick: "Позовите друга", head: "Друзья", muk: "За каждого нового друга ваш факультет получает +%d очков", qisqa: "Рейтинг", ishlaydi: "Как это работает?", kutish: "Загрузка",
       fail: "Рейтинг не загрузился. Проверьте интернет и попробуйте ещё раз.",
-      rankLbl: "Ваш уровень",
+      rankLbl: "Ваш уровень по друзьям",
       friends: "Друзья", place: "Место", cup: "Очки кубка",
       next: "Следующий уровень — %s: ещё %f", top: "У вас высший уровень!",
       share: "Поделиться фильмом с другом", promo: "Пригласить в коллекцию", topKick: "Больше всех пригласили",
@@ -81,7 +81,7 @@
     en: {
       kick: "Invite a friend", head: "Friends", muk: "+%d points for your house for every new friend", qisqa: "Leaderboard", ishlaydi: "How does it work?", kutish: "Loading",
       fail: "The leaderboard didn't load. Check your connection and try again.",
-      rankLbl: "Your rank",
+      rankLbl: "Your friends rank",
       friends: "Friends", place: "Place", cup: "Cup points",
       next: "Next rank — %s: %f more", top: "You have the highest rank!",
       share: "Share a film with a friend", promo: "Invite to the collection", topKick: "Most friends invited",
@@ -110,6 +110,9 @@
       fr: function (n) { return n + (n === 1 ? " friend" : " friends"); }
     }
   };
+
+  var REF_BIR = { uz: "Boyo'g'li chopari", ru: "Совиный гонец", en: "Owl messenger" };
+  function refNom(kod, nom) { return kod === "first_year" ? REF_BIR[lang] || REF_BIR.uz : nom || ""; }
 
   function refT() { return REF_T[lang] || REF_T.uz; }
 
@@ -148,13 +151,15 @@
       if (cb) { cb(refsData); }
       return;
     }
-    if (!initData || !window.fetch || refsBusy) { if (cb) { cb(refsData); } return; }
+    if (!initData || !window.fetch) { if (cb) { cb(refsData); } return; }
+    if (cb) { refsNavbat.push(cb); }
+    if (refsBusy) { return; }
     refsBusy = true;
     var til = lang;
     function done(d) {
       refsBusy = false;
       if (d && d.ok) { refsData = d; refsVaqt = Date.now(); refsTil = til; }
-      if (cb) { cb(refsData); }
+      refsNavbat.splice(0).forEach(function (f) { f(refsData); });
     }
     try {
       hpOqi(API_REFERRALS + "?lang=" + encodeURIComponent(lang), {
@@ -249,7 +254,7 @@
     box.innerHTML = "";
     var tepa = refsEl("div", "rf-tepa"), nm = refsEl("span");
     nm.appendChild(refsEl("small", "", t.rankLbl));
-    nm.appendChild(refsEl("b", "", me.rank_name || ""));
+    nm.appendChild(refsEl("b", "", refNom(me.rank, me.rank_name)));
     tepa.appendChild(nm);
     var nums = refsEl("span", "rf-son");
     [[n, t.friends], [me.place || "—", t.place], [me.cup_points || 0, t.cup]].forEach(function (z) {
@@ -270,7 +275,7 @@
       box.appendChild(zn);
     }
     box.appendChild(refsEl("p", "rf-keyin", me.next_need
-      ? t.next.replace("%s", me.next_name || "").replace("%f", t.fr(me.next_need - n))
+      ? t.next.replace("%s", refNom((ranks.filter(function (x) { return x.need === me.next_need; })[0] || {}).code, me.next_name)).replace("%f", t.fr(me.next_need - n))
       : t.top));
     box.appendChild(nums);
 
@@ -301,7 +306,7 @@
     if (ranks.length) {
       info.appendChild(refsYig(t.ranksTitle, ranks.map(function (x) {
         var lv = refsEl("div", "refs-lvl" + (x.code === me.rank ? " on" : ""));
-        lv.appendChild(document.createTextNode(x.name));
+        lv.appendChild(document.createTextNode(refNom(x.code, x.name)));
         lv.appendChild(refsEl("span", "", t.fr(x.need)));
         return lv;
       })));
@@ -325,6 +330,7 @@
 
   function closeRefs() {
     $("scr-refs").classList.add("hidden");
+    if (kelBack()) { return; }
     openCup();
   }
 

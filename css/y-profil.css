@@ -163,6 +163,8 @@
 #scr-nsh .nsh-it span{font-size:var(--f12);line-height:1.3;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 #scr-nsh .nsh-it i{margin-top:-4px;font-size:var(--f12);color:var(--dim)}
 #scr-nsh .nsh-it.off img{filter:grayscale(1) brightness(.5);box-shadow:none}
+.gal-kut{display:block;width:112px;height:24px;border-radius:var(--r-xs);background:var(--s3);animation:prKut 1.4s ease-in-out infinite alternate}
+.qb-grid > .xn-bosh,.qb-grid > .kbk-ot{grid-column:1/-1;margin:0}
 #scr-nsh .nsh-grid.pr-kut{margin-top:32px}
 #scr-nsh .pr-kut > i{aspect-ratio:1;border-radius:50%;background:var(--s2)}
 #scr-nsh > :last-child{margin-bottom:32px}
@@ -258,7 +260,8 @@ button.gx-k{cursor:pointer}
 .od-page .od-box{min-height:100%;padding-bottom:calc(108px + var(--sab,0px));--gold:var(--od);--gold-hi:var(--od);--gold-rgb:var(--od-rgb);animation:oynaFon .3s ease both}
 .od-page .cat-head{position:relative;z-index:2}
 .od-page .od-holat{margin:-12px 0 20px;text-align:left;font:500 var(--f13)/1.4 'Manrope',sans-serif;color:#cbd3de;text-shadow:0 1px 8px rgba(11,14,20,.95)}
-.od-page .od-holat.on{color:var(--ok)}
+.od-hoz{color:var(--ok);font-weight:700}
+.od-hoz::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--ok)}
 .od-page .pu2-k.on{background:var(--s3)}
 .od-page .od-card{margin-top:28px;padding:0;border:0;border-radius:0;background:none}
 .od-page .od-bolim{margin-top:10px;padding:18px 14px;border-radius:var(--r-lg);background:var(--s1)}
@@ -317,6 +320,6 @@ button.gx-k{cursor:pointer}
   .pm-wal-go{display:none} #scr-xarid .xr-i b{font-size:var(--f12);letter-spacing:-.02em}
 }
 @media (prefers-reduced-motion:reduce){
-  .pu-c.pat .pu-im::before,.pr-kut > i,.pu2-k.kut small,.od-kut,#scr-qob.kut .qo-n{animation:none}
+  .pu-c.pat .pu-im::before,.pr-kut > i,.gal-kut,.pu2-k.kut small,.od-kut,#scr-qob.kut .qo-n{animation:none}
   .nsh .nsh-row img,#scr-qob .qo-shakl{animation:none!important}
 }

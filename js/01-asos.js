@@ -356,7 +356,7 @@
 
   var OLLI = {
     uz: {
-      introTop: "Ollivander do'koni. 382-yildan beri.",
+      introTop: "Ollivander do'koni. 382\u2011yildan beri.",
       introMid: "Qiziq\u2026 qiziq.",
       introBot: "Tayoqchani siz tanlamaysiz, bola. Tayoqcha sizni tanlaydi. Keling, qaysi biri sizni kutayotganini ko'ramiz.",
       ready: "Qo'limni uzataman",
@@ -374,7 +374,7 @@
       place: "Sizning tayoqchangiz —"
     },
     ru: {
-      introTop: "Лавка Олливандера. С 382 года.",
+      introTop: "Лавка Олливандера. С\u00a0382\u00a0года.",
       introMid: "Любопытно\u2026 весьма любопытно.",
       introBot: "Не вы выбираете палочку, дитя. Палочка выбирает вас. Что ж, посмотрим, какая из них вас дожидается.",
       ready: "Протяну руку",
@@ -629,14 +629,14 @@
           cupKicker:"Haftalik musobaqa", cupTitle:"Xogvarts kubogi", cupBack:"Ortga",
           cupDays:"%d kun", cupDay1:"%d kun", cupHours:"%d soat", cupHour1:"%d soat",
           cupLeftFmt:"%s qoldi", cupEnding:"tugamoqda",
-          cupPlace:"%d-o'rin", cupPts:"ball",
+          cupPlace:"%d\u2011o'rin", cupPts:"ball",
           cupJoin:"Fakultetingizni aniqlang va musobaqada qatnashing",
           cupYourPts:"Sizning hissangiz", cupInHouse:"%s ichida",
           cupGateFirst:"Birinchi ballingizni oling — u darhol %s hisobiga qo'shiladi.",
           cupSortCta:"Saralanish",
           hallName:"%s zali", hallSub:"%a sehrgar \u00b7 %b tasi bu hafta faol",
           hallYou:"siz", hallWaiting:"Yana %d sehrgar saralangan, lekin bu hafta hali boshlamagan.",
-          feedKick:"Xogvartsda", feedSorted:" %h ga saralandi",
+          feedKick:"Xogvartsda", feedSorted:" %hga saralandi",
           agoMin:"%d daqiqa", agoHour:"%d soat", agoDay:"%d kun",
           lockTitle:"Saralanish", lockYes:"Ha, boshlaymiz", lockNo:"Hozir emas",
           lockAsk:"Fakultetingiz umrbod qoladi — uni keyin o'zgartira olmaysiz. Xogvarts kubogida shu fakultet uchun kurashasiz. Tayyormisiz?",

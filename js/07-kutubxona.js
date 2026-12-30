@@ -8,7 +8,7 @@
      3-yanvardan har yakshanba 20:00 ET (Toshkentda dushanba 6:00), oxirgi 8-qism 7-fevral. Serial kutubxonaga qo'shilgach karta olib tashlanadi. */
   var SRL_AT = Date.UTC(2026, 11, 25, 8, 0, 0);
   var SRL_TX = {
-    uz: { chip: "Yangi serial", date: "25-dekabr", sub: "1-mavsum · Hikmatlar Toshi · 8 qism",
+    uz: { chip: "Yangi serial", date: "25\u2011dekabr", sub: "1\u2011mavsum · Hikmatlar Toshi · 8 qism",
           d: "kun", h: "soat", m: "daqiqa", s: "soniya",
           t1: "Yuqori sifatli video", t2: "Sifatli dublyaj",
           note: "Serial chiqishi bilan shu botda bo'ladi — sizga xabar beramiz.",
@@ -121,10 +121,9 @@
      hamyon, profil (fakultet va tayoqcha), til, bot xabarlari. Til bayrog'i tugmasi
      shu menyuga ko'chdi (#back-btn yashirin qoldi - eski kod unga tayanadi). */
   // Rus tilida son bilan: 1 галлеон, 3 галлеона, 5 галлеонов
-  function galRu(n) {
-    var a = n % 10, b = n % 100;
-    return n + " " + (a === 1 && b !== 11 ? "галлеон" : a >= 2 && a <= 4 && (b < 12 || b > 14) ? "галлеона" : "галлеонов");
-  }
+  function ruSoz(n, bir, ikki, besh) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? bir : a >= 2 && a <= 4 && (b < 12 || b > 14) ? ikki : besh; }
+  function galRu(n) { return n + " " + ruSoz(n, "галлеон", "галлеона", "галлеонов"); }
+  function galEn(n) { return n + (n === 1 ? " Galleon" : " Galleons"); }
   var PM_TX = {
     uz: { guest: "Sehrgar", noHouse: "Hali saralanmagan", gal: function (n) { return n + " galleon"; },
           walS: "Galleon har hafta kubok ballari uchun beriladi", xar: "Xaridlar", tillar: { uz: "O'zbekcha", ru: "Русский", en: "English" },
@@ -136,7 +135,7 @@
           prof: "Профиль", profS: "Факультет, палочка и значки", lang: "Язык",
           sec1: "Волшебник", sec2: "Настройки", me: "Мой волшебник",
           bot: "Сообщения бота", botS: "Присылать письма совы и в Telegram", close: "Закрыть" },
-    en: { guest: "Wizard", noHouse: "Not sorted yet", gal: function (n) { return n + " Galleons"; },
+    en: { guest: "Wizard", noHouse: "Not sorted yet", gal: galEn,
           walS: "Galleons are paid each week for your Cup points", xar: "Purchases",
           prof: "Profile", profS: "House, wand and badges", lang: "Language",
           sec1: "Wizard", sec2: "Settings", me: "My wizard",
@@ -146,10 +145,19 @@
   // Gerb menyu ichida qoladi.
   var PM_ICON = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M234.38 210a123.36 123.36 0 0 0-60.78-53.23a76 76 0 1 0-91.2 0A123.36 123.36 0 0 0 21.62 210a12 12 0 1 0 20.77 12c18.12-31.32 50.12-50 85.61-50s67.49 18.69 85.61 50a12 12 0 0 0 20.77-12M76 96a52 52 0 1 1 52 52a52.06 52.06 0 0 1-52-52"/></svg>';
 
+  // Hamyondagi galleon. null - hali noma'lum: «0 galleon» deyilmasin
   function pmGal() {
     try { if (wal) { return wal.galleons || 0; } } catch (e) {}
-    try { return msGal || 0; } catch (e) {}
-    return 0;
+    try { return msGal || null; } catch (e) {}
+    return null;
+  }
+  var walXato = false;           // oxirgi so'rov javobsiz qoldi va qoldiq noma'lum
+  function walOl(cb) { walXato = false; walLoad(function () { walXato = pmGal() === null; if (cb) { cb(); } }); }
+  // Qoldiq yozuvi: kelmaguncha xira chiziq, aloqa bo'lmasa chiziqcha
+  function galYoz(el, matn) {
+    var n = pmGal();
+    el.classList.toggle("gal-kut", n === null && !walXato);
+    el.textContent = n === null ? (walXato ? "\u2014" : "") : matn(n);
   }
 
   function pmAvatar(el, belgi) {
@@ -187,10 +195,11 @@
     $("pm-title").textContent = x.prof;
     $("pm-name").textContent = (u && (u.first_name || fullName(u))) || x.guest;
     $("pm-house").textContent = h ? HOUSES[h][lang] : x.noHouse;
-    $("pm-wal-n").textContent = x.gal(pmGal());
+    galYoz($("pm-wal-n"), x.gal);
     $("pm-wal-s").textContent = x.walS;
     $("pm-wal-go").textContent = x.xar;
     try { var kut = gxKutilMatn(); if (kut) { $("pm-wal-s").textContent = kut; } } catch (e) {}     // js/09-galleon.js
+    if (walXato) { $("pm-wal-s").textContent = (CUP_ALOQA[lang] || CUP_ALOQA.uz)[0]; }
     $("pm-sec2").textContent = x.sec2;
     try { testPm(); } catch (e) {}           // sinov o'quvchisi boshqaruvi (js/09-sehrli-olam.js)
     // Fakultet va tayoqcha panellari (ilgari "Sehrgar" sahifasida edi)
@@ -271,7 +280,7 @@
     pmShow();
     try { window.scrollTo(0, 0); } catch (e) {}
     // Qoldiq eskirgan bo'lishi mumkin (hafta yakunidagi mukofot) - yangilab olamiz
-    try { walLoad(function () { pmRender(); }); } catch (e) {}
+    try { walOl(pmRender); } catch (e) {}
     nshLoad(true);
   }
 
@@ -308,15 +317,15 @@
                patronus: ["Patronus egasi", "Professor Lyupin darsida Patronusingizni chaqiring"],
                ball_1: ["Birinchi ball", "Fakultetingizga birinchi ballni keltiring"],
                sandiq_1: ["Birinchi qurbaqa", "Shokolad qurbaqa qutisini bir marta oching"],
-               sandiq_7: ["Yetti qurbaqa", "Qutini 7 kun ketma-ket oching"],
+               sandiq_7: ["Yetti qurbaqa", "Qutini 7 kun ketma\u2011ket oching"],
                streak_7: ["Yetti sham", "Bir haftaning 7 kunida ham ball to'plang"],
                perfect_week: ["Bexato hafta", "Bir hafta ichida 5 kun Sehrgarlik tarixi bellashuvini xatosiz yakunlang"],
                kubok_golib: ["Kubok g'olibi", "Fakultetingiz haftalik kubokni yutsin, siz ham ball qo'shgan bo'ling"],
                top_3: ["Eng yaxshi uchlik", "Hafta yakunida eng ko'p ball to'plagan 3 o'quvchidan biri bo'ling"],
                shogird: ["Professor shogirdi", "Bir hafta biror fan bellashuvida eng ko'p ball oling — keyingi haftaga shu professorning shogirdi bo'lasiz"],
-               kurs_5: ["5-kurs", "Har bir fandan 24 tadan dars o'ting"],
-               kurs_6: ["6-kurs", "Haftalik turnirlarda 3 marta g'alaba qozoning"],
-               kurs_7: ["7-kurs", "Hamma darslarni tugating"],
+               kurs_5: ["5\u2011kurs", "Har bir fandan 24 tadan dars o'ting"],
+               kurs_6: ["6\u2011kurs", "Haftalik turnirlarda 3 marta g'alaba qozoning"],
+               kurs_7: ["7\u2011kurs", "Hamma darslarni tugating"],
                homiy: ["Xogvarts homiysi", "Direktor xonasida g'oyalarni amalga oshirishga hissa qo'shing"],
                boost: ["Chaqmoq", "Kanalimizga boost bering (Telegram Premium kerak)"],
                sardor: ["Hafta sardori", "Bir hafta fakultetingizda eng ko'p ball to'plang — keyingi haftaga sardor bo'lasiz"],
@@ -408,7 +417,7 @@
   var NSH_GROUPS = [
     ["kutub", ["film_1", "film_8", "fb_3", "poliglot", "serial_1", "albom", "kitob_1", "kitob_7"], { uz: "Kutubxona", ru: "Библиотека", en: "Library" }],
     ["xogvarts", ["oquvchi", "tayoqcha", "patronus", "kurs_5", "kurs_6", "kurs_7"], { uz: "Xogvarts yo'li", ru: "Путь в Хогвартсе", en: "Road through Hogwarts" }],
-    ["kubok", ["ball_1", "sandiq_1", "sandiq_7", "streak_7", "perfect_week", "kubok_golib", "top_3", "sardor"], { uz: "Fakultetlar kubogi", ru: "Кубок школы", en: "House Cup" }],
+    ["kubok", ["ball_1", "sandiq_1", "sandiq_7", "streak_7", "perfect_week", "kubok_golib", "top_3", "sardor"], { uz: "Fakultetlar kubogi", ru: "Кубок Хогвартса", en: "House Cup" }],
     ["oyin", ["shaxmat", "duel_golib", "rekord_top", "shogird"], { uz: "O'yinlar va bellashuvlar", ru: "Игры и состязания", en: "Games and contests" }],
     ["xona", ["maxluq_1", "maxluq_katta", "maxluq_12", "issiq_1", "issiq_yetilgan", "issiq_hosil", "issiq_12"], { uz: "Qo'riqxona va Issiqxona", ru: "Питомник и теплица", en: "Menagerie and Greenhouse" }],
     // Donat (2026-11-08): olinmaganlarda qulflangan nishon bo'lib turadi (egasi)
@@ -420,7 +429,7 @@
     pat: [0, function () { startPatronus(); }, "Patronusni chaqirish", "Вызвать Патронуса", "Cast your Patronus"],
     dars: [0, function () { drOpen(); }, "Darslarga o'tish", "К урокам", "Go to lessons"],
     sq: [2, function () { sqOpen(); }, "Shokolad qurbaqaga o'tish", "К шоколадной лягушке", "Go to the Chocolate Frog"],
-    cup: [2, function () { openCup(); }, "Kubok sahifasiga o'tish", "К Кубку школы", "Go to the House Cup"],
+    cup: [2, function () { openCup(); }, "Kubok sahifasiga o'tish", "К Кубку Хогвартса", "Go to the House Cup"],
     bell: [2, function () { blHomeOpen(); }, "Bellashuvlarga o'tish", "К состязаниям", "Go to contests"],
     rek: [3, function () { rekHomeOpen(); }, "Rekordlarga o'tish", "К рекордам", "Go to records"],
     qoriq: [3, function () { qrHubOpen(); }, "Qo'riqxonaga o'tish", "В питомник", "Go to the Menagerie"],
@@ -794,14 +803,14 @@
 
   var SQ_TX = {
     uz: { kick: "Kunlik topshiriqlar", title: "Shokolad qurbaqa", today: "Bugungi kartochka", sir: "Sirli kartochka", sirS: "Kim chiqishini quti ochilganda bilasiz", cardS: function (n, t) { return n + " / " + t + " topshiriq"; },
-          ready: "Quti tayyor — oching!", openedC: "Bugungi kartochka sizda", days: function (n) { return n + " kun ketma-ket"; },
+          ready: "Quti tayyor — oching!", openedC: "Bugungi kartochka sizda", days: function (n) { return n + " kun ketma\u2011ket"; },
           tasksL: "Bugungi topshiriqlar", open: "Qutini ochish", need: function (n) { return "Quti yana " + n + " ta topshiriqdan keyin ochiladi"; },
           opened: "Kartochka olindi. Ertaga yangi sehrgar keladi.", prize: "Mukofot",
           prizeS: function (b, g) { return ["Sehrgar kartochkasi", "+" + b + " ball", g + " galleon"]; },
           have: function (n) { return "Sizda bor" + (n > 1 ? " ×" + n : ""); }, miss: "Sizda hali yo'q",
           rwK: "Yangi kartochka", rwKDup: "Kartochka (takror)", rwP: function (b, g) { return "+" + b + " ball va " + g + " galleon"; },
           coll: "Kolleksiyam", collK: "Mashhur sehrgarlar", collS: function (n, t) { return n + " / " + t + " kartochka"; }, unknown: "Hali ochilmagan",
-          strL: "Ketma-ketlik", strS: function (k, g) { return "Har " + k + "-kun — qo'shimcha +" + g + " galleon. Bir kun o'tkazib yuborsangiz, sanoq noldan boshlanadi."; },
+          strL: "Ketma-ketlik", strS: function (k, g) { return "Har " + k + "\u2011kun — qo'shimcha +" + g + " galleon. Bir kun o'tkazib yuborsangiz, sanoq noldan boshlanadi."; },
           t: { daily: ["Sehrgarlik tarixi bellashuvida qatnashing", "Bugungi 10 ta savol"], chat: ["Chatga yozing yoki reaksiya qo'ying", "Fakultet xonasi"],
                music: ["Bitta trek tinglang", "Kutubxonadagi soundtreklar"], chess: ["Shaxmatda bir o'yin o'ynang", "Bot bilan ham bo'ladi"],
                owl: ["Boyo'g'li pochtasini oching", "Xatlaringizni ko'ring"], cup: ["Kubok sahifasiga kiring", "Fakultetingiz nechanchi o'rinda"],
@@ -825,7 +834,7 @@
           opened: "Card collected. A new wizard arrives tomorrow.", prize: "Reward",
           prizeS: function (b, g) { return ["Wizard card", "+" + b + " points", g + (g === 1 ? " Galleon" : " Galleons")]; },
           have: function (n) { return "You have it" + (n > 1 ? " ×" + n : ""); }, miss: "Not in your collection yet",
-          rwK: "New card", rwKDup: "Card (duplicate)", rwP: function (b, g) { return "+" + b + " points and " + g + " Galleons"; },
+          rwK: "New card", rwKDup: "Card (duplicate)", rwP: function (b, g) { return "+" + b + " points and " + galEn(g); },
           coll: "My collection", collK: "Famous wizards", collS: function (n, t) { return n + " / " + t + " cards"; }, unknown: "Not opened yet",
           strL: "Streak", strS: function (k, g) { return "Every " + k + "th day brings +" + g + " extra Galleons. Miss a day and the count starts over."; },
           t: { daily: ["Take part in the History of Magic contest", "Today's 10 questions"], chat: ["Write or react in the chat", "Your house room"],
@@ -848,7 +857,7 @@
           bell_top: ["Bellashuvda o'ntalikka kiring", "Bugungi istalgan fanda birinchi o'n kishi ichida bo'ling"],
           alo: ["Darsni «A'lo» bahoga o'ting", "Sehrgarlik tarixidan boshqa istalgan fanda; o'tilgan darsni qayta o'ynasangiz ham bo'ladi"], rek_yangi: ["O'z rekordingizni yangilang", "Istalgan fanning rekord rejimida"] },
     ru: { tier: ["", "Лёгкое", "Среднее", "Трудное"],
-          parvarish: ["Позаботьтесь о растении или существе", "Полейте в Теплице или покормите в Заповеднике"], chat: ["Напишите в чат или поставьте реакцию", "Большой зал или гостиная факультета"],
+          parvarish: ["Позаботьтесь о растении или существе", "Полейте в Теплице или покормите в Питомнике"], chat: ["Напишите в чат или поставьте реакцию", "Большой зал или гостиная факультета"],
           share: ["Поделитесь с другом", "Приглашение, факультет или Патронус"], dars: ["Пройдите один урок", "Любой предмет — можно и уже пройденный"],
           bell3: ["Состязайтесь по трём предметам", "Участвуйте в трёх сегодняшних состязаниях"], duel: ["Сыграйте одну дуэль", "С компьютерным соперником или с другом"],
           chess: ["Сыграйте партию в шахматы", "Можно и с ботом"], rek: ["Попробуйте режим рекорда", "Любой предмет — как далеко вы пройдёте без ошибок"],
@@ -856,7 +865,7 @@
           bell_top: ["Войдите в десятку состязания", "Будьте среди первых десяти по любому предмету сегодня"],
           alo: ["Пройдите урок на «Превосходно»", "Любой предмет, кроме Истории магии; можно переиграть пройденный урок"], rek_yangi: ["Побейте свой рекорд", "В режиме рекорда по любому предмету"] },
     en: { tier: ["", "Easy", "Medium", "Hard"],
-          parvarish: ["Care for a plant or a creature", "Water in the Greenhouse or feed in the Reserve"], chat: ["Write in the chat or react", "The Great Hall or your common room"],
+          parvarish: ["Care for a plant or a creature", "Water in the Greenhouse or feed in the Menagerie"], chat: ["Write in the chat or react", "The Great Hall or your common room"],
           share: ["Share with a friend", "Invite link, house or Patronus"], dars: ["Pass one lesson", "Any subject — replaying a passed one counts"],
           bell3: ["Compete in three subjects", "Take part in three of today's contests"], duel: ["Play one duel", "Against a computer opponent or a friend"],
           chess: ["Play a game of chess", "A bot game counts too"], rek: ["Try record mode", "Any subject — how far can you go without a mistake"],
@@ -892,16 +901,18 @@
     return JSON.parse(JSON.stringify(d));
   }
 
-  function sqPost(body, done) {
+  function sqPost(body, done, xato) {
     var init = "";
+    xato = xato || function () {};
     try { init = (tg && tg.initData) || ""; } catch (e) {}
-    if (!init) { if (sqLocal()) { done(sqSample(body)); } return; }
-    if (!window.fetch) { return; }
+    if (!init) { if (sqLocal()) { done(sqSample(body)); } else { xato(); } return; }
+    if (!window.fetch) { xato(); return; }
     hpPost(API_SANDIQ, body)
       .then(function (r) { return r.json(); })
-      .then(function (res) { if (res && res.ok) { done(res); } })["catch"](function () {});
+      .then(function (res) { if (res && res.ok) { done(res); } else { xato(); } })["catch"](xato);
   }
 
+  var sqXato = false;            // holat so'raldi, javob kelmadi (Kolleksiya sahifasi: qayta urinish)
   function sqApply(res) {
     sqData = res;
     sqCard();
@@ -916,7 +927,8 @@
     try { ichkarida = hasHouse(); } catch (e) {}
     if (!ichkarida) { return; }
     sqAsked = true;
-    sqPost({}, sqApply);
+    sqXato = false;
+    sqPost({}, sqApply, function () { sqXato = !sqData; if (sqXato && !$("scr-qb").classList.contains("hidden")) { qbRender(); } });
   }
 
   // Topshiriq bajarildi: bugungi ro'yxatda bo'lsa va hali belgilanmagan bo'lsa - serverga
@@ -1002,11 +1014,30 @@
 
   // Topshiriqdan qaytish: sqGo dan keyin birinchi "ortga" (openHub, closeCup, closeHouse) shu yerga keladi
   function sqBack() {
-    if (!sqQayt) { return false; }
+    if (!sqQayt) { return kelBack(); }
     sqQayt = false;
     sqOpen();
     return true;
   }
+
+  /* «Ortga» kelgan joyiga: bosh sahifadan emas, boshqa sahifadan (Kubok, Xaridlar, Kolleksiya) ochilgan bo'lim o'sha sahifaning
+     o'sha joyiga qaytadi. kelQoy(bo'lim ekranlari, qaytish funksiyasi) - ochishdan oldin; kelBack - openHub, closeCup, closeHouse
+     boshidagi sqBack orqali. Faqat «ortga» o'sha ekranning o'zida bosilganda ishlaydi, bosh sahifa yoki kutubxonada belgi o'chadi. */
+  var kelJoy = null, kelEkran = null;
+  function kelQoy(ekranlar, fn) { kelJoy = { e: ekranlar, fn: fn, y: window.pageYOffset, w: worldFrom }; }
+  function kelBack() {
+    var k = kelJoy;
+    if (!k || k.e.indexOf(kelEkran) < 0) { return false; }
+    kelJoy = null;
+    worldFrom = k.w;
+    k.fn();
+    try { window.scrollTo(0, k.y); } catch (e) {}
+    return true;
+  }
+  document.addEventListener("click", function () {
+    kelEkran = backTopScreen();
+    if (!kelEkran || kelEkran === "scr-hub") { kelJoy = null; }
+  }, true);
 
   function sqRender() {
     var x = sqX(), d = sqData;
@@ -1123,14 +1154,14 @@
 
   var QB_IZ = {
     uz: { bugun: "Bugungi kartochka", b0: function (n, t) { return "Qutini ochish uchun: " + n + " / " + t + " topshiriq bajarildi"; }, b1: "Quti tayyor. Oching!", b2: "Bugungisi olindi, ertaga yangisi keladi",
-          kurs: "Kartochkalar Shokolad qurbaqa qutisidan chiqadi. U 2-kursda ochiladi.", bor: "Shokolad qurbaqaga o'tish" },
+          kurs: "Kartochkalar Shokolad qurbaqa qutisidan chiqadi. U 2\u2011kursda ochiladi.", bor: "Shokolad qurbaqaga o'tish" },
     ru: { bugun: "Карточка дня", b0: function (n, t) { return "Чтобы открыть коробку: заданий " + n + " / " + t; }, b1: "Коробка готова. Откройте!", b2: "Сегодняшняя получена, завтра будет новая",
-          kurs: "Карточки лежат в коробках с шоколадными лягушками. Они откроются на 2-м курсе.", bor: "К шоколадной лягушке" },
+          kurs: "Карточки лежат в коробках с шоколадными лягушками. Они откроются на 2\u2011м курсе.", bor: "К шоколадной лягушке" },
     en: { bugun: "Today's card", b0: function (n, t) { return "To open the box: " + n + " / " + t + " tasks done"; }, b1: "The box is ready. Open it!", b2: "Today's is yours, a new one comes tomorrow",
           kurs: "Cards come from Chocolate Frog boxes. They open in year 2.", bor: "Go to the Chocolate Frog" }
   };
   function qbErta() { try { return kursN() < 2; } catch (e) { return false; } }
-  function qbSandiq() { $("scr-qb").classList.add("hidden"); worldFrom = "hub"; sqOpen(); }
+  function qbSandiq() { if (qbFrom === "pm") { kelQoy(["scr-sq"], function () { qbOpen("pm"); }); } $("scr-qb").classList.add("hidden"); worldFrom = "hub"; sqOpen(); }
 
   function qbRender() {
     var x = sqX(), z = QB_IZ[lang] || QB_IZ.uz, d = sqData || {}, bor = d.cards || {}, i;
@@ -1150,7 +1181,8 @@
     bg.onclick = qbSandiq;
     var g = $("qb-grid");
     g.innerHTML = "";
-    g.classList.toggle("pr-kut", !sqData);
+    g.classList.toggle("pr-kut", !sqData && !sqXato);
+    if (!sqData && sqXato) { kbkAloqa(g, function () { sqLoad(true); qbRender(); }); return; }
     if (!sqData) { for (i = 0; i < 9; i++) { g.appendChild(document.createElement("i")); } return; }
     QB_ORDER.forEach(function (code, k0) {
       var kt = qbTx(code), soni = bor[code] || 0;
