@@ -385,6 +385,8 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="kb-ttl"><span class="cup-kick" id="dr-kick"></span><span class="cup-title" id="dr-ttl"></span></div>
       <span class="kb-sp" aria-hidden="true"></span>
     </div>
+    <!-- Asosiy ish: oxirgi fanning navbatdagi darsi (dqDavom) -->
+    <div class="dq-davom" id="dq-davom"></div>
     <!-- Darslar sahifasi tepasi: bitta karta - halqa (foiz), o'tilgan darslar, izoh, ostida «Qobiliyatlarim» (egasi, 2026-10-10) -->
     <div class="dr-hero">
       <div class="dr-hero-t">
@@ -414,11 +416,12 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     </div>
     <div class="bl-hero">
       <img class="bl-im" id="bl-im" alt="">
-      <span class="bl-hero-tx"><span class="ms-kick" id="bl-today"></span><b id="bl-name"></b><small id="bl-left"></small></span>
+      <span class="bl-hero-tx"><span class="ms-kick" id="bl-today"></span><b id="bl-name"></b><small id="bl-desc"></small></span>
+      <small class="dq-vaqt" id="bl-left"></small>
     </div>
     <div class="bl-przs" id="bl-prizes"></div>
     <div class="bl-me" id="bl-me">
-      <span class="bl-me-l"><small id="bl-me-k"></small><b id="bl-me-t"></b><em id="bl-me-p"></em></span>
+      <span class="bl-me-l"><small id="bl-me-k"></small><b id="bl-me-t"></b><em id="bl-me-p"></em><em class="dq-ball" id="bl-me-b"></em></span>
       <span class="bl-me-r"><span class="bl-dots" id="bl-dots"></span><small id="bl-dots-l"></small></span>
     </div>
     <button class="dr-btn" id="bl-go" type="button"></button>
@@ -434,9 +437,10 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <div class="kb-ttl"><span class="cup-kick" id="fn-kick"></span><span class="cup-title" id="fn-ttl"></span></div>
       <span class="kb-sp" aria-hidden="true"></span>
     </div>
-    <div class="fn-head"><img class="fn-im" id="fn-im" alt=""><span class="fn-sum"><b id="fn-sum"></b><span class="nsh-bar"><i id="fn-bar"></i></span></span></div>
-    <button class="fn-qr hidden" id="fn-qr" type="button"><img id="fn-qr-im" alt=""><span><b id="fn-qr-t"></b><small id="fn-qr-s"></small></span></button>
+    <div class="fn-head"><img class="fn-im" id="fn-im" alt=""><span class="fn-sum"><b id="fn-sum"></b><span class="nsh-bar"><i id="fn-bar"></i></span><small id="fn-nav"></small></span></div>
+    <button class="dr-btn hidden" id="fn-go" type="button"></button>
     <div class="fn-more" id="fn-more"></div>
+    <button class="fn-qr hidden" id="fn-qr" type="button"><img id="fn-qr-im" alt=""><span><b id="fn-qr-t"></b><small id="fn-qr-s"></small></span></button>
     <div class="dr-bell-h"><b id="fn-les-t"></b><small id="fn-les-s"></small></div>
     <div class="fn-grid" id="fn-grid"></div>
   </div>
@@ -837,9 +841,9 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <span class="kb-sp" aria-hidden="true"></span>
     </div>
     <!-- Rekord qoidasi: uzun matn o'rniga - shior, ikki qisqa qoida va kunlik sovrin kataklari (egasi, 2026-10-10) -->
-    <div class="rk-hero"><img id="rk-im" alt=""><div class="rk-hero-m"><b id="rk-tag"></b><span class="rk-q" id="rk-q1"></span><span class="rk-q" id="rk-q2"></span></div></div>
+    <div class="rk-hero"><img class="bl-im" id="rk-im" alt=""><div class="rk-hero-m"><b id="rk-tag"></b><span class="rk-q" id="rk-q1"></span><span class="rk-q" id="rk-q2"></span></div></div>
     <div class="rk-pz"><span class="rk-pz-t" id="rk-pz-t"></span><div class="rk-pz-r" id="rk-pz-r"></div></div>
-    <div class="rk-tiles"><div class="rk-tile"><b id="rk-week"></b><small id="rk-week-t"></small></div><div class="rk-tile"><b id="rk-all"></b><small id="rk-all-t"></small></div></div>
+    <div class="rk-tiles" id="rk-me"><div class="rk-tile"><b id="rk-all"></b><small id="rk-all-t"></small></div><div class="rk-tile"><b id="rk-week"></b><small id="rk-week-t"></small></div></div>
     <button class="dr-btn" id="rk-go" type="button"></button>
     <span class="rk-top-t" id="rk-top-t"></span>
     <div class="bl-list" id="rk-top"></div>

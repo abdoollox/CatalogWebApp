@@ -360,6 +360,84 @@
 
   var drData = null, drQayt = false, drBusy = false;
 
+  /* YANGI KO'RINISH (dq*): «davom etish», fan yo'li (boblar), yuklanish/xato holatlari. Matnlar shu yerda, uch tilda. */
+  var DQ_TX = {
+    uz: { bosh: function (n) { return n + "-darsni boshlash"; }, tez: function (n) { return n + "-dars"; }, fanlar: "To'qqiz fan", topsh: "Bugungi topshiriq",
+          qat: "Qatnashgansiz", bob: function (a, b) { return a + "–" + b + "-darslar"; }, xato: "Ma'lumot kelmadi. Internetni tekshirib, qayta urinib ko'ring.",
+          hisob: "Natijangiz hisoblanmoqda…", saqXato: "Natija saqlanmadi. Internetni tekshirib, qayta yuboring.", saqla: "Natijani saqlash", yana: function (n) { return "Yana urinish · " + n + " ta qoldi"; },
+          kutB: function (n) { return "Hozircha +" + n + " ball"; }, kutY: "Birinchi o'ntalik ball oladi", rek: "Endi rekord o'rnating", yangi: "Yangi:", bugun: "Mavzu:",
+          tanla: "Vaziyatni o'qing va mos afsunni tanlang" },
+    ru: { bosh: function (n) { return "Начать урок " + n; }, tez: function (n) { return "Урок " + n; }, fanlar: "Девять предметов", topsh: "Задание дня",
+          qat: "Вы участвовали", bob: function (a, b) { return "Уроки " + a + "–" + b; }, xato: "Данные не пришли. Проверьте интернет и попробуйте ещё раз.",
+          hisob: "Считаем ваш результат…", saqXato: "Результат не сохранён. Проверьте интернет и отправьте снова.", saqla: "Сохранить результат", yana: function (n) { return "Ещё попытка · осталось " + n; },
+          kutB: function (n) { return "Пока +" + n + " " + dqBall(n); }, kutY: "Очки получает первая десятка", rek: "Теперь поставьте рекорд", yangi: "Новое:", bugun: "Тема:",
+          tanla: "Прочитайте ситуацию и выберите заклинание" },
+    en: { bosh: function (n) { return "Start lesson " + n; }, tez: function (n) { return "Lesson " + n; }, fanlar: "Nine subjects", topsh: "Today's task",
+          qat: "Already entered", bob: function (a, b) { return "Lessons " + a + "–" + b; }, xato: "Nothing came back. Check your connection and try again.",
+          hisob: "Working out your result…", saqXato: "Your result was not saved. Check your connection and send it again.", saqla: "Save the result", yana: function (n) { return "Try again · " + n + " left"; },
+          kutB: function (n) { return "+" + n + " " + dqBall(n) + " so far"; }, kutY: "The top ten earn points", rek: "Now set a record", yangi: "New:", bugun: "Topic:",
+          tanla: "Read the situation and pick the right spell" }
+  };
+  // «ball» so'zi songa mos: 1 очко, 2 очка, 5 очков
+  function dqBall(n) { return lang === "ru" ? (n % 10 === 1 && n % 100 !== 11 ? "очко" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20) ? "очка" : "очков") : lang === "en" ? (n === 1 ? "point" : "points") : "ball"; }
+  function dqX() { return DQ_TX[lang] || DQ_TX.uz; }
+  // Fan yo'lining boblari: har bobda nechta dars va unda nima o'zgaradi (qoidalar - har o'yinning Plan funksiyasida)
+  var DQ_BOB = {
+    tarix: { n: 12, t: [] },
+    afsun: { n: 12, t: [["Birinchi o'n ikki afsun", "Первые двенадцать заклинаний", "The first twelve spells"], ["Yana o'n ikki afsun", "Ещё двенадцать заклинаний", "Twelve more spells"], ["Vaziyatga mos afsunni o'zingiz tanlaysiz", "Нужное заклинание выбираете сами", "You choose the right spell"], ["Uch afsun ketma-ket, bitta sham", "Три заклинания подряд, одна свеча", "Three spells in a row, one candle"]] },
+    iksir: { n: 12, t: [["Retsept xohlagancha ochiq turadi", "Рецепт открыт сколько нужно", "The recipe stays open"], ["Masalliq ko'proq, xatoga joy kam", "Больше ингредиентов, меньше права на ошибку", "More ingredients, fewer mistakes allowed"], ["Imtihon: retsept o'zi yopiladi", "Экзамен: рецепт закрывается сам", "Exam: the recipe closes by itself"]] },
+    himoya: { n: 12, t: [["Xavflar bilan tanishuv", "Знакомство с опасностями", "Meeting the dangers"], ["Xavflar tezroq yaqinlashadi", "Опасности приближаются быстрее", "Dangers close in faster"], ["Oltita afsundan birini tanlash", "Выбор из шести заклинаний", "Choose from six spells"]] },
+    uchish: { n: 9, t: [["Kviddich maydoni", "Поле для квиддича", "Quidditch pitch"], ["Tungi parvoz", "Ночной полёт", "Night flight"], ["Bo'ron va shamol", "Буря и ветер", "Storm and wind"], ["Qishki parvoz", "Зимний полёт", "Winter flight"]] },
+    maxluq: { n: 12, t: [["Maxluqlar bilan tanishuv", "Знакомство с существами", "Meeting the creatures"], ["Oltita juftlik", "Шесть пар", "Six pairs"], ["Sakkiz juftlik, kartalar ko'rsatilmaydi", "Восемь пар, карты не показывают", "Eight pairs, no peeking"]] },
+    astro: { n: 12, t: [["Burilgan turkumlar", "Повёрнутые созвездия", "Turned constellations"], ["Ko'zgudagi akslar aralashadi", "Добавляются зеркальные отражения", "Mirror images join in"], ["Oltita variant, siljigan yulduzlar", "Шесть вариантов, сдвинутые звёзды", "Six options, shifted stars"]] },
+    osimlik: { n: 12, t: [["Asboblar bilan tanishuv", "Знакомство с инструментами", "Meeting the tools"], ["To'rt asbob, olti tuvak", "Четыре инструмента, шесть горшков", "Four tools, six pots"], ["Eng talabchan o'simliklar", "Самые требовательные растения", "The most demanding plants"]] },
+    trans: { n: 12, t: [["Bitta o'zgarish", "Одно изменение", "One change"], ["Ikki o'zgarish birdan", "Два изменения сразу", "Two changes at once"], ["Uch o'zgarish birdan", "Три изменения сразу", "Three changes at once"]] }
+  };
+  function dqBobT(fan, k) { var t = DQ_BOB[fan] && DQ_BOB[fan].t[k]; return t ? t[lang === "ru" ? 1 : lang === "en" ? 2 : 0] : ""; }
+  // Navbatdagi darsda nima bo'lishi (tugma ustidagi bir qator)
+  function dqMavzu(fan, n) {
+    var y = dqX();
+    if (fan === "afsun" && n <= AF_TARTIB.length) { return y.bugun + " " + drItemName("afsun", AF_TARTIB[n - 1]); }
+    if (fan === "iksir") { return y.bugun + " " + drItemName("iksir", IK_TARTIB[(n - 1) % IK_TARTIB.length]); }
+    if (fan === "himoya") { var h = hmPlan(n).yangi; if (h.length) { return y.yangi + " " + h.map(function (k) { return hmTx(k)[0]; }).join(", "); } }
+    return dqBobT(fan, Math.floor((n - 1) / ((DQ_BOB[fan] || {}).n || 12)));
+  }
+  // Oxirgi ochilgan fan shu qurilmada eslanadi - ro'yxat tepasidagi «Davom ettirish» uchun
+  function dqOxirgi() {
+    var id = "", eng = null;
+    try { id = window.localStorage.getItem(TK("hp_dq_fan")) || ""; } catch (e) {}
+    var ochiq = function (f) { var st = f.on && drData && drData[f.id]; return st && st.level < st.total ? st : null; };
+    var f = drFan(id);
+    if (f && ochiq(f)) { return f; }
+    DR_FANLAR.forEach(function (q) { var st = ochiq(q); if (st && (!eng || st.level > drData[eng.id].level)) { eng = q; } });
+    return eng && drData[eng.id].level ? eng : (drFan("afsun") && ochiq(drFan("afsun")) ? drFan("afsun") : eng);
+  }
+  // Yuklanmoqda (joyini egallagan xira shakllar) yoki xato (qayta urinish tugmasi bilan)
+  function dqHolat(box, xato, qayta, soni) {
+    box.innerHTML = "";
+    if (xato) {
+      var e = drEl("div", "dq-xato"), b = drEl("button", "dr-btn ikkinchi", drX().retry);
+      e.appendChild(drEl("p", "", dqX().xato)); b.type = "button"; b.addEventListener("click", qayta); e.appendChild(b); box.appendChild(e);
+      return;
+    }
+    for (var i = 0; i < (soni || 6); i++) { var q = drEl("div", "dq-skel"); q.setAttribute("aria-hidden", "true"); q.appendChild(drEl("i")); q.appendChild(drEl("span")); box.appendChild(q); }
+  }
+  function dqSvg(yol, cls) { return '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + yol + '"/></svg>'; }
+  var DQ_PLAY = "M8 5.2v13.600c0 .8.900 1.300 1.600.800l10.300-6.800c.6-.4.6-1.200 0-1.600L9.600 4.400C8.900 3.900 8 4.400 8 5.200z", DQ_OQ = "M9.300 5.300a1 1 0 0 1 1.400 0l6 6a1 1 0 0 1 0 1.400l-6 6a1 1 0 0 1-1.400-1.400L14.600 12 9.300 6.700a1 1 0 0 1 0-1.400z",
+      DQ_BELGI = "M9.600 18.300 3.700 12.400l1.800-1.800 4.100 4.100L18.500 5.800l1.800 1.800z", DQ_QULF = "M7 10V7.500a5 5 0 0 1 10 0V10h.5A1.500 1.500 0 0 1 19 11.500v7a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 18.500v-7A1.500 1.500 0 0 1 6.500 10zm2 0h6V7.500a3 3 0 0 0-6 0z",
+      DQ_YULDUZ = "M12 2.600l2.800 6 6.600.800-4.900 4.500 1.300 6.500L12 17.200l-5.800 3.200 1.300-6.500L2.600 9.400l6.600-.800z";
+  // Fan medalyoni: rasm va uning atrofida to'lib boradigan halqa (ulush 0..1; null - halqasiz)
+  function dqMedal(f, ulush, cls) {
+    var im = drEl("span", "dq-md " + (cls || "")), img = document.createElement("img"), a = 2 * Math.PI * 47;
+    img.alt = ""; img.src = drImg(f.id);
+    img.onerror = function () { img.remove(); im.appendChild(drEl("b", "", f.nom[lang].charAt(0))); };
+    if (ulush !== null && ulush !== undefined) {
+      im.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" class="a"/>' + (ulush > 0 ? '<circle cx="50" cy="50" r="47" class="b" style="stroke-dasharray:' + (a * Math.min(1, ulush)).toFixed(1) + " " + a.toFixed(1) + '"/>' : "") + "</svg>";
+    }
+    im.appendChild(img);
+    return im;
+  }
+
   function drX() { return DR_TX[lang] || DR_TX.uz; }
   function drInit() { try { return (tg && tg.initData) || ""; } catch (e) { return ""; } }
   /* TURNIR G'OLIBLARI KARTASI (egasi, 2026-10-12: o'quvchilar so'radi - g'oliblar hafta davomida turnir sahifasida tursin, o'rni va bali bilan).
@@ -599,8 +677,14 @@
     });
     $("scr-dars").classList.remove("hidden");
     drRender();
-    drPost({}, drApply);
+    drYukla();
     try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function drYukla() {
+    drPost({}, function (res) {
+      if (!drData && !(res && res.ok)) { $("dq-davom").classList.add("hidden"); dqHolat($("dr-list"), true, function () { drRender(); drYukla(); }); return; }
+      drApply(res);
+    });
   }
 
   // Darsdan (kunlik savol, o'yin) "ortga" bosilganda darslar ro'yxatiga qaytish
@@ -620,48 +704,65 @@
     var bajar = 0, jami = 0;
     ochiq.forEach(function (f) { var q = drData && drData[f.id]; bajar += q ? q.level : 0; jami += q ? q.total : 24; });
     var foiz = Math.round(100 * bajar / (jami || 1)), aylana = 2 * Math.PI * 27;
-    $("dr-sum").textContent = bajar + " / " + jami;
+    $("dr-sum").textContent = drData ? bajar + " / " + jami : "";
     $("dr-suml").textContent = x.sumL;
-    $("dr-pct").textContent = foiz + "%";
+    $("dr-pct").textContent = drData ? foiz + "%" : "";
     $("dr-ring").style.strokeDasharray = aylana.toFixed(1);
     $("dr-ring").style.strokeDashoffset = (aylana * (1 - Math.min(1, bajar / (jami || 1)))).toFixed(1);
+    $("scr-dars").classList.toggle("yuk", !drData);
+    dqDavom();
+    if (!drData) { dqHolat(box, false, null, 7); return; }
     box.innerHTML = "";
+    var y = dqX();
+    box.appendChild(drEl("h2", "dq-sek", y.fanlar));
     DR_FANLAR.forEach(function (f) {
-      var st = drData && drData[f.id];
-      var tugadi = st && st.level >= st.total;
-      var card = drEl("button", "dr-card" + (f.on ? "" : " soon") + (tugadi ? " done" : ""));
+      var st = drData[f.id];
+      if (!st || !f.on) { return; }
+      var tugadi = st.level >= st.total, q = drEl("div", "dq-qator");
+      q.style.setProperty("--dr-rgb", f.rgb);
+      var card = drEl("button", "dr-card" + (tugadi ? " done" : ""));
       card.type = "button";
       card.setAttribute("data-fan", f.id);
       card.style.setProperty("--dr-rgb", f.rgb);
-      var im = drEl("span", "dr-im");
-      var img = document.createElement("img");
-      img.alt = "";
-      img.loading = "lazy";
-      img.onerror = function () { im.classList.add("bosh"); im.textContent = f.nom[lang].charAt(0); };
-      img.src = drImg(f.id);
-      im.appendChild(img);
-      card.appendChild(im);
+      card.appendChild(dqMedal(f, st.level / st.total));
       var tx = drEl("span", "dr-tx");
       tx.appendChild(drEl("b", "", f.nom[lang]));
-      tx.appendChild(drEl("small", "dr-ust", f.ust[lang]));
-      if (f.on && f.izoh) { tx.appendChild(drEl("small", "dr-izoh", f.izoh[lang])); }
-      if (f.on && st) {
-        var pr = drEl("span", "dr-prog");
-        var pi = drEl("i");
-        pi.style.width = Math.round(100 * st.level / st.total) + "%";
-        pr.appendChild(pi);
-        tx.appendChild(pr);
-      }
+      tx.appendChild(drEl("small", "dr-izoh", f.izoh[lang]));
+      tx.appendChild(drEl("small", "dr-ust", f.ust[lang] + " · " + st.level + "\u00a0/\u00a0" + st.total));
       card.appendChild(tx);
-      var chip = drEl("span", "dr-chip", !f.on ? x.soon : (st ? st.level + " / " + st.total : ""));
-      card.appendChild(chip);
-      card.addEventListener("click", function () {
-        if (!f.on) { showToast(x.soon + ": " + f.nom[lang]); return; }
-        fanOpen(f.id);
-      });
-      box.appendChild(card);
+      card.addEventListener("click", function () { fanOpen(f.id); });
+      q.appendChild(card);
+      if (tugadi) { var ok = drEl("span", "dq-tamom"); ok.innerHTML = dqSvg(DQ_BELGI); q.appendChild(ok); }
+      else {
+        // Navbatdagi darsni bir bosishda ochish
+        var t = drEl("button", "dq-tez");
+        t.type = "button";
+        t.setAttribute("aria-label", f.nom[lang] + ": " + y.bosh(st.level + 1));
+        t.innerHTML = dqSvg(DQ_PLAY);
+        t.appendChild(drEl("span", "", y.tez(st.level + 1)));
+        t.addEventListener("click", function () { fanId = f.id; fanLevel(f.id, st.level + 1); });
+        q.appendChild(t);
+      }
+      box.appendChild(q);
     });
-
+  }
+  // Ro'yxat tepasidagi asosiy tugma: oxirgi fanning navbatdagi darsi
+  function dqDavom() {
+    var box = $("dq-davom"), f = dqOxirgi(), y = dqX();
+    box.innerHTML = "";
+    box.classList.toggle("hidden", !!drData && !f);
+    if (!f) { box.appendChild(drEl("div", "dq-skel kat")); return; }
+    var st = drData[f.id], n = st.level + 1, m = dqMavzu(f.id, n);
+    box.style.setProperty("--dr-rgb", f.rgb);
+    var tep = drEl("div", "dq-dv"), tx = drEl("span", "dq-dv-t"), b = drEl("button", "dr-btn", y.bosh(n));
+    tep.appendChild(dqMedal(f, st.level / st.total));
+    tx.appendChild(drEl("b", "", f.nom[lang]));
+    tx.appendChild(drEl("small", "", m || f.ust[lang]));
+    tep.appendChild(tx);
+    box.appendChild(tep);
+    b.type = "button"; b.id = "dq-bosh";
+    b.addEventListener("click", function () { fanId = f.id; fanLevel(f.id, n); });
+    box.appendChild(b);
   }
 
   /* --- «Bellashuv» bo'limi (egasi, 2026-10-07): Xogvarts bosh sahifasida shaxmat o'rnida. Ball shu yerda:
@@ -679,9 +780,17 @@
     $("scr-blh").classList.remove("hidden");
     rekFan = null;
     blHomeRender();
-    drPost({}, function (res) { if (res && res.ok) { drData = res.lessons || drData; if (!$("scr-blh").classList.contains("hidden")) { blHomeRender(); } } });
-    rekLoad(function () { if (!$("scr-blh").classList.contains("hidden")) { blHomeRender(); } });
+    blhYukla();
     try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function blhYukla() {
+    var ochiq = function () { return !$("scr-blh").classList.contains("hidden"); }, bosh = function () { dqHolat($("blh-list")); blhYukla(); };
+    drPost({}, function (res) {
+      if (res && res.ok) { drData = res.lessons || drData; if (ochiq()) { blHomeRender(); } }
+      else if (!drData && ochiq() && blhMode !== "rek") { dqHolat($("blh-list"), true, bosh); }
+    });
+    rekLoad(function () { if (ochiq()) { if (!rekData && blhMode === "rek") { rekAt = 0; dqHolat($("blh-list"), true, bosh); } else if (drData || blhMode === "rek") { blHomeRender(); } } });
   }
 
   // Shaxmatdan "ortga" - bellashuv bo'limiga
@@ -699,38 +808,40 @@
     $("blh-note").textContent = blhMode === "rek" ? x.rekHomeS : x.blHomeS;
     bb.innerHTML = "";
     blhHero(x);
+    $("scr-blh").classList.toggle("rek", blhMode === "rek");
+    var bor = blhMode === "rek" ? rekData : drData;
+    $("blh-hero").classList.toggle("yuk", !bor);
+    if (!bor) { dqHolat(bb); return; }
     if (blhMode === "rek") { blhRekList(bb, x); return; }
-    DR_FANLAR.forEach(function (f) {
-      var c = f.on && drData && drData[f.id] && drData[f.id].contest;
-      if (!c) { return; }
-      var card = drEl("button", "dr-card" + (c.tries ? " done" : ""));
+    // Avval qatnashilmaganlar (bugungi ish), keyin bajarilganlar. DIQQAT: yo'riqnoma #blh-list ning birinchi bolasini va .dr-card:not(.done) ni tutadi
+    var y = dqX(), hammasi = DR_FANLAR.filter(function (f) { return f.on && drData[f.id] && drData[f.id].contest; });
+    var kutar = hammasi.filter(function (f) { return !drData[f.id].contest.tries; }), boldi = hammasi.filter(function (f) { return drData[f.id].contest.tries; });
+    var qoy = function (f) {
+      var c = drData[f.id].contest, card = drEl("button", "dr-card" + (c.tries ? " done" : ""));
       card.type = "button";
       card.style.setProperty("--dr-rgb", f.rgb);
-      var im = drEl("span", "dr-im");
-      var img = document.createElement("img");
-      img.alt = "";
-      img.src = drImg(f.id);
-      im.appendChild(img);
-      card.appendChild(im);
+      card.appendChild(dqMedal(f, null));
       var tx = drEl("span", "dr-tx");
       tx.appendChild(drEl("b", "", f.nom[lang]));
-      tx.appendChild(drEl("small", "dr-ust", drItemName(f.id, c.item)));
-      tx.appendChild(drEl("small", "dr-izoh", c.ms ? x.sec(c.ms) + " · " + x.place(c.place, c.n) : x.bellNone));
+      tx.appendChild(drEl("small", "dr-izoh", c.ms ? x.sec(c.ms) + " · " + x.place(c.place, c.n) : drItemName(f.id, c.item)));
       card.appendChild(tx);
-      // O'ngdagi yorliq: qatnashgan bo'lsa - hozirgi o'rni bo'yicha kutilayotgan ball; qatnashmagan bo'lsa - eng ko'pi
-      var kut = c.ms ? blBall(c) : null;
-      card.appendChild(drEl("span", "dr-chip" + (kut === 0 ? " nol" : ""), kut === null ? "+" + c.prizes.top[0] + " " + x.bhGacha : "+" + kut));
+      // O'ngda: qatnashgan bo'lsa - hozirgi o'rni bo'yicha kutilayotgan ball; qatnashmagan bo'lsa - eng ko'pi
+      var kut = c.ms ? blBall(c) : null, chip = drEl("span", "dr-chip" + (kut === 0 ? " nol" : ""));
+      chip.appendChild(drEl("b", "", "+" + (kut === null ? c.prizes.top[0] : kut)));
+      chip.appendChild(drEl("small", "", kut === null ? x.bhGacha : dqBall(kut)));
+      card.appendChild(chip);
       card.addEventListener("click", function () { blOpen(f.id, "list"); });
       bb.appendChild(card);
-    });
+    };
+    kutar.forEach(qoy);
+    if (boldi.length && kutar.length) { bb.appendChild(drEl("h2", "dq-sek", y.qat)); }
+    boldi.forEach(qoy);
     blhShogird(bb);
   }
   // «Hafta shogirdlari» kartasi (hpcup.shogirdlar); hali bo'lmasa - qoida va qachon aniqlanishi
   function blhShogird(bb) {
     var t = shgT(), s = drShogird || {}, box = drEl("div", "cup-card srd shg");
-    var bosh = drEl("div", "srd-h"), ic = drEl("span", "srd-ic"), tx = drEl("div", "");
-    ic.innerHTML = SHG_SVG;
-    bosh.appendChild(ic);
+    var bosh = drEl("div", "srd-h"), tx = drEl("div", ""), qat = drEl("div", "dq-shg");
     tx.appendChild(drEl("b", "", t.ttl));
     tx.appendChild(drEl("small", "", t.iz));
     bosh.appendChild(tx);
@@ -741,13 +852,16 @@
       var q = s[f.id], row = drEl("div", "srd-row"), im = document.createElement("img"), nm = drEl("div", "srd-nm"), b = drEl("b", "", q.name);
       im.alt = ""; im.loading = "lazy"; im.src = IMG_DIR + DR_PROF[f.id] + "/zor.webp";
       row.appendChild(im);
-      if (HOUSES[q.house]) { b.style.color = HOUSES[q.house].accent || ""; }
+      var gerb = cupCrestImg(q.house, 14);
+      if (gerb) { b.insertBefore(gerb, b.firstChild); }
       nm.appendChild(b);
       nm.appendChild(drEl("small", "", t.n[f.id] || f.id));
       row.appendChild(nm);
       row.appendChild(drEl("span", "srd-ball", q.ball + " " + t.ball));
-      box.appendChild(odamLink(row, q, q.house));
+      row.setAttribute("role", "button"); row.tabIndex = 0;
+      qat.appendChild(odamLink(row, q, q.house));
     });
+    if (bor.length) { box.appendChild(qat); }
     bb.appendChild(box);
   }
   // Rekord o'rinlari shu qurilmada eslab qolinadi (hp_rek_orin) - uchlikdan tushib qolgani shundan bilinadi
@@ -845,19 +959,24 @@
   function blhRekList(bb, x) {
     DR_FANLAR.forEach(function (f) {
       if (!f.on) { return; }
-      var r = rekData && rekData[f.id], card = drEl("button", "dr-card"), im = drEl("span", "dr-im"), img = document.createElement("img");
+      var r = rekData && rekData[f.id], card = drEl("button", "dr-card"), chip;
       card.type = "button";
       card.style.setProperty("--dr-rgb", f.rgb);
-      img.alt = ""; img.src = drImg(f.id);
-      im.appendChild(img);
-      card.appendChild(im);
+      card.appendChild(dqMedal(f, null));
       var tx = drEl("span", "dr-tx");
       tx.appendChild(drEl("b", "", f.nom[lang]));
       tx.appendChild(drEl("small", "dr-izoh", x.rekCard(r ? r.all : 0) + (r && r.all ? " " + rekBir(f.id) : "")));
       card.appendChild(tx);
-      // O'ngdagi yorliq: o'z o'rni (uchlikda bo'lsa - medal rangida); urinmagan bo'lsa - yetakchining natijasi
-      if (r && r.place) { card.appendChild(drEl("span", "dr-chip rh-o" + (r.place <= 3 ? " o" + r.place : ""), r.place + x.rhOrin)); }
-      else if (r && r.top && r.top[0]) { card.appendChild(drEl("span", "dr-chip", String(r.top[0].score))); }
+      // O'ngda: o'z o'rni (uchlikda - medal rangida); urinmagan bo'lsa - yetakchining natijasi
+      if (r && r.place) {
+        chip = drEl("span", "dr-chip rh-o" + (r.place <= 3 ? " o" + r.place : ""));
+        chip.appendChild(drEl("b", "", String(r.place))); chip.appendChild(drEl("small", "", x.rhOrin.replace(/^-/, "").trim()));
+        card.appendChild(chip);
+      } else if (r && r.top && r.top[0]) {
+        chip = drEl("span", "dr-chip nol");
+        chip.appendChild(drEl("b", "", String(r.top[0].score))); chip.appendChild(drEl("small", "", rekBir(f.id)));
+        card.appendChild(chip);
+      }
       card.addEventListener("click", function () { rekOpen(f.id, "list"); });
       bb.appendChild(card);
     });
@@ -885,7 +1004,8 @@
     drShowGame("scr-rek");
     rekRender();
     rekAt = 0;
-    rekLoad(function () { if (rekSahifa === fan && !$("scr-rek").classList.contains("hidden")) { rekRender(); } });
+    $("scr-rek").classList.remove("xato");
+    rekLoad(function () { $("scr-rek").classList.toggle("xato", !rekData); if (rekSahifa === fan && !$("scr-rek").classList.contains("hidden")) { rekRender(); } });
   }
   function rekRender() {
     try { delete rhTushgan[rekSahifa]; } catch (e) {}
@@ -908,14 +1028,16 @@
       d.appendChild(drEl("small", "", (i + 1) + x.rekPzO + " · " + x.rekPzB));
       pz.appendChild(d);
     });
+    $("rk-me").classList.toggle("yoq", !r.all);
     $("rk-week").textContent = r.place ? String(r.place) : "—";
     $("rk-week-t").textContent = x.rekWeek + (r.place ? " · " + x.rekPlace(r.place, r.n) : "");
-    $("rk-all").textContent = String(r.all);
+    $("rk-all").textContent = rekData ? String(r.all) : "—";
     $("rk-all-t").textContent = x.rekAll + " · " + rekBir(f.id);
     $("rk-go").textContent = x.rekGo;
     $("rk-top-t").textContent = x.rekTop;
     var box = $("rk-top");
     box.innerHTML = "";
+    if (!rekData) { dqHolat(box, $("scr-rek").classList.contains("xato"), function () { rekOpen(rekSahifa); }, 5); return; }
     if (!r.top.length) { box.appendChild(drEl("p", "rk-bosh", x.rekEmpty)); return; }
     r.top.forEach(function (p, i) {
       var row = drEl("div", "bl-row" + (p.me ? " me" : ""));
@@ -939,10 +1061,11 @@
   // O'yin tugadi: natija paneli (o'yinning o'z natija qutisiga) va serverga yozish
   function rekEnd(fan, score, box) {
     var x = drX(), oldin = rekData && rekData[fan] ? rekData[fan].all : 0, yangi = score > oldin;
-    box.innerHTML = "";
+    dqNatija(box, fan, yangi && score > 0 ? "zor" : score > 0 ? "yaxshi" : "maslahat");
     box.appendChild(drEl("small", "af-baho-k", x.rekRes + " · " + drFan(fan).nom[lang]));
-    box.appendChild(drEl("b", "rk-son", String(score)));
-    box.appendChild(drEl("small", "dr-res-s", rekBir(fan)));
+    var sn = drEl("b", "dq-son", String(score));
+    sn.appendChild(drEl("small", "", rekBir(fan)));
+    box.appendChild(sn);
     box.appendChild(drEl(yangi && score > 0 ? "b" : "small", yangi && score > 0 ? "dr-res-p" : "dr-res-s", yangi && score > 0 ? x.rekNew : x.rekOld(oldin)));
     var r = drEl("button", "dr-btn", x.rekAgain);
     r.type = "button";
@@ -962,7 +1085,8 @@
     if (fan === "afsun") { return ((AF[item] || {})[lang] || (AF[item] || {}).uz || [item])[0]; }
     if (fan === "iksir") { return (IK[item] || {})[lang] || (IK[item] || {}).uz || item; }
     if (fan === "tarix") { return drX().tarixItem(parseInt(item, 10) || 10); }
-    return item;
+    if (fan === "himoya" && HM[item]) { return hmTx(item)[0]; }
+    return dqX().topsh;      // qolgan fanlarda mavzu - ichki kod (t2, a2...), odamga ko'rsatilmaydi
   }
 
   /* --- bellashuv sahifasi --- */
@@ -975,7 +1099,8 @@
     ["scr-dars", "scr-afsun", "scr-iksir", "scr-fan", "scr-tarix", "scr-himoya", "scr-uchish", "scr-maxluq", "scr-qoriq", "scr-issiq", "scr-duel", "scr-vik", "scr-poyga", "scr-dokon", "scr-gazeta", "scr-tosh", "scr-mjang", "scr-xarid", "scr-astro", "scr-osimlik", "scr-trans", "scr-qob", "scr-rek", "scr-blh", "scr-hub", "scr-sq"].forEach(function (id) { $(id).classList.add("hidden"); });
     $("scr-bell").classList.remove("hidden");
     blRender();
-    drPost({}, function (res) { if (res && res.ok) { drData = res.lessons || drData; if (!$("scr-bell").classList.contains("hidden")) { blRender(); } } });
+    $("scr-bell").classList.remove("xato");
+    drPost({}, function (res) { if (res && res.ok) { drData = res.lessons || drData; } else if (!drData) { $("scr-bell").classList.add("xato"); } if (!$("scr-bell").classList.contains("hidden")) { blRender(); } });
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -1008,18 +1133,24 @@
     c.appendChild(drEl("b", "", p ? p.name : "—"));
     c.appendChild(drEl("em", "", p ? x.sec(p.ms) : ""));
     c.appendChild(drEl("span", "bl-pd-st"));
+    if (p) { c.setAttribute("role", "button"); }
     return p ? odamLink(c, p) : c;
   }
 
   function blRender() {
     var x = drX(), f = drFan(blFan), st = drData && drData[blFan], c = st && st.contest;
-    if (!f || !c) { return; }
+    if (!f) { return; }
+    $("scr-bell").classList.toggle("yuk", !c);
     $("scr-bell").style.setProperty("--dr-rgb", f.rgb);
     $("bl-kick").textContent = x.bell;
     $("bl-ttl").textContent = f.nom[lang];
+    $("bl-ttl").classList.toggle("uzun", f.nom[lang].length > 18);
     $("bl-im").src = drImg(f.id);
-    $("bl-today").textContent = x.today;
-    $("bl-name").textContent = drItemName(blFan, c.item);
+    if (!c) { dqHolat($("bl-top"), $("scr-bell").classList.contains("xato"), function () { blOpen(blFan); }, 5); return; }
+    var mavzu = drItemName(blFan, c.item);
+    $("bl-today").textContent = mavzu === dqX().topsh ? f.ust[lang] : x.today;
+    $("bl-name").textContent = mavzu;
+    $("bl-desc").textContent = f.izoh[lang];
     var lf = blLeft();
     $("bl-left").textContent = x.leftT(lf[0], lf[1]);
 
@@ -1030,7 +1161,7 @@
       var d = drEl("span", "bl-pz " + q[2]);
       d.appendChild(drEl("i", "", q[0]));
       d.appendChild(drEl("b", "", "+" + q[1]));
-      d.appendChild(drEl("small", "", x.ptsW));
+      d.appendChild(drEl("small", "", dqBall(q[1])));
       pz.appendChild(d);
     });
 
@@ -1039,7 +1170,9 @@
     $("bl-me").classList.toggle("bor", !!c.ms);
     $("bl-me-k").textContent = c.ms ? x.meBest : x.meK;
     $("bl-me-t").textContent = c.ms ? x.sec(c.ms) : x.bellNone;
-    $("bl-me-p").textContent = c.ms ? x.place(c.place, c.n) : "";
+    $("bl-me-p").textContent = c.ms ? x.place(c.place, c.n) : dqX().kutY;
+    var hb = blBall(c);
+    $("bl-me-b").textContent = c.ms ? (hb ? dqX().kutB(hb) : dqX().kutY) : "";
     var dots = $("bl-dots");
     dots.innerHTML = "";
     for (var k = 0; k < (c.max || 3); k++) { dots.appendChild(drEl("i", k < (c.tries || 0) ? "on" : "")); }
@@ -1077,10 +1210,13 @@
   function blStart() {
     if (drBusy || !blFan) { return; }
     drBusy = true;
-    var fan = blFan;
+    var fan = blFan, ekran = [].filter.call(document.querySelectorAll(".screen"), function (e) { return !e.classList.contains("hidden"); })[0];
+    $("bl-go").classList.add("kutadi");
     drPost({ start: fan, lang: lang }, function (res) {
       drBusy = false;
+      $("bl-go").classList.remove("kutadi");
       if (res && res.lessons) { drData = res.lessons; }
+      if (ekran && ekran.classList.contains("hidden")) { return; }
       if (!res || !res.ok) { showToast(res && res.error === "no_tries" ? drX().bellNo : drX().fail, res && res.error === "no_tries" ? "" : "err"); blRender(); return; }
       bl = { fan: fan, t0: Date.now(), xato: 0, answers: [] };
       if (fan === "afsun") { afOpen(true); } else if (fan === "iksir") { ikOpen(true); } else if (fan === "himoya") { hmOpen(true); } else if (fan === "uchish") { uchOpen(true); } else if (fan === "maxluq") { mxOpen(true); } else if (fan === "astro") { ylOpen(true); } else if (fan === "osimlik") { osOpen(true); } else if (fan === "trans") { tfOpen(true); } else { trStart(res.questions || [], true, 0); }
@@ -1099,6 +1235,20 @@
   // Bellashuvda bitta xato necha ms (server aytadi: fan jihozi, tarix jarimasi)
   function blJarima(fan) { var c = drData && drData[fan] && drData[fan].contest; return (c && c.penalty) || 3000; }
 
+  // Natija sahifasi asosi (dars, bellashuv, rekord): professor katta, ostida gap va tugmalar. Qolgan narsa .natija bilan yashiriladi
+  function dqNatija(box, fan, kayf) {
+    var e = box.closest(".screen"), im = document.createElement("img");
+    if (e) { e.classList.add("natija"); e.style.setProperty("--dr-rgb", drFan(fan).rgb); }
+    box.innerHTML = "";
+    im.className = "af-fl-big"; im.alt = ""; im.src = IMG_DIR + DR_PROF[fan] + "/" + kayf + ".webp";
+    box.appendChild(im);
+    try { window.scrollTo(0, 0); } catch (e2) {}
+  }
+  function dqKutish(box, fan) {
+    dqNatija(box, fan, "maslahat");
+    box.appendChild(drEl("p", "dr-res-t dq-hisob", dqX().hisob));
+    box.classList.remove("hidden");
+  }
   // Urinish tugadi: natija serverda hisoblanadi. Ilova o'z vaqtini ham yuboradi (cms) - server internet kechikishini
   // shu bilan ayiradi (hpdars.KECHIKISH_MS). Aloqa uzilsa natija 3 martagacha qayta yuboriladi (chat tahlili 2026-10-23:
   // «eng yaxshi urinishim tasdiqlanmadi»).
@@ -1107,6 +1257,7 @@
     if (!b) { return; }
     bl = null;
     clearTimeout(b.tm);
+    dqKutish(box, b.fan);
     var body = { finish: b.fan, xato: b.xato, answers: b.answers, cms: Date.now() - b.t0 }, urindi = 0;
     function yubor() {
       urindi++;
@@ -1119,27 +1270,38 @@
     }
     function tayyor(res) {
       if (res && res.lessons) { drData = res.lessons; }
-      box.innerHTML = "";
-      if (!res || !res.ok) { box.appendChild(drEl("p", "dr-res-t", x.fail)); }
-      else if (res.saved) {
-        var c0 = drData[b.fan].contest;
-        box.appendChild(drEl("p", "dr-res-t", x.saqlandi));
-        if (c0.ms) { box.appendChild(drEl("small", "dr-res-s", x.resBest(x.sec(c0.ms)))); }
-        box.appendChild(drEl("b", "dr-res-p", x.place(c0.place, c0.n)));
-      }
+      var yaxshi = !!(res && res.ok), y = dqX(), c = drData && drData[b.fan] && drData[b.fan].contest, qoldi = c ? Math.max(0, (c.max || 3) - (c.tries || 0)) : 0, ball = blBall(c);
+      dqNatija(box, b.fan, !yaxshi ? "xafa" : ball ? "zor" : "yaxshi");
+      box.appendChild(drEl("small", "af-baho-k", x.bellOf(drFan(b.fan).nom[lang])));
+      if (!yaxshi) { box.appendChild(drEl("p", "dr-res-t", res ? x.fail : y.saqXato)); }
       else {
-        var c = drData[b.fan].contest;
-        box.appendChild(drEl("p", "dr-res-t", x.resT(x.sec(res.ms))));
+        box.appendChild(drEl("b", "dq-son", res.saved ? (c.ms ? x.sec(c.ms) : x.saqlandi) : x.sec(res.ms)));
+        if (res.saved) { box.appendChild(drEl("small", "dr-res-s", x.saqlandi)); }
         if (res.shop && res.shop.forgiven) { dkDamXabar("diqqat"); dkVaqt = 0; }
         if (b.fan === "tarix" && typeof res.wrong === "number") { box.appendChild(drEl("small", "dr-res-s", x.trRes(b.answers.length - res.wrong, b.answers.length))); }
-        box.appendChild(drEl("b", "dr-res-p", x.place(c.place, c.n)));
         if (res.best < res.ms) { box.appendChild(drEl("small", "dr-res-s", x.resBest(x.sec(res.best)))); }
-        try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+        var jm = drEl("div", "dq-orin" + (c.place <= 3 ? " o" + c.place : ""));
+        jm.appendChild(drEl("b", "", x.place(c.place, c.n)));
+        jm.appendChild(drEl("small", "", ball ? y.kutB(ball) : y.kutY));
+        box.appendChild(jm);
+        if (!res.saved) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} }
       }
-      var bt = drEl("button", "dr-btn", x.bellBack);
+      if (!res) {      // aloqa yo'q: natija yo'qolmasin - o'sha so'rov yana yuboriladi
+        var sq = drEl("button", "dr-btn", y.saqla);
+        sq.type = "button";
+        sq.addEventListener("click", function () { sq.disabled = true; dqKutish(box, b.fan); urindi = 0; yubor(); });
+        box.appendChild(sq);
+      }
+      var bt = drEl("button", "dr-btn" + (res ? "" : " ikkinchi"), x.bellBack);
       bt.type = "button";
       bt.addEventListener("click", function () { blOpen(b.fan); });
       box.appendChild(bt);
+      if (yaxshi && qoldi) {
+        var yn = drEl("button", "dr-btn ikkinchi", y.yana(qoldi));
+        yn.type = "button";
+        yn.addEventListener("click", function () { blFan = b.fan; blStart(); });
+        box.appendChild(yn);
+      }
       box.classList.remove("hidden");
       if (res && res.ok) { try { kyBellTugadi(box); } catch (e) {} }      // birinchi bellashuvdan keyin sardor (js/09-yoriqnoma.js)
       if (res && res.ok && b.fan === "tarix") { try { kyVazTugadi("daily"); } catch (e) {} }      // birinchi kun qurbaqa topshirig'i
@@ -1160,6 +1322,7 @@
     ["scr-dars", "scr-afsun", "scr-iksir", "scr-bell", "scr-tarix", "scr-himoya", "scr-uchish", "scr-maxluq", "scr-qoriq", "scr-issiq", "scr-duel", "scr-vik", "scr-poyga", "scr-dokon", "scr-gazeta", "scr-tosh", "scr-mjang", "scr-xarid", "scr-astro", "scr-osimlik", "scr-trans", "scr-qob", "scr-rek", "scr-blh", "scr-hub", "scr-quiz", "scr-tasks"].forEach(function (q) { $(q).classList.add("hidden"); });
     $("scr-fan").classList.remove("hidden");
     fanRender();
+    if (!drData) { drPost({}, function (res) { if (res && res.ok) { drData = res.lessons || {}; if (fanId === id && !$("scr-fan").classList.contains("hidden")) { fanRender(); } } else { dqHolat($("fn-grid"), true, function () { fanOpen(id); }); } }); }
     rekLoad(function () { if (fanId === id && !$("scr-fan").classList.contains("hidden")) { fanMore(); } });
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -1185,25 +1348,82 @@
     var im = $("fn-im");
     im.src = drImg(f.id);
     $("scr-fan").style.setProperty("--dr-rgb", f.rgb);
-    var lv = st ? st.level : 0, jami = st ? st.total : 24;
-    $("fn-sum").textContent = lv >= jami ? x.allDone : x.of(lv, jami);
+    var y = dqX(), lv = st ? st.level : 0, jami = st ? st.total : 24, go = $("fn-go"), rekOch = kursN() >= 3;
+    $("scr-fan").classList.toggle("yuk", !st);
+    $("fn-sum").textContent = !st ? "" : lv >= jami ? x.allDone : x.of(lv, jami);
     $("fn-bar").style.width = Math.round(100 * lv / jami) + "%";
+    $("fn-nav").textContent = !st ? "" : lv >= jami ? f.izoh[lang] : dqMavzu(fanId, lv + 1) || f.izoh[lang];
+    // Asosiy tugma: navbatdagi dars (yo'riqnoma ham shuni tutadi: .fn-l.now); hammasi o'tilgan bo'lsa - rekord
+    go.textContent = lv < jami ? y.bosh(lv + 1) : y.rek;
+    go.className = "dr-btn" + (lv < jami ? " fn-l now" : "") + (!st || (lv >= jami && !rekOch) ? " hidden" : "");
+    go.onclick = function () { if (lv < jami) { fanLevel(fanId, lv + 1); } else { rekOpen(fanId, "fan"); } };
     $("fn-les-t").textContent = x.lessons;
     $("fn-les-s").textContent = x.lessonsS;
     $("fn-les-s").classList.toggle("hidden", kursN() < 2);          // 1-kursda bellashuv hali yopiq - u haqdagi izoh ham ko'rinmaydi
-    var grid = $("fn-grid");
-    grid.innerHTML = "";
-    for (var n = 1; n <= jami; n++) {
+    if (!st) { dqHolat($("fn-grid"), false, null, 4); return; }
+    dqYol($("fn-grid"), f, lv, jami);
+  }
+
+  /* Fan yo'li: darslar boblarga bo'lingan, har bob - egri yo'l bo'ylab doirachalar. Navbatdagi bob ochiq, qolgani bir qatorda
+     (bosilsa ochiladi). O'tilgan dars qayta o'ynaladi, yopig'i sababini aytadi. */
+  var dqOchiq = {};      // {fan: {bob: true/false}} - odam o'zi ochib-yopgani
+  function dqYol(box, f, lv, jami) {
+    var bir = (DQ_BOB[f.id] || {}).n || 12, soni = Math.ceil(jami / bir), hozir = Math.min(soni - 1, Math.floor(lv / bir)), y = dqX(), x = drX(), qatorda = bir === 9 ? 3 : 4, BAL = 78;
+    dqOchiq[f.id] = dqOchiq[f.id] || {};
+    box.innerHTML = "";
+    var nuqta = function (i) { var q = Math.floor(i / qatorda), u = i % qatorda, ust = q % 2 ? qatorda - 1 - u : u; return [(ust + 0.5) / qatorda * 100, q * BAL + BAL / 2 + (u % 2 ? 7 : -7), q]; };
+    var yol = function (n) {
+      var d = "";
+      for (var i = 0; i < n; i++) {
+        var p = nuqta(i), o = i ? nuqta(i - 1) : null;
+        if (!o) { d = "M" + p[0].toFixed(2) + " " + p[1]; }
+        else if (o[2] === p[2]) { var m = (o[0] + p[0]) / 2; d += " C" + m.toFixed(2) + " " + o[1] + " " + m.toFixed(2) + " " + p[1] + " " + p[0].toFixed(2) + " " + p[1]; }
+        else { var ch = o[0] > 50 ? 100 : 0; d += " C" + ch + " " + o[1] + " " + ch + " " + p[1] + " " + p[0].toFixed(2) + " " + p[1]; }
+      }
+      return d;
+    };
+    for (var k = 0; k < soni; k++) {
       (function (k) {
-        var b = drEl("button", "fn-l" + (k <= lv ? " done" : k === lv + 1 ? " now" : " lock"), String(k));
-        if (DR_BAHO_K[fanId] && k <= lv && drBahoGet(fanId, k) >= 4) { b.classList.add("bh" + drBahoGet(fanId, k)); }
-        b.type = "button";
-        b.addEventListener("click", function () {
-          if (k > lv + 1) { showToast(x.locked); return; }
-          fanLevel(fanId, k);
+        var a = k * bir + 1, b = Math.min(jami, a + bir - 1), n = b - a + 1, otgan = Math.max(0, Math.min(n, lv - a + 1));
+        var ochiq = dqOchiq[f.id][k] === undefined ? k === hozir && lv < jami : dqOchiq[f.id][k];
+        var bob = drEl("section", "dq-bob" + (otgan >= n ? " tamom" : k === hozir ? " hozir" : lv + 1 < a ? " qulf" : "") + (ochiq ? " ochiq" : ""));
+        var h = drEl("button", "dq-bob-h"), t = drEl("span", "dq-bob-t"), bel = drEl("span", "dq-bob-b");
+        h.type = "button";
+        h.setAttribute("aria-expanded", ochiq ? "true" : "false");
+        t.appendChild(drEl("b", "", y.bob(a, b)));
+        if (dqBobT(f.id, k)) { t.appendChild(drEl("small", "", dqBobT(f.id, k))); }
+        h.appendChild(t);
+        if (otgan >= n) { bel.innerHTML = dqSvg(DQ_BELGI); } else if (lv + 1 < a) { bel.innerHTML = dqSvg(DQ_QULF); } else { bel.textContent = otgan + " / " + n; }
+        h.appendChild(bel);
+        h.insertAdjacentHTML("beforeend", dqSvg(DQ_OQ, "dq-oq"));
+        bob.appendChild(h);
+        var ich = drEl("div", "dq-yol"), chizildi = false;
+        var chiz = function () {
+          if (chizildi) { return; }
+          chizildi = true;
+          var qator = Math.ceil(n / qatorda), bl = qator * BAL;
+          ich.style.height = bl + "px";
+          ich.innerHTML = '<svg viewBox="0 0 100 ' + bl + '" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="' + yol(n) + '"/>' + (otgan ? '<path class="b" d="' + yol(Math.min(n, otgan + (lv < jami ? 1 : 0))) + '"/>' : "") + "</svg>";
+          for (var i = 0; i < n; i++) {
+            (function (i) {
+              var d = a + i, p = nuqta(i), q = drEl("button", "dq-n" + (d <= lv ? " done" : d === lv + 1 ? " hoz" : " lock"), String(d)), bh = DR_BAHO_K[f.id] && d <= lv ? drBahoGet(f.id, d) : 0;
+              q.type = "button";
+              q.style.left = p[0] + "%"; q.style.top = p[1] + "px";
+              q.setAttribute("aria-label", x.lvl(d) + (d > lv + 1 ? ". " + x.locked : bh ? ". " + x.afBaho[bh - 1] : ""));
+              if (bh >= 4) { q.classList.add("bh" + bh); q.insertAdjacentHTML("beforeend", dqSvg(DQ_YULDUZ)); }
+              q.addEventListener("click", function () { if (d > lv + 1) { showToast(x.locked); return; } fanLevel(f.id, d); });
+              ich.appendChild(q);
+            })(i);
+          }
+        };
+        if (ochiq) { chiz(); }
+        bob.appendChild(ich);
+        h.addEventListener("click", function () {
+          ochiq = !ochiq; dqOchiq[f.id][k] = ochiq; chiz();
+          bob.classList.toggle("ochiq", ochiq); h.setAttribute("aria-expanded", ochiq ? "true" : "false");
         });
-        grid.appendChild(b);
-      })(n);
+        box.appendChild(bob);
+      })(k);
     }
   }
 
@@ -1212,8 +1432,8 @@
     var x = drX(), box = $("fn-more"), st = drData && drData[fanId], c = st && st.contest, r = rekData && rekData[fanId];
     if (!box) { return; }
     box.innerHTML = "";
-    var mk = function (kick, ttl, sub, chip, go) {
-      var b = drEl("button", "fn-mc");
+    var mk = function (kick, ttl, sub, chip, go, belgi) {
+      var b = drEl("button", "fn-mc " + belgi);
       b.type = "button";
       b.appendChild(drEl("small", "", kick));
       b.appendChild(drEl("b", "", ttl));
@@ -1227,9 +1447,9 @@
     box.classList.toggle("bitta", kn === 2);
     box.classList.toggle("hidden", kn < 2);
     if (c && kn >= 2) {
-      mk(x.blTile, id === "afsun" || id === "iksir" || id === "tarix" ? drItemName(id, c.item) : x.fnBell, c.ms ? x.sec(c.ms) + " · " + x.place(c.place, c.n) : x.bellNone, "+" + c.prizes.top[0], function () { blOpen(id, "fan"); });
+      mk(x.blTile, drItemName(id, c.item), c.ms ? x.sec(c.ms) + " · " + x.place(c.place, c.n) : x.bellNone, c.ms ? "" : "+" + c.prizes.top[0], function () { blOpen(id, "fan"); }, "bell");
     }
-    if (kn >= 3) mk(x.rekSec, r && r.all ? r.all + " " + rekBir(id) : x.rekGo, r && r.place ? x.rekWeek + ": " + r.place : x.rekTileS, r && r.top && r.top[0] ? String(r.top[0].score) : "", function () { rekOpen(id, "fan"); });
+    if (kn >= 3) mk(x.rekSec, r && r.all ? r.all + " " + rekBir(id) : x.rekGo, r && r.place ? r.place + x.rhOrin + " · " + x.rekPlace(r.place, r.n) : x.rekTileS, "", function () { rekOpen(id, "fan"); }, "rek");
   }
 
   // Qo'riqxona - Xogvarts bosh sahifasidagi katak (egasi, 2026-10-09: profilda emas)
@@ -1405,6 +1625,7 @@
 
   // N-darsni ochish
   function fanLevel(id, n) {
+    try { window.localStorage.setItem(TK("hp_dq_fan"), id); } catch (e) {}
     if (id === "afsun") { afOpen(false, n); }
     else if (id === "iksir") { ikOpen(false, n); }
     else if (id === "tarix") { trOpen(n); }
@@ -1418,7 +1639,7 @@
 
   // Dars o'tildi: bosqich serverda oshadi (faqat navbatdagi dars). Ball berilmaydi. cb(yangi: true/false/null)
   function drDone(id, level, cb) {
-    if (drBusy) { return; }
+    if (drBusy) { setTimeout(function () { drDone(id, level, cb); }, 300); return; }      // boshqa so'rov ketyapti: natija yo'qolmasin
     drBusy = true;
     var so = { done: id, level: level };
     if (drBahoOx && drBahoOx.fan === id && drBahoOx.n === level) { so.grade = drBahoOx.b; }
@@ -1451,11 +1672,11 @@
     var x = drX(), box = o.box, fan = o.fan, st = drData && drData[fan], ekran = box.closest(".screen"), i;
     var baho = o.sc ? o.sc.baho : o.otdi ? 5 : 2;
     var kayf = o.kayf || (baho >= 5 ? "zor" : baho === 4 ? "yaxshi" : baho === 3 ? "maslahat" : "xafa");
-    if (ekran) { ekran.classList.add("natija"); }
+    if (ekran) { ekran.classList.add("natija"); ekran.style.setProperty("--dr-rgb", drFan(fan).rgb); }
     box.innerHTML = "";
     var bh = drEl("div", "af-baho b" + baho), pp = drEl("span", "af-baho-p");
-    if (o.tarix) { for (i = 0; i < o.tarix.jami; i++) { pp.appendChild(drEl("i", o.tarix.hol && o.tarix.hol[i] === 1 ? "on" : "")); } }
-    else { for (i = 1; i <= 5; i++) { pp.appendChild(drEl("i", i <= baho ? "on" : "")); } }
+    if (o.tarix) { pp.className += " chiziq"; for (i = 0; i < o.tarix.jami; i++) { pp.appendChild(drEl("i", o.tarix.hol && o.tarix.hol[i] === 1 ? "on" : "")); } }
+    else { for (i = 1; i <= 5; i++) { var yl2 = drEl("i", i <= baho ? "on" : ""); yl2.innerHTML = dqSvg(DQ_YULDUZ); pp.appendChild(yl2); } }
     bh.appendChild(drEl("small", "af-baho-k", o.tarix ? x.natT : x.afBahoT));
     bh.appendChild(drEl("b", "af-baho-n", o.tarix ? o.tarix.ok + " / " + o.tarix.jami : x.afBaho[baho - 1]));
     bh.appendChild(pp);
@@ -1466,15 +1687,19 @@
     box.appendChild(fi);
     box.appendChild(drEl("small", "af-baho-k", drFan(fan).ust[lang]));
     box.appendChild(drEl("p", "dr-res-t", "«" + o.gap + "»"));
+    var saqlanmadi = o.otdi && (o.yangi === null || o.yangi === undefined);
     if (!o.otdi) { box.appendChild(drEl("p", "dr-res-s", o.past || x.afLow)); }
-    else if (o.yangi === true) { box.appendChild(drEl("b", "dr-res-p", x.passed(o.daraja))); }
+    else if (o.yangi === true) { var ot = drEl("b", "dr-res-p", x.passed(o.daraja)); ot.insertAdjacentHTML("afterbegin", dqSvg(DQ_BELGI)); box.appendChild(ot); }
     else if (o.yangi === false) { box.appendChild(drEl("small", "dr-res-s", x.again2)); }
+    else { box.appendChild(drEl("p", "dr-res-s bad", dqX().saqXato)); }
     var tugma = function (cls, matn, fn) { var b = drEl("button", cls, matn); b.type = "button"; b.addEventListener("click", fn); box.appendChild(b); return b; };
     if (!o.otdi) { tugma("dr-btn", x.retry, function () { o.qayta(); }); }
+    else if (saqlanmadi) { var sb = tugma("dr-btn", dqX().saqla, function () { sb.disabled = true; drDone(fan, o.daraja, function (q) { if (!box.closest(".screen").classList.contains("hidden")) { o.yangi = q; drNatija(o); } }); }); }
     else if (st && o.daraja < st.total && o.daraja <= st.level) { tugma("dr-btn", x.next + " · " + x.lvl(o.daraja + 1), function () { fanLevel(fan, o.daraja + 1); }); }
     tugma("dr-btn ikkinchi", x.toList, function () { if (o.tozala) { o.tozala(); } fanOpen(fan); });
     if (o.qoshimcha) { o.qoshimcha(box, box.querySelector(".dr-btn")); }
     box.classList.remove("hidden");
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
 
   /* ================= SEHRGARLIK TARIXI: savol-javob =================
@@ -1842,6 +2067,7 @@
     af.ask = !!q.ask;
     if (af.mode !== "zan") { af.lim = Math.round(afLim(q.id, af.rek ? Math.min(24, 4 + af.round * 2) : af.n) * af.kx * (af.rek ? Math.max(0.35, 1 - Math.max(0, af.round - 80) * 0.01) : 1)); }
     $("af-stage").classList.toggle("sorov", af.ask);
+    $("scr-afsun").classList.toggle("sorov", af.ask);
     $("af-name").textContent = af.ask ? x.afVazT : a[0];
     $("af-desc").textContent = af.ask ? (AF_VAZ[q.id] || [a[1], a[1], a[1]])[lang === "ru" ? 1 : lang === "en" ? 2 : 0] : a[1];
     if (af.ask) { afAsk(); }
@@ -1870,6 +2096,7 @@
         }
         af.ask = false;
         $("af-stage").classList.remove("sorov");
+        $("scr-afsun").classList.remove("sorov");
         $("af-name").textContent = (AF[id][lang] || AF[id].uz)[0];
         afSize();
         afPaint();
@@ -1986,7 +2213,7 @@
     var ko = afR(), jami = af.steps.length;
     $("af-step").textContent = (af.rek ? x.rekT + " · " + af.round : (af.mode === "vaz" || af.mode === "zan" ? x.afNth : x.afStep)(Math.min(af.round + 1, jami), jami)) + (bl && af.bell ? " · " + x.sec(Date.now() - bl.t0 + bl.xato * blJarima(bl.fan)) : "") +
       (!af.bell && af.pct <= 0 && !af.done ? " · " + x.afKech : "");
-    $("af-hint").textContent = af.msg || x.afR[ko >= 1 ? 0 : ko > 0 ? 1 : 2];
+    $("af-hint").textContent = af.msg || (af.ask ? dqX().tanla : x.afR[ko >= 1 ? 0 : ko > 0 ? 1 : 2]);
     $("af-hint").classList.toggle("bad", !!af.bad);
     // Professor Flitvik: holatiga qarab rasmi almashadi
     var kayf = af.bad ? "xafa" : (af.ok && af.kayf) || "maslahat", fim = $("af-fl-im");
@@ -2030,7 +2257,8 @@
     af.bad = true;
     afPaint();
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
-    setTimeout(function () { if (af && !af.drawing && !af.done) { af.trail = []; af.idx = 0; afPaint(); } }, 650);
+    var me2 = af;
+    setTimeout(function () { if (af && af === me2 && !af.drawing && !af.done) { af.trail = []; af.idx = 0; afPaint(); } }, 650);
   }
 
   function afDown(ev) {
@@ -2101,10 +2329,11 @@
     af.kayf = fl === x.afFl.a ? "zor" : fl === x.afFl.b ? "yaxshi" : "maslahat";
     af.bad = false;
     af.lock = true;
+    var me1 = af;
     afPaint();
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
     setTimeout(function () {
-      if (!af) { return; }
+      if (af !== me1) { return; }
       af.lock = false;
       if (!tugadi) {
         af.round++;
@@ -2513,6 +2742,7 @@
     var rec = IK[ik.id].r, boshqa = ikShuffle(Object.keys(IK_M).filter(function (m) { return rec.indexOf(m) < 0; }));
     ik.chips = ikShuffle(rec.concat(boshqa.slice(0, ik.bq.chips - rec.length)));
     ik.phase = "cook";
+    ik.ochildi = Date.now();
     ik.step = 0;
     ik.err = 0;
     ik.msg = "";
@@ -2533,6 +2763,7 @@
     var recBox = $("ik-rec"), cook = $("ik-cook"), res = $("ik-res");
     recBox.classList.toggle("hidden", ik.phase !== "rec");
     cook.classList.toggle("hidden", ik.phase !== "cook");
+    $("scr-iksir").classList.toggle("kop", ik.phase === "cook" && ik.chips.length > 10);
     res.classList.toggle("hidden", ik.phase !== "done");
     $("ik-pot").style.setProperty("--ik", p.c);
     $("ik-pot").style.setProperty("--ik-p", (0.12 + 0.88 * ik.step / rec.length).toFixed(2));
@@ -2574,8 +2805,8 @@
   }
 
   function ikPick(m, btn) {
-    if (!ik || ik.phase !== "cook" || ik.lock) { return; }
-    var x = drX(), rec = IK[ik.id].r;
+    if (!ik || ik.phase !== "cook" || ik.lock || Date.now() - (ik.ochildi || 0) < 350) { return; }      // «Tayyorman» ikki marta bosilsa, ikkinchisi masalliqqa tushmasin
+    var x = drX(), rec = IK[ik.id].r, me = ik;
     if (rec[ik.step] === m) {
       ik.step++;
       ik.msg = "";
@@ -2589,7 +2820,7 @@
         ik.lock = true;
         ikRender();
         setTimeout(function () {
-          if (!ik) { return; }
+          if (ik !== me) { return; }
           ik.lock = false;
           if (ik.rek) {       // rekord: keyingi damlama
             ik.rekN += rec.length;
@@ -2625,7 +2856,7 @@
     if (ik.err >= ik.bq.xato) {
       ik.lock = true;
       setTimeout(function () {
-        if (!ik) { return; }
+        if (ik !== me) { return; }
         ik.lock = false;
         if (ik.rek) {
           var isc = ik.rekN + ik.step;
@@ -2760,6 +2991,7 @@
     $("hm-stage").classList.remove("hidden");
     $("hm-lives").classList.toggle("hidden", hm.bell || hm.rek);
     hm.i = 0;
+    hm.ochildi = Date.now();
     hmWave();
     fyHimoya();
   }
@@ -2844,7 +3076,7 @@
     hmWave();
   }
   function hmPick(af, btn) {
-    if (!hm || hm.lock || btn.classList.contains("xato")) { return; }
+    if (!hm || hm.lock || btn.classList.contains("xato") || Date.now() - (hm.ochildi || 0) < 350) { return; }      // «Boshlash»ning ikkinchi bosilishi javob bo'lib ketmasin
     var x = drX(), me = hm, id = hm.waves[hm.i];
     if (af !== HM[id].s) { btn.classList.add("xato"); hmMiss(false); return; }
     hm.lock = true;
