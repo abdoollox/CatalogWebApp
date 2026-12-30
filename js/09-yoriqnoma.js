@@ -66,6 +66,7 @@
   // Bosh sahifa yo'riqnomasi (saralangandan keyin): sardor nomidan
   function yqBosh() {
     if (yq || !yqKerak() || !hasHouse() || $("scr-hub").classList.contains("hidden")) { return; }
+    if (yqKutadi("bosh", yqBosh)) { return; }
     var uy = cupMe().house || house;
     yqOch(YQ_QADAM, { kim: yqT("kim").replace("%s", syT("ism_" + uy)), rasm: "img/sardor/" + (validHouse(uy) || "gryffindor") + ".webp", kalit: YQ_KEY });
   }
@@ -111,6 +112,17 @@
     if (yq.o.parentNode) { yq.o.parentNode.removeChild(yq.o); }
     yq = null;
     if (tugash) { try { tugash(); } catch (e) {} }
+    // Yo'riqnoma paytida kelgan nishon tabrigi endi chiqadi (yangi yo'riqnoma boshlangan bo'lsa - undan keyin)
+    setTimeout(function () { try { nshFresh(); } catch (e) {} }, 1200);
+  }
+
+  // Ustida oyna (nishon tabrigi, tasdiq, kubok marosimi) turibdi: yo'riqnoma u yopilguncha kutadi, aks holda ikkalasi bir-birini to'sadi
+  var yqKutTm = {};
+  function yqKutadi(nom, fn) {
+    if (!$("kbm") && !document.querySelector(".hpask:not(.hidden)")) { return false; }
+    clearTimeout(yqKutTm[nom]);
+    yqKutTm[nom] = setTimeout(function () { try { fn(); } catch (e) {} }, 1000);
+    return true;
   }
 
   // Yoritilgan joydan va izoh oynasidan boshqa hech narsa bosilmaydi
@@ -118,6 +130,7 @@
     if (!yq) { return; }
     var t = ev.target, q = yq.q[yq.i], e = yqEl();
     if (yq.o.querySelector(".yq-box").contains(t)) { return; }
+    if (t && t.closest && t.closest(".hpask")) { return; }      // ustidagi oyna doim yopilsin - ilova qulflanib qolmasin
     if (yq.ekran && t && t.closest && t.closest("#" + yq.ekran + " .back-btn")) { return; }      // dars yo'riqnomasida «ortga» doim ishlaydi (yo'riqnoma o'zi yopiladi)
     if (q.tap && e && e.contains(t)) { setTimeout(yqKeyingi, 60); return; }
     if (q.kut && e && e.contains(t)) { return; }
@@ -567,6 +580,7 @@
   function yqKurs(n) {
     if (yq || !hasHouse() || n < 2 || n > 4 || kyBor("hp_kyq_" + n)) { return; }
     if ($("scr-hub").classList.contains("hidden")) { return; }    // sahifadan chiqib ketgan - keyingi safar (yqKursDavom ochmaydi; tabrik qayta chiqmaydi)
+    if (yqKutadi("kurs", function () { yqKurs(n); })) { return; }
     kyQoy("hp_kyq_" + n, String(Date.now()));
     kySq();
     kyOch(kyQism(n, 0));
@@ -574,6 +588,7 @@
   // 2-qism: keyingi safar bosh sahifa ochilganda (openHub)
   function yqKursDavom() {
     if (yq || kyTabrikda || !hasHouse() || $("scr-hub").classList.contains("hidden")) { return; }
+    if (yqKutadi("davom", yqKursDavom)) { return; }
     if (yqBellEslat()) { return; }                  // avval - birinchi bellashuv (2-qism undan keyin)
     if (kyVaz() && Date.now() - kyEslat > 3 * 60 * 1000) {     // qurbaqa topshiriqlari chala qolgan - davom ettiramiz
       kyEslat = Date.now();

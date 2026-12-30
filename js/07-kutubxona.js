@@ -570,6 +570,7 @@
   function nshFresh() {
     var yangi = (nshData && nshData["new"]) || [];
     if (!yangi.length || !$("nsh") || !$("nsh").classList.contains("hidden")) { return; }
+    if (yq) { return; }          // yo'riqnoma ketyapti - tabrik u tugagach chiqadi (yqTugat)
     // Saralanmagan odamga nishonlar hali ko'rinmaydi - tabrik fakultetga tushgach chiqadi
     try { if (!hasHouse()) { return; } } catch (e) { return; }
     var ochiq = ["scr-cat", "scr-hub", "pm", "scr-nsh"].some(function (id) { return $(id) && !$(id).classList.contains("hidden"); });
