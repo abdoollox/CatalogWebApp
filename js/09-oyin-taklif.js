@@ -43,40 +43,13 @@
 
   // «Kimni chaqirasiz?» oynasi: Telegram chati, Katta zal yoki fakultet xonasi (duel oynasi uslubida)
   function tkOyna(kind) {
-    var eski = $("du-info"), t = tkT(), k = t[kind];
-    if (eski) { eski.parentNode.removeChild(eski); }
-    var orqa = drEl("div", "du-info"), oyna = drEl("div", "du-info-p"), yop = function () { if (orqa.parentNode) { orqa.parentNode.removeChild(orqa); } };
-    orqa.id = "du-info";
-    var bosh = drEl("div", "du-info-h");
-    bosh.appendChild(drEl("b", "", k.sh));
-    var xb = drEl("button", "", "×");
-    xb.type = "button";
-    xb.addEventListener("click", yop);
-    bosh.appendChild(xb);
-    oyna.appendChild(bosh);
-    var tana = drEl("div", "du-info-b du-dz");
-    [["tg", t.tg, t.tgS], ["global", t.zal, t.zalS], ["house", t.uy, t.uyS]].forEach(function (q) {
-      var b = drEl("button", "du-dz-b");
-      b.type = "button";
-      var s2 = document.createElement("span");
-      s2.appendChild(drEl("b", "", q[1]));
-      s2.appendChild(drEl("small", "", q[2]));
-      b.appendChild(s2);
-      b.appendChild(drEl("i", "", "›"));
-      b.addEventListener("click", function () {
-        yop();
-        if (q[0] !== "tg") { tkInvite(kind, q[0]); }
-        else if (kind === "tosh") { gbBoshla({ dost: 1 }, true); }
-        else if (kind === "poyga") { pgDostBoshla(true); }
-        else { mjBoshla({ dost: 1 }, true); }
-      });
-      tana.appendChild(b);
+    var t = tkT(), k = t[kind];
+    tpKim(k.sh, [["tg", t.tg, t.tgS], ["global", t.zal, t.zalS], ["house", t.uy, t.uyS]], t.dm(k.peer), function (q) {
+      if (q !== "tg") { tkInvite(kind, q); }
+      else if (kind === "tosh") { gbBoshla({ dost: 1 }, true); }
+      else if (kind === "poyga") { pgDostBoshla(true); }
+      else { mjBoshla({ dost: 1 }, true); }
     });
-    tana.appendChild(drEl("p", "du-dz-n", t.dm(k.peer)));
-    oyna.appendChild(tana);
-    orqa.appendChild(oyna);
-    orqa.addEventListener("click", function (e) { if (e.target === orqa) { yop(); } });
-    document.body.appendChild(orqa);
   }
 
   // Chatga taklif: server ochiq o'yin yaratadi va chatga karta qo'yadi; chaqiruvchi o'yin ekranida raqibni kutadi
@@ -138,10 +111,10 @@
     if (c.status === "waiting") {
       if (me === c.a.uid) { st = t.cMine; tugma = [t.cOpen, 1, false]; } else { st = t.cCalls(an); tugma = [t.cAccept, 1, true]; }
     } else if (c.status === "active") {
-      st = an + " ⚔ " + bn + " — " + t.cPlaying + (kind === "poyga" ? "" : " (" + sc[0] + " : " + sc[1] + ")");
+      st = an + " × " + bn + " — " + t.cPlaying + (kind === "poyga" ? "" : " (" + sc[0] + " : " + sc[1] + ")");
       tugma = [menda ? t.cOpen : t.cWatch, 0, false];
     } else if (c.status === "finished" && c.b) {
-      st = an + " ⚔ " + bn + " — " + (c.winner ? t.cWon(c.winner === c.a.uid ? an : bn) : t.cDraw) + " (" + sc[0] + " : " + sc[1] + ")";
+      st = an + " × " + bn + " — " + (c.winner ? t.cWon(c.winner === c.a.uid ? an : bn) : t.cDraw) + " (" + sc[0] + " : " + sc[1] + ")";
       tugma = [t.cView, 0, false];
     } else { st = t.cExp; }
     el.appendChild(drEl("div", "cmc-s", st));

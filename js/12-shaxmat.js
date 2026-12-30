@@ -485,30 +485,28 @@
 
     var badge = $("chess-status-badge");
     var text = isMyTurn ? L("yourTurn") : L("oppThinking");
-    var color = isMyTurn ? "#f1c40f" : "var(--dim)";
+    var holat = isMyTurn ? "men" : "";
     if (pvp) {
       var g = chessNet.game;
       if (!g || g.status !== "active") {
         text = (!g || g.status === "waiting") ? L("waitShort") : L("r_over");
-        color = "var(--dim)";
+        holat = "";
         running = false;
       } else if (g.ply < 2 && g.first_move_left !== null) {
         var left = Math.max(0, g.first_move_left - (Date.now() - chessNet.recvAt));
         text = L(isMyTurn ? "firstMove" : "oppFirstMove").replace("%s", formatTime(Math.ceil(left / 1000)));
       }
-      if (chessNet.fails >= 2) { text = L("reconnect"); color = "#e74c3c"; }
+      if (chessNet.fails >= 2) { text = L("reconnect"); holat = "xato"; }
     } else if (chessState.gameOver) {
       text = L("r_over");
-      color = "var(--dim)";
+      holat = "";
     }
     myClock.classList.toggle("on", running && isMyTurn);
     oppClock.classList.toggle("on", running && !isMyTurn);
     myClock.classList.toggle("low", running && isMyTurn && myMs <= 30000);
     oppClock.classList.toggle("low", running && !isMyTurn && oppMs <= 30000);
-    myClock.style.color = running && isMyTurn ? (myMs <= 30000 ? "#ff8a7a" : "var(--text)") : "var(--dim)";
-    oppClock.style.color = running && !isMyTurn ? (oppMs <= 30000 ? "#ff8a7a" : "var(--text)") : "var(--dim)";
     badge.textContent = text;
-    badge.style.color = color;
+    badge.className = "cg-badge " + holat;
   }
 
   /* --- JONLI O'YIN (PvP) ---
@@ -623,7 +621,8 @@
     } else {
       $("chess-opp-name").textContent = L("waitFriend");
       $("chess-opp-avatar").setAttribute("data-k", "wait");
-      $("chess-opp-avatar").textContent = "⏳";
+      $("chess-opp-avatar").innerHTML = "";
+      $("chess-opp-avatar").appendChild(tpIc("soat"));
       $("chess-opp-sub").textContent = L("codeLbl") + " " + g.id + " • " + timeLabel(g);
       invBtn.classList.toggle("hidden", g.status !== "waiting");
     }
@@ -632,6 +631,7 @@
   function pvpRenderControls(g) {
     var live = g.status === "active";
     var early = g.status === "waiting" || (live && g.ply < 2);
+    $("scr-chess-game").classList.toggle("kut", g.status === "waiting");
     var resign = $("btn-chess-resign"), draw = $("btn-chess-draw");
     resign.classList.toggle("hidden", !(live || g.status === "waiting"));
     $("btn-chess-resign-tx").textContent = early ? L("abortBtn") : L("resign");
@@ -1271,6 +1271,7 @@
     if (!b) { return; }
     b.innerHTML = chessAudio.on ? CG_IC.soundOn : CG_IC.soundOff;
     b.classList.toggle("off", !chessAudio.on);
+    b.setAttribute("aria-pressed", chessAudio.on ? "true" : "false");
   }
 
   /* --- Bosish va sudrash --- */
@@ -1464,7 +1465,7 @@
     ["q", "r", "b", "n"].forEach(function (k) {
       var b = document.createElement("button");
       b.type = "button";
-      b.style.cssText = "width:64px;height:64px;border-radius:12px;border:1px solid var(--line);background:#dfc7a7;cursor:pointer;padding:6px;";
+      b.setAttribute("aria-label", L("title_" + { q: "queen", r: "rook", b: "bishop", n: "knight" }[k]));
       b.innerHTML = getPieceSVG(color === "w" ? k.toUpperCase() : k);
       b.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -1619,6 +1620,7 @@
     try { sqDone("chess"); } catch (e) {}       // kunlik sandiq: bot bilan o'yin ham sanaladi
     stopBotClock();
     closePromo();
+    updateChessClocks();                       // holat yozuvi «O'yin tugadi» bo'lsin, soat yonib turmasin
     showChessOverlay(result, reason, "");
     // Sehrgarlar zinapoyasi: botlar ustidan natija (bezak - ball va reyting bermaydi).
     if (chessState.gameMode === "bot" && chessState.sans.length >= 2) {
@@ -1631,36 +1633,30 @@
     }
   }
 
+  // Natija sababi - faqat tushunarli gap: notanish kod («draw_agreed» kabi) hech qachon ekranga chiqmaydi
+  function chessSabab(kod, natija) {
+    var k = { draw_agreed: "agreement", draw_agreement: "agreement", agreed: "agreement", draw_repetition: "repetition", threefold: "repetition", draw_fifty: "fifty", draw_stalemate: "stalemate", draw_insufficient: "insufficient" }[kod] || kod;
+    var m = reasonText(k, natija);
+    return !m || (m === k && /^[a-z_]+$/.test(m)) ? L("r_over") : m;
+  }
+
   function showChessOverlay(result, reason, extra) {
     var icon = $("chess-overlay-icon");
     var title = $("chess-overlay-title");
     var desc = $("chess-overlay-desc");
-    var rtxt = reasonText(reason, result);
+    var rtxt = chessSabab(reason, result);
 
     chessSound(result === "win" ? "win" : result === "loss" ? "loss" : "draw");
     $("btn-chess-overlay-again").classList.toggle("hidden", chessState.gameMode !== "bot");
+    $("btn-chess-overlay-ok").classList.toggle("ikkinchi", chessState.gameMode === "bot");
+    $("btn-chess-overlay-view").classList.toggle("hidden", result === "aborted");
     $("chess-end-row").classList.add("hidden");
-    if (result === "win") {
-      icon.textContent = "🏆";
-      title.textContent = L("win");
-      title.style.color = "#2ecc71";
-      desc.textContent = rtxt + "." + (extra ? " " + extra : "");
-    } else if (result === "loss") {
-      icon.textContent = "💀";
-      title.textContent = L("loss");
-      title.style.color = "#e74c3c";
-      desc.textContent = rtxt + ". " + (extra || L("lossTail"));
-    } else if (result === "draw") {
-      icon.textContent = "🤝";
-      title.textContent = L("draw");
-      title.style.color = "#f1c40f";
-      desc.textContent = rtxt + ". " + (extra || L("drawTail"));
-    } else {
-      icon.textContent = "🚫";
-      title.textContent = L("aborted");
-      title.style.color = "var(--dim)";
-      desc.textContent = rtxt + ".";
-    }
+    // Belgi - o'z shohingiz: g'alabada tik turadi, mag'lubiyatda ag'dariladi, durangda ikki shoh yonma-yon
+    var oz = chessState.myColor === "b" ? "k" : "K", u = oz === "K" ? "k" : "K";
+    icon.className = "cg-nat-i " + result;
+    icon.innerHTML = result === "draw" ? "<i>" + getPieceSVG(oz, "marble") + "</i><i>" + getPieceSVG(u, "marble") + "</i>" : "<i>" + getPieceSVG(oz, "marble") + "</i>";
+    title.textContent = L({ win: "win", loss: "loss", draw: "draw" }[result] || "aborted");
+    desc.textContent = rtxt + "." + (result === "aborted" ? "" : result === "win" ? (extra ? " " + extra : "") : " " + (extra || L(result === "loss" ? "lossTail" : "drawTail")));
     // Jonli o'yin (bot emas) tarixda qoladi - shuni aytamiz: raqib ham keyin qayta ko'ra oladi
     if (chessState.gameMode !== "bot" && result !== "aborted" && (result === "win" || result === "loss" || result === "draw")) {
       desc.textContent += " " + L("savedNote");
@@ -1694,7 +1690,7 @@
     $("ch-mark-piece").innerHTML = getPieceSVG("N");
     els = document.querySelectorAll("#ch-mark i");
     for (i = 0; i < els.length; i++) { els[i].style.background = (i === 0 || i === 3) ? th.sq[0] : th.sq[1]; }
-    $("ch-mark").style.borderColor = th.pieces === "marble" ? "rgba(var(--gold-rgb),.75)" : "rgba(155,89,182,.55)";
+    $("ch-orb-p").innerHTML = getPieceSVG("N", "marble");
     els = document.querySelectorAll("#scr-chess-hub [data-piece], #ch-sh [data-piece]");
     for (i = 0; i < els.length; i++) {
       els[i].innerHTML = getPieceSVG(els[i].getAttribute("data-piece"));
@@ -1752,6 +1748,7 @@
       var v = els[i].getAttribute("data-v");
       els[i].textContent = label(v);
       els[i].classList.toggle("on", v === current);
+      els[i].setAttribute("aria-pressed", v === current ? "true" : "false");
     }
   }
 
@@ -1762,11 +1759,11 @@
     el.setAttribute("data-k", key);
     el.innerHTML = "";
     if (piece) {
-      el.innerHTML = '<span style="display:block;width:30px;height:30px;border-radius:8px;background:#dfc7a7;padding:3px;box-sizing:border-box">' + getPieceSVG(piece) + "</span>";
+      el.innerHTML = '<span class="cg-avp">' + getPieceSVG(piece) + "</span>";
       return;
     }
-    var img = house ? cupCrestImg(house, 28) : null;
-    if (img) { el.appendChild(img); } else { el.textContent = "🧙"; }
+    var img = house ? cupCrestImg(house, 34) : null;
+    if (img) { el.appendChild(img); } else { el.innerHTML = '<span class="cg-avp">' + getPieceSVG("P") + "</span>"; }
   }
 
   // Hubda: davom etayotgan yoki do'st kutayotgan o'yin - qaytish tugmasi bilan.
@@ -1824,7 +1821,7 @@
     seekStop(true);
     stopHubTimer();
     $("scr-chess-hub").classList.add("hidden");
-    openCup();
+    openHub();
   }
 
   var chessHubTimer = null;
@@ -1952,10 +1949,10 @@
       if (me == c.white.uid) { st = L("cardMine"); btn = act(L("cardOpen"), false); }
       else { st = L("cardCalls").replace("%s", wn); btn = act(L("cardAccept"), true); }
     } else if (c.status === "active") {
-      st = wn + " ⚔ " + bn + " — " + L("cardPlaying");
+      st = wn + " × " + bn + " — " + L("cardPlaying");
       if (player) { btn = act(L("resumeBtn"), false); }
     } else if (c.status === "finished") {
-      st = wn + " ⚔ " + bn + " — " + (c.winner ? L("cardWon").replace("%s", c.winner == c.white.uid ? wn : bn) : L("draw"));
+      st = wn + " × " + bn + " — " + (c.winner ? L("cardWon").replace("%s", c.winner == c.white.uid ? wn : bn) : L("draw"));
       // Tugagan o'yinni HAR KIM yurishma-yurish ko'ra oladi (egasi, 2026-10-10) - o'ynaganlar ham, chatdagi boshqalar ham
       btn = '<button type="button" class="cmc-b" data-chess-view="1" data-g="' + escapeHtmlChess(c.id) + '">' + escapeHtmlChess(L("cardView")) + "</button>";
     } else {
@@ -1999,6 +1996,7 @@
     chessState.botSeq = (chessState.botSeq || 0) + 1;     // eski o'yinning kechikkan javobi e'tiborsiz
     chessState.gameMode = "bot";
     chessState.botDiff = diff;
+    $("scr-chess-game").classList.remove("kut");
     chessState.myColor = color;
     chessState.pvpGameId = null;
 
@@ -2191,7 +2189,13 @@
   }
 
   function initChessUI() {
-    $("chess-hub-back").addEventListener("click", worldGuard(closeChessHub));
+    var hubdanChiq = worldGuard(closeChessHub);
+    // Ochiq oyna bo'lsa «ortga» avval uni yopadi (Telegramning o'z tugmasi ham shu yerga keladi)
+    $("chess-hub-back").addEventListener("click", function () {
+      if (tpVaraqYop()) { return; }
+      if (!$("ch-sh").classList.contains("hidden")) { shtShYop(); return; }
+      hubdanChiq();
+    });
     $("btn-start-bot-game").addEventListener("click", startBotGame);
     $("btn-create-pvp-game").addEventListener("click", createPvPGame);
     $("btn-join-pvp-game").addEventListener("click", function() { joinPvPGame($("input-join-code").value); });
@@ -2336,18 +2340,15 @@
     $("cs-wins").textContent = p.wins;
     $("cs-draws").textContent = p.draws;
     $("cs-losses").textContent = p.losses;
+    ["wins", "draws", "losses"].forEach(function (k, i) { $("cs-ch").children[i].style.flexGrow = p[k] || 0; });
     csSpark(p.series);
   }
 
   // Tarixdagi bitta o'yin qatori (statistika sahifasi va shaxmat bosh sahifasidagi «So'nggi o'yinlar»)
-  function histRow(h) {
-    var mark = { win: L("resW"), loss: L("resL"), draw: L("resD") }[h.result];
-    var yur = Math.ceil((h.plies || 0) / 2);
-    return csRow('<span class="res ' + h.result + '">' + escapeHtmlChess(mark) + '</span><span class="nm"><b>' +
-      escapeHtmlChess(h.opp.name) + "</b><span>" + escapeHtmlChess(reasonText(h.reason, h.result)) + " · " +
-      escapeHtmlChess(L("movesN").replace("%d", yur)) + " · " + csDate(h.time) + '</span></span>' +
-      "",
-      ' data-game="' + escapeHtmlChess(h.id) + '"');
+  function histRow(h, hubdan) {
+    var yur = Math.ceil((h.plies || 0) / 2), opp = h.opp || {};
+    return tpQator({ rasm: cupCrestImg(opp.house, 0), gerb: true, nom: opp.name, sub: chessSabab(h.reason, h.result) + " · " + L("movesN").replace("%d", yur) + " · " + csDate(h.time),
+      res: { win: "g", loss: "m" }[h.result] || "d", fn: function () { chessReview(h.id, hubdan); } });
   }
   // Shaxmat bosh sahifasi: so'nggi uch o'yin. Profil 30 soniyada bir martadan ko'p so'ralmaydi.
   var chessLastAt = 0;
@@ -2356,9 +2357,8 @@
     if (!box) { return; }
     box.classList.toggle("hidden", !(hist && hist.length));
     if (!hist || !hist.length) { return; }
-    var html = "";
-    hist.slice(0, 3).forEach(function (h) { html += histRow(h); });
-    $("ch-last-list").innerHTML = html;
+    $("ch-last-list").innerHTML = "";
+    hist.slice(0, 3).forEach(function (h) { $("ch-last-list").appendChild(histRow(h, true)); });
   }
   function loadLastGames() {
     renderLastGames();
@@ -2407,9 +2407,14 @@
       }
     } else if (tab === "hist") {
       var hist = chessStats.prof ? chessStats.prof.history : null;
-      if (!hist) { box.innerHTML = '<div class="cs-empty">' + escapeHtmlChess(L("loading")) + "</div>"; return; }
-      if (!hist.length) { box.innerHTML = '<div class="cs-empty">' + escapeHtmlChess(L("histEmpty")) + "</div>"; return; }
-      hist.forEach(function (h) { html += histRow(h); });
+      var q = drEl("div", "tp-qts");
+      box.innerHTML = "";
+      if (!hist && chessStats.xato) { box.appendChild(tpBosh(L("netErr"), duT().qayta, function () { chessStats.xato = false; renderStatsList(); loadStatsProfile(); })); return; }
+      if (!hist) { box.appendChild(tpKutadi()); return; }
+      if (!hist.length) { box.appendChild(tpBosh(L("histEmpty"), tpT().mashqB, function () { closeChessStats(); shtSh("bot"); })); return; }
+      hist.forEach(function (h) { q.appendChild(histRow(h)); });
+      box.appendChild(q);
+      return;
     } else {
       var bots = chessStats.bots || {}, names = L("botNames");
       BOT_ORDER.forEach(function (lv, i) {
@@ -2434,13 +2439,15 @@
   }
 
   function loadStatsProfile() {
+    var xato = function () { if (!chessStats.prof) { chessStats.xato = true; renderStatsList(); } };
     chessApi("profile").then(function (res) {
-      if (!res || !res.ok) { return; }
+      if (!res || !res.ok) { xato(); return; }
+      chessStats.xato = false;
       chessStats.prof = res;
       chessStats.bots = res.bots || {};
       renderStatsProfile(res);
       renderStatsList();
-    })["catch"](function () {});
+    })["catch"](xato);
   }
 
   function openChessStats(tab) {
@@ -2449,6 +2456,8 @@
     stopHubTimer();
     chessStats.tab = "hist";                   // reyting jadvali va zinapoya yashirin (egasi, 2026-10-11) - faqat tarix
     chessStats.top = {};
+    $("cs-kick").textContent = shtT().ttl;
+    $("cs-ttl").textContent = tpT().tarix;
     $("scr-chess-hub").classList.add("hidden");
     $("scr-chess-game").classList.add("hidden");
     $("scr-chess-stats").classList.remove("hidden");

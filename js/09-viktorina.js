@@ -15,7 +15,7 @@
           savolN: function (n) { return n + "-savol"; }, tirik: function (n) { return "Zalda " + n + " sehrgar"; }, qabul: "Javobingiz qabul qilindi — kuting…",
           togri: "To'g'ri!", xato: "Xato — siz chiqdingiz.", ulgurmadi: "Ulgurmadingiz — siz chiqdingiz.", bekor: "Hech kim topa olmadi — savol bekor, hamma qoladi.",
           keyingi: function (s) { return "Keyingi savol " + s + " soniyadan keyin"; }, tomosha: "Siz tomoshabinsiz", chiqqan: function (n) { return "Siz " + n + "-savolda chiqdingiz — tomosha qilyapsiz"; },
-          kech: "Kechikdingiz — bu safar faqat tomosha qilasiz", tugadi: "Viktorina tugadi", golib: "G'olib", siz: "siz", orningiz: function (n) { return "Sizning o'rningiz: " + n; },
+          kech: "Kechikdingiz — bu safar faqat tomosha qilasiz", tugadi: "Viktorina tugadi", golib: "G'olib", yutdingiz: "Siz yutdingiz!", siz: "siz", orningiz: function (n) { return "Sizning o'rningiz: " + n; },
           ball: function (n) { return "+" + n + " ball kubokka"; }, bolmadi: "Bu safar ishtirokchi yetmadi — viktorina o'tmadi.", ortga: "Xogvartsga qaytish",
           togriN: function (n) { return n + " ta to'g'ri"; }, yoq: "Aloqa yo'q — qayta urinib ko'ring", m: " daq ", h: " soat ", kunQ: "kun" },
     ru: { kick: "Пятничный турнир", ttl: "Викторина", nom: "Последний волшебник", kunlar: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"], qoldi: "осталось",
@@ -27,7 +27,7 @@
           savolN: function (n) { return "Вопрос " + n; }, tirik: function (n) { return "В зале: " + n; }, qabul: "Ответ принят — ждите…",
           togri: "Верно!", xato: "Неверно — вы выбыли.", ulgurmadi: "Вы не успели — вы выбыли.", bekor: "Никто не ответил верно — вопрос отменён, все остаются.",
           keyingi: function (s) { return "Следующий вопрос через " + s + " с"; }, tomosha: "Вы зритель", chiqqan: function (n) { return "Вы выбыли на вопросе " + n + " — смотрите дальше"; },
-          kech: "Вы опоздали — в этот раз только смотреть", tugadi: "Викторина окончена", golib: "Победитель", siz: "вы", orningiz: function (n) { return "Ваше место: " + n; },
+          kech: "Вы опоздали — в этот раз только смотреть", tugadi: "Викторина окончена", golib: "Победитель", yutdingiz: "Вы победили!", siz: "вы", orningiz: function (n) { return "Ваше место: " + n; },
           ball: function (n) { return "+" + n + " очков в кубок"; }, bolmadi: "В этот раз участников не хватило — викторина не состоялась.", ortga: "Вернуться в Хогвартс",
           togriN: function (n) { return "верных: " + n; }, yoq: "Нет связи — попробуйте ещё раз", m: " мин ", h: " ч ", kunQ: "дн." },
     en: { kick: "Friday tournament", ttl: "Quiz", nom: "The Last Wizard", kunlar: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], qoldi: "left",
@@ -39,7 +39,7 @@
           savolN: function (n) { return "Question " + n; }, tirik: function (n) { return n + " wizards left"; }, qabul: "Answer received — wait…",
           togri: "Correct!", xato: "Wrong — you are out.", ulgurmadi: "Too late — you are out.", bekor: "Nobody got it — the question is void, everyone stays.",
           keyingi: function (s) { return "Next question in " + s + " s"; }, tomosha: "You are watching", chiqqan: function (n) { return "You went out on question " + n + " — watching now"; },
-          kech: "You are late — watching only this time", tugadi: "The quiz is over", golib: "Winner", siz: "you", orningiz: function (n) { return "Your place: " + n; },
+          kech: "You are late — watching only this time", tugadi: "The quiz is over", golib: "Winner", yutdingiz: "You won!", siz: "you", orningiz: function (n) { return "Your place: " + n; },
           ball: function (n) { return "+" + n + " points for the Cup"; }, bolmadi: "Not enough players this time — no quiz.", ortga: "Back to Hogwarts",
           togriN: function (n) { return n + " correct"; }, yoq: "No connection — please try again", m: " min ", h: " h ", kunQ: "d" }
   };
@@ -47,13 +47,6 @@
 
   var vkData = null, vkTm = null, vkSoat = null, vkLocal = null, vkOlingan = 0, vkYuborildi = -1;
 
-  function vkQol(sek) {
-    var t = vkT();
-    sek = Math.max(0, Math.round(sek));
-    if (sek >= 86400) { return Math.floor(sek / 86400) + " " + t.kunQ + " " + Math.floor(sek % 86400 / 3600) + t.h.replace(/\s+$/, ""); }
-    if (sek >= 3600) { return Math.floor(sek / 3600) + t.h + Math.floor(sek % 3600 / 60) + t.m.replace(/\s+$/, ""); }
-    return Math.floor(sek / 60) + ":" + (sek % 60 < 10 ? "0" : "") + (sek % 60);
-  }
 
   /* Mahalliy ko'rik uchun namuna: vkLocal.rej = "kutish" | "zal" | "savol" | "natija" | "tugadi" */
   function vkSample(body) {
@@ -97,8 +90,6 @@
   function vkYop() {
     clearTimeout(vkTm);
     clearInterval(vkSoat);
-    var ochiq = $("du-info");
-    if (ochiq) { ochiq.parentNode.removeChild(ochiq); }
     $("scr-vik").classList.add("hidden");
     openHub();
   }
@@ -109,6 +100,7 @@
     if ($("scr-vik").classList.contains("hidden")) { return; }
     vkPost({}, function (res) {
       if (res && res.tour) { vkApply(res); }
+      else if (!vkData) { tpKelmagan($("vk-bosh"), true, function () { vkRender(); vkLoad(); }); return; }
       var d = vkData, ph = d && d.phase, kech = d ? d.tour.ts - d.now : 99999;
       var oraliq = (ph === "zal" || ph === "savol" || ph === "natija") ? 1200 : (ph === "kutish" && kech < 900) ? 5000 : 60000;
       if (ph === "tugadi" && d.question) { oraliq = 2000; }
@@ -139,9 +131,10 @@
     $("vk-info-b").classList.toggle("hidden", !!oyin);
     $("vk-home").classList.toggle("hidden", !!oyin || ph === "tugadi");
     $("vk-game").classList.toggle("hidden", !oyin);
+    tpOyinda("scr-vik", oyin);
     $("vk-end").classList.toggle("hidden", oyin || ph !== "tugadi");
     clearInterval(vkSoat);
-    if (!d) { return; }
+    if (!d) { tpKelmagan($("vk-bosh"), false); return; }
     if (oyin) { vkOyin(); } else if (ph === "tugadi") { vkYakun(); } else { vkBosh(); }
   }
 
@@ -151,14 +144,8 @@
     box.innerHTML = "";
     var holat = zal ? { matn: d.me && d.me["in"] ? t.kut : t.kech, ok: !!(d.me && d.me["in"]) }
       : tpYozHolat(tr, t.bor, t.chiq, t.qat, t.bor, vkYozil);
-    var hero = tpHero({ lab: zal ? tp.ketmoqda : tp.keyingi, sar: zal ? t.zal : tpKun(tr.ts, t.kunlar), holat: holat });
-    var qol0 = zal ? d.starts_in : tr.ts - tr.now, olingan = vkOlingan;
-    var yoz = function () {
-      var qol = Math.max(0, qol0 - (Date.now() - olingan) / 1000);
-      hero.tpIz.textContent = zal ? t.zalS(d.total || 0) + " · " + t.bosh(vkQol(qol)) : vkQol(qol) + " " + t.qoldi + " · " + t.soni(tr.n);
-    };
-    yoz();
-    vkSoat = setInterval(yoz, 1000);
+    var hero = tpHero({ jonli: zal, sar: zal ? t.zal : tpKun(tr.ts, t.kunlar), vaqt: (zal ? d.starts_in : tr.ts - tr.now) - (Date.now() - vkOlingan) / 1000,
+      iz: zal ? t.zalS(d.total || 0) : "", players: zal ? null : tr.players, n: zal ? 0 : tr.n, holat: holat });
     box.appendChild(hero);
     var gk = golibKarta(d.champs);                // so'nggi viktorina g'oliblari: o'rin va ball (keyingisigacha turadi)
     if (gk) { box.appendChild(gk); }
@@ -197,8 +184,9 @@
     var chiziq = $("vk-g-v"), ost = $("vk-g-k"), olingan = vkOlingan, jami = (d.rules && d.rules.q) || 15;
     var yur = function () {
       var otdi = (Date.now() - olingan) / 1000;
-      if (natija) { chiziq.style.width = "0%"; ost.textContent = d.phase === "natija" ? t.keyingi(Math.max(0, Math.ceil((d.next_in || 0) - otdi))) : t.tugadi; }
-      else { var q = Math.max(0, (d.left || 0) - otdi); chiziq.style.width = Math.min(100, q * 100 / jami) + "%"; chiziq.classList.toggle("oz", q < 5); ost.textContent = String(Math.ceil(q)); }
+      ost.classList.toggle("matn", natija);
+      if (natija) { chiziq.style.transform = "scaleX(0)"; ost.textContent = d.phase === "natija" ? t.keyingi(Math.max(0, Math.ceil((d.next_in || 0) - otdi))) : t.tugadi; }
+      else { var q = Math.max(0, (d.left || 0) - otdi); chiziq.style.transform = "scaleX(" + Math.min(1, q / jami).toFixed(3) + ")"; chiziq.parentNode.parentNode.classList.toggle("oz", q < 5); ost.textContent = String(Math.ceil(q)); }
     };
     yur();
     vkSoat = setInterval(yur, 100);
@@ -207,48 +195,30 @@
   /* Yakun: birinchi o'ntalik, o'z o'rni va bali */
   function vkYakun() {
     var d = vkData, t = vkT(), box = $("vk-end"), men = d.me || {};
-    box.innerHTML = "";
     if (!d.played) {
-      box.appendChild(drEl("p", "rk-bosh", t.bolmadi));
-    } else {
-      box.appendChild(drEl("small", "af-baho-k", t.tugadi + " · " + t.savolN(d.asked)));
-      var g = (d.top || [])[0];
-      if (g) {
-        var gk = drEl("div", "vk-golib");
-        var cr = cupCrestImg(g.house, 46);
-        if (cr) { gk.appendChild(cr); }
-        gk.appendChild(drEl("small", "", t.golib));
-        gk.appendChild(drEl("b", "", g.name + (g.me ? " (" + t.siz + ")" : "")));
-        box.appendChild(gk);
-      }
-      if (men.place) {
-        var mk = drEl("div", "vk-men");
-        mk.appendChild(drEl("b", "", t.orningiz(men.place)));
-        mk.appendChild(drEl("small", "", t.togriN(men.right || 0) + (men.points ? " · " + t.ball(men.points) : "")));
-        box.appendChild(mk);
-      }
-      var list = drEl("div", "bl-list");
-      (d.top || []).forEach(function (p) {
-        var row = drEl("div", "bl-row" + (p.me ? " me" : ""));
-        row.appendChild(drEl("i", "o" + p.place, String(p.place)));
-        var c2 = drEl("span", "bl-cr"), im = cupCrestImg(p.house, 18);
-        if (im) { c2.appendChild(im); }
-        row.appendChild(c2);
-        row.appendChild(drEl("b", "", p.name + (p.me ? " (" + t.siz + ")" : "")));
-        row.appendChild(drEl("em", "", t.togriN(p.right)));
-        list.appendChild(odamLink(row, p));
-      });
-      box.appendChild(list);
+      box.innerHTML = "";
+      box.appendChild(tpBosh(t.bolmadi, t.ortga, vkYop));
+      return;
     }
-    var b = drEl("button", "dr-btn", t.ortga);
-    b.type = "button";
-    b.addEventListener("click", vkYop);
-    box.appendChild(b);
+    tpYakun(box, { sar: t.tugadi, yut: t.yutdingiz, rows: d.top || [], son: function (p) { return t.togriN(p.right); },
+      men: men.place ? { place: men.place, matn: t.orningiz(men.place), sub: t.togriN(men.right || 0) + (men.points ? " · " + t.ball(men.points) : "") } : null,
+      qator: function (rows) {
+        var list = drEl("div", "bl-list");
+        rows.forEach(function (p) {
+          var row = drEl("div", "bl-row" + (p.me ? " me" : "")), c2 = drEl("span", "bl-cr"), im = cupCrestImg(p.house, 22);
+          row.appendChild(drEl("i", "", String(p.place)));
+          if (im) { c2.appendChild(im); }
+          row.appendChild(c2);
+          row.appendChild(drEl("b", "", p.name + (p.me ? " (" + t.siz + ")" : "")));
+          row.appendChild(drEl("em", "", t.togriN(p.right)));
+          list.appendChild(odamLink(row, p));
+        });
+        return list;
+      }, tugma: [t.ortga, vkYop] });
   }
 
   function vkInfo() {
-    var eski = $("du-info"), t = vkT(), r = (vkData && vkData.rules) || {}, pt = r.points || {};
-    if (eski) { eski.parentNode.removeChild(eski); }
+    var t = vkT(), r = (vkData && vkData.rules) || {}, pt = r.points || {};
     var v = { q: r.q || 15, max: r.max || 30, hall: Math.round((r.hall || 120) / 60), good: r.good || 5, gp: r.good_pts || 5, p1: pt["1"] || 30, p2: pt["2"] || 20, p3: pt["3"] || 10 };
     var bandlar = lang === "ru" ? [
       ["Когда", "Раз в неделю — в пятницу в 22:00 (время Ташкента). Длится 10–15 минут."],
@@ -277,33 +247,11 @@
       ["Kechikkanlar", "Birinchi savoldan keyin kelgan — tomoshabin: savollarni ko'radi, lekin javob bera olmaydi."],
       ["Ballar", "Fakultet kubogiga: 1-o'rin +" + v.p1 + ", 2-o'rin +" + v.p2 + ", 3-o'rin +" + v.p3 + ". Qolganlardan " + v.good + " ta to'g'ri javob berganlarga +" + v.gp + "."],
       ["Savollar", "Kitoblar, filmlar va sehrgarlar olami haqida. Har hafta yangi, oldindan hech kim bilmaydi."]];
-    var orqa = drEl("div", "du-info"), oyna = drEl("div", "du-info-p"), yop = function () { if (orqa.parentNode) { orqa.parentNode.removeChild(orqa); } };
-    orqa.id = "du-info";
-    var bosh = drEl("div", "du-info-h");
-    bosh.appendChild(drEl("b", "", t.nom));
-    var xb = drEl("button", "", "×");
-    xb.type = "button";
-    xb.addEventListener("click", yop);
-    bosh.appendChild(xb);
-    oyna.appendChild(bosh);
-    var tana = drEl("div", "du-info-b");
-    bandlar.forEach(function (b, i) {
-      var q = drEl("div", "du-info-q");
-      q.appendChild(drEl("u", "", String(i + 1)));
-      var m = document.createElement("span");
-      m.appendChild(drEl("b", "", b[0]));
-      m.appendChild(drEl("p", "", b[1]));
-      q.appendChild(m);
-      tana.appendChild(q);
-    });
-    oyna.appendChild(tana);
-    orqa.appendChild(oyna);
-    orqa.addEventListener("click", function (e) { if (e.target === orqa) { yop(); } });
-    document.body.appendChild(orqa);
+    tpInfo(t.nom, bandlar);
   }
 
   function vkSetup() {
-    $("vk-back").addEventListener("click", vkYop);
+    $("vk-back").addEventListener("click", function () { if (!tpVaraqYop()) { vkYop(); } });
     $("vk-info-b").addEventListener("click", vkInfo);
   }
 
