@@ -503,7 +503,7 @@
         watched[key(id)] = true;
         renderCatalog();
         persist();
-        if (fin(true, res) !== true) { showToast("✅ " + t.sentTo(res.title || ""), "ok"); }
+        if (fin(true, res) !== true) { showToast(t.sentTo(res.title || ""), "ok"); }
         yqHodisa("film");      // kutubxona yo'riqnomasi (09-yoriqnoma-kutubxona.js) film kelishini kutadi
         return;
       }
@@ -587,34 +587,44 @@
     return -1;
   }
 
+  /* Til tanlash - ilovaning birinchi ko'rinishi: orqada film afishalari, pastda (barmoq yetadigan joyda) uch til.
+     Telegram tili ma'lum bo'lsa o'sha til oq tugmada birinchi turadi. */
+  var LANG_TX = { uz: "Filmlar o'zbek tilida", ru: "Фильмы на русском", en: "Films in English" };
+  function langTaxmin() {
+    var c = "";
+    try { c = String((tgUser() || {}).language_code || "").slice(0, 2).toLowerCase(); } catch (e) {}
+    return LANG_TX[c] ? c : "uz";
+  }
   function renderLangs() {
-    var box = $("lang-list");
+    var box = $("lang-list"), dv = $("lang-devor"), bir = langTaxmin();
+    var bosh = { uz: "Qaysi tilda ko'rasiz?", ru: "На каком языке смотрите?", en: "Which language do you watch in?" };
+    $("lang-t").textContent = bosh[bir];
+    $("lang-s").textContent = ["uz", "ru", "en"].filter(function (l) { return l !== bir; }).map(function (l) { return bosh[l]; }).join("\n");
+    dv.innerHTML = "";
+    // loading=lazy: ekran yashirin bo'lsa (til tanlangan odam) rasmlar umuman so'ralmaydi
+    [["hp6", "hp1", "hp8"], ["hp3", "hp5", "hp2"], ["hp4", "fb1", "hp7"]].forEach(function (ust) {
+      var u = document.createElement("span");
+      ust.forEach(function (id) {
+        var im = document.createElement("img");
+        im.loading = "lazy"; im.alt = ""; im.decoding = "async";
+        im.src = "img/" + id + "_uz.jpg?v=3";
+        u.appendChild(im);
+      });
+      dv.appendChild(u);
+    });
     box.innerHTML = "";
-    LANGS.forEach(function (l) {
-      var b = document.createElement("button");
-      b.className = "lang-btn";
-
-      var mark = document.createElement("span");
-      mark.className = "lang-mark";
-      mark.style.background = l.grad;
-      mark.textContent = l.flag;
-
-      var nm = document.createElement("span");
+    LANGS.slice().sort(function (a, b) { return (b.code === bir) - (a.code === bir); }).forEach(function (l) {
+      var b = document.createElement("button"), nm = document.createElement("span"), strong = document.createElement("b"), small = document.createElement("small");
+      b.type = "button";
+      b.className = "lang-btn" + (l.code === bir ? " bir" : "");
+      b.lang = l.code;
       nm.className = "lang-name";
-      var strong = document.createElement("b");
       strong.textContent = l.name;
-      var small = document.createElement("small");
-      small.textContent = l.note;
+      small.textContent = LANG_TX[l.code];
       nm.appendChild(strong);
       nm.appendChild(small);
-
-      var chev = document.createElement("span");
-      chev.className = "chev";
-      chev.textContent = "›";
-
-      b.appendChild(mark);
       b.appendChild(nm);
-      b.appendChild(chev);
+      b.insertAdjacentHTML("beforeend", '<svg class="lang-oq" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"/></svg>');
       b.addEventListener("click", function () { openCatalog(l.code, true); });
       box.appendChild(b);
     });

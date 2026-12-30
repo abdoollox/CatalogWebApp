@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css?v=3a810d90">
 <link rel="stylesheet" href="css/asos.css?v=b042d596">
-<link rel="stylesheet" href="css/y-kutubxona.css?v=928c9fae">
+<link rel="stylesheet" href="css/y-kutubxona.css?v=912b469a">
 <link rel="stylesheet" href="css/y-suhbat.css?v=d909ebba">
 <link rel="stylesheet" href="css/y-profil.css?v=ced254af">
 <link rel="stylesheet" href="css/y-xogvarts.css?v=02d22881">
@@ -27,9 +27,11 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <div class="shell">
 
   <div id="scr-lang" class="screen">
+    <!-- Afishalar devori: rasmlar faqat shu ekran ko'ringanda yuklanadi (js/05 renderLangs) -->
+    <div class="kx-devor" id="lang-devor" aria-hidden="true"></div>
     <div class="lang-head">
-      <h1>Kino tilini<br><em>tanlang</em></h1>
-      <p>Choose language · Выберите язык</p>
+      <h1 id="lang-t"></h1>
+      <p id="lang-s"></p>
     </div>
     <div class="lang-list" id="lang-list"></div>
   </div>
@@ -217,22 +219,16 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
   <div id="km-set" class="hub-sheet hidden">
     <div class="hub-sheet-box km-box">
       <h3 id="km-set-ttl"></h3>
+      <div id="km-only-text">
+        <span class="pm-lbl hidden" id="km-l-theme"></span>
+        <div class="km-ths"><button type="button" id="km-th-tun" class="km-th t-tun"><i>Aa</i><span></span></button><button type="button" id="km-th-sepia" class="km-th t-sepia"><i>Aa</i><span></span></button><button type="button" id="km-th-kun" class="km-th t-kun"><i>Aa</i><span></span></button></div>
+        <div class="km-q"><span class="pm-lbl" id="km-l-size"></span><div class="km-size"><button type="button" id="km-size-m">A−</button><b id="km-size-n"></b><button type="button" id="km-size-p">A+</button></div></div>
+        <div class="km-q"><span class="pm-lbl" id="km-l-font"></span><div class="km-seg"><button type="button" id="km-ff-serif" class="f-serif"></button><button type="button" id="km-ff-sans"></button></div></div>
+        <div class="km-q"><span class="pm-lbl" id="km-l-gap"></span><div class="km-seg km-lh"><button type="button" id="km-lh-0"><i></i><i></i><i></i></button><button type="button" id="km-lh-1"><i></i><i></i><i></i></button><button type="button" id="km-lh-2"><i></i><i></i><i></i></button></div></div>
+        <div class="km-q hidden" id="km-only-kir"><span class="pm-lbl" id="km-l-yz"></span><div class="km-seg"><button type="button" id="km-yz-lot"></button><button type="button" id="km-yz-kir"></button></div></div>
+      </div>
       <span class="pm-lbl" id="km-l-mode"></span>
       <div class="km-seg"><button type="button" id="km-m-text"></button><button type="button" id="km-m-flip"></button><button type="button" id="km-m-scroll"></button></div>
-      <div id="km-only-text">
-        <span class="pm-lbl" id="km-l-size"></span>
-        <div class="km-size"><button type="button" id="km-size-m">A−</button><b id="km-size-n"></b><button type="button" id="km-size-p">A+</button></div>
-        <span class="pm-lbl" id="km-l-theme"></span>
-        <div class="km-ths"><button type="button" id="km-th-tun" class="km-th t-tun"><i>Aa</i><span></span></button><button type="button" id="km-th-sepia" class="km-th t-sepia"><i>Aa</i><span></span></button><button type="button" id="km-th-kun" class="km-th t-kun"><i>Aa</i><span></span></button></div>
-        <span class="pm-lbl" id="km-l-font"></span>
-        <div class="km-seg"><button type="button" id="km-ff-serif" class="f-serif"></button><button type="button" id="km-ff-sans"></button></div>
-        <div class="hidden" id="km-only-kir">
-          <span class="pm-lbl" id="km-l-yz"></span>
-          <div class="km-seg"><button type="button" id="km-yz-lot"></button><button type="button" id="km-yz-kir"></button></div>
-        </div>
-        <span class="pm-lbl" id="km-l-gap"></span>
-        <div class="km-seg km-lh"><button type="button" id="km-lh-0"><i></i><i></i><i></i></button><button type="button" id="km-lh-1"><i></i><i></i><i></i></button><button type="button" id="km-lh-2"><i></i><i></i><i></i></button></div>
-      </div>
       <button class="hub-sheet-close" type="button" id="km-set-close"></button>
     </div>
   </div>
@@ -844,22 +840,26 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 
   <!-- Kitob sahifasi va o'qish oynasi (js/07-kitoblar.js) -->
   <div id="scr-kitob" class="screen hidden">
-    <div class="cup-hdr kb-hdr">
+    <span class="kx-fon" id="kt-fon" aria-hidden="true"></span>
+    <div class="cup-hdr">
       <button class="back-btn" id="kt-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
-      <div class="kb-ttl"><span class="cup-kick" id="kt-kick"></span><span class="cup-title" id="kt-ttl"></span></div>
-      <span class="kb-sp" aria-hidden="true"></span>
     </div>
     <div class="kt-hero">
       <span id="kt-cov"></span>
-      <span class="ms-kick" id="kt-num"></span>
-      <h2 class="ms-title" id="kt-name"></h2>
-      <p class="kt-desc" id="kt-desc"></p>
+      <div class="kt-tx">
+        <span class="ms-kick" id="kt-num"></span>
+        <h2 class="ms-title" id="kt-name"></h2>
+        <div id="kt-prog"></div>
+      </div>
     </div>
     <div class="kt-langs" id="kt-langs"></div>
     <p class="kt-nolang hidden" id="kt-nolang"></p>
     <div class="kt-acts" id="kt-acts"></div>
     <div class="ms-buy hidden" id="kt-buy"><button class="ms-buy-b" id="kt-buy-b" type="button"></button><small id="kt-buy-s"></small></div>
+    <p class="kt-desc" id="kt-desc"></p>
     <p class="ms-hint" id="kt-hint"></p>
+    <div class="pl-sech"><h2 class="pl-sec" id="kt-l-rail"></h2><small id="kt-n-rail"></small></div>
+    <div class="pl-rail kx-kt" id="kt-rail"></div>
   </div>
   <div id="scr-oqish" class="screen hidden">
     <div class="kr-top">
@@ -871,16 +871,16 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <div class="kr-flip" id="kr-flip"></div>
     <div class="kr-text" id="kr-text"><div class="km-flow" id="km-flow"></div></div>
     <div class="kr-wrap"><div class="kr-pages" id="kr-pages"></div></div>
-    <div class="kr-bar hidden" id="kr-bar"><input type="range" id="kr-range" min="1" max="1" value="1" step="1"><b id="kr-pg"></b></div>
+    <div class="kr-bar hidden" id="kr-bar"><input type="range" id="kr-range" min="1" max="1" value="1" step="1"><span class="kr-qator"><span id="kr-bob"></span><b id="kr-pg"></b></span></div>
     <span class="kr-mini-pg" id="kr-mini-pg"></span>
   </div>
 
   <!-- ==MS== -->
   <!-- Soundtrack albomi: muqova + plastinka, treklar, like, yuklab olish (bot chatiga) -->
   <div id="scr-album" class="screen hidden">
+    <span class="kx-fon" id="ms-fon" aria-hidden="true"></span>
     <div class="cup-hdr">
       <button class="back-btn" id="ms-back"><span style="font-size:13px">‹</span> <span data-xt="back">Ortga</span></button>
-      <span class="ms-hdr-tag">OST</span>
     </div>
     <div class="ms-hero">
       <div class="ms-stage" id="ms-stage">
@@ -899,6 +899,8 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     </div>
     <div class="ms-list" id="ms-list"></div>
     <p class="ms-hint" id="ms-hint"></p>
+    <div class="pl-sech"><h2 class="pl-sec" id="ms-l-rail"></h2><small id="ms-n-rail"></small></div>
+    <div class="pl-rail kx-kv" id="ms-rail"></div>
   </div>
 
   <!-- Mini pleyer (position:fixed — .screen ichida EMAS, aks holda animatsiya uni siljitadi) -->
@@ -908,6 +910,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <button class="mp-btn lk" id="mp-lk" type="button"></button>
     <button class="mp-btn pp" id="mp-pp" type="button"></button>
     <button class="mp-btn" id="mp-next" type="button"></button>
+    <button class="mp-btn hidden" id="mp-x" type="button"></button>
   </div>
   <!-- ==/MS== -->
   <!-- Boyo'g'li pochtasi: bildirishnomalar (js/15-pochta.js) -->
@@ -1895,15 +1898,15 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/02-saqlash-kubok.js?v=1cca60f3"></script>
 <script src="js/03-dostlar.js?v=e52fbfb8"></script>
 <script src="js/04-kubok-oyna.js?v=7d457092"></script>
-<script src="js/05-umumiy.js?v=6393a4d6"></script>
-<script src="js/06-soundtrack.js?v=46a66929"></script>
-<script src="js/07-pleyer.js?v=c60fa49e"></script>
-<script src="js/07-kutubxona.js?v=020e2aba"></script>
-<script src="js/07-serial.js?v=21013e75"></script>
-<script src="js/07-kutubxona-film.js?v=ffacdb68"></script>
+<script src="js/05-umumiy.js?v=b5277e60"></script>
+<script src="js/06-soundtrack.js?v=d97eee72"></script>
+<script src="js/07-pleyer.js?v=94b4cec4"></script>
+<script src="js/07-kutubxona.js?v=cd2283fa"></script>
+<script src="js/07-serial.js?v=29e8355e"></script>
+<script src="js/07-kutubxona-film.js?v=0b9dace8"></script>
 <script src="js/07-kitob-epub.js?v=a204f6af"></script>
-<script src="js/07-kitoblar.js?v=06a07af9"></script>
-<script src="js/07-kitob-matn.js?v=f838df33"></script>
+<script src="js/07-kitoblar.js?v=a34c8b8a"></script>
+<script src="js/07-kitob-matn.js?v=ef350dbf"></script>
 <script src="js/07-odam.js?v=80456dd6"></script>
 <script src="js/08-saralash.js?v=8e746ca8"></script>
 <script src="js/09-sehrli-olam.js?v=9294309f"></script>

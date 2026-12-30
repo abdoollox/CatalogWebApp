@@ -598,7 +598,7 @@
     if (kmIsEpubScroll()) {
       st.style.height = "auto";
     } else {
-      st.style.height = Math.max(260, (window.innerHeight || 640) - 156) + "px";
+      st.style.height = krBoy() + "px";
     }
     return st;
   }
@@ -999,6 +999,7 @@
     }
     b.appendChild(t);
     if (sub) { var s = document.createElement("small"); s.textContent = sub; b.appendChild(s); }
+    if (hlSpan) { row.className += " izoh"; }
     b.addEventListener("click", onGo);
     row.appendChild(b);
     if (onDel) {
@@ -1006,7 +1007,7 @@
       d.type = "button";
       d.className = "km-row-x";
       d.setAttribute("aria-label", kmX().del);
-      d.textContent = "×";
+      d.innerHTML = MS_ICON.x;
       d.addEventListener("click", onDel);
       row.appendChild(d);
     }
@@ -1029,7 +1030,8 @@
     if (kmNavTab === "toc") {
       var hozir = kmSecOf(krCur);
       kmToc.forEach(function (sec, i) {
-        var row = kmNavRow(kmTocTitle(sec), x.pg(sec.p), function () { kmNavGo(sec.p, 0, sec.real); });
+        var row = kmNavRow(kmTocTitle(sec), String(sec.p), function () { kmNavGo(sec.p, 0, sec.real); });
+        row.className += " bob";
         if (i === hozir) { row.classList.add("on"); }
         box.appendChild(row);
       });
@@ -1040,7 +1042,8 @@
       if (!list.length) {
         var p = document.createElement("p");
         p.className = "km-empty";
-        p.textContent = x.noMarks;
+        p.innerHTML = KM_ICON.mark;
+        p.appendChild(document.createTextNode(x.noMarks));
         box.appendChild(p);
       }
       list.forEach(function (m) {
@@ -1180,7 +1183,8 @@
       b.textContent = f[1];
       b.classList.toggle("on", kmPref.ff === f[0]);
     });
-    [0, 1, 2].forEach(function (i) { $("km-lh-" + i).classList.toggle("on", kmPref.lh === i); });
+    [0, 1, 2].forEach(function (i) { var b = $("km-lh-" + i); b.classList.toggle("on", kmPref.lh === i); b.setAttribute("aria-label", x.gap + " " + (i + 1)); });
+    Array.prototype.forEach.call($("km-set").querySelectorAll(".km-seg button,.km-ths button"), function (b) { b.setAttribute("aria-pressed", b.classList.contains("on") ? "true" : "false"); });
     $("km-only-kir").classList.toggle("hidden", !kmKirill);
     $("km-l-yz").textContent = x.yz;
     $("km-yz-lot").textContent = x.yzLot;

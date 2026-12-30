@@ -322,6 +322,7 @@
   function plSheet(kind) {
     var x = plTx(), el = $("pl-sheet"), box = $("pl-sh-opts");
     if (!pl.res) { return; }
+    Array.prototype.forEach.call($("notes").children, dismissNote);       // pastdagi xabar «Tayyor» tugmasini to'sib qolmasin
     if (el.parentNode !== document.body) { document.body.appendChild(el); }
     if (!el.getAttribute("data-on")) {
       el.setAttribute("data-on", "1");
@@ -395,7 +396,7 @@
     box.classList.toggle("keng", !!srEp(pl.id));
     if (srEp(pl.id)) { plRailQism(box, x); return; }
     $("pl-l-rail").textContent = x.rail;
-    $("pl-n-rail").textContent = MOVIES.concat(MOVIES_FB).length + " " + FILM_WORD[lang];
+    $("pl-n-rail").textContent = kvFilmSoni(MOVIES.concat(MOVIES_FB).length);
     box.innerHTML = "";
     MOVIES.concat(MOVIES_FB).forEach(function (m) {
       var b = document.createElement("button");
@@ -828,7 +829,7 @@
   function plChatXabar(matn) {
     var x = plTx(), el = document.createElement("div"), sp = document.createElement("span"), bt = document.createElement("button");
     el.className = "note ok note-act";
-    sp.textContent = "✅ " + (matn || x.sent);
+    sp.textContent = matn || x.sent;
     bt.type = "button";
     bt.textContent = x.openChat;
     bt.onclick = function () {

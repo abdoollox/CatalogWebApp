@@ -17,6 +17,8 @@
   var KV_DAQ = { hp1: 152, hp2: 161, hp3: 142, hp4: 157, hp5: 138, hp6: 153, hp7: 146, hp8: 130, fb1: 133, fb2: 134, fb3: 142 };
   var KV_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+  // «11 film», «11 фильмов», «3 фильма»
+  function kvFilmSoni(n) { return n + " " + (lang === "ru" ? msPlural(n, "фильм", "фильма", "фильмов") : FILM_WORD[lang]); }
   function kvT() { return KV_TX[lang] || KV_TX.uz; }
   function kvEl(tag, cls, text) {
     var e = document.createElement(tag);
@@ -99,17 +101,39 @@
     return b;
   }
 
+  // Albom va kitob sahifasi oxiridagi qator (pleyerdagi «Kolleksiya» kabi). list: [{img, nom, izoh, on, qulf, fn}]
+  function kvQator(box, list) {
+    box.innerHTML = "";
+    list.forEach(function (it) {
+      var b = kvEl("button", "pl-pos" + (it.on ? " on" : "") + (it.qulf ? " qulf" : "")), r = kvEl("span", "kx-r"), img = kvEl("img");
+      b.type = "button";
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.src = it.img;
+      r.appendChild(img);
+      if (it.qulf) { r.insertAdjacentHTML("beforeend", '<i class="kx-q">' + MS_ICON.lock + "</i>"); }
+      b.appendChild(r);
+      b.appendChild(kvEl("b", "", it.nom));
+      b.appendChild(kvEl("small", "", it.izoh));
+      if (it.on) { b.setAttribute("aria-current", "true"); }
+      b.onclick = function () { if (!it.on) { it.fn(); } };
+      box.appendChild(b);
+    });
+    setTimeout(function () { plRailJoy(box); }, 0);       // sahifa ko'ringandan keyin o'lchanadi
+  }
+
   function kvBolim(sec, kod) { if (sec) { sec.setAttribute("data-kv", kod); } return sec; }
 
   function renderCards() {
     var rows = $("rows"), hp, fb, ms = msShelf(), kt = ktShelf();
     rows.innerHTML = "";
-    hp = kvBolim(rowSection(SERIES_TITLE.hp[lang], MOVIES.length + " " + FILM_WORD[lang]), "0");
+    hp = kvBolim(rowSection(SERIES_TITLE.hp[lang], kvFilmSoni(MOVIES.length)), "0");
     hp.scroller.className = "kv-grid";
     MOVIES.forEach(function (m, i) { hp.scroller.appendChild(kvKarta(m, i + 1)); });
     rows.appendChild(hp);
     if (MOVIES_FB.length) {
-      fb = rowSection(SERIES_TITLE.fb[lang], MOVIES_FB.length + " " + FILM_WORD[lang]);
+      fb = rowSection(SERIES_TITLE.fb[lang], kvFilmSoni(MOVIES_FB.length));
       fb.scroller.className = "kv-grid";
       MOVIES_FB.forEach(function (m, i) { fb.scroller.appendChild(kvKarta(m, i + 1, i === 0 && MOVIES_FB.length % 2 === 1)); });
       rows.appendChild(fb);

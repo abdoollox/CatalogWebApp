@@ -328,16 +328,15 @@
     if (joy && it.dur) { var ch = srEl("span", "kv-foiz"), f = srEl("i"); f.style.width = Math.max(4, joy / it.dur * 100) + "%"; ch.appendChild(f); th.appendChild(ch); }
     if (srKorgan(it)) { var ok = srEl("span", "kv-ok"); ok.innerHTML = KV_OK; th.appendChild(ok); }
     b.appendChild(th);
-    var tx = srEl("span", "sr-tx"), t = srEl("b", "", x.ep(it.e)), d = it.at ? new Date(it.at * 1000) : null, sub = [];
-    if (srYangi(it) && !srKorgan(it) && !joy) { t.appendChild(srEl("i", "sr-new", x.yangi)); }
+    var tx = srEl("span", "sr-tx"), nom = (SR_NOM[id] || {})[lang], t = srEl("b", "", nom ? it.e + ". " + nom : x.ep(it.e)), d = it.at ? new Date(it.at * 1000) : null, sub = [];
     if (it.dur) { sub.push(Math.round(it.dur / 60) + " " + x.min); }
     if (d) { sub.push(x.date(d.getDate(), x.mon[d.getMonth()])); }
     tx.appendChild(t);
-    if ((SR_NOM[id] || {})[lang]) { tx.appendChild(srEl("small", "sr-hoz", SR_NOM[id][lang])); }
+    if (srYangi(it) && !srKorgan(it) && !joy) { th.appendChild(srEl("i", "sr-new", x.yangi)); }
     tx.appendChild(srEl("small", "", sub.join(" · ")));
     if (it.lang !== lang) { tx.appendChild(srEl("small", "sr-hoz", x.hoz[it.lang].charAt(0).toUpperCase() + x.hoz[it.lang].slice(1))); }
-    else if (it.dub) { tx.appendChild(srEl("small", "sr-hoz", x.dub.replace("%s", it.dub))); }
     b.appendChild(tx);
+    b.setAttribute("aria-label", x.ep(it.e) + (nom ? ", " + nom : "") + ", " + x.kor);
     b.onclick = function () { srKor(it); };
     row.appendChild(b);
     var dl = srEl("button", "sr-dl");

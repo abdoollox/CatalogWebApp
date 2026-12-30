@@ -21,8 +21,11 @@
     return many;
   }
 
+  // «3 галлеона», «5 галлеонов»
+  function msGalRu(n) { return n + " " + msPlural(n, "галлеон", "галлеона", "галлеонов"); }
+
   var MS_TX = {
-    uz: { shelf: "Soundtrack", kick: "Filmning asl musiqasi", play: "Tinglash", pause: "Pauza",
+    uz: { rail: "Boshqa albomlar", next: "Keyingi trek", close: "Pleyerni yopish", shelf: "Soundtrack", kick: "Filmning asl musiqasi", play: "Tinglash", pause: "Pauza",
           dl: "Yuklab olish", sentAll: "Albom bot chatiga yuborildi",
           sentOne: function (t) { return "«" + t + "» bot chatiga yuborildi"; },
           slow: "Biroz kuting…", fail: "Yuborib bo'lmadi, birozdan keyin urinib ko'ring",
@@ -31,7 +34,7 @@
           albums: function (n) { return n + " albom"; }, tracks: function (n) { return n + " trek"; },
           min: function (n) { return n + " daq"; }, dlAria: "Yuklab olish (bot chatiga)", likeAria: "Yoqdi",
           likeFail: "Like saqlanmadi, qayta urinib ko'ring" },
-    ru: { shelf: "Саундтреки", kick: "Оригинальный саундтрек", play: "Слушать", pause: "Пауза",
+    ru: { rail: "Другие альбомы", next: "Следующий трек", close: "Закрыть плеер", shelf: "Саундтреки", kick: "Оригинальный саундтрек", play: "Слушать", pause: "Пауза",
           dl: "Скачать", sentAll: "Альбом отправлен в чат с ботом",
           sentOne: function (t) { return "«" + t + "» отправлен в чат с ботом"; },
           slow: "Подождите немного…", fail: "Не удалось отправить, попробуйте чуть позже",
@@ -41,7 +44,7 @@
           tracks: function (n) { return n + " " + msPlural(n, "трек", "трека", "треков"); },
           min: function (n) { return n + " мин"; }, dlAria: "Скачать (в чат с ботом)", likeAria: "Нравится",
           likeFail: "Лайк не сохранился, попробуйте ещё раз" },
-    en: { shelf: "Soundtracks", kick: "Original motion picture soundtrack", play: "Play", pause: "Pause",
+    en: { rail: "More albums", next: "Next track", close: "Close player", shelf: "Soundtracks", kick: "Original motion picture soundtrack", play: "Play", pause: "Pause",
           dl: "Download", sentAll: "Album sent to your bot chat",
           sentOne: function (t) { return "“" + t + "” sent to your bot chat"; },
           slow: "One moment…", fail: "Couldn't send it, please try again shortly",
@@ -68,6 +71,7 @@
     next: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6c0 .8.9 1.2 1.5.8l8.6-5.8a1 1 0 0 0 0-1.6L6.5 5.4C5.9 5 5 5.4 5 6.2z"/><rect x="16.6" y="5" width="2.6" height="14" rx="1.1"/></svg>',
     dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11 M7 10.5l5 5 5-5 M5 20h14"/></svg>',
     heart: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.35-9.2-8.7C1.3 8.3 3.1 5 6.4 5c2.1 0 3.5 1.2 5.6 3.3C14.1 6.2 15.5 5 17.6 5c3.3 0 5.1 3.3 3.6 6.3C19 15.65 12 20 12 20z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
     eq: '<i></i><i></i><i></i>'
   };
 
@@ -92,6 +96,8 @@
     var cv = msData && msData[id] && msData[id].cv;
     return cv ? API_MUSIC + "/cover/" + id + ".jpg?v=" + cv : "img/sq/" + id + "_" + lang + ".jpg";
   }
+  // CSS o'zgaruvchisi ichidagi url() css/ papkasiga nisbatan o'qiladi - shuning uchun to'liq manzil beriladi
+  function msFon(u) { try { u = new URL(u, document.baseURI).href; } catch (e) {} return "url('" + u + "')"; }
   function msTracks(id) { return (msData && msData[id] && msData[id].tracks) || []; }
   function msName(id) {
     var f = MOVIES.concat(MOVIES_FB);
@@ -173,7 +179,7 @@
         '<span class="ms-eq">' + MS_ICON.eq + '</span><span class="ms-lk"></span></span></span>' +
         '<span class="ms-name"></span><span class="ms-sub"></span>';
       card.querySelector("img").src = msCover(id);
-      card.querySelector(".ms-disc").style.setProperty("--lbl", "url('" + msCover(id) + "')");
+      card.querySelector(".ms-disc").style.setProperty("--lbl", msFon(msCover(id)));
       card.querySelector(".ms-num").textContent = msNumeral(id);
       card.querySelector(".ms-name").textContent = msName(id);
       card.querySelector(".ms-sub").textContent = msComposer(id) + " · " + msData[id].year;
@@ -198,8 +204,8 @@
 
   /* --- albom sahifasi --- */
   function msOpenAlbum(id) {
+    if (!msOpen) { msScroll = window.scrollY || 0; }      // albomdan albomga o'tilganda kutubxonadagi joy yo'qolmasin
     msOpen = id;
-    msScroll = window.scrollY || 0;
     msRenderAlbum();
     $("scr-cat").classList.add("hidden");
     $("scr-album").classList.remove("hidden");
@@ -223,7 +229,8 @@
     list.forEach(function (tr) { total += tr.d || 0; });
 
     $("ms-sleeve").src = msCover(id);
-    $("ms-vinyl").style.setProperty("--lbl", "url('" + msCover(id) + "')");
+    $("ms-vinyl").style.setProperty("--lbl", msFon(msCover(id)));
+    $("ms-fon").style.setProperty("--m", msFon(msCover(id)));
     $("ms-kick").textContent = x.kick;
     $("ms-title").textContent = msName(id);
     $("ms-meta").textContent = [msComposer(id), (msData && msData[id] ? msData[id].year : ""),
@@ -242,6 +249,14 @@
       $("ms-buy-b").onclick = function () { msBuyAsk(id); };
     }
 
+    var hamma = msAlbums();
+    $("ms-l-rail").textContent = x.rail;
+    $("ms-n-rail").textContent = x.albums(hamma.length);
+    kvQator($("ms-rail"), hamma.map(function (a) {
+      return { img: msCover(a), nom: msName(a), izoh: a === id ? plTx().now : msLocked(a) ? bx.chip(msPrice) : String(msData[a].year), on: a === id, qulf: msLocked(a),
+               fn: function () { msOpenAlbum(a); } };
+    }));
+
     var box = $("ms-list");
     box.innerHTML = "";
     list.forEach(function (tr, i) {
@@ -249,8 +264,8 @@
       row.className = "ms-tr" + (tr.big ? " big" : "");
       row.innerHTML =
         '<button class="ms-tr-main" type="button"><span class="ms-tr-n"></span>' +
-        '<span class="ms-tr-eq">' + MS_ICON.eq + '</span><span class="ms-tr-t"></span>' +
-        '<span class="ms-tr-d"></span></button>' +
+        '<span class="ms-tr-eq">' + MS_ICON.eq + '</span><span class="ms-tr-x"><span class="ms-tr-t"></span>' +
+        '<span class="ms-tr-d"></span></span></button>' +
         '<button class="ms-tr-lk" type="button">' + MS_ICON.heart + '<b></b></button>' +
         '<button class="ms-tr-dl" type="button">' + MS_ICON.dl + '</button>';
       row.querySelector(".ms-tr-n").textContent = i + 1;
@@ -299,9 +314,9 @@
           have: function (n) { return "Hamyoningizda " + n + " galleon"; },
           ask: function (nom, n, bor) { return "Albom ochilsinmi?\n\n«" + nom + "» — " + n + " galleon. Sizda " + bor + " galleon bor. Albom doim ochiq qoladi."; },
           yes: "Ochish", no: "Hozir emas", done: "Albom ochildi" },
-    ru: { chip: function (n) { return n + " галлеонов"; }, bar: function (n) { return "Открыть альбом · " + n + " галлеонов"; },
-          have: function (n) { return "В кошельке " + n + " галлеонов"; },
-          ask: function (nom, n, bor) { return "Открыть альбом?\n\n«" + nom + "» — " + n + " галлеонов. У вас " + bor + ". Альбом останется открытым навсегда."; },
+    ru: { chip: function (n) { return msGalRu(n) + ""; }, bar: function (n) { return "Открыть альбом · " + msGalRu(n) + ""; },
+          have: function (n) { return "В кошельке " + msGalRu(n) + ""; },
+          ask: function (nom, n, bor) { return "Открыть альбом?\n\n«" + nom + "» — " + msGalRu(n) + ". У вас " + bor + ". Альбом останется открытым навсегда."; },
           yes: "Открыть", no: "Не сейчас", done: "Альбом открыт" },
     en: { chip: function (n) { return n + " Galleons"; }, bar: function (n) { return "Unlock album · " + n + " Galleons"; },
           have: function (n) { return n + " Galleons in your wallet"; },
@@ -386,6 +401,14 @@
     }
   }
 
+  // Kichik pleyerni yopish
+  function msYop() {
+    if (msAudio) { msAudio.pause(); msAudio.removeAttribute("src"); try { msAudio.load(); } catch (e) {} }
+    msCur = null;
+    try { if (navigator.mediaSession) { navigator.mediaSession.metadata = null; } } catch (e) {}
+    msSync();
+  }
+
   function msNext(auto) {
     if (!msCur) { return; }
     var list = msTracks(msCur.album);
@@ -461,6 +484,12 @@
       $("mp-pp").innerHTML = playing ? MS_ICON.pause : MS_ICON.play;
       $("mp-pp").setAttribute("aria-label", playing ? x.pause : x.play);
       $("mp-next").innerHTML = MS_ICON.next;
+      $("mp-next").setAttribute("aria-label", x.next);
+      // To'xtatilgan bo'lsa «keyingisi» o'rnida pleyerni yopish: musiqa kerak bo'lmasa qator pastda osilib qolmaydi
+      $("mp-x").innerHTML = MS_ICON.x;
+      $("mp-x").setAttribute("aria-label", x.close);
+      $("mp-next").classList.toggle("hidden", !playing);
+      $("mp-x").classList.toggle("hidden", playing);
     }
     msBarVisible();
 
@@ -512,7 +541,7 @@
       var chip = $("ms-lk");
       chip.innerHTML = MS_ICON.heart + "<span></span>";
       chip.querySelector("span").textContent = msLikeNum(sum);
-      chip.classList.toggle("zero", !sum);
+      chip.classList.toggle("hidden", !sum);
     }
     var cards = document.querySelectorAll(".ms-card");
     for (var k = 0; k < cards.length; k++) {
@@ -675,6 +704,7 @@
     $("mp-lk").addEventListener("click", function () { if (msCur) { msLike(msCur.album, msCur.i); } });
     $("mp-pp").addEventListener("click", msToggle);
     $("mp-next").addEventListener("click", function () { msNext(false); });
+    $("mp-x").addEventListener("click", msYop);
     $("mp-main").addEventListener("click", function () {
       if (msCur && msOpen !== msCur.album) {
         if (msOpen) { msOpen = msCur.album; msRenderAlbum(); try { window.scrollTo(0, 0); } catch (e) {} }
