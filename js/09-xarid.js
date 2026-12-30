@@ -199,6 +199,16 @@
     }, true);
     $("xr-back").addEventListener("click", function () { xrYop(); pmOpen(); });
     $("xr-how").addEventListener("click", function () { gxOch(); });
+    /* Ikki marta tez bosish: birinchisi sahifani almashtirgan bo'lsa, ikkinchisi yangi sahifadagi tasodifiy narsaga tushmasin.
+       Faqat shu bo'lim sahifalaridagi bosishdan keyin (o'yinlardagi tez bosishga tegmaydi) */
+    var oxB = null, oxT = 0;
+    document.addEventListener("click", function (ev) {
+      if (!ev.isTrusted) { return; }
+      var t = Date.now(), b = ev.target.closest && ev.target.closest("button");
+      if (oxB && t - oxT < 400 && b !== oxB && !oxB.getClientRects().length) { ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+      oxB = b && b.closest("#pm,#odam,#gx,#nsh,#scr-refs,#scr-nsh,#scr-qb,#scr-qob,#scr-xarid,#scr-detail") ? b : null;
+      oxT = t;
+    }, true);
     pu2Kuzat();
   }
 
