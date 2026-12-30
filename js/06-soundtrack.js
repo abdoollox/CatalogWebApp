@@ -485,10 +485,9 @@
       $("mp-pp").setAttribute("aria-label", playing ? x.pause : x.play);
       $("mp-next").innerHTML = MS_ICON.next;
       $("mp-next").setAttribute("aria-label", x.next);
-      // To'xtatilgan bo'lsa «keyingisi» o'rnida pleyerni yopish: musiqa kerak bo'lmasa qator pastda osilib qolmaydi
+      // To'xtatilgan bo'lsa pleyerni yopish ham chiqadi (chapda, css order): qolgan tugmalar joyidan siljimaydi
       $("mp-x").innerHTML = MS_ICON.x;
       $("mp-x").setAttribute("aria-label", x.close);
-      $("mp-next").classList.toggle("hidden", !playing);
       $("mp-x").classList.toggle("hidden", playing);
     }
     msBarVisible();

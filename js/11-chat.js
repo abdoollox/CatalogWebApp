@@ -1491,7 +1491,7 @@
       empty.appendChild(ic);
       empty.appendChild(chatEl("p", "", L("chatDmEmpty")));
       var go = chatEl("button", "cf-tugma asosiy", L("chatDmFind"));
-      go.addEventListener("click", function() { chatOpenPeople("global"); });
+      go.addEventListener("click", function() { chatOpenPeople("global", true); });
       empty.appendChild(go);
       q.push(empty);
     } else {
@@ -1506,7 +1506,7 @@
       var ya = chatEl("button", "cf-yangi"), yi = chatEl("i"); yi.innerHTML = CHAT_SVG.edit;
       ya.appendChild(yi);
       ya.appendChild(document.createTextNode(L("chatYangiDm")));
-      ya.addEventListener("click", function() { chatOpenPeople("global"); });
+      ya.addEventListener("click", function() { chatOpenPeople("global", true); });
       q.push(ya);
     }
     var set = chatEl("button", "cf-sozlama"), si = chatEl("i"); si.innerHTML = CHAT_SVG.lock;
@@ -1530,12 +1530,13 @@
   }
 
   // A'zolar oynasi: xonadagi hamma (Katta zalda - fakultet bo'yicha saralash).
-  function chatOpenPeople(room) {
+  // yangi - yangi shaxsiy suhbat uchun odam tanlash: sarlavha shuni aytadi, o'zining qatori yo'q.
+  function chatOpenPeople(room, yangi) {
     var me = cupMe();
-    chatPeople = { room: room, list: null, filter: "all" };
+    chatPeople = { room: room, list: null, filter: "all", yangi: !!yangi };
     $("chat-people-q").value = "";
-    $("chat-people-title").textContent = room === "global" ? L("chatGlobalTitle") : cupHouseName(chatRoomHouse(room));
-    $("chat-people-sub").textContent = "";
+    $("chat-people-title").textContent = yangi ? L("chatYangiDm") : room === "global" ? L("chatGlobalTitle") : cupHouseName(chatRoomHouse(room));
+    $("chat-people-sub").textContent = yangi ? L("chatKimga") : "";
     $("chat-people-f").innerHTML = "";
     chatJoyla($("chat-people-list"), [chatSkelet(8, true)]);
     $("chat-people-list").scrollTop = 0;
@@ -1546,7 +1547,7 @@
         chatPeople.list = res.members;
         chatRenderPeople();
       }).catch(function() {
-        if (chatPeople && chatPeople.room === room && !chatPeople.list) chatJoyla($("chat-people-list"), [chatXato(function() { chatOpenPeople(room); })]);
+        if (chatPeople && chatPeople.room === room && !chatPeople.list) chatJoyla($("chat-people-list"), [chatXato(function() { chatOpenPeople(room, yangi); })]);
       });
   }
 
@@ -1598,7 +1599,8 @@
 
   function chatRenderPeople() {
     if (!chatPeople || !chatPeople.list) return;
-    var all = chatPeople.list, f = chatPeople.filter, me = chatUser().id || 0;
+    var me = chatUser().id || 0, f = chatPeople.filter;
+    var all = chatPeople.yangi ? chatPeople.list.filter(function(m) { return m.uid != me; }) : chatPeople.list;
     var q = $("chat-people-q").value.trim().toLowerCase();
     var fb = $("chat-people-f");
     fb.innerHTML = "";
@@ -1627,7 +1629,7 @@
       return d || a.i - b.i;
     }).map(function(x) { return x.m; });
     var online = list.filter(function(m) { return m.online; }).length;
-    $("chat-people-sub").textContent = L("chatMembersSub").replace("%s", list.length).replace("%s", online);
+    if (!chatPeople.yangi) $("chat-people-sub").textContent = L("chatMembersSub").replace("%s", list.length).replace("%s", online);
     var box = $("chat-people-list");
     if (!list.length) { chatJoyla(box, [chatHint(L("chatNobody"))]); return; }
     // Ro'yxat bo'lib-bo'lib chiziladi (jonlida 600 dan ortiq a'zo): oxiriga yaqinlashganda davomi qo'shiladi

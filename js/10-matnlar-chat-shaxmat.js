@@ -11,7 +11,7 @@
     uz: {
       chatHammaga: "hamma fakultetlar uchun", chatUyga: "faqat fakultetdoshlar uchun", chatAzolar: "A'zolar", chatAmallar: "Amallar", chatUlanmoqda: "Ulanmoqda...", chatUlanmadi: "Suhbatga ulanib bo'lmadi", chatUlanmadiS: "Internetni tekshirib, qayta urinib ko'ring.", chatQayta: "Qayta urinish",
       chatBoshT: "Bu yerda hali jimlik", chatBoshS: "Birinchi bo'lib yozing, qolganlar javob beradi.", chatDmBoshS: "Shaxsiy suhbat. Bu yozishma Katta zalda ko'rinmaydi.", chatSalom: ["Salom!", "Qaysi darsdasiz?", "O'ynaymizmi?"], chatOyinga: "O'yinga chaqirish",
-      chatPhDm: "%s uchun xabar...", chatYangiDm: "Yangi suhbat", chatHozirda: "Hozir ilovada", chatBoshqalar: "Boshqalar", chatDaqO: "%s daqiqa oldin", chatSoatO: "%s soat oldin", chatHozirO: "hozirgina", chatYubor: "Yuborish", chatPastga: "Eng yangi xabarga", chatBekor: "Bekor qilish", chatBall: "ball", chatProfil: "%s profili", chatQirqildi: "Yana %s belgi",
+      chatPhDm: "%s uchun xabar...", chatYangiDm: "Yangi suhbat", chatKimga: "Kimga yozasiz?", chatHozirda: "Hozir ilovada", chatBoshqalar: "Boshqalar", chatDaqO: "%s daqiqa oldin", chatSoatO: "%s soat oldin", chatHozirO: "hozirgina", chatYubor: "Yuborish", chatPastga: "Eng yangi xabarga", chatBekor: "Bekor qilish", chatBall: "ball", chatProfil: "%s profili", chatQirqildi: "Yana %s belgi",
       back: "Ortga", chatTitle: "Muloqot", chatKicker: "Umumiy xona",
       chatStrip: "Fakultetdoshlar bilan suhbat ›", chessKicker: "Sehrgar shaxmati",
       chessStrip: "Botlar va do'stlar bilan jangga kiring ›",
@@ -199,13 +199,13 @@
     ru: {
       chatHammaga: "для всех факультетов", chatUyga: "только для своих", chatAzolar: "Участники", chatAmallar: "Действия", chatUlanmoqda: "Подключение...", chatUlanmadi: "Не удалось подключиться", chatUlanmadiS: "Проверьте интернет и попробуйте ещё раз.", chatQayta: "Повторить",
       chatBoshT: "Здесь пока тихо", chatBoshS: "Напишите первым, остальные ответят.", chatDmBoshS: "Личная переписка. В Большом зале её не видно.", chatSalom: ["Привет!", "На каком вы уроке?", "Сыграем?"], chatOyinga: "Вызвать на игру",
-      chatPhDm: "Сообщение для %s...", chatYangiDm: "Новая переписка", chatHozirda: "Сейчас в приложении", chatBoshqalar: "Остальные", chatDaqO: "%s мин. назад", chatSoatO: "%s ч. назад", chatHozirO: "только что", chatYubor: "Отправить", chatPastga: "К новым сообщениям", chatBekor: "Отменить", chatBall: "очков", chatProfil: "Профиль: %s", chatQirqildi: "Ещё %s симв.",
+      chatPhDm: "Сообщение…", chatYangiDm: "Новая переписка", chatKimga: "Кому напишете?", chatHozirda: "Сейчас в приложении", chatBoshqalar: "Остальные", chatDaqO: "%s мин. назад", chatSoatO: "%s ч. назад", chatHozirO: "только что", chatYubor: "Отправить", chatPastga: "К новым сообщениям", chatBekor: "Отменить", chatBall: "очков", chatProfil: "Профиль: %s", chatQirqildi: "Ещё %s симв.",
       back: "Назад", chatTitle: "Общение", chatKicker: "Гостиная",
       chatStrip: "Беседа с однокурсниками факультета ›", chessKicker: "Волшебные шахматы",
       chessStrip: "Сразитесь с ботами и друзьями ›",
       chatGlobalTab: "Большой зал", chatHouseTitle: "Гостиная: %s",
       chatGlobalTitle: "Большой зал", chatPh: "Напишите сообщение...",
-      chatPhHouse: "Напишите своему факультету...", chatPhGlobal: "Напишите всем ученикам...",
+      chatPhHouse: "Сообщение…", chatPhGlobal: "Напишите всем ученикам...",
       loading: "Загрузка...", chatEmpty: "Сообщений пока нет. Напишите первым!",
       chatToday: "Сегодня", chatYesterday: "Вчера",
       chatMonths: ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
@@ -387,7 +387,7 @@
     en: {
       chatHammaga: "open to every house", chatUyga: "your house only", chatAzolar: "Members", chatAmallar: "Actions", chatUlanmoqda: "Connecting...", chatUlanmadi: "Couldn't connect to the chat", chatUlanmadiS: "Check your internet and try again.", chatQayta: "Try again",
       chatBoshT: "It's quiet in here", chatBoshS: "Write first and the others will answer.", chatDmBoshS: "A private chat. It isn't shown in the Great Hall.", chatSalom: ["Hi!", "Which lesson are you on?", "Fancy a game?"], chatOyinga: "Challenge to a game",
-      chatPhDm: "Message %s...", chatYangiDm: "New chat", chatHozirda: "In the app now", chatBoshqalar: "Everyone else", chatDaqO: "%s min ago", chatSoatO: "%s h ago", chatHozirO: "just now", chatYubor: "Send", chatPastga: "Jump to latest", chatBekor: "Cancel", chatBall: "pts", chatProfil: "%s's profile", chatQirqildi: "%s characters left",
+      chatPhDm: "Message %s...", chatYangiDm: "New chat", chatKimga: "Who do you want to write to?", chatHozirda: "In the app now", chatBoshqalar: "Everyone else", chatDaqO: "%s min ago", chatSoatO: "%s h ago", chatHozirO: "just now", chatYubor: "Send", chatPastga: "Jump to latest", chatBekor: "Cancel", chatBall: "pts", chatProfil: "%s's profile", chatQirqildi: "%s characters left",
       back: "Back", chatTitle: "Chat", chatKicker: "Common room",
       chatStrip: "Chat with your housemates ›", chessKicker: "Wizard's chess",
       chessStrip: "Battle bots and friends ›",
