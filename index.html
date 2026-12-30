@@ -339,18 +339,18 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
       <span class="kb-sp" aria-hidden="true"></span>
     </div>
     <div class="sq-card" id="sq-card">
-      <span class="qb-sir big" id="sq-sir">?</span>
-      <img class="sq-img" id="sq-img" alt="">
-      <span class="sq-card-tx"><small id="sq-card-k"></small><b id="sq-card-n"></b><span id="sq-card-s"></span><em id="sq-n"></em></span>
+      <span class="sq-kr"><span class="qb-sir big" id="sq-sir">?</span><img class="sq-img" id="sq-img" alt=""></span>
+      <span class="sq-card-tx"><small id="sq-card-k"></small><b id="sq-card-n"></b><span id="sq-card-s"></span></span>
+      <div class="sq-prog"><span class="sq-bar" id="sq-fill"></span><em id="sq-n"></em></div>
+      <div class="sq-ladder" id="sq-ladder"></div>
+      <button class="sq-open off" id="sq-open" type="button" disabled></button>
     </div>
-    <div class="sq-prog"><span class="sq-bar"><i id="sq-fill"></i></span><div class="sq-ladder" id="sq-ladder"></div></div>
-    <button class="sq-open off" id="sq-open" type="button" disabled></button>
     <span class="pm-lbl" id="sq-tasks-l"></span>
     <div class="sq-tasks" id="sq-tasks"></div>
     <button class="nsh-go sq-coll" id="sq-coll" type="button"><span class="nsh-go-tx"><b id="sq-coll-t"></b><small id="sq-coll-s"></small></span><i class="pm-chev">›</i></button>
     <div class="sq-str">
       <div class="sq-str-top"><span class="pm-lbl" id="sq-str-l"></span><span class="sq-str-n" id="sq-str-n"></span></div>
-      <div class="sq-str-dots" id="sq-str-dots"></div>
+      <div class="sq-sham" id="sq-str-dots"></div>
       <p id="sq-str-s"></p>
     </div>
   </div>
@@ -966,6 +966,11 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <!-- So'rovnoma (js/09-sorov.js) -->
     <div class="hub-sorov hidden" id="hub-sorov"></div>
     <div class="hub-jd hidden" id="hub-jd"></div>
+    <!-- Bugungi ishlar: Shokolad qurbaqa, bellashuv, issiqxona, qo'riqxona - hubBugun() -->
+    <div class="hub-bugun hidden" id="hub-bugun">
+      <div class="hg-t"><span id="hub-bg-t"></span><small id="hub-bg-n"></small></div>
+      <div class="bg-l" id="hub-bg-l"></div>
+    </div>
     <div class="hub-grid" id="hub-grid"></div>
 
     <button class="hub-row" id="hub-wand" type="button">
@@ -1933,7 +1938,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/09-mjang.js?v=e7f9b354"></script>
 <script src="js/09-oyin-taklif.js?v=2746db97"></script>
 <script src="js/09-turnir-qolip.js?v=830ebb86"></script>
-<script src="js/09-kubok-marosim.js?v=2c90cc97"></script>
+<script src="js/09-kubok-marosim.js?v=853fcd89"></script>
 <script src="js/09-dokon.js?v=06b917e8"></script>
 <script src="js/09-sorov.js?v=56de87c5"></script>
 <script src="js/09-anketa.js?v=8761dbef"></script>

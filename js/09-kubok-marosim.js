@@ -35,7 +35,7 @@
     var el = $("kbm");
     if (!el) { return; }
     el.classList.add("ket");
-    setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } }, 380);
+    setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } try { nshFresh(); } catch (e) {} }, 380);
   }
 
   function kbmOch(s, men) {
@@ -52,76 +52,55 @@
     tep.appendChild(drEl("small", "", t.kick(s.number || "")));
     var x = drEl("button", "kbm-x", "×");
     x.type = "button";
-    x.setAttribute("aria-label", "×");
+    x.setAttribute("aria-label", t.davom);
     x.addEventListener("click", kbmYop);
     tep.appendChild(x);
     ich.appendChild(tep);
-    // sahna: nur, uchqunlar, kubok, gerb
-    var sahna = drEl("div", "kbm-s");
-    sahna.appendChild(drEl("span", "kbm-nur"));
-    sahna.appendChild(drEl("span", "kbm-hal"));
-    var uch = drEl("span", "kbm-uch");
-    for (var i = 0; i < 18; i++) {
-      var u = drEl("i", "");
-      u.style.left = (8 + Math.random() * 84) + "%";
-      u.style.animationDelay = (-Math.random() * 6) + "s";
-      u.style.animationDuration = (4 + Math.random() * 4) + "s";
-      u.style.transform = "scale(" + (0.5 + Math.random()) + ")";
-      uch.appendChild(u);
-    }
-    sahna.appendChild(uch);
-    var im = document.createElement("img");
+    // sahna: qorong'i zaldan ko'tariladigan kubok
+    var sahna = drEl("div", "kbm-s"), im = document.createElement("img"), uch = drEl("span", "kbm-uch");
     im.className = "kbm-kub";
     im.alt = "";
     im.src = IMG_DIR + "kubok/kubok.webp";
     sahna.appendChild(im);
-    var gr = drEl("span", "kbm-gerb"), cr = cupCrestImg(g, 0);
-    if (cr) { gr.appendChild(cr); }
-    sahna.appendChild(gr);
+    for (var i = 0; i < 10; i++) {
+      var u = drEl("i", "");
+      u.style.left = (12 + i * 8.4) + "%";
+      u.style.animationDelay = (-(i * 2.7) % 6) + "s";
+      uch.appendChild(u);
+    }
+    sahna.appendChild(uch);
     ich.appendChild(sahna);
     // sarlavha
     var bosh = drEl("div", "kbm-b");
-    if (biz) { bosh.appendChild(drEl("small", "kbm-biz", t.sizlar)); }
+    var cr = cupCrestImg(g, 0);
+    if (cr) { cr.className = "kbm-gerb"; bosh.appendChild(cr); }
     bosh.appendChild(drEl("b", "kbm-uy", cupHouseName(g)));
     bosh.appendChild(drEl("span", "kbm-ol", t.oldi));
+    if (biz) { bosh.appendChild(drEl("small", "kbm-biz", t.sizlar)); }
     var hs = (s.houses || []).slice().sort(function (a, b) { return (b.total_points || 0) - (a.total_points || 0); });
-    var gb = hs.filter(function (h) { return h.house === g; })[0];
-    var son = drEl("div", "kbm-son");
-    var sn = drEl("b", "", "0");
-    son.appendChild(sn);
-    son.appendChild(drEl("span", "", t.ball));
-    bosh.appendChild(son);
     ich.appendChild(bosh);
-    // to'rt fakultet
+    // Marosimning o'zi: Katta zaldagi to'rtta qum soat to'lib boradi, g'olibniki eng baland
+    var sanoq = [];
     if (hs.length) {
-      var k = drEl("div", "kbm-k");
-      k.appendChild(drEl("div", "kbm-kh", t.orinlar));
-      var eng = hs[0].total_points || 1;
+      var k = drEl("div", "kbm-k"), eng = hs[0].total_points || 1;
+      k.setAttribute("aria-label", t.orinlar);
       hs.forEach(function (h, j) {
-        var r = drEl("div", "kbm-r" + (h.house === g ? " g" : "") + (h.house === uy ? " men" : ""));
-        r.style.setProperty("--hr", (HOUSES[h.house] || HOUSES.none).rgb);
-        r.appendChild(drEl("i", "o" + (j + 1), String(j + 1)));
-        var c2 = cupCrestImg(h.house, 22);
-        if (c2) { r.appendChild(c2); }
-        var m = drEl("span", "kbm-rm");
-        m.appendChild(drEl("b", "", cupHouseName(h.house)));
-        var ch = drEl("u", "");
-        var ic = drEl("em", "");
-        ic.style.width = Math.max(4, Math.round(100 * (h.total_points || 0) / eng)) + "%";
-        ch.appendChild(ic);
-        m.appendChild(ch);
-        r.appendChild(m);
-        r.appendChild(drEl("strong", "", kbmSon(h.total_points)));
+        var r = drEl("span", "hub-tube" + (h.house === g ? " g" : "") + (h.house === uy ? " mine" : "")), n = drEl("b", "", "0");
+        r.innerHTML = hubSoat(h.house, (h.total_points || 0) / eng, true);
+        r.style.setProperty("--nav", j);
+        r.appendChild(n);
+        r.appendChild(drEl("small", "", cupHouseName(h.house)));
+        sanoq.push([n, h.total_points || 0]);
         k.appendChild(r);
       });
       ich.appendChild(k);
     }
     // o'z hissasi
     if (men && (men.ball != null || men.gal)) {
-      var sz = drEl("div", "kbm-k kbm-siz");
-      sz.appendChild(drEl("div", "kbm-kh", t.siz));
+      var sz = drEl("div", "kbm-siz");
       var q = drEl("div", "kbm-sq");
-      q.appendChild(drEl("b", "", men.ball ? t.sizBall(kbmSon(men.ball)) : "—"));
+      q.appendChild(drEl("small", "", t.siz));
+      if (men.ball) { q.appendChild(drEl("b", "", t.sizBall(kbmSon(men.ball)))); }
       var uo = 0;
       hs.forEach(function (h, j) { if (h.house === uy) { uo = j + 1; } });
       if (uo && !biz) { q.appendChild(drEl("span", "", t.uyOrin(cupHouseName(uy), uo))); }
@@ -142,6 +121,7 @@
       e.appendChild(et);
       ich.appendChild(e);
     }
+    ich.appendChild(drEl("p", "kbm-yangi", t.yangi));
     var tug = drEl("div", "kbm-tug");
     if (biz && s.id != null) {                       // g'olib fakultet o'quvchisi g'alabani ulasha oladi (egasi, 2026-10-19)
       var bu = drEl("button", "dr-btn kbm-ul", t.ulash);
@@ -149,29 +129,27 @@
       bu.addEventListener("click", function () { kbmUlash(s); });
       tug.appendChild(bu);
     }
-    var b1 = drEl("button", "dr-btn" + (biz ? " gb-ikki" : ""), t.davom), b2 = drEl("button", "dr-btn gb-ikki", t.tarix);
+    var b1 = drEl("button", "dr-btn" + (biz && s.id != null ? " ikkinchi" : ""), t.davom), b2 = drEl("button", "dr-btn ikkinchi", t.tarix);
     b1.type = b2.type = "button";
     b1.addEventListener("click", kbmYop);
     b2.addEventListener("click", function () { kbmYop(); try { openCup(); openCupHistory(); } catch (er) {} });
     tug.appendChild(b1);
     tug.appendChild(b2);
     ich.appendChild(tug);
-    ich.appendChild(drEl("p", "kbm-yangi", t.yangi));
     el.appendChild(ich);
     if (biz) { el.appendChild(kbmKonfetti(H)); }
     el.addEventListener("click", function (ev) { if (ev.target === el) { kbmYop(); } });
     document.body.appendChild(el);
-    // ballar sanog'i
-    var oxir = (gb && gb.total_points) || 0, t0 = 0;
-    var sana = function (ts) {
+    // ballar sanog'i - soatlar to'lishi bilan birga
+    var t0 = 0, sana = function (ts) {
       if (!el.parentNode) { return; }
       if (!t0) { t0 = ts; }
-      var p = Math.min(1, (ts - t0) / 1600), e2 = 1 - Math.pow(1 - p, 3);
-      sn.textContent = kbmSon(oxir * e2);
+      var p = Math.min(1, (ts - t0) / 1500), e2 = 1 - Math.pow(1 - p, 3);
+      sanoq.forEach(function (q2) { q2[0].textContent = kbmSon(q2[1] * e2); });
       if (p < 1) { requestAnimationFrame(sana); }
     };
-    setTimeout(function () { requestAnimationFrame(sana); }, 650);
-    setTimeout(function () { sn.textContent = kbmSon(oxir); }, 2600);      // ilova orqada bo'lsa ham son to'g'ri tursin
+    setTimeout(function () { requestAnimationFrame(sana); }, 900);
+    setTimeout(function () { sanoq.forEach(function (q2) { q2[0].textContent = kbmSon(q2[1]); }); }, 2900);      // ilova orqada bo'lsa ham son to'g'ri tursin
     try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(biz ? "success" : "warning"); } } catch (er2) {}
   }
 
