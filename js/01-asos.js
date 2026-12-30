@@ -707,7 +707,7 @@
   var HOUSES = {
     none:       { accent:"#97a1ae", accent2:"#5a6472", rgb:"151,161,174", ink:"#0e1117",
                   crest:"?", uz:"Hali aniqlanmagan", ru:"Пока не определён", en:"Not sorted yet" },
-    gryffindor: { accent:"#d9524a", accent2:"#7d2420", rgb:"217,82,74",   ink:"#fff5f4", hi:"#f08c83",
+    gryffindor: { accent:"#d9524a", tgm:"#bf4039", accent2:"#7d2420", rgb:"217,82,74",   ink:"#fff5f4", hi:"#f08c83",
                   crest:"🦁", img:"Gryffindor_crest.png",
                   uz:"Grifindor", ru:"Гриффиндор", en:"Gryffindor",
                   note_uz:"Jasorat, matonat va yurak amri bilan yashash — sizning yo'lingiz.",
@@ -758,7 +758,7 @@
     root.style.setProperty("--accent-ink", h.ink);
     // Tilla bezaklar Xaffelpaff sarig'iga o'xshab adashtirmasin: fakultet bor bo'lsa
     // ular ham fakultet rangida. Saralanmaganlarda asl tilla qoladi.
-    var gold = { "--gold": h.accent, "--gold-2": h.accent2, "--gold-hi": h.hi, "--gold-rgb": h.rgb, "--gold-ink": h.ink };
+    var gold = { "--gold": h.accent, "--gold-2": h.accent2, "--gold-hi": h.hi, "--gold-rgb": h.rgb, "--gold-ink": h.ink, "--tgm": h.tgm || h.accent };      // --tgm: asosiy tugma foni (oq yozuv o'qilishi uchun qizilda biroz to'qroq)
     for (var g in gold) {
       if (HOUSES[id] && id !== "none" && gold[g]) { root.style.setProperty(g, gold[g]); }
       else { root.style.removeProperty(g); }

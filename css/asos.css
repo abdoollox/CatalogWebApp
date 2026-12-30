@@ -1,0 +1,80 @@
+/* ASOS - butun ilovaning umumiy ko'rinishi (app.css dan KEYIN, sahifa fayllaridan OLDIN yuklanadi).
+   To'liq qoida: dizayn-tizimi/YANGI-KORINISH.md. Qisqasi: har sahifa - sahna; chuqurlik hoshiya bilan emas, yorug'lik bilan;
+   bitta asosiy tugma; raqamlar doim bir xil balandlikda; yorliqlar oddiy harfda. */
+
+/* --- RAQAMLAR: Cormorant shriftida eski uslub raqamlar bor (0 «o», 1 «I» ga o'xshaydi). font: qisqartmasi buni bekor qiladi, shuning uchun !important. */
+*,*::before,*::after{font-variant-numeric:lining-nums tabular-nums!important}
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+body{background:var(--bg)}
+button,[role="button"],a,summary{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input,textarea{font-size:16px!important}
+h1,h2,h3{text-wrap:balance} p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+::selection{background:rgba(var(--gold-rgb),.35)}
+
+/* --- SAHNA: sahifa tepasidagi manzara (js/13-harakat.js SAHNA jadvali). Kontent uning ustida turadi. */
+.screen.sahnali{position:relative;isolation:isolate}
+.sahna{position:absolute;z-index:-1;left:-18px;right:-18px;top:calc(-22px - var(--fs,0px));height:var(--sahna-b,330px);pointer-events:none;
+  background:#0b0e14 center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.sahna::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,14,20,.82),rgba(11,14,20,.55) 24%,rgba(11,14,20,.1) 46%,rgba(11,14,20,.5) 80%,var(--bg))}
+/* Kirish sahifalari: manzara ko'rinib turishi uchun sarlavhadan keyin ochiq joy */
+.screen.sahnali.keng > .hub-head,.screen.sahnali.keng > .cat-head,.screen.sahnali.keng > .kb-hdr,.screen.sahnali.keng > .cup-hdr{margin-bottom:var(--sahna-ochiq,84px)}
+/* O'yin va ro'yxat sahifalari: manzara pastroq va xiraroq */
+.screen.sahnali.xira > .sahna{--sahna-b:230px;opacity:.6}
+
+/* --- SARLAVHA: doira tugmalar manzara ustida ham o'qiladi */
+.screen .cat-head .kicker,.screen .hub-ttl .kicker,.screen .cup-kick,.screen .kb-hdr small{font:600 var(--f12)/1.2 'Manrope',sans-serif;letter-spacing:0;color:#c3ccd9;text-shadow:0 1px 8px rgba(11,14,20,.9)}
+.cat-head h1,.hub-ttl h1,.cup-title,#tasks-header{font-weight:600;text-shadow:0 1px 14px rgba(11,14,20,.7)}
+.back-btn,.hub-ic,.cat-head .coin,.cat-head .owl-btn,.owl-btn.hub-ic,.pm-btn,.hub-tools .pm-btn,.du-info-t{
+  position:relative;border:0;background:rgba(21,26,35,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--text);box-shadow:none}
+/* 42px doira, lekin barmoq uchun 48px maydon */
+.back-btn::after,.hub-ic::after,.pm-btn::after,.coin::after,.du-info-t::after{content:"";position:absolute;inset:-4px;border-radius:50%}
+.owl-btn.owl-yangi{color:var(--gold-hi)}
+
+/* --- TUGMALAR: asosiy (bitta tekis rang), ikkinchi (ochroq yuza), matnli */
+.dr-btn,.owl-cta,.sq-open,.hpask-ok,.hpask-no,.kt-read,.ms-play,.ms-dl,.pl-cta,.sort-cta,.hat-go,.reveal-done,.wand-more,.resort,.cup-cta,.nsh-more,.hub-sheet-close{
+  min-height:50px;border-radius:var(--r-md);font:700 var(--f15)/1.2 'Manrope',sans-serif;letter-spacing:0;text-transform:none;transition:transform .16s var(--ez),background-color .16s,opacity .16s}
+.dr-btn.ikkinchi,.hpask-no,.wand-more,.resort,.cup-cta,.nsh-more{border:0;background:var(--s2);color:var(--text)}
+button:disabled{cursor:default}
+/* Bosilganda darhol javob: barmoq tekkan zahoti */
+button:not(:disabled):active,[role="button"]:active{transform:scale(.97)}
+.hx:active,.gzt button:active,.yq button:active{transform:none}
+
+/* --- BO'LIM SARLAVHASI: bitta ko'rinish */
+.hg-t,.tp-sek,.xona-sek,.panel-label,.pm-lbl,.hist-lbl,.hub-jd-h b{font-size:var(--f15);font-weight:700;color:var(--text)}
+.hg-t::after{display:none}
+
+/* --- OYNALAR: pastdan chiqadigan hamma oyna bitta ko'rinishda */
+.du-info-p,.gx-p,.pl-sheet-box,.hub-sheet-box,.qs .hub-sheet-box{border:0;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--s1);box-shadow:var(--sh-past);animation:oynaChiq .42s var(--ez-oyna) both}
+.du-info,.gx,.pl-sheet,.hub-sheet,.hpask{background:rgba(5,7,12,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:oynaFon .24s ease both}
+.du-info-h,.gx-h{border-bottom:0;padding-top:22px;position:relative}
+.du-info-h::before,.gx-h::before{content:"";position:absolute;left:50%;top:9px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.2)}
+.du-info-h button,.gx-h button{position:relative;border:0;background:var(--s2);width:36px;height:36px}
+.du-info-h button::after,.gx-h button::after{content:"";position:absolute;inset:-6px}
+.hpask-box{border:0;border-radius:var(--r-xl);background:var(--s1);box-shadow:var(--sh-ust);animation:oynaKichik .28s var(--ez) both}
+@keyframes oynaChiq{from{transform:translateY(100%)}}
+@keyframes oynaKichik{from{transform:scale(.95);opacity:0}}
+@keyframes oynaFon{from{opacity:0}}
+.sudral{transition:transform .32s var(--ez-oyna)}
+
+/* --- XABAR (toast) */
+.note{border:0;border-radius:var(--r-md);background:var(--s3);color:var(--text);font:600 var(--f14)/1.4 'Manrope',sans-serif;box-shadow:var(--sh-ust)}
+.note.ok{box-shadow:var(--sh-ust),inset 0 0 0 1px rgba(var(--ok-rgb),.6)} .note.err{box-shadow:var(--sh-ust),inset 0 0 0 1px rgba(240,140,131,.6)}
+
+/* --- O'TISHLAR: eshikdan xonaga kirish (View Transitions; qo'llamaydigan telefonda oddiy ochiladi) */
+.screen{animation:kirish .36s var(--ez) both}
+@keyframes kirish{from{opacity:0;transform:translateY(8px)}}
+.vt-bor .screen{animation:none}
+::view-transition-old(root){animation:vtKet .2s ease both}
+::view-transition-new(root){animation:vtKel .38s var(--ez) both}
+::view-transition-group(eshik){animation-duration:.46s;animation-timing-function:var(--ez-oyna)}
+::view-transition-old(eshik),::view-transition-new(eshik){height:100%;width:100%;object-fit:cover;overflow:clip}
+@keyframes vtKet{to{opacity:0}}
+@keyframes vtKel{from{opacity:0;transform:translateY(14px)}}
+.vt-ortga::view-transition-new(root){animation-name:vtKelO} @keyframes vtKelO{from{opacity:0;transform:scale(.985)}}
+
+@media (prefers-reduced-motion:reduce){
+  .screen,.du-info-p,.gx-p,.pl-sheet-box,.hub-sheet-box,.hpask-box{animation:oynaFon .15s ease both}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  button:not(:disabled):active,[role="button"]:active{transform:none}
+}
