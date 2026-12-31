@@ -229,6 +229,8 @@
 
   function pmShow() {
     ["scr-cat", "scr-hub", "scr-prof", "scr-detail", "scr-nsh"].forEach(function (id) { $(id).classList.add("hidden"); });
+    // Qobiliyatlar darslardan hisoblanadi: kutubxonadan (yoki ko'rinish almashgach) ochilganda ham «0 / 100» chiqmasin
+    try { if (!drData) { drLoad(); var dn = 0, dt = setInterval(function () { if (drData || ++dn > 40) { clearInterval(dt); if (drData) { try { pu2Render(); pmDarsRows(); } catch (e) {} } } }, 200); } } catch (e) {}
     pmFill();
     try { pmDarsRows(); } catch (e) {}
     try { puRender(); } catch (e) {}
