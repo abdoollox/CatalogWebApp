@@ -208,6 +208,7 @@
     try { sqLoad(); qbRow(); } catch (e) {}
     $("pm-lang-l").textContent = x.lang;
     $("pm-bot-t").textContent = x.bot;
+    dizChiz();
     $("pm-bot-s").textContent = x.botS;
     $("pm-tov-t").textContent = x.tov;
     $("pm-tov-s").textContent = x.tovS;

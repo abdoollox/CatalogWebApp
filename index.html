@@ -6,6 +6,8 @@
 <title>Garri Potter 4K</title>
 <link rel="preconnect" href="https://bot.tizimshunos.uz" crossorigin>
 <style>.til-bor #scr-lang{display:none}</style>
+<script>/* Ko'rinish tanlovi (js/05-dizayn.js): eskisini tanlagan odam eski/ ga o'tadi */
+try { if (localStorage.getItem("hp_dizayn") === "eski") { document.documentElement.style.cssText = "background:#0b0e14;visibility:hidden"; location.replace("eski/" + location.search + location.hash); } } catch (e) {}</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -315,6 +317,7 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
     <div class="pm-card">
       <div class="pm-row"><b class="pm-row-t" id="pm-lang-l"></b><div class="pm-chips" id="pm-langs"></div></div>
       <div class="pm-row"><b class="pm-row-t" id="hub-set-title"></b><div class="pm-chips"><button type="button" id="hub-set-lib"></button><button type="button" id="hub-set-hub"></button></div></div>
+      <div class="pm-row"><b class="pm-row-t" id="pm-diz-t"></b><div class="pm-chips"><button type="button" id="pm-diz-y"></button><button type="button" id="pm-diz-e"></button></div></div>
       <label class="pm-row"><span class="hub-row-tx"><b id="pm-bot-t"></b><span id="pm-bot-s"></span></span><input type="checkbox" id="pm-bot" class="owl-sw"></label>
       <label class="pm-row"><span class="hub-row-tx"><b id="pm-tov-t"></b><span id="pm-tov-s"></span></span><input type="checkbox" id="pm-tov" class="owl-sw"></label>
       <label class="pm-row"><span class="hub-row-tx"><b id="pm-ovz-t"></b><span id="pm-ovz-s"></span></span><input type="checkbox" id="pm-ovz" class="owl-sw"></label>
@@ -1751,12 +1754,13 @@ try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.doc
 <script src="js/03-dostlar.js?v=42256b0e"></script>
 <script src="js/04-kubok-oyna.js?v=2a023bfc"></script>
 <script src="js/05-umumiy.js?v=8f2dd23f"></script>
+<script src="js/05-dizayn.js?v=b8014a57"></script>
 <script src="js/05-tovush.js?v=7b0d4549"></script>
 <script src="js/05-ovoz-royxat.js?v=3cc6a96d"></script>
 <script src="js/05-ovoz.js?v=867c91d7"></script>
 <script src="js/06-soundtrack.js?v=d4217fe2"></script>
 <script src="js/07-pleyer.js?v=94b4cec4"></script>
-<script src="js/07-kutubxona.js?v=969ad249"></script>
+<script src="js/07-kutubxona.js?v=15ff8a0c"></script>
 <script src="js/07-serial.js?v=258553fd"></script>
 <script src="js/07-kutubxona-film.js?v=0b9dace8"></script>
 <script src="js/07-kitob-epub.js?v=a204f6af"></script>

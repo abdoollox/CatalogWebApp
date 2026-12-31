@@ -20,6 +20,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 INDEX = os.path.join(ROOT, "index.html")
+JOYLAR = [ROOT, os.path.join(ROOT, "eski")]      # eski/ - muzlatilgan eski ko'rinish (js/05-dizayn.js)
 HAVOLA = re.compile(r'((?:css|js)/[\w./-]+\.(?:css|js))\?v=\w*')
 
 
@@ -29,6 +30,13 @@ def xesh(yol):
 
 
 def main():
+    global ROOT, INDEX
+    for ROOT in JOYLAR:
+        INDEX = os.path.join(ROOT, "index.html")
+        bitta()
+
+
+def bitta():
     with open(INDEX, encoding="utf-8", newline="") as f:
         src = f.read()
     yangi = HAVOLA.sub(lambda m: "%s?v=%s" % (m.group(1), xesh(m.group(1))), src)

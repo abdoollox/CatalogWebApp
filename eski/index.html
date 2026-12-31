@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Garri Potter 4K</title>
+<link rel="preconnect" href="https://bot.tizimshunos.uz" crossorigin>
+<style>.til-bor #scr-lang{display:none}</style>
+<script>/* Ko'rinish tanlovi (js/05-dizayn.js): tanlov bekor bo'lgan bo'lsa yangi nusxaga qaytadi */
+try { if (localStorage.getItem("hp_dizayn") !== "eski") { document.documentElement.style.cssText = "background:#0b0e14;visibility:hidden"; location.replace("../" + location.search + location.hash); } } catch (e) {}</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=39cb63ba">
+</head>
+<body>
+<script>/* Tilini tanlagan odam yuklanish paytida "Tilni tanlang" ekranini ko'rmasin (klassni init() olib tashlaydi) */
+try { if (/^(uz|ru|en)$/.test(localStorage.getItem("pref_lang"))) { document.documentElement.classList.add("til-bor"); } } catch (e) {}</script>
+<div class="shell">
+
+  <div id="scr-lang" class="screen">
+    <div class="lang-head">
+      <h1>Kino tilini<br><em>tanlang</em></h1>
+      <p>Choose language · Выберите язык</p>
+    </div>
+    <div class="lang-list" id="lang-list"></div>
+  </div>
+
+  <div id="scr-cat" class="screen hidden">
+    <div class="cat-head">
+      <div class="cat-head-tx">
+        <span class="kicker" id="cat-kicker">Garri Potter</span>
+        <h1 id="cat-title">Kutubxona</h1>
+      </div>
+      <div class="head-tools">
+        <button class="owl-btn" id="owl-cat" type="button" aria-label="Boyo'g'li pochtasi"></button>
+        <button class="back-btn hidden" id="back-btn"><span id="lang-badge">UZ</span></button>
+        <button class="pm-btn" id="pm-btn" type="button" aria-label="Profil"><span class="pm-av" id="pm-av"></span><span class="pm-gal hidden" id="pm-gal"><i></i><b id="pm-gal-n"></b></span></button>
+        <button class="coin" id="world-btn" aria-label="Xogvarts"><span class="coin-934" id="coin-934"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.89 23.19A7.6 7.6 0 0 1 22 18.5a.5.5 0 0 0-.5-.5h-19a.5.5 0 0 0-.5.5a7.6 7.6 0 0 1-1.89 4.69a.51.51 0 0 0-.06.53a.5.5 0 0 0 .45.28h9a.5.5 0 0 0 .5-.5V22a2 2 0 0 1 4 0v1.5a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .45-.28a.51.51 0 0 0-.06-.53M2.5 16.5h19a.5.5 0 0 0 .5-.5v-4.39a1 1 0 0 0-.09-.41l-1.57-3.55a1 1 0 0 1-.09-.41v-.53a.5.5 0 0 1 .24-.43L22 5.4a1 1 0 0 0-.14-1.78l-2-.82a.76.76 0 0 0-.7.08a.74.74 0 0 0-.33.62v3.74a1 1 0 0 1-.09.41l-1.65 3.55a1 1 0 0 0-.09.41V14a.5.5 0 0 1-.5.5H16a.5.5 0 0 1-.5-.5V9.65a1 1 0 0 0-.17-.55l-2.41-3.62a1 1 0 0 1-.17-.56V4a.5.5 0 0 1 .25-.47l1.46-.88a1 1 0 0 0-.15-1.78l-2-.82a.76.76 0 0 0-.7.08a.74.74 0 0 0-.33.62v4.17a1 1 0 0 1-.17.56L8.67 9.1a1 1 0 0 0-.17.55V14a.5.5 0 0 1-.5.5h-.5A.5.5 0 0 1 7 14v-2.39a1 1 0 0 0-.09-.41L5.34 7.65a1 1 0 0 1-.09-.41v-.53a.5.5 0 0 1 .24-.43L7 5.4a1 1 0 0 0-.14-1.78l-2-.82a.76.76 0 0 0-.7.08a.74.74 0 0 0-.33.62v3.74a1 1 0 0 1-.09.41L2.09 11.2a1 1 0 0 0-.09.41V16a.5.5 0 0 0 .5.5m9.5-6a1 1 0 1 1-1 1a1 1 0 0 1 1-1"/></svg></span><span class="coin-lt hidden" id="coin-lt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17z"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span class="coin-wax"></span></span><span class="coin-dot hidden" id="world-dot"></span></button>
+      </div>
+    </div>
+
+    <!-- Kino zali: davom etayotgan yoki navbatdagi film (js/07-kutubxona-film.js, kv*) -->
+    <section class="kv-hero hidden" id="hero">
+      <span class="kv-art" id="kv-art"></span>
+      <div class="kv-in">
+        <span class="kv-kick" id="kv-kick"></span>
+        <h2 class="kv-title" id="kv-title"></h2>
+        <span class="kv-meta" id="kv-meta"></span>
+        <span class="kv-joy hidden" id="kv-joy"><span class="kv-chiz"><i id="kv-chiz"></i></span><b id="kv-qoldi"></b></span>
+        <div class="kv-tug">
+          <button class="kv-b1" id="kv-kor" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7z"/></svg><span></span></button>
+          <button class="kv-b2" id="kv-yuk" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg><span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saralanmagan odamga: Xogvartsdan xat keldi (js/07-kutubxona.js renderWorldBtn) -->
+    <div class="hogc hidden" id="hogc" role="button" tabindex="0">
+      <span class="hogc-seal" id="hogc-seal" aria-hidden="true"></span>
+      <span class="hogc-tx"><span class="hogc-k" id="hogc-k"></span><b class="hogc-t" id="hogc-t"></b></span>
+      <button class="hogc-x" id="hogc-x" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <div class="srl hidden" id="srl">
+      <div class="srl-art" id="srl-art">
+        <div class="srl-snow" id="srl-snow"></div>
+        <span class="srl-chip l" id="srl-chip"></span>
+        <span class="srl-chip r" id="srl-date"></span>
+        <span class="srl-mini"><span class="srl-mini-tx"><b id="srl-mt"></b><span id="srl-mk"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      </div>
+      <div class="srl-body">
+        <span class="srl-sub" id="srl-sub"></span>
+        <div class="srl-cd" id="srl-cd">
+          <div><b id="srl-d">0</b><span id="srl-dl"></span></div>
+          <div><b id="srl-h">0</b><span id="srl-hl"></span></div>
+          <div><b id="srl-m">0</b><span id="srl-ml"></span></div>
+          <div><b id="srl-s">0</b><span id="srl-sl"></span></div>
+        </div>
+        <span class="srl-done hidden" id="srl-done"></span>
+        <div class="srl-tags">
+          <span class="srl-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span id="srl-t1"></span></span>
+          <span class="srl-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span id="srl-t2"></span></span>
+        </div>
+        <p class="srl-note" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span id="srl-note"></span></p>
+      </div>
+    </div>
+
+    <!-- Serial qismlari chiqqach sanoq bloki o'rnida shu blok turadi (js/07, sr*) -->
+    <button class="srb hidden" id="srb" type="button">
+      <span class="srb-art" id="srb-art"></span>
+      <span class="srb-chip" id="srb-chip"></span>
+      <span class="srb-bd"><img class="srb-logo" id="srb-logo" alt=""><span class="srb-q"><span class="srb-tx"><b id="srb-t"></b><small id="srb-s"></small></span><span class="srb-go" id="srb-go"></span></span></span>
+    </button>
+
+    <nav class="kv-nav hidden" id="kv-nav"></nav>
+    <div id="rows"></div>
+  </div>
+
+  <!-- Serial sahifasi: fasllar va qismlar ro'yxati (qismlar botdan, /api/serial) -->
+  <div id="scr-serial" class="screen hidden">
+    <section class="kv-hero sr-hero">
+      <span class="kv-art" id="sr-art"></span>
+      <button class="pl-glass sr-back" id="sr-back" type="button" aria-label="Ortga"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41 16.58L10.83 12l4.58-4.59L14 6l-6 6l6 6z"/></svg></button>
+      <div class="kv-in">
+        <img class="sr-logo" id="sr-logo" alt="">
+        <span class="kv-meta" id="sr-meta"></span>
+        <span class="kv-joy hidden" id="sr-joy"><span class="kv-chiz"><i id="sr-chiz"></i></span><b id="sr-qoldi"></b></span>
+        <div class="kv-tug">
+          <button class="kv-b1" id="sr-kor" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7z"/></svg><span></span></button>
+          <button class="kv-b2" id="sr-yuk" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg><span></span></button>
+        </div>
+      </div>
+    </section>
+    <div class="sr-tabs" id="sr-tabs"></div>
+    <div class="pl-sech"><h2 class="pl-sec" id="sr-l-eps"></h2><small id="sr-n-eps"></small></div>
+    <div id="sr-list"></div>
+    <div id="sr-kel-b"><div class="pl-sech"><h2 class="pl-sec" id="sr-l-kel"></h2></div><div class="sr-kel" id="sr-kel"></div></div>
+  </div>
+
+  <!-- Ilova ichidagi pleyer - sinov, faqat adminlarga (js/07-pleyer.js, pl*) -->
+  <div id="scr-pleyer" class="screen hidden">
+    <div class="pl-box bosh" id="pl-box">
+      <video id="pl-video" playsinline webkit-playsinline preload="metadata"></video>
+      <span class="pl-art" id="pl-art"></span>
+      <div class="pl-ui" id="pl-ui">
+        <div class="pl-topbar">
+          <button class="pl-glass" id="pl-back" type="button" aria-label="Ortga"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41 16.58L10.83 12l4.58-4.59L14 6l-6 6l6 6z"/></svg></button>
+          <span class="pl-toptt" id="pl-toptt"></span>
+          <button class="pl-glass" id="pl-gear" type="button" aria-label="Til, dublyaj va sifat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"/></svg></button>
+        </div>
+        <div class="pl-mid">
+          <button class="pl-skip" id="pl-rw" type="button" aria-label="10 soniya orqaga"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11.5h-.75q-.325 0-.537-.213T7.5 10.75t.213-.537T8.25 10h1.5q.325 0 .538.213t.212.537v4.5q0 .325-.213.538T9.75 16t-.537-.213T9 15.25zm3.5 4.5q-.425 0-.712-.288T11.5 15v-4q0-.425.288-.712T12.5 10h2q.425 0 .713.288T15.5 11v4q0 .425-.288.713T14.5 16zm.5-1.5h1v-3h-1zm-4.512 6.788q-1.638-.713-2.85-1.925t-1.925-2.85T3 13q0-.425.288-.712T4 12t.713.288T5 13q0 2.925 2.038 4.963T12 20t4.963-2.037T19 13t-2.037-4.962T12 6h-.15l.85.85q.3.3.288.7t-.288.7q-.3.3-.712.313t-.713-.288L8.7 5.7q-.3-.3-.3-.7t.3-.7l2.575-2.575q.3-.3.713-.288t.712.313q.275.3.288.7t-.288.7l-.85.85H12q1.875 0 3.513.713t2.85 1.925t1.925 2.85T21 13t-.712 3.513t-1.925 2.85t-2.85 1.925T12 22t-3.512-.712"/></svg></button>
+          <button class="pl-big" id="pl-big" type="button" aria-label="O'ynatish"><span class="pl-i-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7z"/></svg></span><span class="pl-i-pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 19h4V5h-4M6 19h4V5H6z"/></svg></span></button>
+          <button class="pl-skip" id="pl-ff" type="button" aria-label="10 soniya oldinga"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.488 21.288q-1.638-.713-2.85-1.925t-1.925-2.85T3 13t.713-3.512t1.924-2.85t2.85-1.925T12 4h.15l-.85-.85q-.3-.3-.288-.7t.288-.7q.3-.3.713-.312t.712.287L15.3 4.3q.3.3.3.7t-.3.7l-2.575 2.575q-.3.3-.712.288T11.3 8.25q-.275-.3-.288-.7t.288-.7l.85-.85H12Q9.075 6 7.038 8.038T5 13t2.038 4.963T12 20t4.963-2.037T19 13q0-.425.288-.712T20 12t.713.288T21 13q0 1.875-.712 3.513t-1.925 2.85t-2.85 1.925T12 22t-3.512-.712M9 11.5h-.75q-.325 0-.537-.213T7.5 10.75t.213-.537T8.25 10h1.5q.325 0 .538.213t.212.537v4.5q0 .325-.213.538T9.75 16t-.537-.213T9 15.25zm3.5 4.5q-.425 0-.712-.288T11.5 15v-4q0-.425.288-.712T12.5 10h2q.425 0 .713.288T15.5 11v4q0 .425-.288.713T14.5 16zm.5-1.5h1v-3h-1z"/></svg></button>
+        </div>
+        <div class="pl-bar">
+          <span class="pl-t" id="pl-cur">0:00</span>
+          <div class="pl-prog" id="pl-prog"><i class="pl-buf" id="pl-buf"></i><i class="pl-fill" id="pl-fill"></i><b class="pl-knob" id="pl-knob"></b></div>
+          <span class="pl-t" id="pl-dur">0:00</span>
+          <button class="pl-fs" id="pl-fs" type="button" aria-label="To'liq ekran"><span class="pl-i-fs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6a1 1 0 0 1 1-1h2a1 1 0 0 0 0-2H6a3 3 0 0 0-3 3v2a1 1 0 0 0 2 0zm0 12a1 1 0 0 0 1 1h2a1 1 0 1 1 0 2H6a3 3 0 0 1-3-3v-2a1 1 0 1 1 2 0zM18 5a1 1 0 0 1 1 1v2a1 1 0 1 0 2 0V6a3 3 0 0 0-3-3h-2a1 1 0 1 0 0 2zm1 13a1 1 0 0 1-1 1h-2a1 1 0 1 0 0 2h2a3 3 0 0 0 3-3v-2a1 1 0 1 0-2 0z"/></svg></span><span class="pl-i-fsx"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4a1 1 0 0 0-2 0v2.5a.5.5 0 0 1-.5.5H4a1 1 0 0 0 0 2h2.5A2.5 2.5 0 0 0 9 6.5zm0 16a1 1 0 1 1-2 0v-2.5a.5.5 0 0 0-.5-.5H4a1 1 0 1 1 0-2h2.5A2.5 2.5 0 0 1 9 17.5zm7-17a1 1 0 0 0-1 1v2.5A2.5 2.5 0 0 0 17.5 9H20a1 1 0 1 0 0-2h-2.5a.5.5 0 0 1-.5-.5V4a1 1 0 0 0-1-1m-1 17a1 1 0 1 0 2 0v-2.5a.5.5 0 0 1 .5-.5H20a1 1 0 1 0 0-2h-2.5a2.5 2.5 0 0 0-2.5 2.5z"/></svg></span></button>
+        </div>
+      </div>
+      <div class="pl-tap l" id="pl-tap-l"><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11.5h-.75q-.325 0-.537-.213T7.5 10.75t.213-.537T8.25 10h1.5q.325 0 .538.213t.212.537v4.5q0 .325-.213.538T9.75 16t-.537-.213T9 15.25zm3.5 4.5q-.425 0-.712-.288T11.5 15v-4q0-.425.288-.712T12.5 10h2q.425 0 .713.288T15.5 11v4q0 .425-.288.713T14.5 16zm.5-1.5h1v-3h-1zm-4.512 6.788q-1.638-.713-2.85-1.925t-1.925-2.85T3 13q0-.425.288-.712T4 12t.713.288T5 13q0 2.925 2.038 4.963T12 20t4.963-2.037T19 13t-2.037-4.962T12 6h-.15l.85.85q.3.3.288.7t-.288.7q-.3.3-.712.313t-.713-.288L8.7 5.7q-.3-.3-.3-.7t.3-.7l2.575-2.575q.3-.3.713-.288t.712.313q.275.3.288.7t-.288.7l-.85.85H12q1.875 0 3.513.713t2.85 1.925t1.925 2.85T21 13t-.712 3.513t-1.925 2.85t-2.85 1.925T12 22t-3.512-.712"/></svg></b></div>
+      <div class="pl-tap r" id="pl-tap-r"><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.488 21.288q-1.638-.713-2.85-1.925t-1.925-2.85T3 13t.713-3.512t1.924-2.85t2.85-1.925T12 4h.15l-.85-.85q-.3-.3-.288-.7t.288-.7q.3-.3.713-.312t.712.287L15.3 4.3q.3.3.3.7t-.3.7l-2.575 2.575q-.3.3-.712.288T11.3 8.25q-.275-.3-.288-.7t.288-.7l.85-.85H12Q9.075 6 7.038 8.038T5 13t2.038 4.963T12 20t4.963-2.037T19 13q0-.425.288-.712T20 12t.713.288T21 13q0 1.875-.712 3.513t-1.925 2.85t-2.85 1.925T12 22t-3.512-.712M9 11.5h-.75q-.325 0-.537-.213T7.5 10.75t.213-.537T8.25 10h1.5q.325 0 .538.213t.212.537v4.5q0 .325-.213.538T9.75 16t-.537-.213T9 15.25zm3.5 4.5q-.425 0-.712-.288T11.5 15v-4q0-.425.288-.712T12.5 10h2q.425 0 .713.288T15.5 11v4q0 .425-.288.713T14.5 16zm.5-1.5h1v-3h-1z"/></svg></b></div>
+      <div class="pl-spin"></div>
+    </div>
+
+    <div class="pl-info">
+      <div class="pl-tepa"><span class="pl-yorliq" id="pl-kick"></span><span class="pl-kor hidden" id="pl-kor"><i></i><b id="pl-kor-t"></b></span></div>
+      <h1 class="pl-title" id="pl-title"></h1>
+      <div class="pl-meta" id="pl-meta"></div>
+      <div class="pl-msg hidden" id="pl-msg"></div>
+      <div class="pl-resume hidden" id="pl-resume"><div class="pl-res-bar"><b id="pl-resume-f"></b></div><div class="pl-res-tx" id="pl-resume-t"></div></div>
+      <div class="pl-cta-row">
+        <button class="pl-cta" id="pl-cta" type="button"><span class="pl-cta-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7z"/></svg></span><span class="pl-cta-ic2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 19h4V5h-4M6 19h4V5H6z"/></svg></span><b id="pl-cta-t"></b></button>
+        <button class="pl-tgbtn" id="pl-bot" type="button"><span class="pl-tg-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span><b id="pl-bot-t"></b></button>
+      </div>
+    </div>
+
+    <div class="pl-sech"><h2 class="pl-sec" id="pl-l-av"></h2><small id="pl-hajm"></small></div>
+    <div class="pl-card" id="pl-rows">
+      <button class="pl-rowb" id="pl-r-lang" type="button" data-k="lang"><span class="pl-ric"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12.87 15.07l-2.54-2.51l.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35C8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5l3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7l1.62-4.33L19.12 17z"/></svg></span><span class="pl-rtx"><small id="pl-l-lang"></small><b id="pl-v-lang"></b></span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="pl-chev"><path d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"/></svg></button>
+      <button class="pl-rowb" id="pl-r-dub" type="button" data-k="dub"><span class="pl-ric"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5a4 4 0 0 1 4 4a4 4 0 0 1-4 4a4 4 0 0 1-4-4a4 4 0 0 1 4-4m0 10c2.67 0 8 1.34 8 4v2H1v-2c0-2.66 5.33-4 8-4m7.76-9.64c2.02 2.2 2.02 5.25 0 7.27l-1.68-1.69c.84-1.18.84-2.71 0-3.89zM20.07 2c3.93 4.05 3.9 10.11 0 14l-1.63-1.63c2.77-3.18 2.77-7.72 0-10.74z"/></svg></span><span class="pl-rtx"><small id="pl-l-dub"></small><b id="pl-v-dub"></b></span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="pl-chev"><path d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"/></svg></button>
+      <button class="pl-rowb" id="pl-r-q" type="button" data-k="q"><span class="pl-ric"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-8 12H9.5v-2h-2v2H6V9h1.5v2.5h2V9H11zm2-6h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4zm1.5 4.5h2v-3h-2z"/></svg></span><span class="pl-rtx"><small id="pl-l-q"></small><b id="pl-v-q"></b></span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="pl-chev"><path d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"/></svg></button>
+    </div>
+
+    <div class="pl-sech"><h2 class="pl-sec" id="pl-l-rail"></h2><small id="pl-n-rail"></small></div>
+    <div class="pl-rail" id="pl-rail"></div>
+
+    <p class="pl-note" id="pl-note"></p>
+  </div>
+
+  <!-- Pleyer: til / dublyaj / sifat tanlash oynasi (js/07-pleyer.js plSheet) -->
+  <div id="pl-sheet" class="pl-sheet hidden">
+    <div class="pl-sheet-box">
+      <i class="pl-grab"></i>
+      <span class="pl-yorliq" id="pl-sh-kick"></span>
+      <h3 id="pl-sh-title"></h3>
+      <div class="pl-opts" id="pl-sh-opts"></div>
+    </div>
+  </div>
+
+  <!-- Film sifatini tanlash oynasi (js/05 play/qs*) -->
+  <div id="qs" class="hub-sheet hidden">
+    <div class="hub-sheet-box">
+      <span class="pm-lbl" id="qs-kick" style="margin:0 0 6px"></span>
+      <h3 id="qs-title"></h3>
+      <span class="qs-dub-l hidden" id="qs-dub-l"></span>
+      <div class="qs-dubs hidden" id="qs-dubs"></div>
+      <div class="qs-list" id="qs-list"></div>
+      <p id="qs-note"></p>
+      <button class="hub-sheet-close" type="button" id="qs-close"></button>
+    </div>
+  </div>
+
+  <!-- Sehrgar profili: boshqa odam haqida (js/07-odam.js) -->
+  <div id="odam" class="od-page hidden">
+    <div class="od-box" id="odam-box">
+      <div class="cat-head">
+        <div style="display:flex;flex-direction:column;gap:2px"><span class="kicker" id="odam-kick"></span><h1 id="odam-title"></h1></div>
+        <button class="back-btn" id="odam-close" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      </div>
+      <div id="odam-body"></div>
+      <button class="od-write hidden" type="button" id="odam-write"></button>
+    </div>
+  </div>
+
+  <!-- Kitob o'qish: sozlamalar va mundarija/xatcho'p/qidiruv oynalari (js/07-kitob-matn.js) -->
+  <div id="km-set" class="hub-sheet hidden">
+    <div class="hub-sheet-box km-box">
+      <h3 id="km-set-ttl"></h3>
+      <span class="pm-lbl" id="km-l-mode"></span>
+      <div class="km-seg"><button type="button" id="km-m-text"></button><button type="button" id="km-m-flip"></button><button type="button" id="km-m-scroll"></button></div>
+      <div id="km-only-text">
+        <span class="pm-lbl" id="km-l-size"></span>
+        <div class="km-size"><button type="button" id="km-size-m">A−</button><b id="km-size-n"></b><button type="button" id="km-size-p">A+</button></div>
+        <span class="pm-lbl" id="km-l-theme"></span>
+        <div class="km-ths"><button type="button" id="km-th-tun" class="km-th t-tun"><i>Aa</i><span></span></button><button type="button" id="km-th-sepia" class="km-th t-sepia"><i>Aa</i><span></span></button><button type="button" id="km-th-kun" class="km-th t-kun"><i>Aa</i><span></span></button></div>
+        <span class="pm-lbl" id="km-l-font"></span>
+        <div class="km-seg"><button type="button" id="km-ff-serif" class="f-serif"></button><button type="button" id="km-ff-sans"></button></div>
+        <div class="hidden" id="km-only-kir">
+          <span class="pm-lbl" id="km-l-yz"></span>
+          <div class="km-seg"><button type="button" id="km-yz-lot"></button><button type="button" id="km-yz-kir"></button></div>
+        </div>
+        <span class="pm-lbl" id="km-l-gap"></span>
+        <div class="km-seg km-lh"><button type="button" id="km-lh-0"><i></i><i></i><i></i></button><button type="button" id="km-lh-1"><i></i><i></i><i></i></button><button type="button" id="km-lh-2"><i></i><i></i><i></i></button></div>
+      </div>
+      <button class="hub-sheet-close" type="button" id="km-set-close"></button>
+    </div>
+  </div>
+  <div id="km-nav" class="hub-sheet hidden">
+    <div class="hub-sheet-box km-box">
+      <div class="km-seg km-tabs"><button type="button" id="km-tab-toc"></button><button type="button" id="km-tab-marks"></button><button type="button" id="km-tab-find"></button></div>
+      <div class="km-find hidden" id="km-find"><input type="search" id="km-find-in" autocomplete="off" enterkeyhint="search"><button type="button" id="km-find-go"></button></div>
+      <div class="km-list" id="km-nav-list"></div>
+      <button class="hub-sheet-close" type="button" id="km-nav-close"></button>
+    </div>
+  </div>
+
+  <!-- Profil sahifasi (o'ng tepadagi tugma): hamyon, sehrgar, sozlamalar. Alohida sahifa, modal emas. js/07 pm* -->
+  <div id="pm" class="screen hidden">
+    <div class="cat-head">
+      <div style="display:flex;flex-direction:column;gap:2px"><span class="kicker" id="pm-kick"></span><h1 id="pm-title"></h1></div>
+      <button class="back-btn" id="pm-close" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+    </div>
+    <!-- Fakultet, tayoqcha, Patronus - bitta qatorda uchta katak (egasi, 2026-10-09); bosilsa ma'lumot oynasi (puRender).
+         Pastdagi uchta eski panel saralangan odamda yashirin (#pm.uchlik) - ular holat va tugmalarni saqlab turadi. -->
+    <div class="pu hidden" id="pu"></div>
+    <button class="resort hidden" id="pu-resort" type="button"></button>
+    <!-- Ikkinchi qator: Nishonlar / Kolleksiya / Qobiliyatlar (js/09-xarid.js pu2Render) -->
+    <div class="pu hidden" id="pu2"></div>
+
+    <div class="pm-head"><span class="pm-av big" id="pm-av2"></span><span class="pm-who"><b id="pm-name"></b><small id="pm-house"></small></span></div>
+    <button class="pm-wal" id="pm-wal" type="button"><span class="pm-coin"></span><span class="pm-wal-tx"><b id="pm-wal-n"></b><small id="pm-wal-s"></small></span><i class="pm-chev">›</i></button>
+
+    <!-- Nishonlar: to'r js/07 da to'ldiriladi (nshRender) -->
+    <button class="nsh-go hidden" id="nsh-sec" type="button"><span class="nsh-go-tx"><b id="nsh-lbl"></b><small id="nsh-cnt"></small></span><span class="nsh-go-im" id="nsh-mini"></span><i class="pm-chev">›</i></button>
+
+    <button class="nsh-go hidden" id="qb-row" type="button"><span class="nsh-go-tx"><b id="qb-row-t"></b><small id="qb-row-s"></small></span><span class="nsh-go-im qb-row-im" id="qb-row-im"></span><i class="pm-chev">›</i></button>
+
+    <!-- Qobiliyatlar: profil sahifasidan ham ochiladi (js/09-darslar.js pmDarsRows) -->
+    <button class="nsh-go hidden" id="pm-qob" type="button"><span class="nsh-go-tx"><b id="pm-qob-t"></b><small id="pm-qob-s"></small></span><i class="pm-chev">›</i></button>
+
+    <!-- Fakultet va tayoqcha: ilgari alohida "Sehrgar" sahifasida edi (scr-prof) -->
+    <div class="panel" id="house-panel">
+      <span class="panel-label" id="house-label">Fakultet</span>
+      <button class="pn-i hidden" id="house-info" type="button" aria-label="Info">i</button>
+      <div class="house-empty">
+        <span class="house-crest" id="house-crest">?</span>
+        <span class="house-txt">
+          <b id="house-name"></b>
+          <small id="house-note"></small>
+        </span>
+      </div>
+      <button class="sort-cta hidden" id="sort-cta"></button>
+      <button class="resort hidden" id="resort-btn"></button>
+      <button class="wand-more hidden" id="house-share" type="button"></button>
+    </div>
+
+    <div class="panel hidden" id="wand-panel">
+      <span class="panel-label" id="wand-label">Tayoqcha</span>
+      <button class="pn-i hidden" id="wand-info" type="button" aria-label="Info">i</button>
+      <div class="wand-face">
+        <span class="wand-icon" id="wand-icon"></span>
+        <span class="wand-lines">
+          <span class="wand-wood" id="wand-wood"></span>
+          <span class="wand-line" id="wand-l1"></span>
+          <span class="wand-line" id="wand-l2"></span>
+          <span class="wand-line" id="wand-l3"></span>
+        </span>
+      </div>
+      <button class="wand-more hidden" id="wand-more"></button>
+      <button class="wand-more hidden" id="wand-share" type="button"></button>
+      <button class="sort-cta hidden" id="wand-cta"></button>
+      <button class="resort hidden" id="wand-again"></button>
+    </div>
+
+    <div class="panel hidden" id="pat-panel">
+      <span class="panel-label" id="pat-label">Patronus</span>
+      <button class="pn-i hidden" id="pat-info" type="button" aria-label="Info">i</button>
+      <div class="pat-face">
+        <img class="pat-img" id="pat-img" alt="">
+        <span class="pat-lines"><b id="pat-name"></b><span id="pat-note"></span><small id="pat-who"></small></span>
+      </div>
+      <button class="sort-cta hidden" id="pat-cta" type="button"></button>
+      <button class="wand-more hidden" id="pat-share" type="button"></button>
+    </div>
+
+    <span class="pm-lbl" id="pm-sec2"></span>
+    <div class="pm-card">
+      <div class="pm-row"><b class="pm-row-t" id="pm-lang-l"></b><div class="pm-chips" id="pm-langs"></div></div>
+      <div class="pm-row"><b class="pm-row-t" id="hub-set-title"></b><div class="pm-chips"><button type="button" id="hub-set-lib"></button><button type="button" id="hub-set-hub"></button></div></div>
+      <div class="pm-row"><b class="pm-row-t" id="pm-diz-t"></b><div class="pm-chips"><button type="button" id="pm-diz-y"></button><button type="button" id="pm-diz-e"></button></div></div>
+      <label class="pm-row"><span class="hub-row-tx"><b id="pm-bot-t"></b><span id="pm-bot-s"></span></span><input type="checkbox" id="pm-bot" class="owl-sw"></label>
+    </div>
+    <p class="hidden" id="hub-set-note"></p>
+
+    <button class="hub-row hub-pv hidden" type="button" id="hub-set-pv">
+      <span class="hub-row-ic" id="hub-pv-ic"></span>
+      <span class="hub-row-tx"><b id="hub-pv-t"></b><span id="hub-pv-s"></span></span>
+    </button>
+    <!-- Sinov o'quvchisi (faqat sinov rejimida; egasi, 2026-10-11: tepadagi qizil tasma o'rniga shu yerda) - testPm() -->
+    <div class="pm-test hidden" id="pm-test">
+      <span class="pm-lbl" id="pm-test-l"></span>
+      <div class="pm-card"><div class="pm-row"><span class="hub-row-tx"><b id="pm-test-t"></b><span id="pm-test-s"></span></span>
+        <div class="pm-chips"><button type="button" id="pm-test-0"></button><button type="button" id="pm-test-x"></button></div></div></div>
+    </div>
+  </div>
+
+  <!-- Kunlik sandiq: 6 ta topshiriq, bosqichli mukofot, ketma-ketlik (js/07 sq*) -->
+  <div id="scr-sq" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="sq-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="sq-kick"></span><span class="cup-title" id="sq-title"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="sq-card" id="sq-card">
+      <span class="qb-sir big" id="sq-sir">?</span>
+      <img class="sq-img" id="sq-img" alt="">
+      <span class="sq-card-tx"><small id="sq-card-k"></small><b id="sq-card-n"></b><span id="sq-card-s"></span><em id="sq-n"></em></span>
+    </div>
+    <div class="sq-prog"><span class="sq-bar"><i id="sq-fill"></i></span><div class="sq-ladder" id="sq-ladder"></div></div>
+    <button class="sq-open off" id="sq-open" type="button" disabled></button>
+    <span class="pm-lbl" id="sq-tasks-l"></span>
+    <div class="sq-tasks" id="sq-tasks"></div>
+    <button class="nsh-go sq-coll" id="sq-coll" type="button"><span class="nsh-go-tx"><b id="sq-coll-t"></b><small id="sq-coll-s"></small></span><i class="pm-chev">›</i></button>
+    <div class="sq-str">
+      <div class="sq-str-top"><span class="pm-lbl" id="sq-str-l"></span><span class="sq-str-n" id="sq-str-n"></span></div>
+      <div class="sq-str-dots" id="sq-str-dots"></div>
+      <p id="sq-str-s"></p>
+    </div>
+  </div>
+
+  <!-- Sehrgarlar kartochkalari kolleksiyasi (shokolad qurbaqa; js/07 qb*) -->
+  <div id="scr-qb" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="qb-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="qb-kick"></span><span class="cup-title" id="qb-title"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="nsh-sum"><b id="qb-sum-n"></b><small></small><span class="nsh-bar"><i id="qb-bar"></i></span></div>
+    <div class="qb-grid" id="qb-grid"></div>
+  </div>
+
+  <!-- Nishonlar sahifasi: toifalar bo'yicha (js/07 nshRender) -->
+  <div id="scr-nsh" class="screen hidden">
+    <div class="cat-head">
+      <div style="display:flex;flex-direction:column;gap:2px"><h1 id="nsh-title"></h1></div>
+      <button class="back-btn" id="nsh-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+    </div>
+    <div class="nsh-sum"><b id="nsh-sum-n"></b><small id="nsh-sum-s"></small><span class="nsh-bar"><i id="nsh-bar"></i></span></div>
+    <div id="nsh-grid"></div>
+  </div>
+
+  <!-- Darslar: fanlar ro'yxati va o'yinlar (js/09-darslar.js) -->
+  <div id="scr-dars" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="dr-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="dr-kick"></span><span class="cup-title" id="dr-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <!-- Darslar sahifasi tepasi: bitta karta - halqa (foiz), o'tilgan darslar, izoh, ostida «Qobiliyatlarim» (egasi, 2026-10-10) -->
+    <div class="dr-hero">
+      <div class="dr-hero-t">
+        <span class="dr-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="dr-ring-b"/><circle cx="32" cy="32" r="27" class="dr-ring-f" id="dr-ring"/></svg><b id="dr-pct"></b></span>
+        <span class="dr-hero-m"><b id="dr-sum"></b><small id="dr-suml"></small></span>
+      </div>
+      <button class="dr-hero-q" id="dr-qob" type="button"><span class="qo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.500l8.500 5v9L12 21.500 3.500 16.500v-9z"/><path d="M12 7l4.200 2.600-.800 5L12 16.200 8.200 13.400 7.800 9.600z" fill="currentColor" fill-opacity=".35"/></svg></span><span><b id="dr-qob-t"></b><small id="dr-qob-s"></small></span><i aria-hidden="true">›</i></button>
+    </div>
+    <div class="dr-list" id="dr-list"></div>
+  </div>
+  <div id="scr-blh" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="blh-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="blh-kick"></span><span class="cup-title" id="blh-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <p class="dr-desc blh-note hidden" id="blh-note"></p>
+    <!-- Bellashuv va Rekordlar ro'yxati tepasi: har biriga o'ziga xos karta (blhHero) -->
+    <div class="dr-hero blh-hero" id="blh-hero"></div>
+    <div class="dr-list" id="blh-list"></div>
+  </div>
+  <div id="scr-bell" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="bl-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="bl-kick"></span><span class="cup-title" id="bl-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="bl-hero">
+      <img class="bl-im" id="bl-im" alt="">
+      <span class="bl-hero-tx"><span class="ms-kick" id="bl-today"></span><b id="bl-name"></b><small id="bl-left"></small></span>
+    </div>
+    <div class="bl-przs" id="bl-prizes"></div>
+    <div class="bl-me" id="bl-me">
+      <span class="bl-me-l"><small id="bl-me-k"></small><b id="bl-me-t"></b><em id="bl-me-p"></em></span>
+      <span class="bl-me-r"><span class="bl-dots" id="bl-dots"></span><small id="bl-dots-l"></small></span>
+    </div>
+    <button class="dr-btn" id="bl-go" type="button"></button>
+    <p class="bl-rule" id="bl-rule"></p>
+    <span class="dr-step" id="bl-top-t"></span>
+    <div class="bl-pod hidden" id="bl-pod"></div>
+    <div class="bl-list" id="bl-top"></div>
+    <div class="hidden" id="bl-yest-h"><span class="dr-step" id="bl-yest-t"></span><div class="bl-list" id="bl-yest"></div></div>
+  </div>
+  <div id="scr-fan" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="fn-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="fn-kick"></span><span class="cup-title" id="fn-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="fn-head"><img class="fn-im" id="fn-im" alt=""><span class="fn-sum"><b id="fn-sum"></b><span class="nsh-bar"><i id="fn-bar"></i></span></span></div>
+    <button class="fn-qr hidden" id="fn-qr" type="button"><img id="fn-qr-im" alt=""><span><b id="fn-qr-t"></b><small id="fn-qr-s"></small></span></button>
+    <div class="fn-more" id="fn-more"></div>
+    <div class="dr-bell-h"><b id="fn-les-t"></b><small id="fn-les-s"></small></div>
+    <div class="fn-grid" id="fn-grid"></div>
+  </div>
+  <div id="scr-tarix" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="tr-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="tr-kick"></span><span class="cup-title" id="tr-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="dr-head"><span class="ms-kick" id="tr-today"></span></div>
+    <div id="tr-stage">
+      <span class="dr-step" id="tr-step"></span>
+      <span class="dr-step hidden" id="tr-timer"></span>
+      <div class="tr-prog" id="tr-prog"></div>
+      <div class="tr-karta"><h2 class="tr-q" id="tr-q"></h2></div>
+      <div class="tr-opts" id="tr-opts"></div>
+      <div class="af-fl tr-bn"><img id="tr-bn-im" alt=""><p class="dr-hint" id="tr-bn-t"></p></div>
+      <button class="dr-link fy-qanday" id="tr-qanday" type="button"></button>
+    </div>
+    <div class="dr-res hidden" id="tr-res"></div>
+  </div>
+  <div id="scr-afsun" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="af-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="af-kick"></span><span class="cup-title" id="af-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="dr-head"><span class="ms-kick" id="af-today"></span><h2 class="ms-title" id="af-name"></h2><p class="dr-desc" id="af-desc"></p></div>
+    <div id="af-stage">
+      <span class="dr-step" id="af-step"></span>
+      <div class="tr-opts af-opts" id="af-opts"></div>
+      <div class="af-sham hidden" id="af-sham"><i id="af-sham-w"></i></div>
+      <div class="af-box"><canvas id="af-canvas"></canvas></div>
+      <div class="af-fl"><img id="af-fl-im" alt=""><p class="dr-hint" id="af-hint"></p></div>
+      <button class="dr-link hidden" id="af-show" type="button"></button>
+      <button class="dr-link fy-qanday" id="af-qanday" type="button"></button>
+    </div>
+    <div class="dr-res hidden" id="af-res"></div>
+  </div>
+  <div id="scr-iksir" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="ik-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="ik-kick"></span><span class="cup-title" id="ik-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="dr-head"><span class="ms-kick" id="ik-today"></span><h2 class="ms-title" id="ik-name"></h2><span class="dr-step hidden" id="ik-timer"></span></div>
+    <div class="ik-pot" id="ik-pot">
+      <svg viewBox="0 0 240 210" aria-hidden="true">
+        <defs>
+          <radialGradient id="ikG" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#3d4456"/><stop offset="1" stop-color="#10131a"/></radialGradient>
+          <clipPath id="ikC"><ellipse cx="120" cy="62" rx="75" ry="18"/></clipPath>
+        </defs>
+        <ellipse class="ik-aura" cx="120" cy="70" rx="112" ry="70"/>
+        <path class="ik-steam" d="M100 44 C88 30 112 22 100 6"/>
+        <path class="ik-steam s2" d="M140 44 C152 28 128 20 140 2"/>
+        <path class="ik-log" d="M58 194 h124 a7 7 0 0 1 0 14 h-124 a7 7 0 0 1 0 -14Z"/>
+        <g class="ik-fire">
+          <path class="f1" d="M64 198 C56 176 72 168 68 148 C84 162 88 180 82 198Z"/>
+          <path class="f3" d="M158 198 C152 180 168 170 166 150 C182 164 184 182 176 198Z"/>
+          <path class="f2" d="M96 200 C86 178 110 172 104 152 C126 166 132 184 124 200Z"/>
+          <path class="f2" d="M128 200 C122 182 142 176 138 158 C156 170 160 186 152 200Z"/>
+          <path class="f4" d="M108 200 C104 188 118 184 116 172 C128 182 130 192 126 200Z"/>
+        </g>
+        <path class="ik-iron" d="M70 146 l-14 46 h14 l12 -38Z M170 146 l14 46 h-14 l-12 -38Z"/>
+        <circle class="ik-ring" cx="40" cy="88" r="10"/><circle class="ik-ring" cx="200" cy="88" r="10"/>
+        <path class="ik-body" d="M44 64 C34 108 54 160 120 164 C186 160 206 108 196 64Z" fill="url(#ikG)"/>
+        <path class="ik-shine" d="M60 88 C58 116 68 138 86 150"/>
+        <ellipse class="ik-rim2" cx="120" cy="62" rx="84" ry="23"/>
+        <ellipse class="ik-in" cx="120" cy="62" rx="75" ry="18"/>
+        <g clip-path="url(#ikC)"><ellipse class="ik-liq2" cx="120" cy="64" rx="78" ry="19"/><ellipse class="ik-gl" cx="98" cy="60" rx="26" ry="4.5"/></g>
+        <circle class="ik-bub b1" cx="96" cy="58" r="6"/><circle class="ik-bub b2" cx="124" cy="62" r="4"/><circle class="ik-bub b3" cx="146" cy="58" r="7"/>
+      </svg>
+      <i class="ik-drop"></i><i class="ik-smoke"></i>
+    </div>
+    <div class="ik-slots" id="ik-slots"></div>
+    <div class="ik-rec" id="ik-rec">
+      <span class="dr-step" id="ik-rec-t"></span>
+      <ol id="ik-rec-l"></ol>
+      <div class="af-fl"><img id="ik-sn-im2" alt=""><p class="dr-hint" id="ik-rec-s"></p></div>
+      <button class="dr-btn" id="ik-go" type="button"></button>
+      <button class="dr-link fy-qanday" id="ik-qanday" type="button"></button>
+    </div>
+    <div class="hidden" id="ik-cook">
+      <div class="af-sham hidden" id="ik-sham"><i id="ik-sham-w"></i></div>
+      <div class="af-fl"><img id="ik-sn-im" alt=""><p class="dr-hint" id="ik-cook-t"></p></div>
+      <span class="dr-step" id="ik-prog"></span>
+      <div class="ik-chips" id="ik-chips"></div>
+    </div>
+    <div class="dr-res hidden" id="ik-res"></div>
+  </div>
+
+  <div id="scr-himoya" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="hm-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="hm-kick"></span><span class="cup-title" id="hm-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="dr-head"><span class="ms-kick" id="hm-today"></span><h2 class="ms-title" id="hm-name"></h2><p class="dr-desc" id="hm-desc"></p></div>
+    <div id="hm-intro">
+      <div class="hm-new" id="hm-new"></div>
+      <div class="af-fl"><img id="hm-lp-im2" alt=""><p class="dr-hint" id="hm-intro-t"></p></div>
+      <button class="dr-btn" id="hm-go" type="button"></button>
+      <button class="dr-link fy-qanday" id="hm-qanday" type="button"></button>
+    </div>
+    <div class="hidden" id="hm-stage">
+      <div class="hm-top"><span class="hm-lives" id="hm-lives"></span><span class="dr-step" id="hm-step"></span></div>
+      <div class="hm-box" id="hm-box"><img id="hm-im" alt=""></div>
+      <div class="af-sham" id="hm-sham"><i id="hm-sham-w"></i></div>
+      <div class="af-fl"><img id="hm-lp-im" alt=""><p class="dr-hint" id="hm-hint"></p></div>
+      <div class="tr-opts hm-opts" id="hm-opts"></div>
+    </div>
+    <div class="dr-res hidden" id="hm-res"></div>
+  </div>
+
+  <div id="scr-uchish" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="uc-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="uc-kick"></span><span class="cup-title" id="uc-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="dr-head"><span class="ms-kick" id="uc-today"></span></div>
+    <div id="uc-intro">
+      <div class="af-fl"><img id="uc-xc-im2" alt=""><p class="dr-hint" id="uc-intro-t"></p></div>
+      <button class="dr-btn" id="uc-go" type="button"></button>
+      <button class="dr-link fy-qanday" id="uc-qanday" type="button"></button>
+    </div>
+    <div class="hidden" id="uc-stage">
+      <div class="hm-top"><span class="hm-lives" id="uc-lives"></span><span class="dr-step" id="uc-step"></span></div>
+      <div class="uc-box"><canvas id="uc-canvas"></canvas></div>
+      <div class="af-fl"><img id="uc-xc-im" alt=""><p class="dr-hint" id="uc-hint"></p></div>
+    </div>
+    <div class="dr-res hidden" id="uc-res"></div>
+  </div>
+
+  <div id="scr-maxluq" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="mx-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="mx-kick"></span><span class="cup-title" id="mx-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="dr-head"><span class="ms-kick" id="mx-today"></span></div>
+    <div id="mx-intro">
+      <div class="hm-new" id="mx-new"></div>
+      <div class="af-fl"><img id="mx-xg-im2" alt=""><p class="dr-hint" id="mx-intro-t"></p></div>
+      <button class="dr-btn" id="mx-go" type="button"></button>
+      <button class="dr-link fy-qanday" id="mx-qanday" type="button"></button>
+    </div>
+    <div class="hidden" id="mx-stage">
+      <div class="hm-top"><span class="dr-step" id="mx-prog"></span></div>
+      <div class="af-sham" id="mx-sham"><i id="mx-sham-w"></i></div>
+      <div class="mx-grid" id="mx-grid"></div>
+      <div class="af-fl"><img id="mx-xg-im" alt=""><p class="dr-hint" id="mx-hint"></p></div>
+    </div>
+    <div class="dr-res hidden" id="mx-res"></div>
+  </div>
+
+  <div id="scr-qoriq" class="screen xona hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="qr-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="qr-kick"></span><span class="cup-title" id="qr-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="qr-top"><b id="qr-sum"></b><span id="qr-gal"></span></div>
+    <div class="af-fl"><img id="qr-xg" alt=""><p class="dr-hint" id="qr-tip"></p></div>
+    <div class="qr-list" id="qr-list"></div>
+  </div>
+
+  <!-- Issiqxona: o'quvchining o'simliklari (js/09-issiqxona.js) -->
+  <div id="scr-issiq" class="screen xona hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="is-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="is-kick"></span><span class="cup-title" id="is-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="qr-top"><b id="is-sum"></b><span id="is-hosil"></span></div>
+    <div class="af-fl"><img id="is-sp" alt=""><p class="dr-hint" id="is-tip"></p></div>
+    <button class="dr-btn" id="is-all" type="button"></button>
+    <button class="dr-btn hidden" id="is-sot" type="button"></button>
+    <div class="is-grid" id="is-grid"></div>
+  </div>
+
+  <!-- Jonli viktorina «Oxirgi sehrgar» (js/09-viktorina.js) -->
+  <div id="scr-vik" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="vk-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="vk-kick"></span><span class="cup-title" id="vk-ttl"></span></div>
+      <span class="kb-sp"><button class="du-info-t" id="vk-info-b" type="button" aria-label="Info">i</button></span>
+    </div>
+    <div id="vk-home">
+      <div id="vk-bosh"></div>
+    </div>
+    <div class="hidden" id="vk-game">
+      <div class="vk-g-top"><b id="vk-g-n"></b><span id="vk-g-t"></span></div>
+      <div class="vk-g-vq"><span><i id="vk-g-v"></i></span><em id="vk-g-k"></em></div>
+      <p class="vk-g-q" id="vk-g-q"></p>
+      <div class="vk-g-a" id="vk-g-a"></div>
+      <p class="vk-g-h" id="vk-g-h"></p>
+    </div>
+    <div class="dr-res vk-end hidden" id="vk-end"></div>
+  </div>
+
+  <!-- Toshchalar (Gobstones) - seshanba turniri (js/09-toshchalar.js) -->
+  <div id="scr-tosh" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="gb-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="gb-kick"></span><span class="cup-title" id="gb-ttl"></span></div>
+      <span class="kb-sp"><button class="du-info-t" id="gb-info-b" type="button" aria-label="Info">i</button></span>
+    </div>
+    <div id="gb-home"></div>
+    <div class="hidden" id="gb-game">
+      <div class="gb-top"><div class="gb-p" id="gb-p1"></div><span class="gb-z" id="gb-z"></span><div class="gb-p o" id="gb-p2"></div></div>
+      <div class="gb-vq"><i id="gb-v"></i></div>
+      <div class="gb-box"><canvas id="gb-canvas"></canvas><div class="gb-end hidden" id="gb-end"></div></div>
+      <p class="gb-h" id="gb-h"></p>
+    </div>
+  </div>
+
+  <!-- Maxluqlar jangi (kartochkalar) - shanba turniri (js/09-mjang.js) -->
+  <div id="scr-mjang" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="mj-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="mj-kick"></span><span class="cup-title" id="mj-ttl"></span></div>
+      <span class="kb-sp"><button class="du-info-t" id="mj-info-b" type="button" aria-label="Info">i</button></span>
+    </div>
+    <div id="mj-home"></div>
+    <div class="hidden mj-game" id="mj-game">
+      <div class="gb-top"><div class="gb-p" id="mj-p1"></div><span class="gb-z" id="mj-z"></span><div class="gb-p o" id="mj-p2"></div></div>
+      <div class="mj-opp" id="mj-opp"></div>
+      <div class="mj-ar" id="mj-ar"></div>
+      <p class="mj-h" id="mj-h"></p>
+      <div class="mj-vqq"><div class="gb-vq mj-vq"><i id="mj-v"></i></div><b class="mj-vs2" id="mj-vs2"></b></div>
+      <div class="mj-hand" id="mj-hand"></div>
+      <div class="mj-act" id="mj-act"></div>
+      <div class="gb-end mj-end hidden" id="mj-end"></div>
+    </div>
+  </div>
+
+  <!-- Do'kon: jihozlar va damlamalar (js/09-dokon.js) -->
+  <div id="scr-gazeta" class="screen hidden">
+    <div class="gzt-hdr"><button class="back-btn" id="gzt-bk" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button></div>
+    <div id="gzt-body"></div>
+  </div>
+  <div id="scr-dokon" class="screen xona hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="dk-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="dk-kick"></span><span class="cup-title" id="dk-ttl"></span></div>
+      <span class="kb-sp"></span>
+    </div>
+    <div id="dk-body"></div>
+  </div>
+
+  <!-- Supurgi poygasi - dushanba turniri (js/09-poyga.js); uchishning o'zi #scr-uchish da -->
+  <div id="scr-poyga" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="pg-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="pg-kick"></span><span class="cup-title" id="pg-ttl"></span></div>
+      <span class="kb-sp"><button class="du-info-t" id="pg-info-b" type="button" aria-label="Info">i</button></span>
+    </div>
+    <div id="pg-home">
+      <div id="pg-bosh"></div>
+    </div>
+    <div class="hidden" id="pg-oyin"></div>
+    <div class="hidden" id="pg-dost"></div>
+    <div class="dr-res vk-end hidden" id="pg-end"></div>
+  </div>
+
+  <!-- Duel: raqiblar, saralash jadvali va duelning o'zi (js/09-duel.js) -->
+  <div id="scr-duel" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="du-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="du-kick"></span><span class="cup-title" id="du-ttl"></span></div>
+      <span class="kb-sp"><button class="du-info-t hidden" id="du-info-b" type="button" aria-label="Info">i</button></span>
+    </div>
+    <div id="du-home">
+      <!-- Duel sahifasi tepasi: o'rin, saralash bali, holat, «Duellar tarixi» (duHero); ostida uch tur qoidasi -->
+      <div id="du-hero"></div>
+      <div class="du-plan du-tor-k" id="du-cup"></div>
+      <div id="du-golib"></div>
+      <div class="du-raq" id="du-raq"></div>
+      <div id="du-uch"></div>
+    </div>
+    <!-- Duellar tarixi va bitta duelni raund-raund ko'rish (duHist, duRep) -->
+    <div class="hidden" id="du-hist"><div class="du-h-list" id="du-h-list"></div></div>
+    <div class="hidden" id="du-rep"></div>
+    <div class="hidden" id="du-game">
+      <div class="du-vs">
+        <div class="du-side"><span class="du-me-av" id="du-m-im"></span><small id="du-m-nom"></small><span class="du-jon" id="du-m-jon"></span></div>
+        <div class="du-mid"><b>VS</b><small id="du-rnd"></small></div>
+        <div class="du-side"><img id="du-r-im" alt=""><small id="du-r-nom"></small><span class="du-jon" id="du-r-jon"></span></div>
+      </div>
+      <p class="du-msg" id="du-msg"></p>
+      <div class="du-turs" id="du-turs"></div>
+      <div class="du-draw hidden" id="du-draw"><span class="du-vaqt"><i id="du-vaqt"></i></span><canvas id="du-canvas"></canvas></div>
+      <div class="du-rev hidden" id="du-rev"></div>
+      <div class="du-iz hidden" id="du-iz"></div>
+      <div class="dr-res hidden" id="du-res"></div>
+    </div>
+  </div>
+
+  <!-- Xaridlar: sotib olingan va olinishi mumkin bo'lgan narsalar (js/09-xarid.js) -->
+  <div id="scr-xarid" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="xr-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="xr-kick"></span><span class="cup-title" id="xr-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="xr-bal"><span class="pm-coin"></span><b id="xr-gal"></b><button class="qr-b" id="xr-how" type="button"></button></div>
+    <span class="xr-sum" id="xr-sum"></span>
+    <div id="xr-list"></div>
+  </div>
+
+  <div id="scr-astro" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="yl-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="yl-kick"></span><span class="cup-title" id="yl-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="dr-head"><span class="ms-kick" id="yl-today"></span><h2 class="ms-title" id="yl-name"></h2><p class="dr-desc" id="yl-desc"></p></div>
+    <div id="yl-intro">
+      <div class="af-fl"><img id="yl-sn-im2" alt=""><p class="dr-hint" id="yl-intro-t"></p></div>
+      <button class="dr-btn" id="yl-go" type="button"></button>
+      <button class="dr-link fy-qanday" id="yl-qanday" type="button"></button>
+    </div>
+    <div class="hidden" id="yl-stage">
+      <div class="hm-top"><span class="dr-step" id="yl-step"></span></div>
+      <div class="af-sham" id="yl-sham"><i id="yl-sham-w"></i></div>
+      <div class="yl-ref" id="yl-ref"></div>
+      <div class="yl-opts" id="yl-opts"></div>
+      <div class="af-fl"><img id="yl-sn-im" alt=""><p class="dr-hint" id="yl-hint"></p></div>
+    </div>
+    <div class="dr-res hidden" id="yl-res"></div>
+  </div>
+
+  <div id="scr-osimlik" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="os-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="os-kick"></span><span class="cup-title" id="os-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="dr-head"><span class="ms-kick" id="os-today"></span></div>
+    <div id="os-intro">
+      <div class="af-fl"><img id="os-sp-im2" alt=""><p class="dr-hint" id="os-intro-t"></p></div>
+      <button class="dr-btn" id="os-go" type="button"></button>
+      <button class="dr-link fy-qanday" id="os-qanday" type="button"></button>
+    </div>
+    <div class="hidden" id="os-stage">
+      <div class="hm-top"><span class="hm-lives" id="os-lives"></span><span class="dr-step" id="os-step"></span></div>
+      <div class="os-grid" id="os-grid"></div>
+      <div class="os-tools" id="os-tools"></div>
+      <div class="af-fl"><img id="os-sp-im" alt=""><p class="dr-hint" id="os-hint"></p></div>
+    </div>
+    <div class="dr-res hidden" id="os-res"></div>
+  </div>
+
+  <div id="scr-trans" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="tf-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="tf-kick"></span><span class="cup-title" id="tf-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="dr-head"><span class="ms-kick" id="tf-today"></span></div>
+    <div id="tf-intro">
+      <div class="af-fl"><img id="tf-mg-im2" alt=""><p class="dr-hint" id="tf-intro-t"></p></div>
+      <button class="dr-btn" id="tf-go" type="button"></button>
+      <button class="dr-link" id="tf-qanday" type="button"></button>
+    </div>
+    <div class="hidden" id="tf-stage">
+      <div class="hm-top"><span class="dr-step" id="tf-step"></span></div>
+      <div class="af-sham" id="tf-sham"><i id="tf-sham-w"></i></div>
+      <div class="tf-qoida" id="tf-qoida"></div>
+      <div class="tf-opts" id="tf-opts"></div>
+      <div class="af-fl"><img id="tf-mg-im" alt=""><p class="dr-hint" id="tf-hint"></p></div>
+    </div>
+    <div class="dr-res hidden" id="tf-res"></div>
+  </div>
+  <div id="scr-qob" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="qo-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="qo-kick"></span><span class="cup-title" id="qo-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <p class="qo-note" id="qo-note"></p>
+    <div class="qo-radar" id="qo-radar"></div>
+    <div class="qo-list" id="qo-list"></div>
+    <p class="qo-zaif" id="qo-zaif"></p>
+    <button class="dr-btn" id="qo-go" type="button"></button>
+    <p class="qo-esl" id="qo-esl"></p>
+  </div>
+
+  <div id="scr-rek" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="rk-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="rk-kick"></span><span class="cup-title" id="rk-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <!-- Rekord qoidasi: uzun matn o'rniga - shior, ikki qisqa qoida va kunlik sovrin kataklari (egasi, 2026-10-10) -->
+    <div class="rk-hero"><img id="rk-im" alt=""><div class="rk-hero-m"><b id="rk-tag"></b><span class="rk-q" id="rk-q1"></span><span class="rk-q" id="rk-q2"></span></div></div>
+    <div class="rk-pz"><span class="rk-pz-t" id="rk-pz-t"></span><div class="rk-pz-r" id="rk-pz-r"></div></div>
+    <div class="rk-tiles"><div class="rk-tile"><b id="rk-week"></b><small id="rk-week-t"></small></div><div class="rk-tile"><b id="rk-all"></b><small id="rk-all-t"></small></div></div>
+    <button class="dr-btn" id="rk-go" type="button"></button>
+    <span class="rk-top-t" id="rk-top-t"></span>
+    <div class="bl-list" id="rk-top"></div>
+  </div>
+
+  <!-- Kitob sahifasi va o'qish oynasi (js/07-kitoblar.js) -->
+  <div id="scr-kitob" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="kt-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="kt-kick"></span><span class="cup-title" id="kt-ttl"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="kt-hero">
+      <span id="kt-cov"></span>
+      <span class="ms-kick" id="kt-num"></span>
+      <h2 class="ms-title" id="kt-name"></h2>
+      <p class="kt-desc" id="kt-desc"></p>
+    </div>
+    <div class="kt-langs" id="kt-langs"></div>
+    <p class="kt-nolang hidden" id="kt-nolang"></p>
+    <div class="kt-acts" id="kt-acts"></div>
+    <div class="ms-buy hidden" id="kt-buy"><button class="ms-buy-b" id="kt-buy-b" type="button"></button><small id="kt-buy-s"></small></div>
+    <p class="ms-hint" id="kt-hint"></p>
+  </div>
+  <div id="scr-oqish" class="screen hidden">
+    <div class="kr-top">
+      <button class="back-btn" id="kr-back" type="button"><span style="font-size:13px">‹</span> <span>Ortga</span></button>
+      <span class="kr-t" id="kr-t"></span>
+      <span class="kr-zoom"><button type="button" id="kr-minus" aria-label="−">−</button><button type="button" id="kr-plus" aria-label="+">+</button><button type="button" id="kr-mark" aria-label="bookmark"></button><button type="button" id="kr-nav" aria-label="contents"></button><button type="button" id="kr-aa" aria-label="settings"></button></span>
+    </div>
+    <div class="kr-load hidden" id="kr-load"></div>
+    <div class="kr-flip" id="kr-flip"></div>
+    <div class="kr-text" id="kr-text"><div class="km-flow" id="km-flow"></div></div>
+    <div class="kr-wrap"><div class="kr-pages" id="kr-pages"></div></div>
+    <div class="kr-bar hidden" id="kr-bar"><input type="range" id="kr-range" min="1" max="1" value="1" step="1"><b id="kr-pg"></b></div>
+    <span class="kr-mini-pg" id="kr-mini-pg"></span>
+  </div>
+
+  <!-- ==MS== -->
+  <!-- Soundtrack albomi: muqova + plastinka, treklar, like, yuklab olish (bot chatiga) -->
+  <div id="scr-album" class="screen hidden">
+    <div class="cup-hdr">
+      <button class="back-btn" id="ms-back"><span style="font-size:13px">‹</span> <span data-xt="back">Ortga</span></button>
+      <span class="ms-hdr-tag">OST</span>
+    </div>
+    <div class="ms-hero">
+      <div class="ms-stage" id="ms-stage">
+        <div class="ms-vinyl" id="ms-vinyl"></div><div class="ms-shine"></div>
+        <div class="ms-sleeve"><img id="ms-sleeve" alt=""></div>
+      </div>
+      <span class="ms-kick" id="ms-kick"></span>
+      <h2 class="ms-title" id="ms-title"></h2>
+      <span class="ms-meta" id="ms-meta"></span>
+      <span class="ms-lk-sum" id="ms-lk"></span>
+      <div class="ms-acts">
+        <button class="ms-play" id="ms-play" type="button"></button>
+        <button class="ms-dl" id="ms-dl" type="button"></button>
+      </div>
+      <div class="ms-buy hidden" id="ms-buy"><button class="ms-buy-b" id="ms-buy-b" type="button"></button><small id="ms-buy-s"></small></div>
+    </div>
+    <div class="ms-list" id="ms-list"></div>
+    <p class="ms-hint" id="ms-hint"></p>
+  </div>
+
+  <!-- Mini pleyer (position:fixed — .screen ichida EMAS, aks holda animatsiya uni siljitadi) -->
+  <div class="mp hidden" id="mp">
+    <i class="mp-bar"><i id="mp-prog"></i></i>
+    <button class="mp-main" id="mp-main" type="button"><img id="mp-img" alt=""><span class="mp-tx"><b id="mp-t"></b><span id="mp-a"></span></span></button>
+    <button class="mp-btn lk" id="mp-lk" type="button"></button>
+    <button class="mp-btn pp" id="mp-pp" type="button"></button>
+    <button class="mp-btn" id="mp-next" type="button"></button>
+  </div>
+  <!-- ==/MS== -->
+  <!-- Boyo'g'li pochtasi: bildirishnomalar (js/15-pochta.js) -->
+  <div id="scr-owl" class="screen hidden">
+    <div class="owl-head">
+      <button class="hub-ic" id="owl-back" type="button" aria-label="Ortga"></button>
+      <div class="hub-ttl">
+        <span class="kicker" id="owl-kick"></span>
+        <h1 id="owl-title"></h1>
+      </div>
+      <span></span>
+    </div>
+    <div class="owl-list" id="owl-list"></div>
+    <label class="owl-set">
+      <span class="owl-set-tx"><b id="owl-set-t"></b><span id="owl-set-s"></span></span>
+      <input type="checkbox" id="owl-bot" class="owl-sw">
+    </label>
+  </div>
+  <!-- Sehrli olam (web ko'rinish): 9¾ ortidagi bosh sahifa -->
+  <div id="scr-hub" class="screen hidden">
+    <div class="hub-head">
+      <button class="hub-ic" id="hub-back" type="button" aria-label="Kutubxona"></button>
+      <div class="hub-ttl">
+        <span class="kicker" id="hub-kick"></span>
+        <h1 id="hub-title"></h1>
+      </div>
+      <div class="hub-tools">
+        <button class="hub-ic owl-btn" id="hub-owl" type="button" aria-label="Boyo'g'li pochtasi"></button>
+        <button class="hub-ic hidden" id="hub-gear" type="button" aria-label="Sozlamalar"></button>
+        <button class="pm-btn" id="pm-btn2" type="button" aria-label="Profil"><span class="pm-av" id="pm-av3"></span><span class="pm-gal hidden" id="pm-gal2"><i></i><b id="pm-gal2-n"></b></span></button>
+      </div>
+    </div>
+
+    <button class="hub-me" id="hub-me" type="button">
+      <span class="hub-crest" id="hub-crest"></span>
+      <span class="hub-me-tx"><b id="hub-name"></b><span id="hub-house"></span></span>
+      <span class="hub-pts"><b id="hub-pts">0</b><span id="hub-pts-l"></span></span>
+    </button>
+
+    <button class="hub-sort hidden" id="hub-sort" type="button">
+      <span class="hub-sort-mark" id="hub-sort-mark"></span>
+      <span><b id="hub-sort-t"></b><span id="hub-sort-s"></span></span>
+    </button>
+
+    <button class="hub-cup hidden" id="hub-cup" type="button">
+      <span class="hub-cup-top"><b id="hub-cup-t"></b><span id="hub-cup-time"></span></span>
+      <span class="hub-tubes" id="hub-tubes"></span>
+    </button>
+
+    <!-- HAFTA JADVALI (egasi, 2026-10-11): qaysi kuni qanday tadbir - hubJadval() -->
+    <!-- So'rovnoma (js/09-sorov.js) -->
+    <div class="hub-sorov hidden" id="hub-sorov"></div>
+    <div class="hub-jd hidden" id="hub-jd"></div>
+    <div class="hub-grid" id="hub-grid"></div>
+
+    <button class="hub-row" id="hub-wand" type="button">
+      <span class="hub-row-ic" id="hub-wand-ic"></span>
+      <span class="hub-row-tx"><b id="hub-wand-t"></b><span id="hub-wand-s"></span></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+
+    <!-- Jonli tasma: butun Xogvartsda so'nggi saralanishlar. -->
+    <div class="feed hidden" id="cup-feed">
+      <div class="feed-kick" id="feed-kick"></div>
+      <div id="feed-list"></div>
+    </div>
+
+    <div id="hub-set" class="hub-sheet hidden">
+      <div class="hub-sheet-box">
+        <!-- Sozlamalar profil menyusiga (#pm) ko'chdi (egasi, 2026-10-04) -->
+        <button class="hub-sheet-close" type="button" id="hub-set-close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gringotts: aravachada yer ostiga tushish va xonani ochish -->
+  <div id="scr-vault" class="screen hidden">
+    <div class="hub-head">
+      <button class="hub-ic" id="gr-back" type="button"></button>
+      <div class="hub-ttl">
+        <span class="kicker" id="gr-kick"></span>
+        <h1 id="gr-title"></h1>
+      </div>
+      <span></span>
+    </div>
+    <div id="gr-stage"></div>
+  </div>
+
+  <!-- Kings Kross, 9¾ platforma va Xogvarts ekspressi -->
+  <div id="scr-train" class="screen hidden">
+    <div class="hub-head">
+      <button class="hub-ic" id="trn-back" type="button"></button>
+      <div class="hub-ttl">
+        <span class="kicker" id="trn-kick"></span>
+        <h1 id="trn-title"></h1>
+      </div>
+      <span></span>
+    </div>
+    <div id="trn-stage"></div>
+  </div>
+
+  <!-- Sehrli olam: 9¾ ortidagi xarita. Rasm butun ekranni egallaydi,
+       joylar rasm ustidagi tugmalar. -->
+  <div id="scr-world" class="screen hidden">
+    <img class="w-bg" id="w-bg" alt="">
+    <div class="w-veil"></div>
+    <div class="w-bar">
+      <button class="w-glass" id="w-left" type="button"></button>
+      <button class="w-glass" id="w-right" type="button"></button>
+    </div>
+    <div class="w-title">
+      <h2 id="w-title"></h2>
+      <span id="w-sub"></span>
+    </div>
+    <div id="w-pins"></div>
+
+    <!-- Sozlama: ilova qayerdan ochilsin -->
+    <div id="w-set" class="w-sheet hidden">
+      <div class="w-sheet-box">
+        <h3 id="w-set-title">Ilova ochilganda</h3>
+        <p id="w-set-note"></p>
+        <div class="w-seg">
+          <button type="button" id="w-set-lib"></button>
+          <button type="button" id="w-set-map"></button>
+        </div>
+        <button class="w-sheet-close" type="button" id="w-set-close">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- O'zimizning tasdiqlash oynasi (Telegram oynasi o'rniga): js/09-sehrli-olam.js testAsk -->
+  <!-- Nishon oynasi: tafsilot, yangi nishon tabrigi, boshqa odamning nishonlari -->
+  <div id="nsh" class="hpask nsh hidden" role="dialog" aria-modal="true">
+    <div class="hpask-box">
+      <button class="nsh-x hidden" id="nsh-x" type="button" aria-label="Yopish">×</button>
+      <span class="nsh-kick" id="nsh-kick"></span>
+      <div class="nsh-row" id="nsh-row"></div>
+      <b class="hpask-t" id="nsh-t"></b>
+      <p class="hpask-p" id="nsh-p"></p>
+      <button class="nsh-more hidden" id="nsh-more" type="button"></button>
+      <button class="nsh-more hidden" id="nsh-more2" type="button"></button>
+      <button class="hpask-ok nsh-ok" id="nsh-ok" type="button"></button>
+    </div>
+  </div>
+
+  <div id="hpask" class="hpask hidden" role="dialog" aria-modal="true">
+    <div class="hpask-box">
+      <span class="hpask-ic" id="hpask-ic" aria-hidden="true"></span>
+      <b class="hpask-t" id="hpask-t"></b>
+      <p class="hpask-p" id="hpask-p"></p>
+      <div class="hpask-act">
+        <button class="hpask-no" id="hpask-no" type="button"></button>
+        <button class="hpask-ok" id="hpask-ok" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="w-gate" class="wgate hidden" aria-hidden="true"><canvas id="w-gate-cv"></canvas></div>
+  <div id="tr-fog" class="tr-fog" aria-hidden="true"></div>
+
+  <!-- Xogvartsdan maktub: saralanmagan o'quvchi 9¾ ni birinchi bosganda -->
+  <div id="lt" class="lt hidden" role="dialog" aria-modal="true">
+    <div class="lt-card">
+      <span class="lt-seal" id="lt-seal"></span>
+      <span class="lt-school" id="lt-school"></span>
+      <p class="lt-hi" id="lt-hi"></p>
+      <p class="lt-body" id="lt-body"></p>
+      <div class="lt-steps" id="lt-list"></div>
+      <div class="lt-prog"><span class="lt-prog-b" id="lt-prog-b"></span></div>
+      <span class="lt-sign" id="lt-sign"></span>
+      <div class="lt-act">
+        <button class="lt-go" id="lt-go" type="button"></button>
+      </div>
+      <div class="lt-foot">
+        <button class="lt-later" id="lt-later" type="button"></button>
+        <button class="lt-share" id="lt-share" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="scr-prof" class="screen hidden">
+    <div class="cat-head">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span class="kicker" id="prof-kicker">Profil</span>
+        <h1 id="prof-heading">Sehrgar</h1>
+      </div>
+      <button class="back-btn" id="prof-back"><span style="font-size:13px">‹</span> <span id="prof-back-txt" data-xt="back">Ortga</span></button>
+    </div>
+
+    <div class="checklist" id="checklist"></div>
+
+    <div class="prof-top">
+      <span class="prof-pic" id="prof-pic"></span>
+      <span class="prof-id">
+        <span class="prof-name" id="prof-name"></span>
+        <span class="prof-tag" id="prof-tag"></span>
+      </span>
+    </div>
+
+    <div class="panel">
+      <span class="panel-label" id="stats-label">Progress</span>
+      <div id="stat-rows"></div>
+      <div class="total-row">
+        <span class="total-label" id="total-label">Jami</span>
+        <span class="total-val" id="total-val">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="scr-detail" class="screen hidden">
+    <div class="cat-head">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span class="kicker" id="det-kicker">Tayoqcha</span>
+      </div>
+      <button class="back-btn" id="det-back"><span style="font-size:13px">‹</span> <span id="det-back-txt" data-xt="back">Ortga</span></button>
+    </div>
+
+    <div class="det-hero">
+      <div class="det-art" id="det-art"></div>
+      <span class="det-title" id="det-title"></span>
+      <span class="det-spec" id="det-spec"></span>
+    </div>
+
+    <div class="famous hidden" id="det-famous">
+      <span class="wand-icon" style="width:44px;height:44px" id="det-famous-icon"></span>
+      <span class="famous-txt">
+        <small id="det-famous-lbl"></small>
+        <b id="det-famous-who"></b>
+      </span>
+    </div>
+
+    <div class="det-block">
+      <span class="det-h" id="det-h-wood"></span>
+      <p class="det-p" id="det-wood"></p>
+    </div>
+
+    <div class="det-block">
+      <span class="det-h" id="det-h-core"></span>
+      <p class="det-p" id="det-core"></p>
+    </div>
+
+    <div class="det-block hidden" id="det-b3">
+      <span class="det-h" id="det-h3"></span>
+      <p class="det-p" id="det-p3"></p>
+    </div>
+
+    <div class="det-block">
+      <span class="det-h" id="det-h-rare"></span>
+      <div class="rare-row"><span class="rare-k" id="det-rk1"></span><span class="rare-v" id="det-rv1"></span></div>
+      <div class="rare-row"><span class="rare-k" id="det-rk2"></span><span class="rare-v" id="det-rv2"></span></div>
+    </div>
+  </div>
+
+  <div id="scr-hat" class="screen hidden">
+    <div class="hat-wrap">
+      <div id="hat-km"></div>
+      <div class="hat-mark" id="hat-mark">?</div>
+      <span class="hat-top" id="hat-top"></span>
+      <span class="hat-mid" id="hat-mid"></span>
+      <span class="hat-bot" id="hat-bot"></span>
+      <button class="hat-go" id="hat-go"></button>
+    </div>
+  </div>
+
+  <div id="scr-think" class="screen hidden">
+    <div class="think-wrap">
+      <span class="think-line" id="think-line"></span>
+    </div>
+  </div>
+
+  <div id="scr-sort" class="screen hidden">
+    <div class="sort-bar" id="sort-bar"></div>
+    <div class="sort-head">
+      <span class="sort-step" id="sort-step"></span>
+      <button class="sort-back" id="sort-back"><span style="font-size:12px">‹</span> <span id="sort-back-txt" data-xt="back">Ortga</span></button>
+    </div>
+    <div class="sq-pic hidden" id="sort-pic"><img id="sort-pic-img" alt=""></div>
+    <span class="hat-say" id="hat-say"></span>
+    <h2 class="sort-q" id="sort-q"></h2>
+    <div class="sort-opts" id="sort-opts"></div>
+    <div class="react-wrap hidden" id="react-box">
+      <span class="react-line" id="react-line"></span>
+    </div>
+  </div>
+
+  <div id="scr-reveal" class="screen hidden">
+    <div class="reveal">
+      <div class="reveal-crest" id="rv-crest"></div>
+      <span class="reveal-kicker" id="rv-kicker"></span>
+      <span class="rv-place" id="rv-place"></span>
+      <span class="reveal-name" id="rv-name"></span>
+      <span class="reveal-sub hidden" id="rv-sub"></span>
+      <span class="reveal-note" id="rv-note"></span>
+      <button class="reveal-done" id="rv-done"></button>
+    </div>
+  </div>
+
+  <!-- Xogvarts kubogi: to'liq reyting ekrani -->
+  <div id="scr-cup" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="cup-back"><span style="font-size:13px">‹</span> <span id="cup-back-txt" data-xt="back">Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="cup-kick"></span><span class="cup-title" id="cup-title"></span></div>
+      <span class="kb-sp" id="cup-emblem" aria-hidden="true"></span>
+    </div>
+
+    <div class="cup-head kb-chips">
+      <span class="cup-timer"><i></i><span id="cup-timer-txt"></span></span>
+      <button class="cup-prev hidden" id="cup-prev" type="button"></button>
+    </div>
+
+    <!-- Katta zaldagi to'rtta qum soati. Bosilsa - fakultet sahifasi. -->
+    <div class="glasses" id="cup-glasses"></div>
+    <p class="cup-tap-hint" id="cup-tap-hint"></p>
+    <!-- Fakultetsizga: avval saralanish -->
+    <button class="cup-cta hidden" id="cup-cta"></button>
+
+    <!-- Fakultet ballari qayerdan kelgan: kino, imtihon, kunlik savol, shaxmat, do'stlar -->
+    <!-- Hafta sardorlari (renderSardor) -->
+    <div class="cup-card srd hidden" id="cup-srd"></div>
+    <div class="cup-card" id="cup-src"></div>
+
+    <div class="cup-you hidden" id="cup-you"></div>
+
+    <!-- Tugmalar: vazifalar, chat, shaxmat, do'stlar -->
+    <div class="cup-tiles">
+      <button class="cup-tile hidden" id="tasks-strip" style="--tc:#e8843c;--tc-rgb:232,132,60">
+        <span class="ct-top">
+          <span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8l3.5 3.5v13.5h-11.5z M15 3.5v3.5h3.5 M10 11h5.5 M10 14.5h5.5 M10 18h3"/></svg></span>
+          <span class="ct-badge"><i></i><span id="tasks-count"></span></span>
+        </span>
+        <b class="ct-t" id="tasks-kicker"></b>
+        <span class="ct-s" id="tasks-title"></span>
+      </button>
+      <button class="cup-tile hidden" id="chat-strip" style="--tc:var(--accent);--tc-rgb:var(--accent-rgb)">
+        <span class="ct-top">
+          <span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-6 4z M8 9.5h8 M8 12.5h5"/></svg></span>
+          <b id="chat-strip-n" class="chat-strip-n hidden"></b>
+        </span>
+        <b class="ct-t" id="chat-kicker"></b>
+        <span class="ct-s" id="chat-title"></span>
+      </button>
+      <button class="cup-tile hidden" id="chess-strip" style="--tc:#a57fe0;--tc-rgb:165,127,224">
+        <span class="ct-top">
+          <span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8a2.4 2.4 0 1 1 0 4.8a2.4 2.4 0 1 1 0-4.8z M9.6 10.8h4.8 M10.4 10.8l-.9 5.6h5l-.9-5.6 M7.3 20.3h9.4l-1.1-3.9H8.4z"/></svg></span>
+        </span>
+        <b class="ct-t" id="chess-kicker"></b>
+        <span class="ct-s" id="chess-title"></span>
+      </button>
+      <!-- Do'stlar reytingi: fakultetdan qat'i nazar hammaga ko'rinadi. -->
+      <button class="cup-tile" id="refs-strip" style="--tc:var(--gold);--tc-rgb:var(--gold-rgb)">
+        <span class="ct-top">
+          <span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c0-3.1 2.5-5.5 5.5-5.5s5.5 2.4 5.5 5.5 M15.8 6.2a2.6 2.6 0 1 1 0 5.2 M17 14.2c2.3.5 3.8 2.6 3.8 5"/></svg></span>
+          <span class="ct-badge hidden" id="refs-pill"><i></i><span id="refs-count"></span></span>
+        </span>
+        <b class="ct-t" id="refs-kicker"></b>
+        <span class="ct-s" id="refs-title"></span>
+      </button>
+    </div>
+
+    <!-- Fakultet zali: saralangan barcha a'zolar, faol yoki faol emas.
+         Bot hall ma'lumotini yubormasa - butunlay yashiriladi. -->
+    <div class="hall hidden" id="cup-hall">
+      <div class="hall-top">
+        <div class="hall-crest" id="hall-crest"></div>
+        <div class="hall-top-txt">
+          <div class="hall-name" id="hall-name"></div>
+          <div class="hall-sub" id="hall-sub"></div>
+        </div>
+      </div>
+      <button class="hall-about" id="hall-about" type="button"></button>
+      <div id="hall-list"></div>
+      <div class="hall-wait hidden" id="hall-wait"></div>
+    </div>
+
+    <div class="cup-card cup-rules">
+      <div class="cc-kick" id="cup-rules-kick"></div>
+      <div id="cup-rules-list"></div>
+      <button class="cup-more" id="cup-hist-btn" type="button"></button>
+    </div>
+  </div>
+
+  <!-- Kubok tarixi: har hafta g'olibi, yakuniy ballar, haftaning sehrgari -->
+  <div id="scr-cup-hist" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="hist-back"><span style="font-size:13px">‹</span> <span id="hist-back-txt">Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="hist-kick"></span><span class="cup-title" id="hist-title"></span></div>
+      <span class="kb-sp" id="hist-emblem" aria-hidden="true"></span>
+    </div>
+    <div class="cup-card" id="hist-wins"></div>
+    <div id="hist-list"></div>
+  </div>
+
+  <!-- Fakultet sahifasi: kubokdagi o'rni, ballari manbasi, asardagi odamlari -->
+  <div id="scr-house" class="screen hidden">
+    <div class="cup-hdr">
+      <button class="back-btn" id="house-back"><span style="font-size:13px">‹</span> <span id="house-back-txt">Ortga</span></button>
+    </div>
+    <div class="hh-hero" id="house-hero"></div>
+    <div class="cup-card" id="house-cup"></div>
+    <div class="cup-card" id="house-people"></div>
+    <div class="hall" id="house-members"></div>
+  </div>
+
+  <!-- Do'stlar reytingi: kim ko'proq do'st taklif qilgan + qanday ishlashi -->
+  <div id="scr-refs" class="screen hidden">
+    <div class="cup-hdr">
+      <button class="back-btn" id="refs-back"><span style="font-size:13px">‹</span> <span id="refs-back-txt" data-xt="back">Ortga</span></button>
+    </div>
+    <div class="cup-head">
+      <span class="cup-kick" id="refs-kick"></span>
+      <span class="cup-title" id="refs-head"></span>
+    </div>
+    <div class="refs-me" id="refs-me"></div>
+    <button class="cup-cta" id="refs-share"></button>
+    <button class="cup-cta" id="refs-promo" style="margin-top:8px;background:transparent;"></button>
+    <div class="hall" id="refs-board">
+      <div class="feed-kick" id="refs-top-kick"></div>
+      <div id="refs-list"></div>
+    </div>
+    <div class="refs-info" id="refs-info"></div>
+  </div>
+
+  <!-- Fakultet zali to'liq ro'yxati -->
+  <div id="scr-hall-full" class="screen hidden">
+    <div class="cup-hdr">
+      <button class="back-btn" id="hall-back"><span style="font-size:13px">‹</span> <span id="hall-back-txt" data-xt="back">Ortga</span></button>
+    </div>
+    <div class="hall" style="margin-top: 15px; margin-bottom: 30px;">
+      <div class="hall-top">
+        <div class="hall-crest" id="hall-full-crest"></div>
+        <div>
+          <div class="hall-name" id="hall-full-name"></div>
+          <div class="hall-sub" id="hall-full-sub"></div>
+        </div>
+      </div>
+      <div id="hall-full-list"></div>
+    </div>
+  </div>
+
+  <!-- Feed to'liq ro'yxati -->
+  <div id="scr-feed-full" class="screen hidden">
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="feed-back"><span style="font-size:13px">‹</span> <span id="feed-back-txt" data-xt="back">Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="feed-full-kick"></span><span class="cup-title" id="feed-full-title"></span></div>
+      <span class="kb-sp" aria-hidden="true"></span>
+    </div>
+    <div class="ff-chips" id="ff-chips"></div>
+    <div class="feed ff-box">
+      <div id="feed-full-list"></div>
+    </div>
+  </div>
+
+  <div id="scr-tasks" class="screen hidden">
+    <div class="cup-hdr">
+      <button class="back-btn" id="tasks-back"><span style="font-size:13px">‹</span> <span id="tasks-back-txt">Katalog</span></button>
+    </div>
+    <div class="hall" style="margin-top: 15px; margin-bottom: 30px;">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:15px;" id="tasks-header">Kutilayotgan vazifalar</h2>
+      <div id="tasks-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+      <div id="tasks-empty" class="hidden" style="text-align:center;color:var(--dim);margin-top:30px;">Hozircha barcha vazifalarni bajargansiz.</div>
+    </div>
+  </div>
+
+  <div id="scr-quiz" class="screen hidden">
+    <div class="cup-hdr">
+      <button class="back-btn" id="quiz-back"><span style="font-size:13px">‹</span> <span id="quiz-back-txt">Vazifalar</span></button>
+      <span class="cup-timer"><span id="quiz-progress" style="font-weight:600;font-size:13px;">1/1</span></span>
+    </div>
+    <div style="margin-top:20px;margin-bottom:30px;">
+      <h3 id="quiz-title" style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:20px;line-height:1.3;color:var(--text);"></h3>
+      <div id="quiz-options" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <div id="scr-chat" class="screen hidden">
+    <div class="cup-hdr">
+      <button class="back-btn" id="chat-back"><span style="font-size:13px">‹</span> <span id="chat-back-txt" data-xt="back">Ortga</span></button>
+      <div class="chat-head" id="chat-head">
+        <div id="chat-title-txt" class="chat-title" data-xt="chatTitle">Muloqot</div>
+        <div id="chat-sub" class="chat-sub"></div>
+      </div>
+    </div>
+    <div class="chat-tabs">
+      <button type="button" id="tab-global" class="chat-tab">Katta zal</button>
+      <button type="button" id="tab-house" class="chat-tab on">Umumiy xona</button>
+      <button type="button" id="tab-dm" class="chat-tab">Shaxsiy</button>
+    </div>
+    <div id="chat-adm" class="chat-adm hidden"></div>
+    <div class="chat-wrap">
+      <div id="chat-messages" class="chat-list"></div>
+      <div id="chat-dms" class="chat-list hidden"></div>
+      <button type="button" id="chat-down" class="chat-down hidden" aria-label="↓"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg><b id="chat-down-n" class="hidden"></b></button>
+    </div>
+    <div class="chat-foot">
+    <div id="chat-bar" class="chat-bar hidden">
+      <span id="chat-bar-ic" class="chat-bar-ic"></span>
+      <div class="chat-bar-tx"><b id="chat-bar-t"></b><span id="chat-bar-s"></span></div>
+      <button type="button" id="chat-bar-x" class="chat-bar-x" aria-label="✕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div id="chat-at" class="chat-at hidden"></div>
+    <div id="chat-banned" class="chat-banned hidden"></div>
+    <div id="chat-dmnote" class="chat-banned hidden"></div>
+    <form id="chat-form" class="chat-form" onsubmit="return false;">
+      <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Xabar yozing..." data-xt-ph="chatPh" autocomplete="off"></textarea>
+      <button type="submit" id="chat-send" class="chat-send" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </form>
+    </div>
+    <div id="chat-people" class="chat-people hidden">
+      <div class="cup-hdr">
+        <button class="back-btn" id="chat-people-back"><span style="font-size:13px">‹</span> <span data-xt="back">Ortga</span></button>
+        <div class="chat-head"><div id="chat-people-title" class="chat-title"></div><div id="chat-people-sub" class="chat-sub"></div></div>
+      </div>
+      <input id="chat-people-q" class="chat-people-q" type="search" autocomplete="off" data-xt-ph="chatSearch" placeholder="Ism bo'yicha qidirish">
+      <div id="chat-people-f" class="chat-people-f"></div>
+      <div id="chat-people-list" class="chat-people-list"></div>
+    </div>
+    <!-- Xabar haqida: kim o'qigan va kim reaksiya bosgan (chatInfo) -->
+    <div id="chat-info" class="chat-people hidden">
+      <div class="cup-hdr">
+        <button class="back-btn" id="chat-info-back"><span style="font-size:13px">‹</span> <span data-xt="back">Ortga</span></button>
+        <div class="chat-head"><div id="chat-info-title" class="chat-title"></div><div id="chat-info-sub" class="chat-sub"></div></div>
+      </div>
+      <div id="chat-info-list" class="chat-people-list"></div>
+    </div>
+  </div>
+
+  <!-- SEHRGAR SHAXMATI: HUB -->
+  <div id="scr-chess-hub" class="screen hidden">
+    <style>
+    .ch-card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+    .ch-hero{display:flex;gap:14px;align-items:center}
+    .ch-mark{flex:none;width:62px;height:62px;border-radius:16px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;position:relative;border:1px solid rgba(155,89,182,.55);box-shadow:0 6px 20px rgba(155,89,182,.28)}
+    .ch-mark i{display:block;background:#885c35}
+    .ch-mark i:nth-child(1),.ch-mark i:nth-child(4){background:#dfc7a7}
+    .ch-mark span{position:absolute;inset:9px}
+    .ch-kick{font:800 11px/1 'Manrope',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b784d1}
+    .ch-title{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.1;margin:5px 0 4px;color:var(--text)}
+    .ch-sub{color:var(--dim);font:500 13px/1.4 'Manrope',sans-serif}
+    .ch-pills{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+    .ch-pill{font:600 12px/1 'Manrope',sans-serif;padding:8px 11px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--dim)}
+    .ch-pill b{color:var(--gold);font-weight:800}
+    .ch-h{display:flex;align-items:center;gap:8px;font:800 15px/1.2 'Manrope',sans-serif;margin-bottom:6px;color:var(--text)}
+    .ch-h svg{width:18px;height:18px;color:#b784d1;flex:none}
+    .ch-note{color:var(--dim);font:500 13px/1.45 'Manrope',sans-serif;margin-bottom:14px}
+    .ch-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:14px;font:700 15px/1 'Manrope',sans-serif;cursor:pointer}
+    .ch-btn svg{width:18px;height:18px;flex:none}
+    .ch-primary{background:#9b59b6;color:#fff;border:1px solid #9b59b6}
+    .ch-ghost{background:rgba(155,89,182,.08);color:#dcbfe9;border:1px solid rgba(155,89,182,.55)}
+    .ch-or{display:flex;align-items:center;gap:10px;color:var(--dim);font:600 12px/1 'Manrope',sans-serif;margin:16px 0 10px}
+    .ch-or:before,.ch-or:after{content:"";flex:1;height:1px;background:var(--line)}
+    .ch-join{display:flex;gap:8px}
+    .ch-join input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);outline:none;font:600 14px 'Manrope',sans-serif;letter-spacing:.5px}
+    .ch-join input:focus{border-color:rgba(155,89,182,.7)}
+    .ch-join button{flex:none;background:var(--bg2);color:var(--text);border:1px solid var(--line);padding:0 16px;border-radius:12px;font:700 14px 'Manrope',sans-serif;cursor:pointer}
+    .ch-bots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+    .ch-bot{position:relative;cursor:pointer;display:block}
+    .ch-bot input{position:absolute;opacity:0;pointer-events:none}
+    .ch-bot .t{height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px 11px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-align:center;transition:border-color .15s,background .15s}
+    .ch-bot .pc{width:42px;height:42px;border-radius:12px;background:#dfc7a7;padding:5px;box-sizing:border-box}
+    .ch-bot .n{font:700 12.5px/1.25 'Manrope',sans-serif;color:var(--text)}
+    .ch-bot .lv{font:600 11px/1 'Manrope',sans-serif;color:var(--dim);display:flex;gap:3px;align-items:center;margin-top:auto}
+    .ch-bot .lv i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
+    .ch-bot .lv i.on{background:#b784d1}
+    .ch-bot .lv em{font-style:normal;margin-left:4px}
+    .ch-bot input:checked + .t{border-color:#9b59b6;background:rgba(155,89,182,.14)}
+    .ch-resume{border-color:rgba(155,89,182,.7);display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(155,89,182,.16),var(--card) 70%)}
+    .ch-resume .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.18)}
+    .ch-lbl{font:700 11px/1 'Manrope',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+    .ch-seg{display:flex;gap:6px;margin-bottom:14px}
+    .ch-seg button{flex:1;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--dim);font:700 13px/1 'Manrope',sans-serif;cursor:pointer;white-space:nowrap}
+    .ch-seg button.on{border-color:#9b59b6;background:rgba(155,89,182,.18);color:#fff}
+    .ch-themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .ch-theme{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;color:var(--dim);font:700 12px/1.2 'Manrope',sans-serif}
+    .ch-theme.on{border-color:var(--gold);background:rgba(var(--gold-rgb),.12);color:var(--gold-hi)}
+    .ch-theme .mini{position:relative;width:52px;height:52px;border-radius:9px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+    .ch-theme .mini i{display:block}
+    .ch-theme .mini span{position:absolute;inset:7px}
+    .ch-gold{background:linear-gradient(135deg,var(--gold-hi),var(--gold-2));color:var(--gold-ink);border:1px solid transparent;box-shadow:0 6px 18px rgba(var(--gold-rgb),.25)}
+    .ch-two{display:flex;gap:8px;margin-top:10px}
+    .ch-two .ch-btn{flex:1}
+    .ch-btn.sm{padding:12px 6px;font-size:13px;gap:6px;white-space:nowrap}
+    .ch-seekers{margin-top:8px;text-align:center;font:600 12px/1.4 'Manrope',sans-serif;color:var(--gold-hi)}
+    .ch-seg button .n{display:inline-block;min-width:16px;height:16px;line-height:16px;border-radius:8px;background:var(--gold);color:var(--gold-ink);font:800 10px/16px 'Manrope',sans-serif;margin-left:5px;vertical-align:1px}
+    .ch-seekp{text-align:center;padding:6px 0 2px}
+    .ch-seekp .t{font:800 15px/1.3 'Manrope',sans-serif;color:var(--text);margin-top:10px}
+    .ch-seekp .s{font:600 13px/1.3 'Manrope',sans-serif;color:var(--dim);margin:4px 0 12px;font-variant-numeric:tabular-nums}
+    .ch-seekp .hint{font:500 12.5px/1.45 'Manrope',sans-serif;color:var(--dim);margin:-4px 4px 10px}
+    .ch-orb{position:relative;width:66px;height:66px;margin:4px auto 0;display:grid;place-items:center;color:var(--gold-hi)}
+    .ch-orb i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(var(--gold-rgb),.18);border-top-color:var(--gold);border-right-color:#b784d1;animation:chspin 1.1s linear infinite}
+    .ch-orb svg{width:24px;height:24px;animation:chpulse 1.6s ease-in-out infinite}
+    @keyframes chspin{to{transform:rotate(360deg)}}
+    @keyframes chpulse{50%{opacity:.45;transform:scale(.9)}}
+    .ch-bots5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+    .ch-bots5 .t{padding:9px 2px 8px;gap:6px}
+    .ch-bots5 .pc{width:38px;height:38px}
+    .ch-bots5 .lv{margin-top:0}
+    .ch-bots5 .lv i{width:5px;height:5px}
+    .ch-botinfo{text-align:center;margin:0 0 14px;min-height:52px}
+    .ch-botinfo b{font:800 14px/1.3 'Manrope',sans-serif;color:var(--text)}
+    .ch-botinfo span{font:700 11px/1 'Manrope',sans-serif;color:#b784d1;margin-left:8px;text-transform:uppercase;letter-spacing:.6px}
+    .ch-botinfo div{font:500 12.5px/1.4 'Manrope',sans-serif;color:var(--dim);margin-top:4px}
+    /* Chatdagi shaxmat taklifi kartasi */
+    .cm-b.cm-chess{min-width:230px}
+    /* Yangi saralangan o'quvchi - fakultet chatidagi xush kelibsiz kartasi */
+    .cm.cm-join{align-items:center;margin:12px 0 10px}
+    .cm-jc{width:min(290px,86%);margin:0 auto;padding:16px 16px 14px;border-radius:18px;text-align:center;
+      background:linear-gradient(160deg,rgba(var(--jc-rgb),.20),rgba(var(--jc-rgb),.06));
+      border:1px solid rgba(var(--jc-rgb),.45);box-shadow:0 6px 22px rgba(0,0,0,.22)}
+    .cm-jc img{width:46px;height:46px;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+    .cm-jc-t{font:600 19px/1.25 'Cormorant Garamond',serif;color:var(--text)}
+    .cm-jc-t b{color:var(--jc-ac)}
+    .cm-jc-s{margin-top:5px;font-size:13px;line-height:1.4;color:var(--dim)}
+    .cm-jc-w{margin-top:12px;padding:8px 16px;border-radius:12px;border:1px solid rgba(var(--jc-rgb),.55);background:rgba(var(--jc-rgb),.16);color:var(--text);font:600 13px 'Manrope',sans-serif;cursor:pointer}
+    .cm-jc .cm-rx{justify-content:center;margin-top:10px}
+    .cm-jc-h{margin-top:8px;font-size:11px;color:var(--dim)}
+    .cmc{padding:2px 0 4px}
+    .cmc-h{display:flex;align-items:center;gap:10px}
+    .cmc-ic{flex:none;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#d3cab8 50%,#5d626b 50%);padding:4px;box-sizing:border-box;border:1px solid rgba(var(--gold-rgb),.7)}
+    .cmc-h b{display:block;font:800 13.5px/1.2 'Manrope',sans-serif}
+    .cmc-h span{display:block;font:600 11.5px/1.3 'Manrope',sans-serif;opacity:.75;margin-top:2px}
+    .cmc-s{font:500 13px/1.4 'Manrope',sans-serif;margin:8px 0 2px}
+    .cmc-b{display:block;width:100%;margin-top:8px;padding:9px 10px;border-radius:10px;border:1px solid rgba(155,89,182,.6);background:rgba(155,89,182,.18);color:inherit;font:800 13px/1 'Manrope',sans-serif;cursor:pointer}
+    .cmc-b.gold{background:linear-gradient(135deg,var(--gold-hi),var(--gold-2));color:var(--gold-ink);border-color:transparent}
+    .ch-rate{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;color:var(--text);
+      background:linear-gradient(135deg,rgba(var(--gold-rgb),.12),var(--card) 65%);border-color:rgba(var(--gold-rgb),.35)}
+    .ch-rate-pc{flex:none;width:52px;height:52px;border-radius:14px;background:#d3cab8;padding:6px;box-sizing:border-box;border:1px solid rgba(var(--gold-rgb),.7);box-shadow:0 4px 14px rgba(var(--gold-rgb),.2)}
+    .ch-rate-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+    .ch-rate-m .lbl{font:700 11px/1 'Manrope',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--dim)}
+    .ch-rate-m .num b{font:800 26px/1 'Manrope',sans-serif;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+    .ch-rate-m .num em{font:700 13px/1 'Manrope',sans-serif;font-style:normal;color:var(--gold);margin-left:8px}
+    .ch-rate-m .sub{font:500 12px/1.3 'Manrope',sans-serif;color:var(--dim)}
+    .ch-rate-go{flex:none;font:700 13px/1 'Manrope',sans-serif;color:#dcbfe9}
+    .ch-bot .t{position:relative}
+    .ch-bot .won{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center}
+    .ch-bot .won svg{width:10px;height:10px;stroke-width:3}
+    /* REYTING EKRANI */
+    .cs-prof{display:flex;gap:14px;align-items:center}
+    .cs-prof .pc{flex:none;width:64px;height:64px;border-radius:16px;background:#d3cab8;padding:7px;box-sizing:border-box;border:1px solid rgba(var(--gold-rgb),.75);box-shadow:0 6px 20px rgba(var(--gold-rgb),.22)}
+    .cs-prof .r{font:800 32px/1 'Manrope',sans-serif;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+    .cs-prof .t{font:700 13px/1.3 'Manrope',sans-serif;color:var(--gold);margin-top:4px}
+    .cs-prof .s{font:500 12px/1.4 'Manrope',sans-serif;color:var(--dim);margin-top:2px}
+    .cs-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+    .cs-stats div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center}
+    .cs-stats b{display:block;font:800 16px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums}
+    .cs-stats span{display:block;font:600 10.5px/1 'Manrope',sans-serif;color:var(--dim);margin-top:5px;text-transform:uppercase;letter-spacing:.5px}
+    .cs-spark{margin-top:12px;height:54px}
+    .cs-spark svg{width:100%;height:100%;display:block}
+    .cs-tabs{margin-top:14px}
+    .cs-row{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:left;cursor:pointer;font:600 13.5px/1.3 'Manrope',sans-serif}
+    .cs-row:last-child{border-bottom:none}
+    .ch-last{padding:14px 6px 8px}
+    .ch-last-h{display:flex;align-items:center;justify-content:space-between;padding:0 10px 6px}
+    .ch-last-h b{font:800 10.5px/1 'Manrope',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+    .ch-last-h button{border:none;background:transparent;color:var(--gold);font:700 12.5px/1 'Manrope',sans-serif;cursor:pointer;padding:6px 0 6px 10px}
+    .ch-last-n{margin:6px 10px 4px;font:500 11.5px/1.4 'Manrope',sans-serif;color:var(--dim)}
+    .cs-row.me{background:rgba(var(--gold-rgb),.10)}
+    .cs-row .rk{flex:none;width:24px;font:800 13px/1 'Manrope',sans-serif;color:var(--dim);text-align:center}
+    .cs-row .rk.top{color:var(--gold-hi)}
+    .cs-row .av{flex:none;width:30px;height:30px;display:grid;place-items:center}
+    .cs-row .av img{width:26px;height:26px;object-fit:contain}
+    .cs-row .nm{flex:1;min-width:0}
+    .cs-row .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+    .cs-row .nm span{display:block;font:500 11.5px/1.3 'Manrope',sans-serif;color:var(--dim);margin-top:2px}
+    .cs-row .pc{flex:none;width:22px;height:22px}
+    .cs-row .rt{flex:none;font:800 15px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+    .cs-row .res{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:800 12px/1 'Manrope',sans-serif}
+    .cs-row .res.win{background:rgba(46,204,113,.18);color:#5fd98f}
+    .cs-row .res.loss{background:rgba(231,76,60,.18);color:#ff8a7a}
+    .cs-row .res.draw{background:rgba(207,214,224,.14);color:#dfe5ee}
+    .cs-row .dl{flex:none;font:800 13px/1 'Manrope',sans-serif;min-width:34px;text-align:right}
+    .cs-row .dl.up{color:#5fd98f}.cs-row .dl.dn{color:#ff8a7a}
+    .cs-list{padding:4px 0}
+    .cs-empty{padding:22px 10px;text-align:center;color:var(--dim);font:500 13px/1.5 'Manrope',sans-serif}
+    .cs-lad .pc{width:34px;height:34px;border-radius:10px;background:#d3cab8;padding:3px;box-sizing:border-box}
+    .cs-badge{flex:none;font:800 11px/1 'Manrope',sans-serif;padding:6px 8px;border-radius:999px;background:var(--bg2);color:var(--dim);border:1px solid var(--line)}
+    .cs-badge.won{background:linear-gradient(135deg,var(--gold-hi),var(--gold-2));color:var(--gold-ink);border-color:transparent}
+    .cs-sheet{position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+    .cs-sheet .box{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px 26px;box-sizing:border-box}
+    .ch-rules{color:var(--dim);font:500 12px/1.55 'Manrope',sans-serif;margin:14px 4px 30px}
+    </style>
+    <div class="cup-hdr kb-hdr">
+      <button class="back-btn" id="chess-hub-back"><span style="font-size:13px">‹</span> <span id="chess-hub-back-txt" data-xt="back">Ortga</span></button>
+      <div class="kb-ttl"><span class="cup-kick" id="sht-kick"></span><span class="cup-title" id="sht-ttl"></span></div>
+      <span class="kb-sp"><button class="du-info-t" id="sht-info-b" type="button" aria-label="Info">i</button></span>
+    </div>
+    <!-- YAGONA QOLIP (egasi, 2026-10-15; js/09-turnir-qolip.js): karta -> davom etayotgan o'yin -> to'r -> g'oliblar -> mashq -> qoida -> taxta -> yozilganlar -->
+    <div id="sht-hero"></div>
+    <!-- DAVOM ETAYOTGAN O'YIN -->
+    <div id="chess-resume" class="ch-card ch-resume hidden">
+      <span class="dot"></span>
+      <div style="flex: 1; min-width: 0;">
+        <div id="chess-resume-head" style="font: 800 14px/1.2 'Manrope',sans-serif;"></div>
+        <div id="chess-resume-sub" style="color: var(--dim); font: 500 12px/1.3 'Manrope',sans-serif; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></div>
+      </div>
+      <button id="chess-resume-cancel" class="hidden" style="background: transparent; color: var(--dim); border: 1px solid var(--line); padding: 9px 12px; border-radius: 10px; font: 700 13px 'Manrope',sans-serif; cursor: pointer;" data-xt="abortBtn">Bekor qilish</button>
+      <button id="chess-resume-go" style="background: #9b59b6; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font: 700 13px 'Manrope',sans-serif; cursor: pointer;" data-xt="resumeBtn">Qaytish</button>
+    </div>
+
+    <div class="du-plan du-tor-k" id="sht-cup"></div>
+    <div id="sht-golib"></div>
+    <div id="sht-mashq"></div>
+    <div id="sht-qoida"></div>
+    <div id="sht-haqida"></div>
+    <div id="sht-yozl"></div>
+    <!-- SARLAVHA (yashirin: o'rnida turnir kartasi) -->
+    <div class="ch-card sht-yoq">
+      <div class="ch-hero">
+        <div class="ch-mark" id="ch-mark"><i></i><i></i><i></i><i></i><span id="ch-mark-piece"></span></div>
+        <div style="min-width:0">
+          <div class="ch-kick" data-xt="hubKicker">Jonli o'yin</div>
+          <div class="ch-title" data-xt="chessHero">Sehrgarlar shaxmat jangi</div>
+          <div class="ch-sub" data-xt="hubSub">Raqibni yenging — fakultetingizga ball olib keling.</div>
+        </div>
+      </div>
+      <div class="ch-pills">
+        <span class="ch-pill" id="ch-pill-win"></span>
+        <span class="ch-pill" id="ch-pill-draw"></span>
+        <span class="ch-pill hidden" id="ch-pill-season"></span>
+      </div>
+    </div>
+
+    <!-- REYTING -->
+    <button id="ch-rate" class="ch-card ch-rate sht-yoq" type="button">
+      <span class="ch-rate-pc" id="ch-rate-piece"></span>
+      <span class="ch-rate-m">
+        <span class="lbl" data-xt="myRating">Sizning reytingingiz</span>
+        <span class="num"><b id="ch-rate-num">1200</b><em id="ch-rate-title"></em></span>
+        <span class="sub" id="ch-rate-sub"></span>
+      </span>
+      <span class="ch-rate-go"><span data-xt="ratingsBtn">Jadval</span> ›</span>
+    </button>
+    <!-- SO'NGGI O'YINLAR: tarix shu yerda ham ko'rinadi (egasi, 2026-10-10) - qator bosilsa o'yin yurishma-yurish ochiladi -->
+    <div id="ch-last" class="ch-card ch-last hidden">
+      <div class="ch-last-h"><b data-xt="lastGames">So'nggi o'yinlar</b><button type="button" id="ch-last-all" data-xt="allGames">Hammasi</button></div>
+      <div id="ch-last-list"></div>
+      <p class="ch-last-n" data-xt="lastNote"></p>
+    </div>
+
+    <!-- TAXTA USLUBI -->
+    <div class="ch-card hidden" id="ch-tema-k">
+      <div class="ch-h"><span class="ch-ic" data-ic="wand"></span><span data-xt="themeTitle">Sehrli taxta</span></div>
+      <div class="ch-note" data-xt="themeNote">Taxta va donalar ko'rinishini tanlang.</div>
+      <div class="ch-themes" id="ch-themes">
+        <button class="ch-theme" data-v="stone" type="button"><span class="mini"><i></i><i></i><i></i><i></i><span></span></span><span data-xt="thStone">Sehrli tosh</span></button>
+        <button class="ch-theme" data-v="house" type="button"><span class="mini"><i></i><i></i><i></i><i></i><span></span></span><span data-xt="thHouse">Fakultet</span></button>
+        <button class="ch-theme" data-v="classic" type="button"><span class="mini"><i></i><i></i><i></i><i></i><span></span></span><span data-xt="thClassic">Klassik</span></button>
+      </div>
+    </div>
+
+    <div class="ch-rules hidden" data-xt="rulesText">Birinchi yurish uchun 60 soniya beriladi. Ilovadan chiqsangiz ham o'yin davom etadi va soatingiz yuradi. Mavsumda 5 ta o'yin ballanadi.</div>
+    <!-- MASHQ OYNASI: katak bosilganda pastdan chiqadi (bot / tasodifiy raqib / kod / do'st) - ishga tushganda body ga ko'chiriladi -->
+    <div id="ch-sh" class="du-info ch-sh hidden"><div class="du-info-p"><div class="du-info-h"><b id="ch-sh-t"></b><button type="button" id="ch-sh-x">×</button></div><div class="du-info-b ch-sh-b">
+    <!-- JONLI JANG: tasodifiy raqib, do'st, chat, kod -->
+    <div class="ch-card" id="ch-pvp-k">
+      <div class="ch-h"><span class="ch-ic" data-ic="swords"></span><span data-xt="pvpTitle2">Jonli jang</span></div>
+      <div class="ch-note" data-xt="pvpNote2">Tasodifiy raqib toping yoki do'stingizni chaqiring — g'alaba fakultetingizga ball keltiradi.</div>
+      <div class="ch-lbl" data-xt="timeLbl">Vaqt</div>
+      <div class="ch-seg" id="ch-time"><button data-v="60+0"></button><button data-v="180+2"></button><button data-v="300+0"></button><button data-v="600+0"></button></div>
+      <div id="ch-pvp-actions">
+        <button id="btn-seek" class="ch-btn ch-gold"><span class="ch-ic" data-ic="search"></span><span data-xt="seekBtn">Raqib topish</span></button>
+        <div id="ch-seekers" class="ch-seekers hidden"></div>
+        <div class="ch-two">
+          <button id="btn-create-pvp-game" class="ch-btn ch-primary sm"><span class="ch-ic" data-ic="send"></span><span data-xt="inviteBtn2">Do'stni chaqirish</span></button>
+          <button id="btn-announce" class="ch-btn ch-ghost sm"><span class="ch-ic" data-ic="chat"></span><span data-xt="announceBtn">Chatga e'lon</span></button>
+        </div>
+        <div id="ch-announce" class="ch-two hidden" style="margin-top:8px">
+          <button id="btn-announce-house" class="ch-btn ch-ghost sm" data-xt="toHouseChat">Fakultet chatiga</button>
+          <button id="btn-announce-global" class="ch-btn ch-ghost sm" data-xt="toGreatHall">Katta zalga</button>
+        </div>
+      </div>
+      <div id="ch-seek-panel" class="ch-seekp hidden">
+        <div class="ch-orb"><i></i><span class="ch-ic" data-ic="search"></span></div>
+        <div class="t" data-xt="seeking">Raqib qidirilmoqda…</div>
+        <div class="s" id="ch-seek-sub"></div>
+        <div id="ch-seek-hint" class="hint hidden" data-xt="seekHint">Hozircha shu vaqtda hech kim qidirmayapti. Chatga e'lon qiling yoki bot bilan mashq qiling — qidiruv davom etadi.</div>
+        <div id="ch-seek-more" class="ch-two hidden" style="margin-bottom:8px">
+          <button id="btn-seek-announce" class="ch-btn ch-ghost sm" data-xt="toGreatHall">Katta zalga</button>
+          <button id="btn-seek-bot" class="ch-btn ch-ghost sm" data-xt="playBot">Bot bilan</button>
+        </div>
+        <button id="btn-seek-cancel" class="ch-btn ch-ghost sm" data-xt="abortBtn">Bekor qilish</button>
+      </div>
+      <div class="ch-or"><span data-xt="orCode">yoki kod bilan qo'shiling</span></div>
+      <div class="ch-join">
+        <input type="text" id="input-join-code" placeholder="9a3f2b1c" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="btn-join-pvp-game" data-xt="join">Ulanish</button>
+      </div>
+    </div>
+
+    <!-- BOT BILAN MASHG'ULOT: beshta sehrgar -->
+    <div class="ch-card" id="ch-bot-k">
+      <div class="ch-h"><span class="ch-ic" data-ic="bot"></span><span data-xt="botTitle">Mashg'ulot: bot bilan</span></div>
+      <div class="ch-note" data-xt="botNote">Ball berilmaydi — qo'lni charxlash uchun.</div>
+      <div class="ch-bots5">
+        <label class="ch-bot"><input type="radio" name="chess-bot-diff" value="novice"><span class="t"><span class="pc" data-piece="p"></span><span class="lv" data-lv="1"></span></span></label>
+        <label class="ch-bot"><input type="radio" name="chess-bot-diff" value="easy" checked><span class="t"><span class="pc" data-piece="n"></span><span class="lv" data-lv="2"></span></span></label>
+        <label class="ch-bot"><input type="radio" name="chess-bot-diff" value="med"><span class="t"><span class="pc" data-piece="r"></span><span class="lv" data-lv="3"></span></span></label>
+        <label class="ch-bot"><input type="radio" name="chess-bot-diff" value="hard"><span class="t"><span class="pc" data-piece="q"></span><span class="lv" data-lv="4"></span></span></label>
+        <label class="ch-bot"><input type="radio" name="chess-bot-diff" value="master"><span class="t"><span class="pc" data-piece="k"></span><span class="lv" data-lv="5"></span></span></label>
+      </div>
+      <div class="ch-botinfo"><b id="ch-bot-name"></b><span id="ch-bot-level"></span><div id="ch-bot-tag"></div></div>
+      <div class="ch-lbl" data-xt="colorLbl">Rangingiz</div>
+      <div class="ch-seg" id="ch-color"><button data-v="w"></button><button data-v="r"></button><button data-v="b"></button></div>
+      <button id="btn-start-bot-game" class="ch-btn ch-ghost"><span class="ch-ic" data-ic="play"></span><span data-xt="startBot2">Bot bilan boshlash</span></button>
+    </div>
+
+    </div></div></div>
+  </div>
+
+
+  <!-- SEHRGAR SHAXMATI: REYTING, TARIX, ZINAPOYA -->
+  <div id="scr-chess-stats" class="screen hidden">
+    <div class="cup-hdr">
+      <button class="back-btn" id="chess-stats-back"><span style="font-size:13px">‹</span> <span data-xt="back">Ortga</span></button>
+      <div style="margin: 0 auto; padding-right: 48px; font-weight: 600; font-size: 16px; color: var(--gold-hi);" data-xt="statsTitle">Shaxmat reytingi</div>
+    </div>
+    <div class="ch-card">
+      <div class="cs-prof">
+        <span class="pc" id="cs-piece"></span>
+        <div style="min-width:0">
+          <div class="r" id="cs-rating">1200</div>
+          <div class="t" id="cs-title"></div>
+          <div class="s" id="cs-sub"></div>
+        </div>
+      </div>
+      <div class="cs-stats">
+        <div><b id="cs-games">0</b><span data-xt="statGames">O'yin</span></div>
+        <div><b id="cs-wins" style="color:#5fd98f">0</b><span data-xt="statWins">G'alaba</span></div>
+        <div><b id="cs-draws" style="color:#f3d58f">0</b><span data-xt="statDraws">Durang</span></div>
+        <div><b id="cs-losses" style="color:#ff8a7a">0</b><span data-xt="statLosses">Mag'lubiyat</span></div>
+      </div>
+      <div class="cs-spark" id="cs-spark"></div>
+    </div>
+    <div class="ch-seg cs-tabs" id="cs-tabs"><button data-v="top" data-xt="tabTop">Jadval</button><button data-v="hist" data-xt="tabHist">Tarix</button><button data-v="lad" data-xt="tabLadder">Zinapoya</button></div>
+    <div class="ch-card" style="padding:6px 4px">
+      <div id="cs-top-filter" class="ch-seg" style="margin:8px 10px 6px"><button data-v="all" data-xt="filterAll">Hammasi</button><button data-v="house" data-xt="filterHouse">Fakultetim</button></div>
+      <div id="cs-list" class="cs-list"></div>
+    </div>
+    <div class="ch-rules" id="cs-note" data-xt="ratingNote">Reyting faqat jonli o'yinlarda o'zgaradi: kuchliroq raqibni yengsangiz ko'proq qo'shiladi. Hamma 1200 dan boshlaydi.</div>
+  </div>
+  <!-- SEHRGAR SHAXMATI: GAMEPLAY -->
+  <div id="scr-chess-game" class="screen hidden" style="padding-bottom: 30px;">
+    <style>
+    #scr-chess-game{background:radial-gradient(ellipse 90% 45% at 50% 42%, rgba(var(--gold-rgb),.10), transparent 70%)}
+    .cg-hdr{display:flex;align-items:center;gap:8px}
+    .cg-hdr .cg-badge{flex:1;text-align:center;font:700 14px/1.2 'Manrope',sans-serif;color:#f1c40f;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .cg-icbtn{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--dim);display:grid;place-items:center;cursor:pointer;padding:0}
+    .cg-icbtn svg{width:18px;height:18px}
+    .cg-icbtn.off{opacity:.55}
+    .cg-player{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+    .cg-av{width:38px;height:38px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;flex:none;overflow:hidden}
+    .cg-name{font:700 14px/1.2 'Manrope',sans-serif;display:flex;align-items:center;gap:8px;min-width:0}
+    .cg-name > span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .cg-sub{font:500 12px/1.3 'Manrope',sans-serif;color:var(--dim);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .cg-caps{display:inline-flex;align-items:center;gap:0}
+    .cg-caps i{display:block;width:15px;height:15px;margin-right:-4px}
+    .cg-caps i.gap{margin-right:3px}
+    .cg-caps b{font:800 11px/1 'Manrope',sans-serif;color:var(--dim);margin-left:8px}
+    .cg-clock{flex:none;font:800 20px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.5px;padding:8px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);color:var(--dim);min-width:74px;text-align:center;transition:box-shadow .2s,border-color .2s}
+    .cg-clock.on{border-color:rgba(var(--gold-rgb),.75);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.14),0 0 18px rgba(var(--gold-rgb),.22)}
+    .cg-clock.low{border-color:#e74c3c;box-shadow:0 0 0 3px rgba(231,76,60,.16)}
+    .cg-moves{display:flex;align-items:center;gap:6px;margin-top:10px}
+    .cg-moves .strip{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-overflow-scrolling:touch}
+    .cg-moves .strip::-webkit-scrollbar{display:none}
+    .cg-moves .nav{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--dim);display:grid;place-items:center;cursor:pointer;padding:0}
+    .cg-moves .nav svg{width:16px;height:16px}
+    .cg-mv{flex:none;display:inline-flex;align-items:center;gap:1px;font:600 13px/1 'Manrope',sans-serif;color:var(--text);padding:6px 7px;border-radius:8px;cursor:pointer;white-space:nowrap}
+    .cg-mv .num{color:var(--dim);font-weight:600;margin-right:4px}
+    .cg-mv i{display:inline-block;width:14px;height:14px;vertical-align:-2px}
+    .cg-mv.cur{background:rgba(var(--gold-rgb),.2);color:var(--gold-hi)}
+    .cg-mv-empty{font:500 12px/1 'Manrope',sans-serif;color:var(--dim);padding:6px 4px}
+    #chess-frame{margin:10px auto 0;width:100%;max-width:400px;aspect-ratio:1;position:relative;border-radius:12px;box-sizing:border-box}
+    #chess-frame.chf-gold{padding:5px;background:linear-gradient(135deg,#eef2f7,#7d8796 40%,#cfd6e0 60%,#5f6876);box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 44px rgba(217,167,74,.22)}
+    #chess-frame.chf-wood{padding:4px;background:#2d1808;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+    #chess-frame.browsing{box-shadow:0 0 0 3px rgba(91,143,217,.7),0 14px 34px rgba(0,0,0,.65)}
+    #chess-board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;border-radius:8px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+    .csq{position:relative;display:flex;align-items:center;justify-content:center}
+    .csq .hl{position:absolute;inset:0;background:rgba(236,190,90,.42)}
+    .csq .sel{position:absolute;inset:0;background:rgba(255,226,120,.55)}
+    .csq .chk{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,60,40,.95) 0%,rgba(231,76,60,.55) 45%,transparent 75%)}
+    .csq .co{position:absolute;font:600 10px/1 'Manrope',sans-serif;pointer-events:none;opacity:.9}
+    .csq .co.rk{left:3px;top:3px}
+    .csq .co.fl{right:3px;bottom:2px}
+    .csq .pc{position:relative;width:88%;height:88%;pointer-events:none;will-change:transform}
+    .csq .pc.lift{opacity:.28}
+    .csq .dot{position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(217,167,74,.85);box-shadow:0 0 10px rgba(255,214,120,.7)}
+    .csq .ring{position:absolute;inset:3px;border-radius:50%;border:4px solid rgba(217,167,74,.85);box-shadow:0 0 10px rgba(255,214,120,.55)}
+    .chf-wood .csq .dot{background:rgba(46,204,113,.75);box-shadow:none}
+    .chf-wood .csq .ring{border-color:rgba(46,204,113,.75);box-shadow:none}
+    #chess-fx{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:30}
+    .cg-ghost{position:fixed;z-index:2000;pointer-events:none;transform:translate(-50%,-58%) scale(1.18);filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+    .cg-row{display:flex;gap:10px;margin-top:12px}
+    .cg-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:700 14px/1 'Manrope',sans-serif;cursor:pointer}
+    .cg-btn svg{width:17px;height:17px;flex:none}
+    .cg-btn.red{color:#e8776b}
+    .cg-btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:var(--gold-ink);border-color:transparent}
+    .cg-btn:disabled{opacity:.5}
+    #chess-board-overlay{position:absolute;inset:0;background:rgba(6,8,12,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;padding:20px;text-align:center;border-radius:10px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+    #chess-board-overlay .ov-btns{display:flex;flex-direction:column;gap:8px;width:100%;max-width:230px}
+    #chess-board-overlay button{border:none;padding:11px 18px;border-radius:11px;font:700 14px 'Manrope',sans-serif;cursor:pointer}
+    </style>
+
+    <div class="cup-hdr cg-hdr">
+      <button class="back-btn" id="chess-game-back"><span style="font-size:13px">‹</span> <span id="chess-game-back-txt" data-xt="exit">Chiqish</span></button>
+      <div id="chess-status-badge" class="cg-badge">Sizning navbatingiz</div>
+      <button id="chess-sound-btn" class="cg-icbtn" type="button" aria-label="sound"></button>
+    </div>
+
+    <!-- RAQIB -->
+    <div class="cg-player">
+      <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+        <div id="chess-opp-avatar" class="cg-av">⚔️</div>
+        <div style="min-width: 0;">
+          <div class="cg-name">
+            <span id="chess-opp-name">Ron Uizli</span>
+            <button id="chess-invite-btn" class="hidden" style="flex:none; padding: 3px 9px; border-radius: 7px; background: #9b59b6; color: #fff; font: 700 11px 'Manrope',sans-serif; border: none; cursor: pointer;" data-xt="share">Ulashish</button>
+          </div>
+          <div class="cg-sub"><span id="chess-opp-sub">Qora donalar</span><span id="chess-opp-caps" class="cg-caps"></span></div>
+        </div>
+      </div>
+      <div id="chess-opp-clock" class="cg-clock">05:00</div>
+    </div>
+
+    <!-- TAXTA -->
+    <div id="chess-frame" class="chf-gold">
+      <div id="chess-board"></div>
+      <div id="chess-fx"></div>
+      <div id="chess-board-overlay" class="hidden">
+        <div id="chess-overlay-icon" style="font-size: 46px; margin-bottom: 8px;">🏆</div>
+        <div id="chess-overlay-title" style="font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 1; color: #fff; margin-bottom: 8px;">G'alaba!</div>
+        <div id="chess-overlay-desc" style="font: 500 14px/1.45 'Manrope',sans-serif; color: #cfd5de; margin-bottom: 16px;"></div>
+        <div class="ov-btns">
+          <button id="btn-chess-overlay-again" class="hidden" style="background: linear-gradient(135deg,var(--gold),var(--gold-2)); color: var(--gold-ink);" data-xt="playAgain">Yana o'ynash</button>
+          <button id="btn-chess-overlay-ok" style="background: #9b59b6; color: #fff;" data-xt="cont">Davom etish</button>
+          <button id="btn-chess-overlay-view" style="background: rgba(255,255,255,.08); color: #e6e9ee;" data-xt="viewBoard">Taxtani ko'rish</button>
+        </div>
+      </div>
+      <div id="chess-promo" class="hidden" style="position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; z-index: 40; border-radius: 10px;">
+        <div style="color: #fff; font: 700 14px 'Manrope',sans-serif;" data-xt="promoTitle">Piyoda qaysi donaga aylansin?</div>
+        <div id="chess-promo-row" style="display: flex; gap: 8px;"></div>
+      </div>
+    </div>
+
+    <!-- YURISHLAR -->
+    <div class="cg-moves">
+      <button id="chess-mv-prev" class="nav" type="button" aria-label="prev"></button>
+      <div id="chess-moves" class="strip"></div>
+      <button id="chess-mv-next" class="nav" type="button" aria-label="next"></button>
+    </div>
+
+    <!-- MEN -->
+    <div class="cg-player">
+      <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+        <div id="chess-my-avatar" class="cg-av">🧙</div>
+        <div style="min-width: 0;">
+          <div class="cg-name"><span id="chess-my-name">Siz</span></div>
+          <div class="cg-sub"><span id="chess-my-sub">Oq donalar</span><span id="chess-my-caps" class="cg-caps"></span></div>
+        </div>
+      </div>
+      <div id="chess-my-clock" class="cg-clock">05:00</div>
+    </div>
+
+    <!-- DURANG TAKLIFI (raqibdan) -->
+    <div id="chess-offer" class="hidden" style="margin-top: 12px; background: var(--card); border: 1px solid #f1c40f; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 8px;">
+      <div style="flex: 1; font: 700 13px/1.3 'Manrope',sans-serif;" data-xt="drawIn">Raqib durang taklif qilmoqda</div>
+      <button id="chess-offer-no" style="background: transparent; color: var(--dim); border: 1px solid var(--line); padding: 8px 12px; border-radius: 10px; font: 700 13px 'Manrope',sans-serif; cursor: pointer;" data-xt="decline">Rad etish</button>
+      <button id="chess-offer-yes" style="background: #f1c40f; color: #1a1a1a; border: none; padding: 8px 12px; border-radius: 10px; font: 800 13px 'Manrope',sans-serif; cursor: pointer;" data-xt="accept">Qabul qilish</button>
+    </div>
+
+    <!-- O'YIN BOSHQARUVI -->
+    <div id="chess-controls" class="cg-row">
+      <button id="btn-chess-draw" class="cg-btn hidden" type="button"><span class="cg-ic" data-ic="half"></span><span id="btn-chess-draw-tx">Durang taklifi</span></button>
+      <button id="btn-chess-resign" class="cg-btn red" type="button"><span class="cg-ic" data-ic="flag"></span><span id="btn-chess-resign-tx">Taslim bo'lish</span></button>
+    </div>
+    <div id="chess-end-row" class="cg-row hidden">
+      <button id="btn-chess-again" class="cg-btn gold hidden" type="button"><span class="cg-ic" data-ic="again"></span><span data-xt="playAgain">Yana o'ynash</span></button>
+      <button id="btn-chess-leave" class="cg-btn" type="button"><span data-xt="toHub">Shaxmat bo'limiga</span></button>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/01-asos.js?v=2e4e3de9"></script>
+<script src="js/02-saqlash-kubok.js?v=1cca60f3"></script>
+<script src="js/03-dostlar.js?v=e52fbfb8"></script>
+<script src="js/04-kubok-oyna.js?v=7d457092"></script>
+<script src="js/05-umumiy.js?v=6393a4d6"></script>
+<script src="js/05-dizayn.js?v=b8014a57"></script>
+<script src="js/06-soundtrack.js?v=46a66929"></script>
+<script src="js/07-pleyer.js?v=c60fa49e"></script>
+<script src="js/07-kutubxona.js?v=76687abf"></script>
+<script src="js/07-serial.js?v=21013e75"></script>
+<script src="js/07-kutubxona-film.js?v=ffacdb68"></script>
+<script src="js/07-kitob-epub.js?v=a204f6af"></script>
+<script src="js/07-kitoblar.js?v=06a07af9"></script>
+<script src="js/07-kitob-matn.js?v=f838df33"></script>
+<script src="js/07-odam.js?v=80456dd6"></script>
+<script src="js/08-saralash.js?v=8e746ca8"></script>
+<script src="js/09-sehrli-olam.js?v=9294309f"></script>
+<script src="js/09-darslar.js?v=62e7c2cb"></script>
+<script src="js/09-issiqxona.js?v=f55af40d"></script>
+<script src="js/09-duel.js?v=9ba7f887"></script>
+<script src="js/09-viktorina.js?v=6ebd0d08"></script>
+<script src="js/09-poyga.js?v=b85c504c"></script>
+<script src="js/09-toshchalar.js?v=a82fd2b2"></script>
+<script src="js/09-mjang.js?v=e7f9b354"></script>
+<script src="js/09-oyin-taklif.js?v=2746db97"></script>
+<script src="js/09-turnir-qolip.js?v=830ebb86"></script>
+<script src="js/09-kubok-marosim.js?v=2c90cc97"></script>
+<script src="js/09-dokon.js?v=06b917e8"></script>
+<script src="js/09-sorov.js?v=56de87c5"></script>
+<script src="js/09-anketa.js?v=8761dbef"></script>
+<script src="js/09-boost.js?v=36ca31f1"></script>
+<script src="js/09-xona-qolip.js?v=d9bd8183"></script>
+<script src="js/09-goya.js?v=e97bd2d6"></script>
+<script src="js/09-gazeta-olam.js?v=bd7408c6"></script>
+<script src="js/09-gazeta.js?v=e7ecf6b4"></script>
+<script src="js/09-yoriqnoma.js?v=eaefc76e"></script>
+<script src="js/09-yol-havola.js?v=fd6bf244"></script>
+<script src="js/09-yoriqnoma-kutubxona.js?v=33a7375f"></script>
+<script src="js/09-yoriqnoma-fanlar.js?v=547362d3"></script>
+<script src="js/09-xarid.js?v=1d3d6378"></script>
+<script src="js/09-galleon.js?v=13ca25e2"></script>
+<script src="js/10-matnlar-chat-shaxmat.js?v=3af18e02"></script>
+<script src="js/11-chat.js?v=9b2c0f7e"></script>
+<script src="js/12-shaxmat.js?v=a0846092"></script>
+<script src="js/12-shaxmat-turnir.js?v=56f5998f"></script>
+<script src="js/13-orqaga.js?v=abc648d6"></script>
+<script src="js/14-ishga-tushirish.js?v=86c1c741"></script>
+<script src="js/15-pochta.js?v=121045a4"></script>
+
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="hpIvory" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#eee4cf"/><stop offset="1" stop-color="#c9ba98"/></linearGradient>
+      <linearGradient id="hpObsidian" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#4c4c5a"/><stop offset=".5" stop-color="#24242d"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
+    </defs>
+  </svg>
+  <div class="notes" id="notes"></div>
+</body>
+</html>
