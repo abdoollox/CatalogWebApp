@@ -211,7 +211,7 @@
     else if (ich && d && d.tasks) {
       hol2.push(d.opened ? { t: x.h2o + (d.streak > 0 ? " · " + x.h2s(d.streak) : ""), ok: true } : { t: x.h2(d.n || 0, d.total || 6) + (d.streak > 0 ? " · " + x.h2s(d.streak) : "") });
     }
-    karta({ rasm: IMG_DIR + "hub/sq.webp", son: x.q2, ttl: x.t2, matn: x.m2, hol: hol2, xira: ich && kurs < 2,
+    karta({ rasm: IMG_DIR + "qurbaqa/quti.webp", son: x.q2, ttl: x.t2, matn: x.m2, hol: hol2, xira: ich && kurs < 2,
             tugma: ich && kurs >= 2 && d ? x.b2 : "", fn: sqOpen });
 
     // 3. Maxluqlar - Niffler va Ajdar bolasi (Qo'riqxona 3-kursdan)

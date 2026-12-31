@@ -1756,9 +1756,11 @@
     chatCountsUI();
     // Xona manzarasi: Katta zal, fakultet xonasi (o'sha fakultetniki); shaxsiy suhbatda manzara yo'q
     var dm = chatIsDm(chatRoom), uy = chatIsHouseRoom(chatRoom) ? chatRoomHouse(chatRoom) : null, av = $("chat-head-av"), azo = $("chat-azo");
-    var rasm = chatRoom === "global" ? "zal" : uy ? "uy-" + ({ gryffindor: "g", slytherin: "s", ravenclaw: "r", hufflepuff: "h" }[uy] || "g") : chatRoom === "dms" ? "zina" : "";
-    var fon = rasm ? "url(\"" + IMG_DIR + "sahna/" + rasm + ".webp\")" : "";
+    var rasm = chatRoom === "global" ? "yol/tik/pl5" : uy ? "sahna/uy-" + ({ gryffindor: "g", slytherin: "s", ravenclaw: "r", hufflepuff: "h" }[uy] || "g") : chatRoom === "dms" ? "sahna/pochta" : "";
+    var fon = rasm ? "url(\"" + IMG_DIR + rasm + ".webp\")" : "";
     if ($("chat-fon").cfRasm !== fon) { $("chat-fon").cfRasm = fon; $("chat-fon").style.backgroundImage = fon; }
+    $("chat-fon").classList.toggle("zal", chatRoom === "global");
+    $("chat-fon").classList.toggle("pochta", chatRoom === "dms");
     scr.classList.toggle("cf-shaxsiy", dm);
     av.classList.toggle("hidden", !dm);
     azo.classList.toggle("hidden", chatRoom === "dms");

@@ -17,6 +17,8 @@
   // Eshik (bosh sahifadagi katak) -> qaysi ekranga olib kiradi
   var SAHNA_ESHIK = { dars: "scr-dars", bell: "scr-blh", rek: "scr-blh", dokon: "scr-dokon", qoriq: "scr-qoriq", issiq: "scr-issiq", poyga: "scr-poyga", tosh: "scr-tosh", chess: "scr-chess-hub", vik: "scr-vik", mjang: "scr-mjang", duel: "scr-duel" };
 
+  // Fan sahifasi: tanlangan fanning o'z joyi (qolganlari - sinf)
+  var SAHNA_FAN = { iksir: "iksir", himoya: "himoya", astro: "astro", osimlik: "issiq", uchish: "poyga", maxluq: "qoriq" };
   function sahnaRasm(nom) {
     if (nom === "uy") { nom = "uy-" + ({ gryffindor: "g", slytherin: "s", ravenclaw: "r", hufflepuff: "h" }[house] || ""); if (nom === "uy-") { nom = "zina"; } }
     return IMG_DIR + "sahna/" + nom + ".webp";
@@ -30,7 +32,7 @@
       im = document.createElement("div"); im.className = "sahna"; im.setAttribute("aria-hidden", "true");
       el.insertBefore(im, el.firstChild); el.classList.add("sahnali", s[1]);
     }
-    var nom = el.id === "scr-blh" && typeof blhMode !== "undefined" && blhMode === "rek" ? "rek" : s[0], u = "url(\"" + sahnaRasm(nom) + "\")";
+    var nom = el.id === "scr-blh" && typeof blhMode !== "undefined" && blhMode === "rek" ? "rek" : el.id === "scr-fan" && typeof fanId !== "undefined" && SAHNA_FAN[fanId] || s[0], u = "url(\"" + sahnaRasm(nom) + "\")";
     if (im.style.backgroundImage !== u) { im.style.backgroundImage = u; }
   }
   function sahnaKuzat() {

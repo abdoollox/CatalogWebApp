@@ -15,7 +15,11 @@ h1,h2,h3{text-wrap:balance} p{text-wrap:pretty}
 /* --- SAHNA: sahifa tepasidagi manzara (js/13-harakat.js SAHNA jadvali). Kontent uning ustida turadi. */
 .screen.sahnali{position:relative;isolation:isolate}
 .sahna{position:absolute;z-index:-1;left:-18px;right:-18px;top:calc(-22px - var(--fs,0px));height:var(--sahna-b,330px);pointer-events:none;
-  background:#0b0e14 center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+  background:#0b0e14 center var(--sahna-y,30%)/cover no-repeat;-webkit-mask-image:linear-gradient(#000 var(--sahna-m,40%),transparent);mask-image:linear-gradient(#000 var(--sahna-m,40%),transparent)}
+/* Rasm tik (426px enda 571px baland), asosiy narsasi 20-57% balandlikda. --sahna-y: rasmni yuqoriga surish; to'liq ekranda (--fs) manzara tepadan boshlanadi, shuning uchun
+   surilish shuncha kamayadi: min(0px,calc(-Npx + var(--fs,0px))). --sahna-m: rasm qayerdan so'na boshlaydi. */
+/* Rasmi to'liq ekranda pastroqqa surilgan sahifalar: tepadagi bo'sh joyga chegarasiz singadi */
+body.tg-fs :is(#scr-hub,#scr-house,#scr-refs) > .sahna{-webkit-mask-image:linear-gradient(transparent calc(var(--fs,0px) - 20px),#000 calc(var(--fs,0px) + 70px),#000 var(--sahna-m,40%),transparent);mask-image:linear-gradient(transparent calc(var(--fs,0px) - 20px),#000 calc(var(--fs,0px) + 70px),#000 var(--sahna-m,40%),transparent)}
 .sahna::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,14,20,.82),rgba(11,14,20,.55) 24%,rgba(11,14,20,.1) 46%,rgba(11,14,20,.5) 80%,var(--bg))}
 /* Kirish sahifalari: manzara ko'rinib turishi uchun sarlavhadan keyin ochiq joy */
 .screen.sahnali.keng > .hub-head,.screen.sahnali.keng > .cat-head,.screen.sahnali.keng > .kb-hdr,.screen.sahnali.keng > .cup-hdr{margin-bottom:var(--sahna-ochiq,84px)}

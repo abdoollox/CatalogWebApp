@@ -99,7 +99,7 @@
     b.appendChild(odamEl("small", "", lbl));
     var im = odamEl("span", "pu-im" + (svg ? " svg" : ""));
     if (svg) { im.innerHTML = svg; }
-    else { var img = document.createElement("img"); img.alt = ""; img.src = src; im.appendChild(img); }
+    else { var img = document.createElement("img"); img.alt = ""; img.src = src; im.appendChild(img); kesDoira(img); }
     b.appendChild(im);
     b.appendChild(odamEl("b", "", nom));
     if (fn) { b.addEventListener("click", fn); }
@@ -151,6 +151,7 @@
     // Manzara: shu odam fakultetining umumiy xonasi (saralanmagan bo'lsa - zinapoyalar)
     var uyR = { gryffindor: "uy-g", slytherin: "uy-s", ravenclaw: "uy-r", hufflepuff: "uy-h" }[h] || "zina", sah = $("odam-box").querySelector(".sahna");
     if (!sah) { sah = odamEl("div", "sahna"); sah.setAttribute("aria-hidden", "true"); $("odam-box").insertBefore(sah, $("odam-box").firstChild); }
+    sah.classList.toggle("yotiq", uyR === "zina");
     sah.style.backgroundImage = 'url("' + IMG_DIR + "sahna/" + uyR + '.webp")';
     var bosh = odamEl("div", "pm-head"), ism = d.name || x.anon;
     bosh.appendChild(odamEl("b", ism.length > 24 ? "uzun juda" : ism.length > 16 ? "uzun" : "", ism));

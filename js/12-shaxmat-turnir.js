@@ -146,13 +146,9 @@
     box.innerHTML = "";
     var kod = drEl("span", "sht-kod", "");
     ["9", "A", "3", "F"].forEach(function (h) { kod.appendChild(drEl("i", "", h)); });
-    var bot = drEl("span", "sht-bot"), dn = drEl("span", "");
-    dn.innerHTML = getPieceSVG("N", "marble");
-    bot.appendChild(tpRasm(IMG_DIR + "hub/chess.webp"));
-    bot.appendChild(dn);
     box.appendChild(tpMashq(t.turnirdan, [
-      { av: bot, nom: t.botT, sub: t.botS, fn: function () { shtSh("bot"); } },
-      { rasm: IMG_DIR + "duel/r4.webp", nom: t.seekT, sub: t.seekS, fn: function () { shtSh("seek"); } },
+      { rasm: IMG_DIR + "shaxmat/bot.webp", cls: "jon s1", nom: t.botT, sub: t.botS, fn: function () { shtSh("bot"); } },
+      { rasm: IMG_DIR + "shaxmat/tasodifiy.webp", cls: "jon s2", nom: t.seekT, sub: t.seekS, fn: function () { shtSh("seek"); } },
       { av: kod, nom: t.kodT, sub: t.kodS, fn: function () { shtSh("kod"); } },
       tpDost(function () { shtSh("dost"); })]));
     box.appendChild(drEl("p", "tp-iz", L("rulesText")));

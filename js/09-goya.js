@@ -14,7 +14,7 @@
   var API_GOYA = "https://bot.tizimshunos.uz/api/goya";
   var GOY_KURS = 3;                       // Xonalar guruhining hammasi (Qo'riqxona, Issiqxona) 3-kursda ochiladi
   var GOY_BOLIM = ["filmlar", "kutubxona", "xogvarts", "boshqa"];
-  var GOY_RASM = { xona: "img/goya/xona.webp", kosa: "img/goya/kosa.webp" };
+  var GOY_RASM = { xona: "img/sahna/goya.webp", kosa: "img/goya/kosa.webp" };
   var GOY_T = {
     uz: {
       kick: "Xogvarts", egasi: "Albus Dambldor", ttl: "Direktor xonasi", korik: "Faqat sizga ko'rinadi", meningN: function (n) { return "Sizniki: " + n; }, foksNom: "Foks xati", foksGo: "Direktor xonasiga", bajN: function (n) { return n + " g'oya bajarildi"; },

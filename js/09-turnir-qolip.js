@@ -214,6 +214,7 @@
     mjang: { uz: ["Luna Lavgud", "Charli Uizli", "Nyut Skamander"], ru: ["Полумна Лавгуд", "Чарли Уизли", "Ньют Скамандер"], en: ["Luna Lovegood", "Charlie Weasley", "Newt Scamander"] } };
   function tpBotNom(n, p) { return p && p.bot ? (TP_BOT[n][lang] || TP_BOT[n].uz)[p.bot - 1] || p.name : p ? p.name : "—"; }
   function tpRasm(src) { var im = document.createElement("img"); im.src = src; im.alt = ""; return im; }
+  function tpKes(src) { return /\/(qoriq|toshchalar)\//.test(src) ? " kes" : ""; }      // fonsiz (shaffof) rasm: doira va quti kerak emas
   function tpDost(fn) { var t = tpT(); return { rasm: IMG_DIR + "sahna/dost.webp", nom: t.dost, sub: t.dostS, dost: true, fn: fn }; }
 
   /* Qoida va sovrinlar. sov - [[ball, yozuv], ...]: 4 ta - to'r bosqichlari (finalga ko'tariladigan zina), 3 ta - 1-2-3-o'rin (shohsupa). */
@@ -421,7 +422,7 @@
   }
   // Bitta o'yin qatori (hamma turnir va shaxmat tarixida): rasm, raqib, izoh; o'ngda hisob va natija. o = {rasm (element), gerb, nom, sub, hisob, res: g|m|d, resT, fn}
   function tpQator(o) {
-    var t = tpT(), row = drEl("button", "tp-qt"), im = drEl("span", "tp-qt-im" + (o.gerb ? " gerb" : "")), tx = drEl("span", "tp-qt-tx"), nt = drEl("span", "tp-qt-n " + o.res);
+    var t = tpT(), row = drEl("button", "tp-qt"), im = drEl("span", "tp-qt-im" + (o.gerb ? " gerb" : "") + (o.rasm ? tpKes(o.rasm.src) : "")), tx = drEl("span", "tp-qt-tx"), nt = drEl("span", "tp-qt-n " + o.res);
     row.type = "button";
     if (o.rasm) { im.appendChild(o.rasm); }
     row.appendChild(im);
@@ -514,7 +515,7 @@
     qatorlar.forEach(function (q) {
       var b = drEl("button", "tp-km " + q[0]), im = drEl("span", "tp-km-i"), tx = drEl("span", "tp-km-t");
       b.type = "button";
-      im.appendChild(q[0] === "tg" ? tpIc("tg") : q[0] === "global" ? tpRasm(IMG_DIR + "sahna/zal.webp") : (cupCrestImg(cupMe().house, 0) || tpRasm(IMG_DIR + "sahna/xona.webp")));
+      im.appendChild(q[0] === "tg" ? tpIc("tg") : q[0] === "global" ? tpRasm(IMG_DIR + "yol/tik/pl5.webp") : (cupCrestImg(cupMe().house, 0) || tpRasm(IMG_DIR + "sahna/xona.webp")));
       tx.appendChild(drEl("b", "", q[1]));
       tx.appendChild(drEl("small", "", q[2]));
       b.appendChild(im);
@@ -537,7 +538,7 @@
     if (o.ost) { k.appendChild(drEl("p", "tp-nat-s", o.ost)); }
     [o.a, o.b].forEach(function (p, j) {
       var yut = o.res === "d" ? "" : (o.golib == null ? (o.res === "g") === (j === 0) : o.golib === j) ? " yut" : " yiq", d = drEl("div", "tp-nat-p" + yut), im = drEl("span", "tp-nat-i"), cr = p.rasm ? tpRasm(p.rasm) : cupCrestImg(p.uy, 0);
-      if (p.rasm) { im.classList.add("rasm"); }
+      if (p.rasm) { im.className += " rasm" + tpKes(p.rasm); }
       if (cr) { im.appendChild(cr); }
       if (p.belgi) { im.appendChild(p.belgi); }
       if (yut === " yut") { im.appendChild(tpIc("toj", "tp-nat-toj")); }
@@ -557,7 +558,7 @@
   }
   // Do'st kutilmoqda: karta yuborish va bekor qilish. o = {sar, iz, rasm (img/hub nomi), tugma: [[matn, fn], ...]}; .tp-kut-m - qolgan vaqt (sahifa yangilaydi)
   function tpKutish(box, o) {
-    var k = drEl("div", "tp-nat kut"), im = tpRasm(IMG_DIR + "sahna/" + o.rasm + ".webp"), tx = drEl("div", "tp-kut-r"), tg2 = drEl("div", "tp-nat-b");
+    var k = drEl("div", "tp-nat kut"), im = tpRasm(IMG_DIR + "sahna/" + o.rasm + ".webp"), tx = drEl("div", "tp-kut-r r-" + o.rasm), tg2 = drEl("div", "tp-nat-b");
     box.innerHTML = "";
     box.classList.add("tp-nat-o");
     box.classList.remove("hidden");
@@ -577,7 +578,7 @@
   function tpTaxtaYon(el, p, ong) {
     el.innerHTML = "";
     el.className = "tp-ty" + (ong ? " ong" : "") + (p.faol ? " faol" : "");
-    var im = drEl("span", "tp-ty-i" + (p.rasm ? " rasm" : "")), cr = p.rasm ? tpRasm(p.rasm) : cupCrestImg(p.uy, 0), tx = drEl("span", "tp-ty-t"), q = drEl("span", "tp-ty-p"), i;
+    var im = drEl("span", "tp-ty-i" + (p.rasm ? " rasm" + tpKes(p.rasm) : "")), cr = p.rasm ? tpRasm(p.rasm) : cupCrestImg(p.uy, 0), tx = drEl("span", "tp-ty-t"), q = drEl("span", "tp-ty-p"), i;
     if (cr) { im.appendChild(cr); }
     el.appendChild(im);
     tx.appendChild(drEl("b", "", p.nom));

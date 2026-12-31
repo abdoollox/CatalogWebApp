@@ -646,7 +646,7 @@
     var n = 0;
     DR_FANLAR.forEach(function (f) {
       var st = f.on && drData[f.id];
-      if (st && st.contest && !st.contest.tries) { n++; }
+      if (st && st.contest && blKutar(st.contest)) { n++; }
     });
     return n;
   }
@@ -807,6 +807,8 @@
     return true;
   }
 
+  // Natijasi yo'q va urinishi qolgan bellashuv hali kutmoqda: boshlab, tugatilmagan urinish «qatnashgan» hisoblanmaydi
+  function blKutar(c) { return !c.ms && (c.tries || 0) < (c.max || 3); }
   function blHomeRender() {
     var x = drX(), bb = $("blh-list");
     $("blh-kick").textContent = x.kick;
@@ -821,9 +823,9 @@
     if (blhMode === "rek") { blhRekList(bb, x); return; }
     // Avval qatnashilmaganlar (bugungi ish), keyin bajarilganlar. DIQQAT: yo'riqnoma #blh-list ning birinchi bolasini va .dr-card:not(.done) ni tutadi
     var y = dqX(), hammasi = DR_FANLAR.filter(function (f) { return f.on && drData[f.id] && drData[f.id].contest; });
-    var kutar = hammasi.filter(function (f) { return !drData[f.id].contest.tries; }), boldi = hammasi.filter(function (f) { return drData[f.id].contest.tries; });
+    var kutar = hammasi.filter(function (f) { return blKutar(drData[f.id].contest); }), boldi = hammasi.filter(function (f) { return !blKutar(drData[f.id].contest); });
     var qoy = function (f) {
-      var c = drData[f.id].contest, card = drEl("button", "dr-card" + (c.tries ? " done" : ""));
+      var c = drData[f.id].contest, card = drEl("button", "dr-card" + (blKutar(c) ? "" : " done"));
       card.type = "button";
       card.style.setProperty("--dr-rgb", f.rgb);
       card.appendChild(dqMedal(f, null));
@@ -832,7 +834,7 @@
       tx.appendChild(drEl("small", "dr-izoh", c.ms ? x.sec(c.ms) + " · " + x.place(c.place, c.n) : drItemName(f.id, c.item)));
       card.appendChild(tx);
       // O'ngda: qatnashgan bo'lsa - hozirgi o'rni bo'yicha kutilayotgan ball; qatnashmagan bo'lsa - eng ko'pi
-      var kut = c.ms ? blBall(c) : null, chip = drEl("span", "dr-chip" + (kut === 0 ? " nol" : ""));
+      var kut = c.ms ? blBall(c) : blKutar(c) ? null : 0, chip = drEl("span", "dr-chip" + (kut === 0 ? " nol" : ""));
       chip.appendChild(drEl("b", "", "+" + (kut === null ? c.prizes.top[0] : kut)));
       chip.appendChild(drEl("small", "", kut === null ? x.bhGacha : dqBall(kut)));
       card.appendChild(chip);
@@ -902,11 +904,12 @@
     };
     var orta = drEl("span", "dr-hero-m");
     if (blhMode !== "rek") {
-      var jami = 0, qat = 0, ball = 0, yaqin = null, kecha = 0;
+      var jami = 0, qat = 0, ball = 0, yaqin = null, kecha = 0, kutm = 0;
       DR_FANLAR.forEach(function (f) {
         var c = f.on && drData && drData[f.id] && drData[f.id].contest;
         if (!c) { return; }
         jami++;
+        if (blKutar(c)) { kutm++; }
         kecha += (c.yesterday && c.yesterday.pts) || 0;
         if (c.ms) {
           qat++; ball += blBall(c);
@@ -919,7 +922,7 @@
       tep.appendChild(orta);
       var v = blLeft();
       ost.appendChild(drEl("span", "blh-v", x.bhVaqt(v[0], v[1])));
-      ost.appendChild(drEl("span", "blh-m", jami - qat > 0 ? x.bhYana(jami - qat, drBellEng()) : yaqin ? x.bhYaqin(yaqin.fan, yaqin.n) : x.bhHamma));
+      ost.appendChild(drEl("span", "blh-m", kutm > 0 ? x.bhYana(kutm, drBellEng()) : yaqin ? x.bhYaqin(yaqin.fan, yaqin.n) : x.bhHamma));
       if (kecha > 0) { ost.appendChild(drEl("span", "blh-k", x.bhKecha(kecha))); }
     } else {
       var med = [0, 0, 0], kun = 0, bor = 0, maq = null, fanlar = 0, eski = rhOrinOl(), yangi = {};
@@ -1336,6 +1339,7 @@
   function fanRender() {
     var x = drX(), f = drFan(fanId), st = drData && drData[fanId];
     if (!f) { return; }
+    $("scr-fan").setAttribute("data-fan", fanId);      // manzara: css/y-darslar.css
     $("fn-kick").textContent = f.ust[lang];
     $("fn-ttl").textContent = f.nom[lang];
     $("fn-ttl").classList.toggle("uzun", f.nom[lang].length > 18);
@@ -2981,6 +2985,7 @@
     $("hm-res").classList.add("hidden");
     $("hm-stage").classList.add("hidden");
     $("hm-intro").classList.toggle("hidden", hm.bell || hm.rek);
+    $("scr-himoya").classList.toggle("oy-kir", !(hm.bell || hm.rek));
     if (hm.bell || hm.rek) { hmGo(); return; }
     // kirish: yangi xavf(lar) va unga qarshi afsun
     var box = $("hm-new");
@@ -3002,6 +3007,7 @@
 
   function hmGo() {
     $("hm-intro").classList.add("hidden");
+    $("scr-himoya").classList.remove("oy-kir");
     $("hm-stage").classList.remove("hidden");
     $("hm-lives").classList.toggle("hidden", hm.bell || hm.rek);
     hm.i = 0;
@@ -3141,15 +3147,17 @@
     try { if (hol) { window.scrollTo(0, 0); } } catch (e) {}
   }
   // Dars o'yini ochiq turganda xabar (toast) sarlavha ostida chiqadi: pastdagi javoblar va asosiy tugmani to'smasin.
-  // Afsun chizilayotganda esa pastda qoladi - tepada afsun nomi va sham turadi (css: body.dq-tepa).
+  // Afsun chizilayotganda va (baland telefonda) kirish ekranida esa pastda qoladi - tepada nom, manzara va qozon turadi (css: body.dq-tepa).
   function dqXabarJoy() {
     var idlar = ["scr-tarix", "scr-afsun", "scr-iksir", "scr-himoya", "scr-uchish", "scr-maxluq", "scr-astro", "scr-osimlik", "scr-trans"];
+    var kirish = { "scr-iksir": "ik-rec", "scr-himoya": "hm-intro", "scr-uchish": "uc-intro", "scr-maxluq": "mx-intro", "scr-astro": "yl-intro", "scr-osimlik": "os-intro", "scr-trans": "tf-intro" };
     var yangila = function () {
-      var bor = idlar.some(function (id) { var c = $(id).classList; return !c.contains("hidden") && (id !== "scr-afsun" || c.contains("sorov") || c.contains("natija")); });
+      var bor = idlar.some(function (id) { var c = $(id).classList; return !c.contains("hidden") && (id !== "scr-afsun" || c.contains("sorov") || c.contains("natija")) && (!kirish[id] || window.innerHeight < 760 || c.contains("natija") || $(kirish[id]).classList.contains("hidden")); });
       if (document.body.classList.contains("dq-tepa") !== bor) { document.body.classList.toggle("dq-tepa", bor); }
+      document.body.classList.toggle("dq-kir", !bor && idlar.some(function (id) { return kirish[id] && !$(id).classList.contains("hidden"); }));
     };
     var mo = new MutationObserver(yangila);
-    idlar.forEach(function (id) { mo.observe($(id), { attributes: true, attributeFilter: ["class"] }); });
+    idlar.forEach(function (id) { [id, kirish[id]].forEach(function (k) { if (k) { mo.observe($(k), { attributes: true, attributeFilter: ["class"] }); } }); });
   }
   try { dqXabarJoy(); } catch (e) {}
   // To'qqiz fanda bitta sarlavha: «Fan, 3-dars» va ostida professor (dars raqamiga alohida qator yo'q)
@@ -3638,7 +3646,7 @@
   var MX_TARTIB = ["gippo", "boyogli", "niffler", "flobber", "testral", "qurbaqa", "ajdar", "kalmar", "boutrakl", "salamandra", "mushuk", "kalamush"];
   var mx = null;      // {n, bell, cards:[{k, f, open, done}], sel, lock, mism, found, pairs, peek, lim, t0, tm}
   function mxTx(k) { return MX[k][lang] || MX[k].uz; }
-  function mxImg(k, f) { return IMG_DIR + "maxluq/" + (f ? "f-" : "") + k + ".webp"; }
+  function mxImg(k, f) { return IMG_DIR + (f ? "maxluq/f-" + k : "qoriq/" + k + "-2") + ".webp"; }      // yemishi yoki maxluqning o'zi (Qo'riqxonadagi kattasi)
   function mxXgImg(k) { return IMG_DIR + "xagrid/" + k + ".webp"; }
   function mxKayf(k) { ["mx-xg-im", "mx-xg-im2"].forEach(function (id) { var el = $(id); if (el && el.getAttribute("data-k") !== k) { el.setAttribute("data-k", k); el.src = mxXgImg(k); } }); }
   function mxStop() { if (mx) { clearInterval(mx.tm); clearTimeout(mx.pk); mx.tm = 0; } }

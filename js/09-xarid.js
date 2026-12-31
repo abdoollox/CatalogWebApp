@@ -173,8 +173,8 @@
       f.addEventListener("click", fn);
       yana.appendChild(f);
     };
-    if (kurs >= 2) { qator(IMG_DIR + "hub/dokon.webp", x.dok, x.dokS, function () { kelQoy(["scr-dokon"], xrOpen); xrYop(); dkOpen(); }); }
-    if (kurs >= 3) { qator(IMG_DIR + "hub/qoriq.webp", x.food, x.foodS(P.gal, P.n), function () { kelQoy(["scr-qoriq"], xrOpen); xrYop(); qrHubOpen(); }); }
+    if (kurs >= 2) { qator(IMG_DIR + "dokon/supurgi-3.webp", x.dok, x.dokS, function () { kelQoy(["scr-dokon"], xrOpen); xrYop(); dkOpen(); }); }
+    if (kurs >= 3) { qator(IMG_DIR + "maxluq/f-mushuk.webp", x.food, x.foodS(P.gal, P.n), function () { kelQoy(["scr-qoriq"], xrOpen); xrYop(); qrHubOpen(); }); }
     if (yana.children.length) { box.appendChild(yana); }
   }
 

@@ -21,14 +21,25 @@
 .bg-r.ok .bg-im{opacity:.75}
 .bg-r.ok .bg-tx b{color:var(--dim)}
 .bg-r.ok .bg-n{display:none}
+/* Bosh sahifadagi «Bugungi ishlar»: darcha emas, shaffof buyumning o'zi - kichik o'lchamda aniq ko'rinadi */
+#hub-bg-l .bg-im{width:52px;height:52px;border-radius:0;background-color:transparent;background-size:contain}
+#hub-bg-l .bg-im i{right:-3px;bottom:-2px}
+#hub-bg-l .hub-sq:not(.done) .bg-im{background-image:url(../img/qurbaqa/quti.webp)!important}
+#hub-bg-l .hub-sq.done .bg-im{width:44px;margin:0 4px;border-radius:10px;background-size:cover}
+/* Kubok manzarasi kichik darchada: kubokning o'zi yirik ko'rinsin */
+.im-kub{background-size:auto 215%!important;background-position:50% 44%!important}
 .bg-kut{pointer-events:none}
 .bg-kut::before{content:"";width:44px;height:52px;border-radius:22px 22px 8px 8px;background:var(--s2)}
 .bg-kut::after{content:"";width:46%;height:14px;border-radius:7px;background:var(--s2)}
 
 /* ---------- BOSH SAHIFA ---------- */
-#scr-hub{--sahna-ochiq:66px}
-#scr-hub > .sahna{height:400px}
-#scr-hub > .sahna::after{background:linear-gradient(rgba(11,14,20,.82),rgba(11,14,20,.35) 22%,rgba(11,14,20,.5) 36%,rgba(11,14,20,.62) 70%,var(--bg))}
+/* Qasr sarlavha va qum soatlar orasida ochiq turadi, soatlar qasr ostidagi qorong'i suv ustida */
+#scr-hub{--sahna-ochiq:136px;--sahna-b:calc(500px + var(--fs,0px));--sahna-m:62%;--sahna-y:calc(-30px + var(--fs,0px))}
+#scr-hub > .sahna::after{background:linear-gradient(rgba(11,14,20,.7),rgba(11,14,20,.3) 14%,rgba(11,14,20,0) 24%,rgba(11,14,20,0) 38%,rgba(11,14,20,.55) 50%,rgba(11,14,20,.75) 66%,var(--bg))}
+/* Boyo'g'lixona: qanot yozgan boyo'g'li sarlavha ostida */
+#scr-owl{--sahna-m:70%} #scr-owl.sahnali > .sahna{--sahna-b:calc(300px + var(--fs,0px));--sahna-y:min(0px,calc(-92px + var(--fs,0px)));opacity:1}
+#scr-owl > .sahna::after{background:linear-gradient(rgba(11,14,20,.78),rgba(11,14,20,.35) 24%,rgba(11,14,20,0) 38%,rgba(11,14,20,0) 60%,rgba(11,14,20,.72) 78%,var(--bg) 96%)}
+#scr-owl.sahnali > .owl-head{margin-bottom:130px}
 #scr-hub .hg-t{margin:32px 2px 14px;font:700 var(--f17)/1.2 'Manrope',sans-serif}
 #scr-hub .hg-t > span{flex:1}
 #scr-hub .hg-t small{font:600 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)}
@@ -55,8 +66,8 @@
 /* Jadval: eng yaqin tadbir rasmi bilan, ostida yetti kun */
 .hub-jd{margin-top:24px;padding:0;border:0;border-radius:var(--r-lg);background:var(--s1);overflow:hidden}
 .jd-b{position:relative}
-.jd-och{display:flex;align-items:flex-end;width:100%;min-height:232px;padding:0 16px 82px;border:0;background:#10141d center 30%/cover no-repeat;color:var(--text);text-align:left;cursor:pointer;font-family:inherit}
-.jd-och::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(21,26,35,0) 14%,rgba(21,26,35,.8) 50%,rgba(21,26,35,.94) 70%,var(--s1) 84%)}
+.jd-och{display:flex;align-items:flex-end;width:100%;min-height:284px;padding:0 16px 82px;border:0;background:#10141d center 62%/cover no-repeat;color:var(--text);text-align:left;cursor:pointer;font-family:inherit}
+.jd-och::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(21,26,35,0) 34%,rgba(21,26,35,.78) 56%,rgba(21,26,35,.95) 72%,var(--s1) 84%)}
 .jd-och:not(:disabled):active{transform:none}
 .jd-m{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}
 .jd-v{font:700 var(--f14)/1.2 'Manrope',sans-serif;color:var(--text);text-shadow:0 1px 8px rgba(0,0,0,.8)}
@@ -118,7 +129,7 @@ button.hub-kurs-t{position:relative;cursor:pointer} button.hub-kurs-t::after{con
 .hub-kurs-q span{font:500 var(--f14)/1.4 'Manrope',sans-serif;color:var(--dim)}
 .hub-kurs-f,div.hub-kurs-s + .hub-kurs-f{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;margin:12px 0 0}
 .hub-kurs-fb{position:relative;display:flex;flex-direction:row;align-items:center;gap:8px;min-height:48px;padding:4px 0}
-.hub-kurs-fb img,.hub-kurs-fb.ok img{flex:none;width:36px;height:36px;aspect-ratio:auto;border-radius:50%;box-shadow:none;filter:none}
+.hub-kurs-fb img,.hub-kurs-fb.ok img{flex:none;width:42px;height:42px;aspect-ratio:auto;border-radius:0;object-fit:contain;box-shadow:none;filter:none}
 .hub-kurs-fb span{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .hub-kurs-fb small,.hub-kurs-fb.ok small{font:700 var(--f13)/1 'Manrope',sans-serif;color:var(--text)}
 .hub-kurs-fb u{display:block;width:100%;height:4px;border-radius:2px;background:var(--s3);overflow:hidden}
@@ -165,8 +176,9 @@ button.hub-kurs-t{position:relative;cursor:pointer} button.hub-kurs-t::after{con
 /* Patronus taklifi va Do'stlar: rasmli keng qatorlar */
 .hub-pat,.hub-row.hub-dost{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:104px;margin:32px 0 0;padding:16px;border:0;border-radius:var(--r-lg);background:#10141d center 40%/cover no-repeat;box-shadow:none;color:var(--text);text-align:left;overflow:hidden;cursor:pointer}
 .hub-pat::before,.hub-dost::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,20,.92),rgba(11,14,20,.66) 52%,rgba(11,14,20,.05))}
+.hub-dost::before{background:linear-gradient(90deg,rgba(11,14,20,.9),rgba(11,14,20,.6) 34%,rgba(11,14,20,.12) 58%,rgba(11,14,20,0))}
 .hub-pat{background-image:url(../img/yol/pt3.jpg)} .hub-pat img,.hub-pat > i{display:none}
-.hub-row.hub-dost{background-image:url(../img/sahna/dost.webp);background-position:center 72%}
+.hub-row.hub-dost{min-height:120px;background-image:url(../img/sahna/dost.webp);background-position:center 54%}
 .hub-pat span,.hub-dost .hub-row-tx{position:relative;flex:none;max-width:62%;gap:4px}
 .hub-pat b,.hub-dost .hub-row-tx b{font:600 var(--f24)/1.1 'Cormorant Garamond',serif}
 .hub-pat small,.hub-dost .hub-row-tx span{font:500 var(--f13)/1.4 'Manrope',sans-serif;color:#c3ccd9;white-space:normal}
@@ -177,6 +189,7 @@ button.hub-kurs-t{position:relative;cursor:pointer} button.hub-kurs-t::after{con
 #scr-hub .feed-kick{margin:0 2px 8px;font:700 var(--f17)/1.2 'Manrope',sans-serif;color:var(--text)}
 #scr-hub .feed-row{min-height:52px;padding:6px 2px;border:0}
 #scr-hub .feed-crest{width:34px;height:38px;background:none!important} #scr-hub .feed-crest img{width:30px!important;height:34px!important}
+#scr-feed-full .feed-row .feed-crest{width:36px;height:40px;border-radius:0;background:none!important} #scr-feed-full .feed-row .feed-crest img{width:32px!important;height:36px!important}
 #scr-hub .feed-txt{font-size:var(--f14)} #scr-hub .feed-txt span{color:var(--text)!important}
 #scr-hub .feed-time{font-size:var(--f13)}
 #scr-hub .cup-more{min-height:48px;margin-top:12px}
@@ -272,8 +285,8 @@ button.hub-kurs-t{position:relative;cursor:pointer} button.hub-kurs-t::after{con
 /* ---------- KURS TABRIGI: butun ekran, Katta zal bayrami, ochiladigan eshiklar ---------- */
 .kurs-tb{display:block;padding:0;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;overflow:hidden}
 .ktb{position:relative;display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:460px;height:100%;margin:0 auto;padding:0;text-align:center;overflow:hidden}
-.ktb-s{position:absolute;left:0;right:0;top:0;height:50%;max-height:420px;background:center top/cover no-repeat;animation:ktbSah 1.2s var(--ez) both}
-.ktb-s::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(transparent 26%,rgba(11,14,20,.82) 64%,var(--bg) 88%)}
+.ktb-s{position:absolute;left:0;right:0;top:0;height:52%;max-height:440px;background:center min(0px,calc(-172px + var(--fs,0px)))/100% auto no-repeat;animation:ktbSah 1.2s var(--ez) both}
+.ktb-s::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(rgba(11,14,20,.3),transparent 20%,transparent 48%,rgba(11,14,20,.8) 68%,var(--bg) 92%)}
 @keyframes ktbSah{from{transform:scale(1.14);opacity:0}}
 .ktb-i{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:calc(clamp(130px,29vh,260px) + var(--fs,0px)) 20px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .ktb-i > *{flex:none}
@@ -282,7 +295,7 @@ button.hub-kurs-t{position:relative;cursor:pointer} button.hub-kurs-t::after{con
 .ktb-yol i{height:6px;border-radius:3px;background:var(--s3);font-size:0} .ktb-yol i.on{background:var(--gold)}
 .ktb-yol i.hoz{transform-origin:left;animation:ktbYol .6s .7s var(--ez) both} @keyframes ktbYol{from{transform:scaleX(0)}}
 .ktb-mg{align-items:center;gap:14px;max-width:360px;margin:22px 0 0;padding:0;border:0;background:none}
-.ktb-mg img{width:72px;height:72px;border-radius:50%;background:var(--s2);object-fit:cover;object-position:50% 0;box-shadow:none}
+.ktb-mg img{width:84px;height:112px;border-radius:0;object-fit:cover;object-position:50% 0;box-shadow:none;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .ktb-mg-t small{margin-bottom:4px;font:600 var(--f13)/1.2 'Manrope',sans-serif;color:var(--dim)}
 .ktb-mg-t p{font:600 var(--f20)/1.25 'Cormorant Garamond',serif;font-style:normal}
 .ktb-k{margin:26px 0 14px;font:700 var(--f15)/1.2 'Manrope',sans-serif}
@@ -290,7 +303,7 @@ button.hub-kurs-t{position:relative;cursor:pointer} button.hub-kurs-t::after{con
 .ktb-x{gap:10px;animation:none}
 .ktb-x-r{position:relative;height:clamp(116px,17vh,148px);aspect-ratio:auto;border-radius:54px 54px 12px 12px;border:0;box-shadow:none;background:#0d1017;overflow:hidden;perspective:500px;-webkit-perspective:500px}
 .ktb-im{position:absolute;inset:0;background:center/cover no-repeat;animation:ktbIch .7s 1s var(--ez) both} @keyframes ktbIch{from{transform:scale(1.25);filter:brightness(.4)}}
-.ktb-x.nishon .ktb-im{background-size:92%}
+.ktb-x.nishon .ktb-im{background-size:92%} .ktb-x.nishon .ktb-x-r{background:none}
 .ktb-x-r i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,rgba(0,0,0,.45) 0 2px,transparent 2px 33%,rgba(0,0,0,.45) 33% 35%,transparent 35% 66%,rgba(0,0,0,.45) 66% 68%,transparent 68%),linear-gradient(#6b4a2b,#3d2817);-webkit-backface-visibility:hidden}
 .ktb-x-r i::after{content:"";position:absolute;top:52%;width:9px;height:9px;border-radius:50%;background:var(--tilla)}
 .ktb-x-r .ch{left:0;transform-origin:left;animation:ktbCh .9s 1s var(--ez-oyna) both} .ktb-x-r .ch::after{right:7px}
@@ -346,6 +359,7 @@ button.hub-kurs-t{position:relative;cursor:pointer} button.hub-kurs-t::after{con
 
 @media (max-width:374px){
   #scr-hub .hgq .hx b{font-size:var(--f12)}
+  .jd-m b{font-size:var(--f24)} #scr-cup .kb-ttl .cup-title{font-size:20px!important;letter-spacing:.02em}
   #scr-hub .hx b{font-size:var(--f17)} .hub-tubes{gap:2px} .ktb-t{font-size:var(--f34)} .bg-r{gap:12px;padding:12px} .hub-kurs-f{gap:4px}
   .hub-jd-w{padding:0 8px;gap:2px} .sq-kr{width:112px;height:136px}
 }

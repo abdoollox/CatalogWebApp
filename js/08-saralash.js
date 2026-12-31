@@ -39,10 +39,12 @@
      Yangi kelgan odamning yo'li (Gringotts, Olivander, platforma, saralash, sardor, Patronus) bitta ko'rinishda: har sahna BUTUN EKRAN -
      tepada rasm chetdan chetgacha (sekin suriladi va asosiy narsada to'xtaydi), ostida hikoya matni, pastda bitta tugma.
      Oldingi sahnalar tepada qoladi, yangisi faqat odam tugmani bosganda ochiladi (egasi, 2026-10-03). Uslublar: css/y-oyinlar.css. */
-  // Rasmning qayeridan boshlanib, qayerida to'xtaydi (0 - chap chet, 1 - o'ng chet)
-  var HK_FOKUS = { gr1: [.72, .3], gr2: [.8, .42], gr3: [.12, .53], gr4: [.15, .58], ol1: [.12, .62], ol2: [.8, .5], ol3: [.8, .47], ol4: [.3, .53],
-    pl1: [.2, .6], pl2: [.95, .5], pl3: [.9, .42], pl4: [.1, .5], pl5: [.75, .5], gz1: [.8, .54], gz2: [.2, .51], gz3: [.75, .47], pt1: [.85, .5], pt2: [.12, .52], pt3: [.2, .6],
-    sy1: [.8, .5], "sy2-g": [.1, .5], "sy2-h": [.15, .6], "sy2-r": [.8, .45], "sy2-s": [.85, .4] };
+  // Har sahnaning tik rasmi va undagi asosiy narsa: [tepasi, pasti, o'rtasi eni bo'yicha] - rasm o'lchamining ulushi.
+  // Shu joy sarlavha bilan matn orasidagi bo'sh maydonga to'g'rilanadi (hkJoy). Fayl: img/yol/tik/<nom>.webp, "sahna/..." bo'lsa img/sahna/ dan.
+  var HK_KADR = { gr1: [.3, .66, .4], gr2: [.36, .68, .46], gr3: [.36, .64, .5], gr4: [.35, .64, .54], ol1: [.14, .62, .56], ol2: [.32, .66, .46], ol3: [.36, .68, .5], ol4: [.17, .6, .5],
+    pl1: [.36, .67, .56], pl2: [.27, .66, .55], pl3: [.35, .72, .52], pl4: [.24, .72, .45], pl5: [.28, .67, .5], gz1: [.27, .65, .5], gz2: [.34, .68, .5], gz3: [.33, .71, .5],
+    "gz-g": [.24, .68, .5], "gz-s": [.24, .68, .5], "gz-r": [.28, .68, .5], "gz-h": [.24, .68, .5], pt1: [.4, .66, .5], pt2: [.28, .66, .5], pt3: [.14, .6, .5], sy1: [.24, .64, .5],
+    "sy2-g": [.28, .72, .5, "uy-g"], "sy2-s": [.28, .74, .5, "uy-s"], "sy2-r": [.16, .74, .5, "uy-r"], "sy2-h": [.18, .72, .5, "uy-h"], olsavol: [.3, .84, .5, "olsavol"] };
   var HK_ORTGA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.700 5.300a1 1 0 0 1 0 1.400L9.400 12l5.300 5.300a1 1 0 0 1-1.400 1.400l-6-6a1 1 0 0 1 0-1.400l6-6a1 1 0 0 1 1.400 0z"/></svg>';
 
   // Bo'sh sahna qo'shadi: s - bo'lim, ich - matn joyi, oy - tugmalar joyi. o = {rasm, matn, cls, qimir (false - rasm joyida turadi)}
@@ -57,35 +59,34 @@
     s.appendChild(oy);
     st.appendChild(s);
     if (o.rasm) {
-      var tik = hkTik(o.rasm);
-      imgTry(im, tik ? [tik] : rasmTez(o.rasm));
-      if (tik) { hkJoyTik(im); } else { hkJoy(im, o.rasm, o.qimir === false); }
+      imgTry(im, [hkTik(o.rasm)]);
+      var joyla = function () { hkJoy(s, im, HK_KADR[hkNom(o.rasm)], ich, o.qimir === false); };
+      joyla();
+      if (window.requestAnimationFrame) { window.requestAnimationFrame(joyla); }      // tugma va matnlar qo'shilib bo'lgach aniq joyi
     }
     return { s: s, ich: ich, oy: oy, im: im };
   }
   // O'zbekcha imlo bitta bo'lsin: maktub va sarlavhada «Olivander», eski matnlarda «Ollivander»
   function hkImlo(m) { return lang === "uz" ? String(m).replace(/Ollivander/g, "Olivander") : m; }
-  // Tik (9:16) nusxasi chizilgan sahnalar: img/yol/tik/<nom>.webp. Umumiy xonalar - xona sahifalaridagi rasmning o'zi (img/sahna/uy-*)
-  var HK_TIK = {};
-  "gr1 gr2 gr3 gr4 ol1 ol2 ol3 ol4 pl1 pl2 pl3 pl4 pl5 gz1 gz2 gz3 gz-g gz-s gz-r gz-h sy1 pt1 pt2 pt3".split(" ").forEach(function (k) { HK_TIK[k] = "img/yol/tik/" + k + ".webp"; });
-  "g s r h".split(" ").forEach(function (k) { HK_TIK["sy2-" + k] = "img/sahna/uy-" + k + ".webp"; });
-  function hkTik(src) { return HK_TIK[src.replace(/^.*\/|\.\w+$/g, "")] || ""; }
-  // Tik rasm eni bo'yicha to'liq turadi, balandligi bo'yicha sekin suriladi va asosiy narsada (tepadan 40%) to'xtaydi
-  function hkJoyTik(im) {
+  function hkNom(src) { return src.replace(/^.*\/|\.\w+$/g, ""); }
+  function hkTik(src) { var k = hkNom(src), f = HK_KADR[k]; return !f ? src : f[3] ? "img/sahna/" + f[3] + ".webp" : "img/yol/tik/" + k + ".webp"; }
+  function hkYukla(u) { if (u && typeof u === "string") { try { (new Image()).src = hkTik(u); } catch (e) {} } }
+  // Asosiy narsa sarlavha (tepa) va matn (past) orasida o'rtaga keladi; joy katta bo'lsa rasm ko'pi bilan 1,25 baravar yaqinlashadi.
+  // --fy: shu maydonning o'rtasi (natijada tayoqcha va Patronus aynan shu yerda turadi). Savolda joy matnga bog'liq emas - rasm hamma savolda qimirlamaydi.
+  function hkJoy(s, im, f, ich, tinch) {
+    f = f || [.3, .66, .5];
     var W = im.parentNode.clientWidth || Math.min(440, window.innerWidth), H = im.parentNode.clientHeight || window.innerHeight * .6;
-    var h = Math.max(W * 16 / 9, H * 1.06), b = Math.round(Math.max(H - h, Math.min(0, H * .46 - h * .4)));
-    im.classList.add("tik");
-    im.style.height = Math.ceil(h) + "px";
-    im.style.setProperty("--ya", Math.round(b < (H - h) / 2 ? 0 : H - h) + "px");
-    im.style.setProperty("--yb", b + "px");
-  }
-  // Rasm balandlikka sig'dirilib, eni bo'yicha kerakli joyga suriladi (faqat transform)
-  function hkJoy(im, src, tinch) {
-    var k = src.replace(/^.*\/|\.\w+$/g, ""), f = HK_FOKUS[k] || [.5, .5], W = im.parentNode.clientWidth || Math.min(440, window.innerWidth), H = im.parentNode.clientHeight || window.innerHeight * .6;
-    var w = Math.max(W, H * 1024 / 572), joy = function (x) { return Math.round(Math.max(W - w, Math.min(0, W / 2 - x * w))) + "px"; };
+    var nis = !f[3] ? 1940 / 1080 : f[3] === "olsavol" ? 1 : 1449 / 1080, savol = s.classList.contains("hk-savol");
+    var tepa = 82, past = savol ? H * .84 : Math.max(tepa + 120, ich.offsetTop - 10), joy = past - tepa, bor = (f[1] - f[0]) * W * nis;
+    var z = Math.max(1, Math.min(1.25, joy * .9 / bor)), w = W * z, h = w * nis;
+    var y = Math.round(Math.min(0, tepa + (joy - bor * z) * (joy >= bor * z ? .5 : savol ? .12 : .35) - f[0] * h)), x = Math.round(Math.max(W - w, Math.min(0, W / 2 - f[2] * w)));
     im.style.width = Math.ceil(w) + "px";
-    im.style.setProperty("--a", joy(tinch ? f[1] : f[0]));
-    im.style.setProperty("--b", joy(f[1]));
+    im.style.height = Math.ceil(h) + "px";
+    im.style.setProperty("--x", x + "px");
+    im.style.setProperty("--ya", (tinch ? y : y < -44 ? y + 44 : y - 44) + "px");
+    im.style.setProperty("--yb", y + "px");
+    s.style.setProperty("--fy", Math.round(tepa + joy / 2) + "px");
+    s.style.setProperty("--fh", Math.round(joy) + "px");
   }
   // Yangi sahnaga silliq o'tish
   function hkOt(s, darhol) {
@@ -125,9 +126,7 @@
     go.classList.remove("hidden");
     if (!pics) { return; }
     go.classList.add("hidden");
-    [cfg.pics.intro[1], cfg.pics.think, cfg.pics.reveal].forEach(function (u) {
-      if (u && typeof u === "string") { try { (new Image()).src = rasmTez(u)[0]; } catch (e) {} }
-    });
+    [cfg.pics.intro[1], cfg.pics.ask, cfg.pics.think, cfg.pics.reveal].forEach(hkYukla);
     // 1-sahna yozuvi: sayohat o'zinikini bersa (cap1) o'sha, bo'lmasa ovozning birinchi gapi
     var cap1 = cfg.cap1 ? al(cfg.cap1) : v.introTop;
     var cap2 = (cfg.cap1 ? v.introTop + " " : "") + v.introMid + " " + v.introBot;
@@ -587,7 +586,7 @@
     syOn = true;
     var h = HOUSES[id] || HOUSES.none, km = $("hat-km");
     var rasm = ["img/yol/sy1.jpg", "img/yol/sy2-" + String(id).charAt(0) + ".jpg"];
-    rasm.forEach(function (u) { try { (new Image()).src = rasmTez(u)[0]; } catch (e) {} });
+    rasm.forEach(hkYukla);
     var n = 0;
     function qadam() {
       n++;
@@ -656,7 +655,7 @@
     lastWeight: false,
     // Komiks rasmlari (dizayn tizimidagi uslubda): ko'cha, do'kon ichi, quti, uchqun
     joyK: "s1p", joyT: "s1t",
-    pics: { intro: ["img/yol/ol1.jpg", "img/yol/ol2.jpg"], ask: "img/yol/ol2.jpg", think: "img/yol/ol3.jpg", reveal: "img/yol/ol4.jpg" },
+    pics: { intro: ["img/yol/ol1.jpg", "img/yol/ol2.jpg"], ask: "img/sahna/olsavol.webp", think: "img/yol/ol3.jpg", reveal: "img/yol/ol4.jpg" },
     inKey: "olIn", takeKey: "olTake",
     mark: paintWandMark,
     lenta: lentaWand,
@@ -694,8 +693,8 @@
     var sh = hkSahna($("hat-km"), { rasm: QUEST_WAND.pics.reveal, qimir: false, cls: "hk-natija hk-tayoq" }), r = sh.ich, im = document.createElement("img");
     hatBosh(hkImlo(t.wandKicker), al(QUEST_WAND.joyT));
     hkYol("hat-yol", 0, 0);
-    im.className = "hk-tq"; im.alt = ""; im.src = IMG_DIR + "tayoqcha/" + w.wood + ".webp";
-    r.appendChild(im);
+    im.className = "hk-tq"; im.alt = ""; im.src = IMG_DIR + "tayoqcha/kes/" + w.wood + ".webp";
+    sh.s.insertBefore(im, r);
     r.appendChild(lentaEl("span", "rv-place", OLLI[lang].place));
     r.appendChild(lentaEl("h2", "reveal-name", wd[lang] + ", " + cr[lang]));
     r.appendChild(lentaEl("span", "reveal-sub", fl.len + " " + t.inch + ", " + fl[lang]));
@@ -1011,8 +1010,8 @@
     var sh = hkSahna($("hat-km"), { rasm: QUEST_PATRONUS.pics.reveal, qimir: false, cls: "hk-natija hk-pat pat-rv" }), r = sh.ich, im = document.createElement("img");
     hatBosh(x.kick, al(QUEST_PATRONUS.joyT));
     hkYol("hat-yol", 0, 0);
-    im.className = "pat-big"; im.alt = ""; im.src = patImg(id);
-    r.appendChild(im);
+    im.className = "hk-pq"; im.alt = ""; im.src = IMG_DIR + "patronus/kes/" + id + ".webp";      // foni yo'q nusxasi: kumush nur shu qiyofaga kiradi
+    sh.s.insertBefore(im, r);
     r.appendChild(lentaEl("span", "rv-place", LUPIN[lang].place));
     r.appendChild(lentaEl("h2", "reveal-name", p[lang]));
     r.appendChild(lentaEl("p", "reveal-note", p["n_" + lang]));

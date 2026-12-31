@@ -613,15 +613,50 @@
     return ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear();
   }
 
+  /* Tayoqcha va Patronusning shaffof rasmi (img/tayoqcha/kes, img/patronus/kes) va ortidagi manzarasi.
+     Eski kvadrat rasm yo'li beriladi; shu ikkisidan bo'lmasa null (masalan, tayoqcha qutisi). */
+  function kesRasm(src) {
+    var m = /(tayoqcha|patronus)\/(?:kes\/)?([a-z]+)\.webp/.exec(src || "");
+    if (!m || m[2] === "quti") { return null; }
+    var pat = m[1] === "patronus";
+    return { tur: pat ? "pat" : "tayoq", src: IMG_DIR + m[1] + "/kes/" + m[2] + ".webp", fon: IMG_DIR + "yol/tik/" + (pat ? "pt3" : "ol4") + ".webp" };
+  }
+  // Doira ichidagi (.pu-im) rasm: sokin doira ustida shaffof tayoqcha yoki Patronus
+  function kesDoira(im) {
+    var k = im && kesRasm(im.getAttribute("src"));
+    if (!k) { return; }
+    if (im.getAttribute("src") !== k.src) { im.src = k.src; }
+    im.parentNode.classList.add("kes", k.tur);
+  }
+  // Batafsil sahifaning tepasi: manzara va uning ustida katta rasm
+  function kesTafsil() {
+    var a = $("det-art"), im = a && a.querySelector("img.det-rasm"), k = im && kesRasm(im.getAttribute("src"));
+    if (!k) { return; }
+    a.innerHTML = "";
+    a.className = "det-art kes " + k.tur;
+    a.style.backgroundImage = 'url("' + k.fon + '")';
+    var r = document.createElement("img");
+    r.className = "det-kes"; r.alt = ""; r.src = k.src;
+    a.appendChild(r);
+  }
+  // Profil kataklari va batafsil sahifani js/09-darslar.js ham chizadi: rasm qo'yilgan zahoti (ekranga chiqmasdan) shaffofiga almashadi
+  function kesKuzat() {
+    if (!window.MutationObserver) { return; }
+    var pu = $("pu"), da = $("det-art");
+    if (pu) { new MutationObserver(function () { [].forEach.call(pu.querySelectorAll(".pu-im > img"), kesDoira); }).observe(pu, { childList: true }); }
+    if (da) { new MutationObserver(kesTafsil).observe(da, { childList: true }); }
+  }
+  kesKuzat();
+
   // Oyna: bitta nishon, bir nechta yangi nishon yoki boshqa odamning nishonlari
   function nshBox(o) {
     var box = $("nsh");
     if (!box) { return; }
     /* Oyna ko'rinishi: rasmli (tayoqcha, Patronus - rasm butun enida), gerb (orqasida o'sha fakultet xonasi: o.sahna), karta, nishon.
        o.yol = [bor, kerak] - olinmagan nishonning yo'li */
-    var ich = box.querySelector(".hpask-box"), sah = $("nsh-sah"), rasmli = !!(o.srcs && o.codes.length === 1 && !o.crest && !o.card);
-    ich.className = "hpask-box" + (rasmli ? " rasmli" : o.crest ? " gerbli" : o.card ? " kartali" : "") + (o.x ? " xli" : "") + (o.off ? " qulf" : "");
-    var manz = rasmli ? o.srcs[0] : o.crest ? (o.sahna && o.sahna !== "uy" ? IMG_DIR + "sahna/" + o.sahna + ".webp" : sahnaRasm("uy")) : "";
+    var ich = box.querySelector(".hpask-box"), sah = $("nsh-sah"), rasmli = !!(o.srcs && o.codes.length === 1 && !o.crest && !o.card), kes = rasmli ? kesRasm(o.srcs[0]) : null;
+    ich.className = "hpask-box" + (kes ? " rasmli kesli " + kes.tur : rasmli ? " rasmli" : o.crest ? " gerbli" : o.card ? " kartali" : "") + (o.x ? " xli" : "") + (o.off ? " qulf" : "");
+    var manz = kes ? kes.fon : rasmli ? o.srcs[0] : o.crest ? (o.sahna && o.sahna !== "uy" ? IMG_DIR + "sahna/" + o.sahna + ".webp" : sahnaRasm("uy")) : "";
     sah.style.backgroundImage = manz ? 'url("' + manz + '")' : "";
     sah.classList.toggle("hidden", !manz);
     var yolE = $("nsh-yol");
@@ -642,7 +677,7 @@
     if (o.crest) { row.className = "nsh-row nsh-crest"; }        // fakultet gerbi: doiraga kesilmaydi          // sehrgar kartochkasi: doira emas, karta shaklida
     o.codes.forEach(function (c) {
       var im = document.createElement("img");
-      im.alt = ""; im.src = o.srcs ? o.srcs[row.children.length] : nshImg(c);
+      im.alt = ""; im.src = kes ? kes.src : o.srcs ? o.srcs[row.children.length] : nshImg(c);
       if (o.names) {
         var w = document.createElement("span"), s = document.createElement("small");
         s.textContent = (nshX().n[c] || [""])[0];
@@ -978,8 +1013,8 @@
   }
 
   // Topshiriq qayerda bajariladi - o'sha xonaning rasmi
-  var SQ_RASM = { daily: "hub/bell", chat: "hub/chat", chess: "hub/chess", parvarish: "hub/issiq", dars: "hub/dars", alo: "hub/dars", bell3: "hub/bell", bell_top: "hub/bell",
-    rek: "hub/rek", rek_yangi: "hub/rek", duel: "hub/duel", duel_yut: "hub/duel", kitob: "sahna/xona", music: "sahna/zal", share: "hub/refs", cup: "sahna/zal", house: "sahna/yolak", owl: "sahna/zina" };
+  var SQ_RASM = { daily: "hub/bell", chat: "hub/chat", chess: "hub/chess", parvarish: "hub/issiq", dars: "hub/dars", alo: "hub/vik", bell3: "hub/bell", bell_top: "sahna/zal",
+    rek: "hub/rek", rek_yangi: "sahna/hovli", duel: "hub/duel", duel_yut: "sahna/duel", kitob: "sahna/xona", music: "sahna/zal", share: "hub/refs", cup: "sahna/zal", house: "sahna/yolak", owl: "sahna/zina" };
   function sqGo(code) {
     var h = null;
     try { h = validHouse(cupMe().house || house); } catch (e) {}
@@ -1176,7 +1211,7 @@
     var bg = $("qb-bugun"), erta = qbErta();
     bg.classList.toggle("hidden", !sqData);
     bg.disabled = erta;
-    bg.innerHTML = '<img alt="" src="' + IMG_DIR + 'hub/sq.webp"><span><b></b><small></small></span>' + (erta ? "" : '<i class="pm-chev">›</i>');
+    bg.innerHTML = '<img alt="" src="' + IMG_DIR + 'qurbaqa/quti.webp"><span><b></b><small></small></span>' + (erta ? "" : '<i class="pm-chev">›</i>');
     bg.querySelector("b").textContent = z.bugun;
     bg.querySelector("small").textContent = erta ? z.kurs : d.opened ? z.b2 : d.can_open ? z.b1 : z.b0(d.n || 0, d.total || 6);
     bg.onclick = qbSandiq;

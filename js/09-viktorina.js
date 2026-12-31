@@ -132,6 +132,7 @@
     $("vk-home").classList.toggle("hidden", !!oyin || ph === "tugadi");
     $("vk-game").classList.toggle("hidden", !oyin);
     tpOyinda("scr-vik", oyin);
+    $("scr-vik").classList.toggle("yakunda", !oyin && ph === "tugadi" && !!d.played);
     $("vk-end").classList.toggle("hidden", oyin || ph !== "tugadi");
     clearInterval(vkSoat);
     if (!d) { tpKelmagan($("vk-bosh"), false); return; }

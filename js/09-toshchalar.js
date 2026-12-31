@@ -181,7 +181,7 @@
   }
   var GB_BOT = ["Nevill", "Ron", "Jorj Uizli"];
   // Kompyuter raqiblarning rasmi - o'z jonivori: Nevillning qurbaqasi, Ronning kalamushi, Uizlilarning latchasi
-  function gbBotRasm(k) { return IMG_DIR + (["qoriq/qurbaqa-2", "qoriq/kalamush-2", "patronus/weasel"][k - 1] || "qoriq/qurbaqa-2") + ".webp"; }
+  function gbBotRasm(k) { return IMG_DIR + (["qoriq/qurbaqa-2", "qoriq/kalamush-2", "toshchalar/raqib-3"][k - 1] || "qoriq/qurbaqa-2") + ".webp"; }
 
   /* ---------- sahifa ---------- */
   function gbOpen() {

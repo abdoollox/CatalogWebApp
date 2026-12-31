@@ -286,7 +286,8 @@
       el.type = "button";
       el.setAttribute("data-k", tile.key);
       var ph = drEl("span", "hx-ph");
-      ph.style.backgroundImage = "url(" + IMG_DIR + (tile.key === "cup" ? "sahna/zal.webp" : "hub/" + tile.key + ".webp" + (tile.key === "poyga" ? "?v=2" : "")) + ")";      // rasm almashgan - keshdagi eskisi chiqmasin
+      ph.style.backgroundImage = "url(" + IMG_DIR + (tile.key === "cup" ? "sahna/kubok.webp" : "hub/" + tile.key + ".webp" + (tile.key === "poyga" ? "?v=2" : "")) + ")";      // rasm almashgan - keshdagi eskisi chiqmasin
+      if (tile.key === "cup") { ph.classList.add("im-kub"); }
       el.appendChild(ph);
       if (!qulf && tile.badge > 0) { el.appendChild(drEl("i", "", tile.badge > 99 ? "99+" : String(tile.badge))); }
       el.appendChild(drEl("b", "", tile.title));
@@ -393,7 +394,7 @@
     var r = drEl("button", "bg-r" + (o.ok ? " ok" : "")), im = drEl("span", "bg-im"), tx = drEl("span", "bg-tx");
     r.type = "button";
     r.setAttribute("data-ish", o.k);
-    im.style.backgroundImage = "url(" + IMG_DIR + "hub/" + o.k + ".webp)";
+    im.style.backgroundImage = "url(" + IMG_DIR + { bell: "kubok/kubok-shaffof", issiq: "issiq/mandragora-2", qoriq: "qoriq/gippo-2" }[o.k] + ".webp)";
     if (o.ok) { im.innerHTML = '<i>' + SQ_CHECK + "</i>"; }
     r.appendChild(im);
     tx.appendChild(drEl("b", "", o.t));
@@ -581,7 +582,7 @@
     try { uy = (validHouse(cupMe().house || house) || "gryffindor").charAt(0); } catch (e) {}
     // Katta zaldagi bayram sahnasi, ustida kurs raqami
     var tepa = drEl("div", "ktb-s");
-    tepa.style.backgroundImage = "url(img/yol/gz-" + (/[gsrh]/.test(uy) ? uy : "g") + ".jpg)";
+    tepa.style.backgroundImage = "url(img/yol/tik/gz-" + (/[gsrh]/.test(uy) ? uy : "g") + ".webp)";
     oyna.appendChild(tepa);
     ich.appendChild(drEl("b", "ktb-t", x.tabrik(n)));
     var yol = drEl("div", "ktb-yol");
@@ -600,7 +601,8 @@
     var xs = drEl("div", "ktb-xona" + (n >= 5 ? " bitta" : ""));
     (n >= 5 ? ["nishon"] : KURS_XONA[n] || []).forEach(function (k) {
       var c = drEl("span", "ktb-x " + k), r = drEl("span", "ktb-x-r"), im = drEl("span", "ktb-im");
-      im.style.backgroundImage = "url(" + (k === "nishon" ? IMG_DIR + "nishon/kurs_" + n + ".webp" : k === "cup" ? IMG_DIR + "sahna/zal.webp" : IMG_DIR + "hub/" + k + ".webp") + ")";
+      im.style.backgroundImage = "url(" + (k === "nishon" ? IMG_DIR + "nishon/kurs_" + n + ".webp" : k === "cup" ? IMG_DIR + "sahna/kubok.webp" : IMG_DIR + "hub/" + k + ".webp") + ")";
+      if (k === "cup") { im.classList.add("im-kub"); }
       r.appendChild(im); r.appendChild(drEl("i", "ch")); r.appendChild(drEl("i", "on"));
       c.appendChild(r);
       if (t.xona[k]) { c.appendChild(drEl("b", "", t.xona[k])); }
@@ -770,7 +772,8 @@
       var qt = drEl("button", "jd-q"), qi = drEl("span", "jd-ri"), qm = drEl("span", "jd-qm"), qb0 = drEl("b", ""), qs = drEl("small", "");
       var qyoz = function () {
         var y = jdRoyxat()[0];
-        qi.style.backgroundImage = "url(" + IMG_DIR + (y.tb.k === "kubok" ? "sahna/zal" : "hub/" + y.tb.k) + ".webp)";
+        qi.style.backgroundImage = "url(" + IMG_DIR + (y.tb.k === "kubok" ? "sahna/kubok" : "hub/" + y.tb.k) + ".webp)";
+        qi.classList.toggle("im-kub", y.tb.k === "kubok");
         qb0.textContent = x[y.tb.k];
         qs.textContent = y.ketmoqda ? x.ketdi : jdQachon(x, y);
         qt.setAttribute("aria-label", x.och + ". " + qb0.textContent + ", " + qs.textContent);
@@ -792,6 +795,7 @@
     var bosh = drEl("div", "jd-b"), rasm = drEl("button", "jd-och"), mt = drEl("span", "jd-m"), amal = drEl("div", "jd-a");
     rasm.type = "button";
     rasm.style.backgroundImage = "url(" + IMG_DIR + "sahna/" + (tan ? tan.tb.k : "bell") + ".webp)";
+    rasm.style.backgroundPosition = "center " + ({ mjang: "34%", poyga: "44%", vik: "74%" }[tan ? tan.tb.k : ""] || "62%");      // asosiy narsa yozuvdan yuqorida tursin
     if (tan) {
       var son = drEl("small", "", ""), yoz = function () { son.textContent = tan.ketmoqda ? x.ketdi : x.keyin.replace("%s", jdQoldi(x, tan.qol)); };
       mt.appendChild(drEl("span", "jd-v" + (tan.ketmoqda ? " hozir" : ""), jdQachon(x, tan)));
@@ -856,7 +860,8 @@
       royxat.forEach(function (r) {
         var q = drEl("button", "hub-jd-r" + (r.ketmoqda ? " hozir" : "")), im = drEl("span", "jd-ri"), tx = drEl("span", "hub-jd-m");
         q.type = "button";
-        im.style.backgroundImage = "url(" + IMG_DIR + (r.tb.k === "kubok" ? "sahna/zal" : "hub/" + r.tb.k) + ".webp)";
+        im.style.backgroundImage = "url(" + IMG_DIR + (r.tb.k === "kubok" ? "sahna/kubok" : "hub/" + r.tb.k) + ".webp)";
+        im.classList.toggle("im-kub", r.tb.k === "kubok");
         q.appendChild(im);
         tx.appendChild(drEl("b", "", x[r.tb.k]));
         tx.appendChild(drEl("small", "", jdQachon(x, r)));
@@ -1818,7 +1823,7 @@
     st.className = "hk";
     st.innerHTML = "";
     if (walHas("vault") && !jrQayta) { grVault(false); return; }
-    GR_IMG.forEach(function (u) { var im = new Image(); im.src = rasmTez(u)[0]; });
+    GR_IMG.forEach(hkYukla);
     hkTugma(grSahna(0, al("grP1")), al("grGo"), function () {
       hkTugma(grSahna(1, al("grP2")), al("grGo2"), function () {
         hkTugma(grSahna(2, al("grP3")), al("grOpen"), function (b) {
@@ -1905,7 +1910,7 @@
     var stage = $("trn-stage");
     stage.className = "hk";
     stage.innerHTML = "";
-    TR_IMG.forEach(function (u) { try { (new Image()).src = rasmTez(u)[0]; } catch (e) {} });
+    TR_IMG.forEach(hkYukla);
     var lines = TR_LINES[lang] || TR_LINES.uz;
     var bilet = walHas("ticket") && !jrQayta;     // qayta ko'rishda Xagrid sahnasi yana ko'rsatiladi
 

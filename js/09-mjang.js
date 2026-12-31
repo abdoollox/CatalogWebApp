@@ -95,7 +95,7 @@
     salamandra: ["olov", 6, 6, 3], mushuk: ["havo", 5, 2, 8], kalamush: ["olov", 2, 5, 8], ajdar: ["olov", 9, 4, 2]
   };
   // Kompyuter raqiblarning rasmi - o'z maxluqi: Lunaning boyo'g'lisi, Charlining ajdari, Nyutning testrali
-  function mjBotRasm(k) { return IMG_DIR + "qoriq/" + (["boyogli", "ajdar", "testral"][k - 1] || "boyogli") + "-2.webp"; }
+  function mjBotRasm(k) { return IMG_DIR + "qoriq/" + (["testral", "ajdar", "niffler"][k - 1] || "testral") + "-2.webp"; }
   var MJ_USTUN = { olov: "havo", havo: "suv", suv: "olov" };
   var MJ_U = { olov: { rgb: "240,132,84" }, suv: { rgb: "96,168,238" }, havo: { rgb: "150,214,196" } };
   var MJ_S = ["k", "h", "c"], MJ_B = { k: "hujum", h: "himoya", c: "tez" };           // kuch belgisi - TP_IC nomi

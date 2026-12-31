@@ -270,6 +270,7 @@
     $("du-game").classList.add("hidden");
     $("du-hist").classList.add("hidden");
     $("du-rep").classList.add("hidden");
+    $("scr-duel").classList.remove("rep");
     duKorinish = "home";
     duHero();
     duUch();
@@ -346,6 +347,7 @@
     $("du-ttl").textContent = duX().ttl;
     $("du-hist").classList.add("hidden");
     $("du-rep").classList.add("hidden");
+    $("scr-duel").classList.remove("rep");
     duKorinish = "home";
     duArena(id);
   }
@@ -488,6 +490,7 @@
     $("du-home").classList.toggle("hidden", qaysi !== "home");
     $("du-hist").classList.toggle("hidden", qaysi !== "hist");
     $("du-rep").classList.toggle("hidden", qaysi !== "rep");
+    $("scr-duel").classList.toggle("rep", qaysi === "rep");
     $("du-game").classList.add("hidden");
     try { window.scrollTo(0, 0); } catch (e) {}
   }

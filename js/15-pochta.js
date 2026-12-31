@@ -340,7 +340,7 @@
   }
 
   // Yo'l eslatmasi: o'sha joyning rasmi
-  var OWL_YOL = { alley: "yol/gr1.webp", gringotts: "yol/gr2.webp", wand: "yol/ol1.webp", ticket: "yol/pl1.webp", train: "yol/pl2.webp", sortst: "yol/gz1.webp", house: "yol/gz2.webp" };
+  var OWL_YOL = { alley: "yol/tik/gr1.webp", gringotts: "yol/tik/gr2.webp", wand: "yol/tik/ol1.webp", ticket: "yol/tik/pl1.webp", train: "yol/tik/pl2.webp", sortst: "yol/tik/gz1.webp", house: "yol/tik/gz2.webp" };
 
   // Serverdagi bitta xat -> qator (ilova bilmaydigan tur - null)
   function owlXat(x, t) {
@@ -364,7 +364,7 @@
       o.och = function () { owlGoDm(x.from, x.name); };
     } else if (x.tur === "onb" && t.steps[x.qadam]) {
       st = t.steps[x.qadam];
-      o.belgi = owlRasm(OWL_YOL[x.qadam] || "yol/gr1.webp"); o.kim = t.yolL; o.sar = st[0]; o.matn = (x.n > 1 && !x.done ? t.again + " " : "") + st[1];
+      o.belgi = owlRasm(OWL_YOL[x.qadam] || "yol/tik/gr1.webp", "yol y-" + x.qadam); o.kim = t.yolL; o.sar = st[0]; o.matn = (x.n > 1 && !x.done ? t.again + " " : "") + st[1];
       if (x.done) { o.bajarildi = t.done; o.cls = "tugagan"; } else { o.amal = t.cta; }
       o.och = function () { if (x.done) { owlMatn(x, st, o.kim); } else { owlGoJourney(); } };
     } else if (x.tur === "xabar" && x.title) {

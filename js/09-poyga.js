@@ -246,6 +246,7 @@
     $("pg-home").classList.toggle("hidden", !!oyin || ph === "tugadi");
     $("pg-oyin").classList.toggle("hidden", !oyin);
     tpOyinda("scr-poyga", oyin);
+    $("scr-poyga").classList.toggle("yakunda", ph === "tugadi" && !!d.played);
     $("pg-end").classList.toggle("hidden", ph !== "tugadi");
     if (!d) { tpKelmagan($("pg-bosh"), false); return; }
     if (oyin) { pgOyin(); } else if (ph === "tugadi") { pgYakun(); } else { pgBosh(); }
@@ -463,6 +464,7 @@
     $("pg-ttl").textContent = pgT().ttl;
     ["pg-home", "pg-oyin", "pg-end", "pg-info-b"].forEach(function (k) { $(k).classList.add("hidden"); });
     $("pg-dost").classList.remove("hidden");
+    $("scr-poyga").classList.remove("yakunda");
   }
   function pgdStop() { if (pgD) { clearTimeout(pgD.tm); } }
   function pgdYop() {
