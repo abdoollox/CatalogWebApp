@@ -6,13 +6,13 @@
   /* SAHNA: ekran -> [rasm (img/sahna/<nom>.webp), ko'rinishi]. keng - kirish sahifasi (manzara ochiq turadi), xira - o'yin va ro'yxat.
      "uy" - o'quvchi fakultetining umumiy xonasi. Yangi xona qo'shilsa shu jadvalga bitta qator. */
   var SAHNA = {
-    "scr-hub": ["hovli", "keng"], "scr-cup": ["zal", "keng"], "scr-cup-hist": ["zal", "xira"], "scr-house": ["uy", "xira"], "scr-hall-full": ["uy", "xira"], "scr-feed-full": ["zina", "xira"],
+    "scr-hub": ["hovli", "keng"], "scr-cup": ["kubok", "keng"], "scr-cup-hist": ["kubok", "xira"], "scr-house": ["uy", "xira"], "scr-hall-full": ["uy", "xira"], "scr-feed-full": ["zina", "xira"],
     "scr-dars": ["dars", "keng"], "scr-blh": ["bell", "keng"], "scr-bell": ["bell", "xira"], "scr-rek": ["rek", "xira"], "scr-fan": ["dars", "xira"], "scr-qob": ["yolak", "xira"],
-    "scr-tarix": ["dars", "xira"], "scr-afsun": ["dars", "xira"], "scr-iksir": ["dars", "xira"], "scr-himoya": ["yolak", "xira"], "scr-uchish": ["poyga", "xira"], "scr-maxluq": ["qoriq", "xira"],
-    "scr-astro": ["hovli", "xira"], "scr-osimlik": ["issiq", "xira"], "scr-trans": ["dars", "xira"],
+    "scr-tarix": ["dars", "xira"], "scr-afsun": ["dars", "xira"], "scr-iksir": ["iksir", "xira"], "scr-himoya": ["himoya", "xira"], "scr-uchish": ["poyga", "xira"], "scr-maxluq": ["qoriq", "xira"],
+    "scr-astro": ["astro", "xira"], "scr-osimlik": ["issiq", "xira"], "scr-trans": ["dars", "xira"],
     "scr-qoriq": ["qoriq", "keng"], "scr-issiq": ["issiq", "keng"], "scr-dokon": ["dokon", "keng"], "scr-xarid": ["dokon", "xira"],
     "scr-duel": ["duel", "keng"], "scr-vik": ["vik", "keng"], "scr-poyga": ["poyga", "keng"], "scr-tosh": ["tosh", "keng"], "scr-mjang": ["mjang", "keng"], "scr-chess-hub": ["chess", "keng"], "scr-chess-stats": ["chess", "xira"],
-    "scr-refs": ["dost", "keng"], "scr-owl": ["zina", "xira"], "scr-sq": ["xona", "xira"], "scr-qb": ["xona", "xira"], "scr-nsh": ["zal", "xira"], "pm": ["uy", "xira"]
+    "scr-refs": ["dost", "keng"], "scr-owl": ["pochta", "xira"], "scr-sq": ["xona", "xira"], "scr-qb": ["xona", "xira"], "scr-nsh": ["zal", "xira"], "pm": ["uy", "xira"]
   };
   // Eshik (bosh sahifadagi katak) -> qaysi ekranga olib kiradi
   var SAHNA_ESHIK = { dars: "scr-dars", bell: "scr-blh", rek: "scr-blh", dokon: "scr-dokon", qoriq: "scr-qoriq", issiq: "scr-issiq", poyga: "scr-poyga", tosh: "scr-tosh", chess: "scr-chess-hub", vik: "scr-vik", mjang: "scr-mjang", duel: "scr-duel" };

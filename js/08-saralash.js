@@ -67,8 +67,8 @@
   function hkImlo(m) { return lang === "uz" ? String(m).replace(/Ollivander/g, "Olivander") : m; }
   // Tik (9:16) nusxasi chizilgan sahnalar: img/yol/tik/<nom>.webp. Umumiy xonalar - xona sahifalaridagi rasmning o'zi (img/sahna/uy-*)
   var HK_TIK = {};
-  // Rasm tayyor bo'lgach nomini shu ro'yxatga qo'shing: gr1..4 ol1..4 pl1..5 gz1..3 gz-<g|s|r|h> sy1 pt1..3
-  [].forEach(function (k) { HK_TIK[k] = "img/yol/tik/" + k + ".webp"; });
+  "gr1 gr2 gr3 gr4 ol1 ol2 ol3 ol4 pl1 pl2 pl3 pl4 pl5 gz1 gz2 gz3 gz-g gz-s gz-r gz-h sy1 pt1 pt2 pt3".split(" ").forEach(function (k) { HK_TIK[k] = "img/yol/tik/" + k + ".webp"; });
+  "g s r h".split(" ").forEach(function (k) { HK_TIK["sy2-" + k] = "img/sahna/uy-" + k + ".webp"; });
   function hkTik(src) { return HK_TIK[src.replace(/^.*\/|\.\w+$/g, "")] || ""; }
   // Tik rasm eni bo'yicha to'liq turadi, balandligi bo'yicha sekin suriladi va asosiy narsada (tepadan 40%) to'xtaydi
   function hkJoyTik(im) {
