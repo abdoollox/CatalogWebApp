@@ -23,6 +23,7 @@
     if (k === "ost") { return [["t", "#rows .ms-row .ms-card:not(.lock)"], ["k", "#scr-album #ms-play"]]; }
     if (k === "kitob") { return [["t", "#rows .kt-shelf .kt-bk"], ["t", "#rows .kt-info .kt-go"], ["t", "#scr-kitob #kt-acts button"]]; }
     if (k === "til") { return [["t", "#scr-cat #pm-btn"], ["k", "#pm #pm-langs"]]; }
+    if (k === "korinish") { return [["t", "#pm-btn, #pm-btn2"], ["k", "#pm #pm-diz-e"]]; }
     if (k === "xat") { return uy ? [["t", "#scr-cat #world-btn", function () {}]] : xat; }
     if (k === "tayoq") { return uy ? [["t", "#pm-btn, #pm-btn2"], ["k", "#pm #pu .pu-c:nth-child(2)"]] : xat; }
     if (k === "fakultet") { return uy ? [["t", "#pm-btn, #pm-btn2"], ["k", "#pm #pu .pu-c:nth-child(1)"]] : xat; }
