@@ -25,6 +25,7 @@
     if (!q.length) { return; }
     ovH.el = el || null;
     ovH.nav = q;
+    ovH.kutdi = 0;
     q.forEach(function (k) { ovOl(k); });
     i = OVOZ_R.indexOf(q[q.length - 1]);
     if (i < OVOZ_N) { OVOZ_R.slice(i + 1, Math.min(i + 3, OVOZ_N)).forEach(function (k) { ovOl(k); }); }      // hikoyada keyingi sahna kutmasin
@@ -53,7 +54,11 @@
       if (n !== ovH.n) { return; }
       try {
         var c = tovH.ctx, s = c.createBufferSource(), g = c.createGain();
-        if (c.state !== "running") { ovToxta(); return; }      // brauzer hali ruxsat bermagan (bosilmagan)
+        if (c.state !== "running") {      // iPhone ovozni bosilgandan keyin biroz kechikib ochadi: 2 soniyagacha kutamiz; ochilmasa (hali bosilmagan) - jim
+          if (++ovH.kutdi > 10) { ovToxta(); return; }
+          if (ovH.kutdi === 1 && c.resume) { try { var rs = c.resume(); if (rs && rs["catch"]) { rs["catch"](function () {}); } } catch (e2) {} }
+          ovH.nav.unshift(k); setTimeout(function () { ovKeyin(n); }, 200); return;
+        }
         s.buffer = b; g.gain.value = .95; s.connect(g); g.connect(c.destination);
         s.onended = function () { if (n === ovH.n) { ovH.s = null; setTimeout(function () { ovKeyin(n); }, 260); } };
         ovH.s = s; ovH.g = g; s.start(0);
