@@ -220,7 +220,7 @@ i.qr-m-b{width:12px;height:12px;padding:0;right:8px;top:8px;background:var(--til
 .xona-o .xona-ich{margin-top:12px}
 .goy-kosa{padding:0;border:0;margin:0 0 24px;overflow:hidden;background:var(--s1);scroll-margin-top:calc(var(--fs,0px) + 12px)}
 .goy-kosa-b{gap:16px;margin:0;padding:16px 16px 14px}
-.goy-kosa-im{width:104px;height:104px;border-radius:var(--r-md);background:#0f141d}
+.goy-kosa-im{width:104px;height:104px;border-radius:0;background:none;overflow:visible} .goy-kosa-im img{object-fit:contain}
 .goy-kosa-tx{gap:6px}
 .goy-kosa-tx b{font-size:var(--f28);font-weight:600;line-height:1.05}
 .goy-kosa-tx span{font-size:var(--f14)}
