@@ -1560,6 +1560,7 @@
     $("lt").scrollTop = 0;
     $("lt").classList.remove("hidden");
     ltFit();
+    if (!readOnly && !ovH.xat) { ovH.xat = true; ovoz("MAKTUB", 900, $("lt")); }      // bir kirishda bir marta: yo'l davomida maktubga qayta-qayta qaytiladi
   }
 
   /* Xat BITTA EKRANGA sig'ishi kerak: Telegram'da pastga surish ilovani
@@ -1862,6 +1863,7 @@
     // Qayta ko'rishda xonasi yo'q (eski) odamga "0 galleon" ko'rsatilmaydi
     if (!(jrQayta && !walHas("vault"))) { c.appendChild(sum); }
     c.appendChild(jrEl("p", "hk-m qisqa", al("grDone")));
+    ovoz(al("grDone"), yangi ? 1200 : 300, sh.s);
     if (yangi && jami > 0) {
       // Tangalar sanaladi: 0 dan jamigacha
       var n = 0;
@@ -1889,7 +1891,7 @@
 
   // Sahna va uning tugmasi; tugma ustida ixtiyoriy izoh
   function trSahna(i, text, tugma, fn, izoh, qolsin) {
-    var sh = hkSahna($("trn-stage"), { rasm: TR_IMG[i], matn: text });
+    var sh = hkSahna($("trn-stage"), { rasm: TR_IMG[i], matn: text, ovoz: [text, izoh] });
     if (izoh) { sh.ich.appendChild(jrEl("p", "hk-izoh", izoh)); }
     hkYol("trn-yol", i + 1, TR_IMG.length);
     hkTugma(sh, tugma, fn, "", qolsin);

@@ -11,8 +11,8 @@
   var tovH = { ctx: null, xom: {}, buf: {}, soz: {}, oxir: {}, katta: null, yoqiq: true, yukBor: false };
   try { tovH.yoqiq = window.localStorage.getItem("hp_tovush") !== "0"; } catch (e) {}
 
-  function tovOch() {
-    if (!tovH.yoqiq) { return null; }
+  function tovOch(ovozga) {      // ovozga - qahramonlar ovozi uchun: tovush effektlari o'chirilgan bo'lsa ham ochiladi
+    if (!tovH.yoqiq && !ovozga) { return null; }
     try {
       if (!tovH.ctx) {
         var AC = window.AudioContext || window.webkitAudioContext;
@@ -70,7 +70,7 @@
   function tovChal(n, b) {
     try {
       var ctx = tovH.ctx, s = ctx.createBufferSource(), g = ctx.createGain(), hoz = ctx.currentTime;
-      s.buffer = b; g.gain.value = TOV[n];
+      s.buffer = b; g.gain.value = TOV[n] * (ovH.s ? .35 : 1);      // qahramon gapirayotganda past
       s.connect(g); g.connect(ctx.destination);
       if (TOV_KATTA[n]) {
         if (tovH.katta) { tovH.katta.gain.setValueAtTime(tovH.katta.gain.value, hoz); tovH.katta.gain.linearRampToValueAtTime(0.0001, hoz + .25); }
@@ -91,6 +91,7 @@
     var och = function (ev) {
       // Kutubxonadan Xogvartsga olib kiradigan tugmalar: maktub va boyo'g'li tovushi shu bosishning o'zidayoq kerak bo'ladi
       if (tovH.yoqiq && !tovH.yukBor && ev.target.closest && ev.target.closest("#hogc,#world-btn,#owl-cat")) { tovOl("xat"); tovOl("boyogli"); tovYukla(); }
+      if (!tovH.yoqiq && ovH.yoqiq && lang === "uz" && (tovH.ctx || !hasHouse())) { tovOch(true); }
       if (tovH.yoqiq && (tovH.yukBor || tovH.ctx)) { var yangi = !tovH.ctx; if (tovOch() && yangi) { Object.keys(tovH.xom).forEach(function (n) { if (tovH.xom[n]) { tovBufer(n)["catch"](function () {}); } }); } } };
     ["pointerdown", "touchend", "click"].forEach(function (k) { document.addEventListener(k, och, { capture: true, passive: true }); });
     document.addEventListener("click", function (ev) {      // bosh sahifadagi eshiklar

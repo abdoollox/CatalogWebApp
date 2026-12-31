@@ -65,6 +65,7 @@
       joyla();
       if (window.requestAnimationFrame) { window.requestAnimationFrame(joyla); }      // tugma va matnlar qo'shilib bo'lgach aniq joyi
     }
+    ovoz(o.ovoz || o.matn || [], 0, s);      // oldingi sahnaning gapi to'xtaydi, shu sahnaniki boshlanadi
     return { s: s, ich: ich, oy: oy, im: im };
   }
   // O'zbekcha imlo bitta bo'lsin: maktub va sarlavhada «Olivander», eski matnlarda «Ollivander»
@@ -200,6 +201,7 @@
     var say = pickOne(v.before[qIdx]), ichida = say.indexOf(text.q) >= 0;
     if (!ichida) { sh.ich.appendChild(lentaEl("p", "lnt-say", say)); }
     sh.ich.appendChild(lentaEl("h2", "lnt-t", ichida ? say : text.q));
+    ovoz(ichida ? say : [say, text.q], 300, sh.s);
     var opts = lentaEl("div", "sort-opts");
     text.a.forEach(function (label, i) {
       var b = lentaEl("button", "sort-opt", label);
@@ -542,7 +544,7 @@
     if (!jrQayta) { hkBayram(sh.s, id); }
     try {
       if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); }
-    } catch (e) {} tovush("fakultet");
+    } catch (e) {} tovush("fakultet"); ovoz(HAT[lang].place + " " + h[lang], 1300, sh.s);
   }
   // Fakultet rangidagi qog'oz yulduzchalar bir marta yog'iladi (yutuq lahzasi), keyin o'chiriladi
   function hkBayram(s, id) {
@@ -592,7 +594,7 @@
     function qadam() {
       n++;
       var matn = syT("s" + n).replace("%s", syT("ism_" + id)).replace("%h", h[lang] || "");
-      var sh = hkSahna(km, { rasm: rasm[n - 1], matn: matn });
+      var sh = hkSahna(km, { rasm: rasm[n - 1], matn: matn, ovoz: "sardor-" + id + ":" + matn });
       // So'zlovchi: sardorning rasmi va ismi
       var kim = lentaEl("div", "hk-kim"), im = document.createElement("img");
       im.alt = ""; im.src = IMG_DIR + "sardor/" + id + ".webp";
@@ -709,7 +711,7 @@
     hkOt(sh.s);
     try {
       if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); }
-    } catch (e) {} tovush("tayoqcha");
+    } catch (e) {} tovush("tayoqcha"); ovoz(OLLI[lang].place + " " + wd[lang] + ", " + cr[lang], 1100, sh.s);
   }
 
   function finishWand() {

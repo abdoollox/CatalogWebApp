@@ -7,6 +7,7 @@
 /* ================= HIKOYA SAHNALARI ================= */
 #scr-vault > .hub-head,#scr-train > .hub-head,#scr-hat > .hub-head{position:sticky;top:calc(10px + var(--fs,0px));z-index:5;grid-template-columns:44px 1fr 44px;height:60px;margin:-12px 0 -70px;padding:0;align-content:start;row-gap:8px;pointer-events:none}
 #scr-vault .hub-ic,#scr-train .hub-ic,#scr-hat .hub-ic{width:44px;height:44px;pointer-events:auto} .hub-ic svg{width:22px;height:22px}
+.hub-head > .ov-t{grid-column:3;grid-row:1;justify-self:end}
 #scr-vault .hub-ttl,#scr-train .hub-ttl,#scr-hat .hub-ttl{gap:3px;min-height:44px;justify-content:center}
 #scr-vault .hub-ttl h1,#scr-train .hub-ttl h1,#scr-hat .hub-ttl h1{font-size:clamp(17px,5.3vw,22px);line-height:1.05;text-shadow:0 1px 3px rgba(4,6,11,.95),0 2px 18px rgba(4,6,11,.9)}
 #scr-vault .hub-ttl .kicker,#scr-train .hub-ttl .kicker,#scr-hat .hub-ttl .kicker{font-size:var(--f13);color:#dfe5ee;text-shadow:0 1px 3px rgba(4,6,11,.95),0 1px 12px rgba(4,6,11,.95)} .hub-ttl .kicker:empty{display:none}
