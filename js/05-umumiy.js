@@ -59,6 +59,7 @@
 
   function openCup() {
     if (!cupData) { return; }
+    tovush("qum");
     try { sqDone("cup"); } catch (e) {}
     renderCupScreen();
     stopSortTimer();

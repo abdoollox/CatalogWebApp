@@ -27,6 +27,7 @@
   function sahnaQoy(el) {
     var s = SAHNA[el.id];
     if (!s) { return; }
+    if (el.id !== "pm") { tovYukla(); }      // profilga kutubxonadan ham kiriladi - u yerda tovush kerak emas
     var im = el.querySelector(":scope > .sahna");
     if (!im) {
       im = document.createElement("div"); im.className = "sahna"; im.setAttribute("aria-hidden", "true");

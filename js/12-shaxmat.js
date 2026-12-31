@@ -1256,7 +1256,7 @@
 
   function chessSound(kind) {
     var ctx = chessAudio.ctx, buf = chessAudio.bufs[kind];
-    if (!chessAudio.on || !ctx || !buf) { return; }
+    if (!chessAudio.on || !tovH.yoqiq || !ctx || !buf) { return; }
     try {
       var src = ctx.createBufferSource(), g = ctx.createGain();
       src.buffer = buf;

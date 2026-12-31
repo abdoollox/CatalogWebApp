@@ -1086,7 +1086,7 @@
     box.appendChild(b);
     box.classList.remove("hidden");
     try { sqDone("rek"); if (yangi && score > 0) { sqDone("rek_yangi"); } } catch (e) {}      // Shokolad qurbaqa vazifalari
-    if (yangi && score > 0) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} }
+    if (yangi && score > 0) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} } tovush(yangi && score > 0 ? "yutuq" : "past");
     if (score > 0) { drPost({ record: fan, score: score }, function (res) { if (res && res.records) { rekData = rekData || {}; rekData[fan] = res.records[fan]; } }); }
   }
 
@@ -1293,7 +1293,7 @@
         jm.appendChild(drEl("b", "", x.place(c.place, c.n)));
         jm.appendChild(drEl("small", "", ball ? y.kutB(ball) : y.kutY));
         box.appendChild(jm);
-        if (!res.saved) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} }
+        if (!res.saved) { tovush("yutuq"); try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} }
       }
       if (!res) {      // aloqa yo'q: natija yo'qolmasin - o'sha so'rov yana yuboriladi
         var sq = drEl("button", "dr-btn", y.saqla);
@@ -1681,7 +1681,7 @@
           qayta: funksiya, tozala: funksiya (ro'yxatga qaytishda), qoshimcha: funksiya(box, birinchiTugma)} */
   var DR_PROF = { tarix: "binns", afsun: "flitvik", iksir: "sneyp", himoya: "lyupin", uchish: "xuch", maxluq: "xagrid", astro: "sinistra", osimlik: "sprout", trans: "makgonagall" };
   function drNatija(o) {
-    var x = drX(), box = o.box, fan = o.fan, st = drData && drData[fan], ekran = box.closest(".screen"), i;
+    var x = drX(), box = o.box, fan = o.fan, st = drData && drData[fan], ekran = box.closest(".screen"), i; tovush(o.otdi ? "yutuq" : "past");
     var baho = o.sc ? o.sc.baho : o.otdi ? 5 : 2;
     var kayf = o.kayf || (baho >= 5 ? "zor" : baho === 4 ? "yaxshi" : baho === 3 ? "maslahat" : "xafa");
     if (ekran) { ekran.classList.add("natija"); ekran.style.setProperty("--dr-rgb", drFan(fan).rgb); }
@@ -1853,7 +1853,7 @@
       trBinns(togri ? (tr.ket >= 3 ? "zor" : "yaxshi") : "xafa", togri ? (tr.ket >= 3 ? bn.zor : bn.ok[tr.i % bn.ok.length]) : bn.yoq);
       btn.classList.add(togri ? "togri" : "xato");
       if (!togri) { var t = $("tr-opts").children[q.c]; if (t) { t.classList.add("togri"); } }
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(togri ? "success" : "error"); } } catch (e) {}
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(togri ? "success" : "error"); } } catch (e) {} tovush(togri ? "togri" : "xato");
       kut = togri ? 750 : 1500;
     }
     trProg();
@@ -2272,7 +2272,7 @@
     af.msg = matn;
     af.bad = true;
     afPaint();
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("xato");
     var me2 = af;
     setTimeout(function () { if (af && af === me2 && !af.drawing && !af.done) { af.trail = []; af.idx = 0; afPaint(); } }, 650);
   }
@@ -2347,7 +2347,7 @@
     af.lock = true;
     var me1 = af;
     afPaint();
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {} tovush("afsun");
     setTimeout(function () {
       if (af !== me1) { return; }
       af.lock = false;
@@ -2829,7 +2829,7 @@
       ik.msg = "";
       ik.kayf = "yaxshi";
       if (!ik.bell && ik.step < rec.length) { ik.okMsg = x.ikTogri[ik.step % x.ikTogri.length]; }
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {} tovush(ik.step >= rec.length ? "qozon" : "tomchi");
       $("ik-pot").classList.remove("qayna");
       void $("ik-pot").offsetWidth;
       $("ik-pot").classList.add("qayna");
@@ -2865,7 +2865,7 @@
     ik.okMsg = "";
     ikKayf("xafa");
     if (bl && ik.bell) { bl.xato++; }
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("xato");
     btn.classList.add("xato");
     $("ik-pot").classList.remove("tutun");
     void $("ik-pot").offsetWidth;
@@ -3082,7 +3082,7 @@
     $("hm-box").classList.remove("zarba");
     void $("hm-box").offsetWidth;
     $("hm-box").classList.add("zarba");
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("xato");
     if (!hm.bell && hm.lives <= 0) { hm.lock = true; clearInterval(hm.tm); setTimeout(function () { if (hm === me) { hmEnd(); } }, 800); return; }
     if (kech) {
       hm.lock = true;
@@ -3106,7 +3106,7 @@
     $("hm-hint").textContent = x.hmOk[hm.i % x.hmOk.length];
     $("hm-hint").classList.remove("bad");
     hmKayf((Date.now() - hm.t0) / hm.lim < 0.5 ? "zor" : "yaxshi");
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {} tovush("togri");
     setTimeout(function () { if (hm === me) { hmNext(); } }, 650);
   }
 
@@ -3447,7 +3447,7 @@
           o.ok = true; o.aq = daraja; uch.pass++; uch.combo++; uch.aniq += aq;
           uch.gaz = Math.min(uch.gmax, uch.gaz + UCH_GAZ.asos + UCH_GAZ.aniq * aq * aq);      // o'rtaga yaqinlik kvadrati: markaz ancha ko'p beradi
           uchDe(x.ucAniq[daraja], daraja === 2 ? "zor" : "yaxshi");
-          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {} tovush("halqa");
         } else {
           o.ok = false; uch.miss++; uch.combo = 0; uch.gaz *= UCH_GAZ.miss;
           if (bl && uch.bell) { bl.xato++; }
@@ -3459,13 +3459,13 @@
           o.hit = true; uch.hits++; uch.combo = 0; uch.slow = 0.8; uch.hitAt = ts; uch.gaz *= UCH_GAZ.zarba;
           if (uch.poyga) { uch.px++; } else if (bl && uch.bell) { bl.xato++; } else { uch.lives--; }
           uchDe(x.ucHit, "xafa", true);
-          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
+          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("zarba");
         }
       } else if (dx < 0.12) {
         o.hit = true; uch.snitch = true; uch.snAt = ts;
         if (uch.gmax > UCH_GAZ.dars) { uch.gaz = Math.min(uch.gmax, uch.gaz + UCH_GAZ.snitch); }      // musobaqada Snitch - katta tezlik
         uchDe(uch.gmax > UCH_GAZ.dars ? x.ucSnT : x.ucSn, "zor");
-        try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+        try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("togri");
       }
     });
     if (ozgardi || uch.bell || uch.poyga || uch.gaz > 0.02) { uchHud(); }
@@ -3799,7 +3799,7 @@
       $("mx-hint").classList.remove("bad");
       mxKayf(mx.found % 2 ? "yaxshi" : "zor");
       mxHead();
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {} tovush("togri");
       if (mx.found >= mx.pairs) {
         mx.lock = true; clearInterval(mx.tm);
         setTimeout(function () { if (mx === me) { if (mx.rek) { mx.rekR++; mxRekTaxta(); mxGo(); } else { mxEnd(); } } }, 900);
@@ -3820,7 +3820,7 @@
     $("mx-hint").textContent = a.f === c.f ? x.mxBir : x.mxBad;
     $("mx-hint").classList.add("bad");
     mxKayf("xafa");
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("xato");
     setTimeout(function () {
       if (mx !== me) { return; }
       a.open = c.open = false;
@@ -4004,7 +4004,7 @@
       if (res.error === "pul") { showToast(x.qrPoor, "err"); qrDe(x.qrPoor, "xafa"); return; }
       if (res.error) { return; }
       if (body.feed) {
-        try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+        try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("boqish");
         qrNatija(res, kod);
       }
     });
@@ -4031,7 +4031,7 @@
           qrTan = kod;
           qrRender(res.grew != null ? "osdi" : "yedi");
           qrNatija(res, kod);
-          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {} tovush("boqish");
         }
         setTimeout(navbat, 420);
       });
@@ -4382,14 +4382,14 @@
       $("yl-hint").textContent = x.ylOk[yl.i % x.ylOk.length] + " " + ylTx(q.id)[1];
       $("yl-hint").classList.remove("bad");
       ylKayf((Date.now() - yl.t0) < (yl.lim || 6000) * 0.5 ? "zor" : "yaxshi");
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {} tovush("togri");
     } else {
       if (btn) { btn.classList.add("xato"); }
       if (bl && yl.bell) { bl.xato++; }
       $("yl-hint").textContent = k < 0 ? x.ylLate : x.ylBad;
       $("yl-hint").classList.add("bad");
       ylKayf("xafa");
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("xato");
     }
     setTimeout(function () {
       if (yl !== me) { return; }
@@ -4556,7 +4556,7 @@
         os.wilt++; os.lives--;
         $("os-hint").textContent = x.osWilt; $("os-hint").classList.add("bad");
         osKayf("xafa");
-        try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
+        try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("xato");
         setTimeout(function () { if (os === me) { p.sol = false; p.el.classList.remove("soldi"); } }, 1400);
         osHud();
       }
@@ -4579,7 +4579,7 @@
       p.el.classList.remove("xato"); void p.el.offsetWidth; p.el.classList.add("xato");
       $("os-hint").textContent = x.osBad; $("os-hint").classList.add("bad");
       osKayf("xafa");
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("xato");
       return;
     }
     p.need = -1;
@@ -4590,7 +4590,7 @@
     if (os.rek) { os.plan.oraliq = Math.max(600, 2000 - os.served * 45); os.plan.kut = Math.max(2200, 5000 - os.served * 70); }
     $("os-hint").textContent = x.osOk[os.served % x.osOk.length]; $("os-hint").classList.remove("bad");
     osKayf(os.served % 3 === 0 ? "zor" : "yaxshi");
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {} tovush("togri");
     osHud();
   }
   function osEnd() {
@@ -4839,14 +4839,14 @@
       $("tf-hint").textContent = x.tfOk[tf.i % x.tfOk.length];
       $("tf-hint").classList.remove("bad");
       tfKayf((Date.now() - tf.t0) < (tf.lim || 8000) * 0.5 ? "zor" : "yaxshi");
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {}
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); } } catch (e) {} tovush("togri");
     } else {
       if (btn) { btn.classList.add("xato"); }
       if (bl && tf.bell) { bl.xato++; }
       $("tf-hint").textContent = (k < 0 ? x.tfLate : x.tfBad) + (tf.bell || tf.rek ? "" : " " + tfFarqMatn(q));
       $("tf-hint").classList.add("bad");
       tfKayf("xafa");
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {}
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("xato");
     }
     setTimeout(function () {
       if (tf !== me) { return; }

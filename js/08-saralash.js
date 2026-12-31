@@ -49,6 +49,7 @@
 
   // Bo'sh sahna qo'shadi: s - bo'lim, ich - matn joyi, oy - tugmalar joyi. o = {rasm, matn, cls, qimir (false - rasm joyida turadi)}
   function hkSahna(st, o) {
+    tovYukla();
     var s = lentaEl("section", "hk-s" + (o.cls ? " " + o.cls : "")), art = lentaEl("div", "hk-art"), im = document.createElement("img");
     im.alt = "";
     art.appendChild(im);
@@ -541,7 +542,7 @@
     if (!jrQayta) { hkBayram(sh.s, id); }
     try {
       if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); }
-    } catch (e) {}
+    } catch (e) {} tovush("fakultet");
   }
   // Fakultet rangidagi qog'oz yulduzchalar bir marta yog'iladi (yutuq lahzasi), keyin o'chiriladi
   function hkBayram(s, id) {
@@ -708,7 +709,7 @@
     hkOt(sh.s);
     try {
       if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); }
-    } catch (e) {}
+    } catch (e) {} tovush("tayoqcha");
   }
 
   function finishWand() {
@@ -731,7 +732,7 @@
 
     try {
       if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); }
-    } catch (e) {}
+    } catch (e) {} tovush("tayoqcha");
   }
 
   function wandLabel(w, code) {
@@ -1028,7 +1029,7 @@
     ul.onclick = patShare;
     sh.oy.appendChild(ul);
     hkOt(sh.s);
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("patronus");
   }
 
   // Ulashish: ismi va Patronusi yozilgan rasm (Stories yoki chatga) - fakultet ulashish kabi

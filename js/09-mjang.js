@@ -385,7 +385,7 @@
     if (g.hist.length > mj.korildi) {          // yangi raund natijasi - ko'rsatiladi
       mj.rev = { h: g.hist[g.hist.length - 1], t: Date.now() };
       mj.korildi = g.hist.length;
-      mj.sel = null;
+      mj.sel = null; tovush("karta");
       var h = mj.rev.h;
       if (g.me && h.w === g.me) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} }
     }
@@ -602,7 +602,7 @@
     tpNatija(box, { res: yutdi || (!g.me && g.winner) ? "g" : yutqazdi ? "m" : "d", golib: g.winner ? (g.winner === men ? 0 : 1) : null,
       sar: yutdi ? t.yutdi : yutqazdi ? t.yutqazdi : g.winner ? t.golibi(tpBotNom("mjang", g[g.winner])) : t.durang, ost: "", a: yon(men), b: yon(u), qosh: g.hist.length ? iz : null,
       izoh: [g.why === "kelmadi" || g.why === "ikkalasi" ? tpKelmadi(g.why, yutqazdi ? "m" : "g", true) : g.why === "teng" ? t.tengT : g.winner && g.wins[0] === g.wins[1] ? t.yigindi : ""], tugma: tug });
-    if (yutdi) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} }
+    if (yutdi) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} } tovush(yutdi ? "yutuq" : yutqazdi ? "past" : "togri");
   }
 
   function mjInfo() {

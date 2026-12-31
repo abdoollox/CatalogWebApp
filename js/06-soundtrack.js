@@ -289,6 +289,7 @@
   function msEnsureAudio() {
     if (msAudio) { return msAudio; }
     msAudio = new Audio();
+    try { if (navigator.audioSession) { navigator.audioSession.type = "playback"; } } catch (e) {}      // musiqa jim rejimda ham chalinsin (tovushlar «ambient» qilib qo'ygan bo'lishi mumkin)
     msAudio.preload = "auto";
     ["play", "pause", "playing", "waiting"].forEach(function (ev) { msAudio.addEventListener(ev, msSync); });
     msAudio.addEventListener("timeupdate", msProgress);

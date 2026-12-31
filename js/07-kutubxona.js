@@ -129,17 +129,17 @@
           walS: "Galleon har hafta kubok ballari uchun beriladi", xar: "Xaridlar", tillar: { uz: "O'zbekcha", ru: "Русский", en: "English" },
           prof: "Profil", profS: "Fakultet, tayoqcha va nishonlar", lang: "Til",
           sec1: "Sehrgar", sec2: "Sozlamalar", me: "Mening sehrgarim",
-          bot: "Bot xabarlari", botS: "Boyo'g'li xatlari Telegram'da ham kelsin", close: "Yopish" },
+          bot: "Bot xabarlari", botS: "Boyo'g'li xatlari Telegram'da ham kelsin", tov: "Tovushlar", tovS: "Eshik, afsun va yutuqlar tovushi", close: "Yopish" },
     ru: { guest: "Волшебник", noHouse: "Ещё не распределён", gal: galRu,
           walS: "Галлеоны выдаются каждую неделю за очки Кубка", xar: "Покупки",
           prof: "Профиль", profS: "Факультет, палочка и значки", lang: "Язык",
           sec1: "Волшебник", sec2: "Настройки", me: "Мой волшебник",
-          bot: "Сообщения бота", botS: "Присылать письма совы и в Telegram", close: "Закрыть" },
+          bot: "Сообщения бота", botS: "Присылать письма совы и в Telegram", tov: "Звуки", tovS: "Двери, заклинания и победы", close: "Закрыть" },
     en: { guest: "Wizard", noHouse: "Not sorted yet", gal: galEn,
           walS: "Galleons are paid each week for your Cup points", xar: "Purchases",
           prof: "Profile", profS: "House, wand and badges", lang: "Language",
           sec1: "Wizard", sec2: "Settings", me: "My wizard",
-          bot: "Bot messages", botS: "Also send owl letters in Telegram", close: "Close" }
+          bot: "Bot messages", botS: "Also send owl letters in Telegram", tov: "Sounds", tovS: "Doors, spells and victories", close: "Close" }
   };
   // Profil belgisi: Phosphor "user-bold" (MIT) - egasi tanladi (2026-10-04, 55-variant), hoshiyali tugma ichida.
   // Gerb menyu ichida qoladi.
@@ -209,6 +209,9 @@
     $("pm-lang-l").textContent = x.lang;
     $("pm-bot-t").textContent = x.bot;
     $("pm-bot-s").textContent = x.botS;
+    $("pm-tov-t").textContent = x.tov;
+    $("pm-tov-s").textContent = x.tovS;
+    $("pm-tov").checked = tovH.yoqiq;
     var box = $("pm-langs");
     box.innerHTML = "";
     ["uz", "ru", "en"].forEach(function (code) {
@@ -273,6 +276,7 @@
       $("pm-close").onclick = pmClose;
       $("hub-set-pv").addEventListener("click", pmHide);     // sinov o'quvchisi boshlanganda sahifa yopilsin
       $("pm-wal").onclick = function () { pmHide(); try { openCup(); } catch (e) {} };
+      $("pm-tov").addEventListener("change", function () { tovSoz($("pm-tov").checked); });
       $("pm-bot").addEventListener("change", function () {
         try { owlApi("bot", { on: $("pm-bot").checked }); } catch (e) {}
       });
@@ -744,7 +748,7 @@
     nshBox({ codes: yangi, names: !bitta, kick: x.fresh, yangi: true,
              title: bitta ? t[0] : x.freshN(yangi.length), text: bitta ? t[1] : x.freshP,
              done: function () { nshPost({ seen: true }, function () {}); } });
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("nishon");
   }
 
   /* ---------- SHOKOLAD QURBAQA: kunlik topshiriqlar va sehrgarlar kartochkalari (egasi, 2026-10-05) ----------
@@ -1174,7 +1178,7 @@
       var x = sqX(), r = res.reward;
       sqApply(res);
       if (!r || !r.opened) { return; }
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("quti");
       var kt = qbTx(r.card);
       nshBox({ codes: ["x"], srcs: [qbImg(r.card)], card: true, kick: r.card_new === false ? x.rwKDup : x.rwK,
                title: kt[0], text: kt[1], mukofot: x.prizeS(r.ball, r.gal).slice(1),

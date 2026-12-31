@@ -450,7 +450,7 @@
         var ch = an.ox.out ? an.ox.out[i] : null, alfa = 1;
         var x = f[k0][i][0] + (f[k1][i][0] - f[k0][i][0]) * fr, y = f[k0][i][1] + (f[k1][i][1] - f[k0][i][1]) * fr;
         if (ch != null && k > ch) {
-          if (i < oxirgi && !an.sp[i]) { an.sp[i] = 1; gb.splash.push({ x: x, y: y, t0: hozir }); }      // toshcha chiqdi - sassiq suyuqlik sachradi
+          if (i < oxirgi && !an.sp[i]) { an.sp[i] = 1; gb.splash.push({ x: x, y: y, t0: hozir }); tovush("tosh"); }      // toshcha chiqdi - sassiq suyuqlik sachradi
           alfa = Math.max(0, 1 - (k - ch) / 10);
           if (alfa <= 0) { continue; }
         }
@@ -598,7 +598,7 @@
   }
   function gbOt(aim) {
     var me = gb, shot = { s: gb.s, a: aim.a, p: aim.p };
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("medium"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("medium"); } } catch (e) {} tovush("tosh");
     gb.g.turn = null;             // qayta otib bo'lmasin (javob kelguncha)
     gbPost({ oyin: gb.id, shot: shot, seen: gb.seen == null ? -1 : gb.seen }, function (res) {
       if (gb !== me) { return; }
@@ -623,7 +623,7 @@
       sar: yutdi ? t.yutdi : yutqazdi ? t.yutqazdi : g.winner ? t.golibi(tpBotNom("tosh", g[g.winner])) : t.durang,
       ost: g.winner ? (yutqazdi ? t.sepSiz : t.sepdi(tpBotNom("tosh", g[g.winner === "a" ? "b" : "a"]))) : "", a: yon(men), b: yon(u),
       izoh: [g.why === "kelmadi" || g.why === "ikkalasi" ? tpKelmadi(g.why, yutqazdi ? "m" : "g", true) : g.why === "teng" ? t.teng : ""], tugma: tug });
-    if (yutdi) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} }
+    if (yutdi) { try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} } tovush(yutdi ? "yutuq" : yutqazdi ? "past" : "togri");
   }
 
   function gbInfo() {

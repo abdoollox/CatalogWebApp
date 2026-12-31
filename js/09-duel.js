@@ -665,7 +665,7 @@
     tpNatija(box, { res: ar.won ? "g" : "m", sar: ar.won ? x.won : x.lost, ost: ost, a: { nom: x.you, uy: me.house || house, son: ar.lives },
       b: { nom: du.oppName, uy: ar.opp.house, rasm: ar.opp.house ? "" : IMG_DIR + "duel/r4.webp", son: ar.rlives }, qosh: duIzEl(),
       izoh: [izoh, !ar.test && !ar.friend && ar.won ? (ar.stage === 2 ? t.champ : ar.next ? t.keyingi(duMS(ar.next["in"])) : "") : ""], tugma: tugma });
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(ar.won ? "success" : "error"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(ar.won ? "success" : "error"); } } catch (e) {} tovush(ar.won ? "yutuq" : "past");
   }
 
   /* ---------- duel ---------- */
@@ -933,7 +933,7 @@
     duIz();
     $("du-msg").textContent = r.win > 0 ? x.w1 : r.win < 0 ? x.wm : x.w0;
     duHearts();
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(r.win > 0 ? "success" : r.win < 0 ? "error" : "warning"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(r.win > 0 ? "success" : r.win < 0 ? "error" : "warning"); } } catch (e) {} tovush("duel");
     $("scr-duel").classList.remove("zarba-m", "zarba-r");
     void $("scr-duel").offsetWidth;
     if (r.win) { $("scr-duel").classList.add(r.win > 0 ? "zarba-r" : "zarba-m"); }

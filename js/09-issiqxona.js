@@ -155,7 +155,7 @@
       isRender();
       var w = res.watered || [];
       if (!w.length) { return; }
-      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+      try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("suv");
       var osgan = Object.keys(res.grew || {}), matn = x.ok, kayf = "yaxshi";
       if (osgan.length) { matn = x.grew(isNom(osgan[0]), x.st[res.grew[osgan[0]]]); kayf = "zor"; }
       if (res.crop) { matn = (osgan.length ? matn + " " : "") + x.got(res.crop); kayf = "zor"; }
@@ -191,7 +191,7 @@
         try { msGal = res.gal; } catch (e) {}
         isRender();
         if (res.sold) {
-          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("galleon");
           isDe(x.sotOk(res.sold), "zor");
           showToast(x.sotOk(res.sold));
         }

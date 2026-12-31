@@ -150,7 +150,7 @@
     };
     setTimeout(function () { requestAnimationFrame(sana); }, 900);
     setTimeout(function () { sanoq.forEach(function (q2) { q2[0].textContent = kbmSon(q2[1]); }); }, 2900);      // ilova orqada bo'lsa ham son to'g'ri tursin
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(biz ? "success" : "warning"); } } catch (er2) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(biz ? "success" : "warning"); } } catch (er2) {} tovush("kubok");
   }
 
   // O'z fakulteti yutganda: fakultet rangida va oltin konfetti

@@ -524,6 +524,7 @@
   }
 
   function openOwl() {
+    tovush("boyogli");
     try { sqDone("owl"); } catch (e) {}
     owlFrom = hubVisible() ? "hub" : "cat";
     $("scr-hub").classList.add("hidden");

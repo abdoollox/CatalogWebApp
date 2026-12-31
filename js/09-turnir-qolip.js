@@ -180,7 +180,7 @@
     if (tpYozBosdi !== null && tpYozBosdi !== !!tr.joined) { tpYozBosdi = null; tpYozT = Date.now(); }       // holat hozir o'zgardi
     if (!tr.open) { return { matn: tr.joined ? bor : yopiq, ok: !!tr.joined }; }
     if (tr.joined) { return { matn: bor, ok: true, tugma: [chiq, function () { tpYozBosdi = true; fn(false); }] }; }
-    return { asosiy: [qat, function () { tpYozBosdi = false; tpYozdi = Date.now(); fn(true); }], kutadi: true };
+    return { asosiy: [qat, function () { tpYozBosdi = false; tpYozdi = Date.now(); tovush("qalam"); fn(true); }], kutadi: true };
   }
 
   /* Mashq raqiblari - portretlar. k = {rasm (manzil) | av (element), nom, sub, daraja (1..3), fn, cls, dost, keng}; keng - butun enli (poyga), dost - do'st bilan. */

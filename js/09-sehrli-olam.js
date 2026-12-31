@@ -619,7 +619,7 @@
     oyna.appendChild(past);
     orqa.appendChild(oyna);
     document.body.appendChild(orqa);
-    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+    try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("kurs");
   }
 
   function openHub() {
@@ -751,7 +751,7 @@
       if (!t) { tugat(x.xato, "err"); return; }
       if (t.joined && Math.abs(t.ts - jdVaqt(r)) < 7200) {
         jdYozQoy(tb.k, t.ts);
-        try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+        try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("qalam");
         tugat(x.eslat, "ok");
       } else if (t.open === false || res.join_ok === false) { tugat(x.yopiq, "err"); }
       else { tugat(""); if (hubVisible()) { tb.go(); } }
@@ -1540,7 +1540,7 @@
   var ltVaqt = 0;               // maktub ochilgan payt: ustma-ust bosilgan ikkinchi barmoq darhol keyingi joyga olib ketmasin
   function ltErta() { return Date.now() - ltVaqt < 450; }
   function openLetter(readOnly) {
-    ltVaqt = Date.now();
+    ltVaqt = Date.now(); tovush("xat");
     // Qayta o'qish (readOnly) emas, haqiqiy yo'l boshlanishi - voronkaning
     // birinchi qadami. Davom etganlar "alley" bilan ajraladi.
     if (!readOnly) { onbStep("letter"); }
@@ -1834,7 +1834,7 @@
             b.classList.remove("kut");
             if ($("scr-vault").classList.contains("hidden")) { return; }
             if (!walOtdi(res)) { b.disabled = false; return; }
-            try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+            try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("galleon");
             onbStep("gringotts");
             grVault(true);
           });
@@ -2174,7 +2174,7 @@
     gateBusy = true;
 
     var t0 = Date.now();
-    gateSound(t0);
+    if (tovH.yoqiq) { gateSound(t0); }
     var W = window.innerWidth, H = window.innerHeight, sc = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * sc);
     cv.height = Math.round(H * sc);

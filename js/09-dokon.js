@@ -180,7 +180,7 @@
         dkQabul(res);
         if (res.buy === "ok") {
           showToast(t.olindi(nom), "ok");
-          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {}
+          try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("success"); } } catch (e) {} tovush("galleon");
           try { walLoad(); } catch (e2) {}                 // profildagi hamyon ham yangilansin
         } else if (res.buy === "pul") { showToast(t.pul(Math.max(1, narx - (res.galleons || 0))), "err"); }
         dkRender(res.buy === "ok" ? "olindi" : "");
