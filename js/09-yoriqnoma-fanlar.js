@@ -48,7 +48,7 @@
           uc3: "Bu yerda nechanchi halqa ekani va tezligingiz (masalan, ×1,16) ko'rinadi. Tezlik o'zi asta so'nadi — aniq uchib tursangiz saqlanadi; halqani o'tkazib yuborsangiz, keskin tushadi.",
           uc4: "Bugun maydonda BLADJERLAR — qora to'plar. Ularga urilsangiz, supurgi sekinlashadi.",
           uc5: "Har zarba bitta yurakni oladi. Uchta yurak ketsa — dars tugaydi.",
-          uc6: "Oltin SNITCH ham uchib o'tadi — u o'ngga-chapga tebranib yuradi. Tutib olsangiz, bahoyingiz oshadi.",
+          uc6: "Oltin SNITCH ham uchib o'tadi — u o'ngga-chapga tebranib yuradi. Tutib olsangiz, bahongiz oshadi.",
           uc7: "Tayyormisiz? Barmog'ingizni maydonga qo'ying — uchamiz!", ucB: "Maydonga teging",
           mx1: "Kartalar bir necha soniya ochiq turadi: har maxluq va uning yemishi. Qaysi karta qayerdaligini eslab qoling.",
           mx2: function (a) { return "Masalan, bu — «" + a + "»…"; },
