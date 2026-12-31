@@ -10,7 +10,7 @@
   function ovBor(t) { var k = t ? ovKalit(hkImlo(t)) : ""; return OVOZ_R.indexOf(k) >= 0 ? k : ""; }
   function ovOl(k) {      // yuklab, chalishga tayyorlaydi
     if (!ovH.buf[k]) {
-      ovH.buf[k] = fetch("snd/ovoz/" + k + ".mp3?v=1").then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.arrayBuffer(); })
+      ovH.buf[k] = fetch("snd/ovoz/" + k + ".mp3?v=2").then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.arrayBuffer(); })
         .then(function (d) { return new Promise(function (ha, yoq) { var c = tovOch(true); if (!c) { yoq(new Error("ovoz yo'q")); return; } c.decodeAudioData(d, ha, yoq); }); });
       ovH.buf[k]["catch"](function () { ovH.buf[k] = null; });
     }
