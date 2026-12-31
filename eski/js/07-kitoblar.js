@@ -967,9 +967,17 @@
     else { if (d.p < 0.8) { krFlipGo(-1); } else { krTurn(d.el, 1, true); } }
   }
 
+  // O'qish maydoni: to'liq ekranda tepadagi (--fs) va pastdagi (--sab) joy ham ayiriladi,
+  // aks holda oxirgi qatorlar pastdagi chiziq ostida qolardi
+  function krBoy() {
+    var fs = document.body.classList.contains("tg-fs") ? parseFloat(getComputedStyle(document.body).paddingTop) || 0 : 0;
+    var sab = Math.max(0, (parseFloat(getComputedStyle($("kr-bar")).bottom) || 12) - 12);
+    return Math.max(260, (window.innerHeight || 640) - 156 - fs - sab);
+  }
+
   function krFlipSize() {
     var st = $("kr-flip");
-    st.style.height = Math.max(260, (window.innerHeight || 640) - 156) + "px";
+    st.style.height = krBoy() + "px";
   }
 
   function krModeApply() {

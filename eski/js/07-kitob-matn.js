@@ -598,7 +598,7 @@
     if (kmIsEpubScroll()) {
       st.style.height = "auto";
     } else {
-      st.style.height = Math.max(260, (window.innerHeight || 640) - 156) + "px";
+      st.style.height = krBoy() + "px";
     }
     return st;
   }
