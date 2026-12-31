@@ -354,7 +354,7 @@
       o.amal = yangi ? t.oqiB : ""; o.och = function () { owlFoks(x); };
     } else if (x.tur === "kubok" && x.cup) {
       st = owlCupText(x.cup);
-      o.belgi = owlRasm("kubok/kubok.webp", "kub"); o.kim = t.kubL; o.sar = st[0]; o.matn = st[1];
+      o.belgi = owlRasm("kubok/kubok-shaffof.webp", "kub"); o.kim = t.kubL; o.sar = st[0]; o.matn = st[1];
       o.amal = yangi ? t.oqiB : ""; o.och = function () { owlKubok(x); };
     } else if (x.tur === "dm" && x.from) {
       var kim = { name: x.name || "Sehrgar", house: (chatPeers[x.from] || {}).house };
@@ -477,7 +477,7 @@
   // Hafta yakuni: kim yutdi, fakultet va o'zining ballari, nishon, galleon hisobi
   function owlKubok(x) {
     var t = owlTx(), d = x.cup, st = owlCupText(d);
-    owlVaraq({ x: x, kim: t.kubL, cls: "kub-o", belgi: owlRasm("kubok/kubok.webp", "kub"), amal: [t.cupGo, function () { owlGoCup(d.s); }], ich: function (b) {
+    owlVaraq({ x: x, kim: t.kubL, cls: "kub-o", belgi: owlRasm("kubok/kubok-shaffof.webp", "kub"), amal: [t.cupGo, function () { owlGoCup(d.s); }], ich: function (b) {
       b.appendChild(owlEl("h3", "ox-ot", st[0]));
       b.appendChild(owlEl("p", "ox-op", st[1]));
       var r = owlEl("dl", "ox-son");

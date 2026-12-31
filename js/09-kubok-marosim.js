@@ -1,5 +1,5 @@
 /* KUBOK MAROSIMI (o'quvchi Farangiz taklifi, 2026-10-19: «haqiqiy kubokni ko'rishni xohlardim, kichkina kubok belgisini emas»).
-   Hafta yopilgach g'olib fakultet ochiladigan to'liq ekranli oyna: katta Xogvarts kubogi (img/kubok/kubok.webp, Gemini),
+   Hafta yopilgach g'olib fakultet ochiladigan to'liq ekranli oyna: katta Xogvarts kubogi (img/kubok/kubok-shaffof.webp, Gemini),
    orqasida g'olib fakultet rangidagi nur va uchqunlar, fakultet nomi, ballar, to'rt fakultet o'rni, o'quvchining o'z hissasi.
    O'z fakulteti yutsa - bayram (konfetti), yutmasa - g'olibni tabriklash va o'z fakulteti o'rni.
    kbmOch(s, men): s = kubok tarixidagi yopilgan hafta {number, winner, houses: [{house, total_points}], top}, men = {uy, ball, gal} (bo'lmasa ham bo'ladi).
@@ -60,7 +60,7 @@
     var sahna = drEl("div", "kbm-s"), im = document.createElement("img"), uch = drEl("span", "kbm-uch");
     im.className = "kbm-kub";
     im.alt = "";
-    im.src = IMG_DIR + "kubok/kubok.webp";
+    im.src = IMG_DIR + "kubok/kubok-shaffof.webp";
     sahna.appendChild(im);
     for (var i = 0; i < 10; i++) {
       var u = drEl("i", "");

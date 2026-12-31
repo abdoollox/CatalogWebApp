@@ -57,13 +57,28 @@
     s.appendChild(oy);
     st.appendChild(s);
     if (o.rasm) {
-      imgTry(im, rasmTez(o.rasm));
-      hkJoy(im, o.rasm, o.qimir === false);
+      var tik = hkTik(o.rasm);
+      imgTry(im, tik ? [tik] : rasmTez(o.rasm));
+      if (tik) { hkJoyTik(im); } else { hkJoy(im, o.rasm, o.qimir === false); }
     }
     return { s: s, ich: ich, oy: oy, im: im };
   }
   // O'zbekcha imlo bitta bo'lsin: maktub va sarlavhada «Olivander», eski matnlarda «Ollivander»
   function hkImlo(m) { return lang === "uz" ? String(m).replace(/Ollivander/g, "Olivander") : m; }
+  // Tik (9:16) nusxasi chizilgan sahnalar: img/yol/tik/<nom>.webp. Umumiy xonalar - xona sahifalaridagi rasmning o'zi (img/sahna/uy-*)
+  var HK_TIK = {};
+  // Rasm tayyor bo'lgach nomini shu ro'yxatga qo'shing: gr1..4 ol1..4 pl1..5 gz1..3 gz-<g|s|r|h> sy1 pt1..3
+  [].forEach(function (k) { HK_TIK[k] = "img/yol/tik/" + k + ".webp"; });
+  function hkTik(src) { return HK_TIK[src.replace(/^.*\/|\.\w+$/g, "")] || ""; }
+  // Tik rasm eni bo'yicha to'liq turadi, balandligi bo'yicha sekin suriladi va asosiy narsada (tepadan 40%) to'xtaydi
+  function hkJoyTik(im) {
+    var W = im.parentNode.clientWidth || Math.min(440, window.innerWidth), H = im.parentNode.clientHeight || window.innerHeight * .6;
+    var h = Math.max(W * 16 / 9, H * 1.06), b = Math.round(Math.max(H - h, Math.min(0, H * .46 - h * .4)));
+    im.classList.add("tik");
+    im.style.height = Math.ceil(h) + "px";
+    im.style.setProperty("--ya", Math.round(b < (H - h) / 2 ? 0 : H - h) + "px");
+    im.style.setProperty("--yb", b + "px");
+  }
   // Rasm balandlikka sig'dirilib, eni bo'yicha kerakli joyga suriladi (faqat transform)
   function hkJoy(im, src, tinch) {
     var k = src.replace(/^.*\/|\.\w+$/g, ""), f = HK_FOKUS[k] || [.5, .5], W = im.parentNode.clientWidth || Math.min(440, window.innerWidth), H = im.parentNode.clientHeight || window.innerHeight * .6;

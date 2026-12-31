@@ -835,7 +835,7 @@
     pw.classList.toggle("hidden", !(prev && HOUSES[prev] && hasHouse()));
     if (prev && HOUSES[prev]) {
       var ki = cupEl("img", "kbk-kubok");
-      ki.alt = ""; ki.loading = "lazy"; ki.src = IMG_DIR + "kubok/kubok.webp";
+      ki.alt = ""; ki.loading = "lazy"; ki.src = IMG_DIR + "kubok/kubok-shaffof.webp";
       pw.appendChild(ki);
       var pt = cupEl("span", "");
       pt.appendChild(cupEl("b", "", c.prevWin.replace("%s", cupHouseName(prev))));

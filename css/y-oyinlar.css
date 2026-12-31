@@ -21,6 +21,8 @@
 .hk-art img{position:absolute;left:0;top:0;height:100%;max-width:none;object-fit:cover;transform:translate3d(var(--b,0),0,0);animation:hkSuril 7s cubic-bezier(.25,.6,.2,1) both,hkYor .7s ease both}
 /* Sarlavha rasm ustida ham, yig'ilgan javoblar ustida ham o'qilsin */
 #scr-vault > .hub-head::before,#scr-train > .hub-head::before,#scr-hat > .hub-head::before{content:"";position:absolute;z-index:-1;left:-18px;right:-18px;top:-10px;height:132px;background:linear-gradient(rgba(8,10,16,.88),rgba(8,10,16,.62) 45%,transparent)}
+.hk-art img.tik{width:100%;transform:translate3d(0,var(--yb,0),0);animation-name:hkSurilTik,hkYor} .hk-natija .hk-art img.tik{animation-name:hkOchilTik}
+@keyframes hkSurilTik{from{transform:translate3d(0,var(--ya,0),0)}} @keyframes hkOchilTik{from{opacity:0;transform:translate3d(0,var(--yb,0),0) scale(1.14)}}
 @keyframes hkSuril{from{transform:translate3d(var(--a,0),0,0)}} @keyframes hkYor{from{opacity:0}}
 .hk-ich{display:flex;flex-direction:column;align-items:flex-start;margin-top:auto;animation:hkMatn .7s .12s var(--ez) both}
 @keyframes hkMatn{from{opacity:0;transform:translateY(18px)}}
@@ -112,10 +114,10 @@
 #scr-uchish.oy-kir > .sahna,#scr-maxluq.oy-kir > .sahna,#scr-astro.oy-kir > .sahna,#scr-osimlik.oy-kir > .sahna,#scr-trans.oy-kir > .sahna{--sahna-b:64vh;opacity:1;background-position:center;-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}
 #scr-uchish.oy-kir > .sahna::after,#scr-maxluq.oy-kir > .sahna::after,#scr-astro.oy-kir > .sahna::after,#scr-osimlik.oy-kir > .sahna::after,#scr-trans.oy-kir > .sahna::after{background:linear-gradient(rgba(8,10,16,.8),rgba(8,10,16,.28) 26%,rgba(8,10,16,0) 48%,rgba(11,14,20,.55) 82%,var(--bg))}
 #uc-intro,#mx-intro,#yl-intro,#os-intro,#tf-intro{flex:1;display:flex;flex-direction:column}
-#uc-intro .af-fl,#mx-intro .af-fl,#yl-intro .af-fl,#os-intro .af-fl,#tf-intro .af-fl{flex-direction:column;gap:16px;width:100%;max-width:none;margin:auto 0 0}
-#uc-intro .af-fl img,#mx-intro .af-fl img,#yl-intro .af-fl img,#os-intro .af-fl img,#tf-intro .af-fl img{width:min(188px,25vh);height:auto;aspect-ratio:1/1;box-shadow:0 0 0 4px rgba(11,14,20,.55),0 18px 44px rgba(0,0,0,.65);animation:oyKel .6s var(--ez) both}
+#uc-intro .af-fl,#mx-intro .af-fl,#yl-intro .af-fl,#os-intro .af-fl,#tf-intro .af-fl{flex-direction:column;gap:0;width:100%;max-width:none;margin:auto 0 0}
+#uc-intro .af-fl img,#mx-intro .af-fl img,#yl-intro .af-fl img,#os-intro .af-fl img,#tf-intro .af-fl img{width:auto;height:min(270px,32vh);border-radius:0;background:none;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5));animation:oyKel .6s var(--ez) both}
 #uc-intro .af-fl .dr-hint,#mx-intro .af-fl .dr-hint,#yl-intro .af-fl .dr-hint,#os-intro .af-fl .dr-hint,#tf-intro .af-fl .dr-hint{flex:none;width:100%;padding:16px 18px;border:0;background:var(--s1);text-align:center;font:600 var(--f20)/1.32 'Cormorant Garamond',serif;color:var(--text)}
-#uc-intro .af-fl .dr-hint::before,#mx-intro .af-fl .dr-hint::before,#yl-intro .af-fl .dr-hint::before,#os-intro .af-fl .dr-hint::before,#tf-intro .af-fl .dr-hint::before{left:50%;top:-5px;margin:0 0 0 -5px;border:0;border-radius:2px;background:var(--s1)}
+#uc-intro .af-fl .dr-hint::before,#mx-intro .af-fl .dr-hint::before,#yl-intro .af-fl .dr-hint::before,#os-intro .af-fl .dr-hint::before,#tf-intro .af-fl .dr-hint::before{display:none}
 #uc-intro .dr-btn,#mx-intro .dr-btn,#yl-intro .dr-btn,#os-intro .dr-btn,#tf-intro .dr-btn{min-height:56px;margin:16px 0 0;border-radius:var(--r-md)}
 #scr-uchish .dr-link,#scr-maxluq .dr-link,#scr-astro .dr-link,#scr-osimlik .dr-link,#scr-trans .dr-link{min-height:46px;margin:2px auto -8px;padding:0 18px;font:600 var(--f14)/1 'Manrope',sans-serif;color:#c3ccd9;text-decoration:none}
 @keyframes oyKel{from{opacity:0;transform:translateY(20px) scale(.94)}}
@@ -146,7 +148,7 @@
 
 /* --- MAXLUQLAR: yangi maxluq - sahna qahramoni; o'yinda kartalar ekranni to'ldiradi */
 #mx-intro.yangi .hm-new{width:100%;max-width:none;gap:8px;margin:auto 0 0} #mx-intro.yangi .af-fl{flex-direction:row;align-items:center;margin-top:14px}
-#mx-intro.yangi .af-fl img{width:64px;height:64px;box-shadow:none} #mx-intro.yangi .af-fl .dr-hint{flex:1;width:auto;padding:12px 14px;text-align:left;font:500 var(--f14)/1.4 'Manrope',sans-serif} #mx-intro.yangi .af-fl .dr-hint::before{left:-5px;top:50%;margin:-5px 0 0}
+#mx-intro.yangi .af-fl img{width:64px;height:64px;border-radius:50%;background:var(--s2);object-fit:cover;filter:none} #mx-intro.yangi .af-fl .dr-hint{flex:1;width:auto;padding:12px 14px;text-align:left;font:500 var(--f14)/1.4 'Manrope',sans-serif} #mx-intro.yangi .af-fl .dr-hint::before{display:block;left:-5px;top:50%;margin:-5px 0 0}
 #mx-intro .hm-nw{padding:10px 14px 10px 10px;border:0;background:var(--s1)} #mx-intro .hm-nw img{width:76px;height:76px} #mx-intro .hm-nw-t small{font:600 var(--f14)/1.3 'Manrope',sans-serif;letter-spacing:0;color:#c3ccd9}
 #mx-intro .hm-nw:only-child{position:relative;flex-direction:column;gap:16px;padding:0;background:none;text-align:center} #mx-intro .hm-nw:only-child > img:first-child{width:min(196px,27vh);height:auto;aspect-ratio:1/1;margin-right:64px;background:#1c140c;box-shadow:0 0 0 4px rgba(11,14,20,.55),0 18px 44px rgba(0,0,0,.65);animation:oyKel .6s var(--ez) both}
 #mx-intro .hm-nw:only-child .mx-nw-f{position:absolute;left:50%;top:min(96px,13vh);width:104px!important;height:104px!important;margin:0 0 0 24px;background:#1c140c;box-shadow:0 0 0 4px var(--bg);animation:oyKel .6s .18s var(--ez) both}

@@ -129,7 +129,7 @@ body.dq-tepa .notes,body.dq-tepa.mp-on .notes{top:calc(112px + var(--fs,0px));bo
 .dq-shg{display:flex;gap:8px;margin:0 -18px;padding:0 18px 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:18px;scrollbar-width:none}
 .dq-shg::-webkit-scrollbar{display:none}
 .dq-shg .srd-row{flex:0 0 132px;scroll-snap-align:start;flex-direction:column;gap:10px;padding:16px 8px 14px;border:0;border-radius:var(--r-lg);background:var(--s1);text-align:center;cursor:pointer}
-.dq-shg .srd-row > img{width:72px!important;height:72px!important}
+.dq-shg .srd-row > img{width:72px!important;height:72px!important;background:var(--s2);object-fit:cover;object-position:50% 0}
 .dq-shg .srd-nm{flex:none;width:100%} .dq-shg .srd-nm b{display:flex;align-items:center;justify-content:center;gap:5px;font-size:var(--f14)} .dq-shg .srd-nm b img{flex:none;object-fit:contain;border-radius:0}
 .dq-shg .srd-nm small{margin-top:4px;font-size:var(--f12);line-height:1.35} .dq-shg .srd-ball{font-size:var(--f13);color:var(--text)}
 
@@ -251,8 +251,8 @@ body.dq-tepa .notes,body.dq-tepa.mp-on .notes{top:calc(112px + var(--fs,0px));bo
 #scr-iksir.kop .af-fl{min-height:56px;margin-top:8px} #scr-iksir.kop .af-fl img{width:52px;height:52px} #scr-iksir.kop .ik-chips{gap:6px} #scr-iksir.kop .ik-chip{min-height:50px;padding:4px 6px 4px 4px} #scr-iksir.kop .ik-chip .ik-mi{width:38px;height:38px}
 
 /* --- HIMOYA: kirish - Lyupin sahnasi; o'yin - xavf qorong'ilikdan yaqinlashadi */
-#hm-intro .af-fl{flex-direction:column;gap:16px;margin:auto 0} #hm-intro .af-fl img{width:176px;height:176px}
-#hm-intro .af-fl .dr-hint{width:100%;padding:16px 18px;text-align:center;font:600 var(--f20)/1.35 'Cormorant Garamond',serif} #hm-intro .af-fl .dr-hint::before{left:50%;top:-5px;margin:0 0 0 -5px}
+#hm-intro .af-fl{flex-direction:column;gap:0;margin:auto 0} #hm-intro .af-fl img{width:auto;height:min(230px,28vh);border-radius:0;background:none;object-fit:contain}
+#hm-intro .af-fl .dr-hint{width:100%;padding:16px 18px;text-align:center;font:600 var(--f20)/1.35 'Cormorant Garamond',serif} #hm-intro .af-fl .dr-hint::before{display:none}
 #hm-intro .hm-new{order:1;width:100%;max-width:none;margin:0 0 16px;gap:8px} #hm-intro .dr-btn{order:2;margin-top:0} #hm-intro .dr-link{order:3}
 #scr-himoya .hm-nw{padding:10px 14px 10px 10px;border:0;background:var(--s1)} #scr-himoya .hm-nw img{width:68px;height:68px} #scr-himoya .hm-nw-t{gap:4px} #scr-himoya .hm-nw-t small{font:600 var(--f14)/1.3 'Manrope',sans-serif;letter-spacing:0;color:#a9cbff}
 #scr-himoya .hm-top{width:100%;max-width:none;min-height:30px;margin:10px 0} #scr-himoya .hm-top .dr-step{font-size:var(--f14);color:var(--text)}
@@ -271,7 +271,7 @@ body.dq-tepa .notes,body.dq-tepa.mp-on .notes{top:calc(112px + var(--fs,0px));bo
 .screen.natija .af-baho-p.chiziq i{width:22px;height:6px;border-radius:3px;background:#5e2b2c} .screen.natija .af-baho-p.chiziq i.on{background:var(--ok)}
 @keyframes dqYulduz{from{opacity:0;transform:scale(1.9)}}
 .screen.natija .af-baho-s{font:500 var(--f14)/1.35 'Manrope',sans-serif}
-.screen.natija .af-fl-big{width:min(196px,24vh);height:auto;aspect-ratio:1/1;margin-top:12px;box-shadow:none;animation:dqChiq .5s var(--ez) both}
+.screen.natija .af-fl-big{width:auto;height:min(240px,28vh);margin-top:12px;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);animation:dqChiq .5s var(--ez) both}
 @keyframes dqChiq{from{opacity:0;transform:scale(.86)}}
 .screen.natija .dr-res-t{max-width:320px;font-weight:600;font-size:var(--f24);line-height:1.25}
 .screen.natija .dr-res-s{max-width:320px;margin:0;font:500 var(--f14)/1.45 'Manrope',sans-serif}
