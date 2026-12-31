@@ -211,6 +211,7 @@
       var e = document.querySelector(sel);
       if (!e) { return null; }
       return {
+        nodeEl: e,
         getClientRects: function () { return e.getClientRects(); },
         getBoundingClientRect: function () { return e.getBoundingClientRect(); },
         contains: function (t) { return e.contains(t); },
@@ -252,7 +253,7 @@
   // Javoblar ekran pastida tursin: ustida savol ham, izoh oynasi ham sig'sin
   function fyJavob() {
     var e = $("tr-opts");
-    return { getClientRects: function () { return e.getClientRects(); }, getBoundingClientRect: function () { return e.getBoundingClientRect(); }, contains: function (t) { return e.contains(t); },
+    return { nodeEl: e, getClientRects: function () { return e.getClientRects(); }, getBoundingClientRect: function () { return e.getBoundingClientRect(); }, contains: function (t) { return e.contains(t); },
              scrollIntoView: function () { var past = e.getBoundingClientRect().bottom - window.innerHeight + 16; if (past > 0) { window.scrollBy(0, past); } } };
   }
   function fyTarix(majbur) {

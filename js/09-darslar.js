@@ -1699,6 +1699,7 @@
     box.appendChild(fi);
     box.appendChild(drEl("small", "af-baho-k", drFan(fan).ust[lang]));
     box.appendChild(drEl("p", "dr-res-t", "«" + o.gap + "»"));
+    if (!o.aytildi) { o.aytildi = true; setTimeout(function () { profOvoz(fan, o.gap, 800, box); }, 0); }      // natija qayta saqlansa takrorlanmaydi; box hozir ochiladi
     var saqlanmadi = o.otdi && (o.yangi === null || o.yangi === undefined);
     if (!o.otdi) { box.appendChild(drEl("p", "dr-res-s", o.past || x.afLow)); }
     else if (o.yangi === true) { var ot = drEl("b", "dr-res-p", x.passed(o.daraja)); ot.insertAdjacentHTML("afterbegin", dqSvg(DQ_BELGI)); box.appendChild(ot); }
@@ -1816,6 +1817,7 @@
     trProg();
     if (!tr.i) { ["zor", "yaxshi", "maslahat", "xafa"].forEach(function (k) { var im = new Image(); im.src = IMG_DIR + "binns/" + k + ".webp"; }); }
     trBinns("maslahat", bn.bosh);
+    if (!tr.i && !tr.bell && !tr.rek && !fyKerak("tarix", "asos")) { profOvoz("tarix", bn.bosh, 600, $("scr-tarix"), true); }
     box.innerHTML = "";
     // do'kon: eslatgich - birinchi tr.esl ta savolda bitta noto'g'ri javob o'chiriladi (to'g'ri javob ilovaga faqat darsda keladi)
     var ochadi = -1;
@@ -1851,6 +1853,8 @@
       tr.ket = togri ? (tr.ket || 0) + 1 : 0;
       tr.hol[tr.i] = togri ? 1 : -1;
       trBinns(togri ? (tr.ket >= 3 ? "zor" : "yaxshi") : "xafa", togri ? (tr.ket >= 3 ? bn.zor : bn.ok[tr.i % bn.ok.length]) : bn.yoq);
+      // ovozda: ketma-ket maqtov bir marta (3-to'g'rida), xatoda faqat «Afsus…»; oxirgi savolda jim - natija gapi keladi
+      if (!tr.rek && !tr.yoriq && tr.i < tr.qs.length - 1 && tr.ket <= 3) { profOvoz("tarix", togri ? (tr.ket === 3 ? bn.zor : bn.ok[tr.i % bn.ok.length]) : "Afsus…", 250, $("scr-tarix")); }
       btn.classList.add(togri ? "togri" : "xato");
       if (!togri) { var t = $("tr-opts").children[q.c]; if (t) { t.classList.add("togri"); } }
       try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred(togri ? "success" : "error"); } } catch (e) {} tovush(togri ? "togri" : "xato");
@@ -2280,6 +2284,7 @@
   function afDown(ev) {
     if (!af || af.done || af.lock || af.ask) { return; }
     if (af.yoriq && yqBlok("afsun")) { return; }              // yo'riqnoma tushuntirayotganda chizilmaydi
+    ovToxta();                                                // chizish boshlandi (sham yonadi) - professor jim
     var p = afXY(ev), x = drX(), tol = af.w * 0.13;
     af.bad = false;
     af.ok = false;
@@ -2343,6 +2348,7 @@
     var fl = oxir.late ? x.afFl.c : ((oxir.a != null ? oxir.a >= 85 : oxir.r < 0.4) && !oxir.fails && !oxir.used ? x.afFl.a : x.afFl.b);
     af.msg = af.bell ? (jarima ? x.afJarima(aniq, jarima * 3) : x.afOk[Math.min(af.round, 2)]) : fl[(af.n + af.round) % fl.length];
     af.kayf = fl === x.afFl.a ? "zor" : fl === x.afFl.b ? "yaxshi" : "maslahat";
+    if (!af.bell && !af.rek && !af.yoriq && !tugadi && af.mode !== "zan") { profOvoz("afsun", af.msg, 450, $("scr-afsun")); }      // sham keyingi teginishgacha yonmaydi
     af.bad = false;
     af.lock = true;
     var me1 = af;
@@ -2716,6 +2722,7 @@
     $("ik-qanday").classList.toggle("hidden", ik.bell || ik.rek);
     ikRender();
     ikYopBosh();
+    if (!ik.bell && !ik.rek && !bq.yop && !fyKerak("iksir", "asos")) { profOvoz("iksir", x.ikRecS, 500, $("ik-rec"), true); }
     fyIksir();
   }
   function ikStop() { if (ik) { clearInterval(ik.tm); clearInterval(ik.yopTm); ik.tm = 0; ik.yopTm = 0; } }
@@ -2886,6 +2893,7 @@
         ik.step = 0;
         ik.boom++;
         ik.msg = x.ikBoom;
+        if (!ik.bq.yop && !ik.bell) { profOvoz("iksir", x.ikBoom, 500, $("scr-iksir")); }
         ik.kayf = "xafa";
         ikRender();
         ikYopBosh();
@@ -3001,6 +3009,7 @@
       box.appendChild(r);
     });
     $("hm-intro-t").textContent = hm.yangi.length ? x.hmNew : x.hmOld;
+    profOvoz("himoya", hm.yangi.length ? x.hmNew : x.hmOld, 500, $("hm-intro"), true);
     $("hm-go").textContent = x.hmGo;
     hmKayf("maslahat");
   }
@@ -3249,6 +3258,7 @@
     if (uch.bell && !uch.eski) { dkXabar("supurgi", "supurgi", dkFoiz("supurgi", "speed")); }
     if (uch.bell || uch.rek) { uchGo(); return; }
     $("uc-intro-t").textContent = (uch.n === 10 || uch.n === 19 || uch.n === 28) ? x.ucMzI[uch.mz] : x.ucIntro[uch.n === 1 ? 0 : uch.n === 4 ? 1 : uch.n === 7 ? 2 : 3];
+    profOvoz("uchish", $("uc-intro-t").textContent, 500, $("uc-intro"), true);
     $("uc-go").textContent = x.ucGo;
     uchKayf("maslahat");
   }
@@ -3712,6 +3722,7 @@
     });
     $("mx-intro").classList.toggle("yangi", mx.yangi.length > 0);
     $("mx-intro-t").textContent = mx.yangi.length ? x.mxNew : x.mxOld;
+    profOvoz("maxluq", $("mx-intro-t").textContent, 500, $("mx-intro"), true);
     $("mx-go").textContent = x.mxGo;
     mxKayf("maslahat");
   }
@@ -4318,6 +4329,7 @@
     oyHol("scr-astro", "yl", "kir");
     if (yl.bell || yl.rek) { ylGo(); return; }
     $("yl-intro-t").textContent = x.ylI[yl.n <= 12 ? 0 : yl.n <= 24 ? 1 : 2];
+    profOvoz("astro", $("yl-intro-t").textContent, 500, $("yl-intro"), true);
     $("yl-go").textContent = x.ylGo;
     ylKayf("maslahat");
   }
@@ -4464,6 +4476,7 @@
     oyHol("scr-osimlik", "os", "kir");
     if (os.bell || os.rek) { osGo(); return; }
     $("os-intro-t").textContent = x.osI[os.n === 1 ? 0 : (os.n === 5 || os.n === 13) ? 1 : os.n === 9 ? 2 : 0];
+    profOvoz("osimlik", $("os-intro-t").textContent, 500, $("os-intro"), true);
     $("os-go").textContent = x.osGo;
     osKayf("maslahat");
   }
@@ -4555,6 +4568,7 @@
         p.el.classList.remove("kerak"); p.el.classList.add("soldi");
         os.wilt++; os.lives--;
         $("os-hint").textContent = x.osWilt; $("os-hint").classList.add("bad");
+        if (!os.bell && !os.rek && !os.yoriq) { profOvoz("osimlik", x.osWilt, 150, $("scr-osimlik")); }
         osKayf("xafa");
         try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("xato");
         setTimeout(function () { if (os === me) { p.sol = false; p.el.classList.remove("soldi"); } }, 1400);
@@ -4704,6 +4718,7 @@
     if (tf.bell || tf.rek) { tfGo(); return; }
     var tur0 = tfTur(tf.n), tx0 = TF_YQ[lang] || TF_YQ.uz;
     $("tf-intro-t").textContent = tur0 ? tx0.tur[tur0] + " " + tx0.qoida : x.tfI[tf.n <= 24 ? 1 : 2];
+    profOvoz("trans", tur0 ? [tx0.tur[tur0], tx0.qoida] : $("tf-intro-t").textContent, 500, $("tf-intro"), true);
     $("tf-go").textContent = x.tfGo;
     $("tf-qanday").textContent = (TF_YQ[lang] || TF_YQ.uz).qanday;
     tfKayf("maslahat");
@@ -4777,8 +4792,9 @@
     try { window.localStorage.setItem(tfYqKalit(tf.n), "1"); } catch (e) {}
     var el = function (sel) { return function () { return document.querySelector(sel); }; };
     yqOch([
-      { el: el("#tf-qoida"), m: (tur ? x.yangi + " " + x.tur[tur] : x.tur.ar) + " " + x.qoida },
-      { el: el("#tf-qoida .tf-qator:first-child"), m: x.q1(z) },
+      // turi va qoida kirish kartasida hozirgina aytildi - bu yerda takrorlanmaydi
+      { el: el("#tf-qoida"), m: (tur ? x.yangi + " " + x.tur[tur] : x.tur.ar) + " " + x.qoida, ov: tur ? x.yangi : [x.tur.ar, x.qoida] },
+      { el: el("#tf-qoida .tf-qator:first-child"), m: x.q1(z), ov: [x.q1("@").replace(/ @\.$/, ""), tfBosh(z) + "."] },
       { el: el("#tf-qoida .tf-qator:last-child"), m: x.q2(z) },
       { el: el("#tf-opts"), m: x.q3 },
       { el: el("#tf-sham"), m: x.q4 },
@@ -4845,6 +4861,7 @@
       if (bl && tf.bell) { bl.xato++; }
       $("tf-hint").textContent = (k < 0 ? x.tfLate : x.tfBad) + (tf.bell || tf.rek ? "" : " " + tfFarqMatn(q));
       $("tf-hint").classList.add("bad");
+      if (k >= 0 && !tf.bell && !tf.rek && !tf.yoriq) { profOvoz("trans", $("tf-hint").textContent, 150, $("scr-trans")); }      // faqat bitta o'zgarishlilari yozilgan: keyingi savolgacha sig'adi
       tfKayf("xafa");
       try { if (tg && tg.HapticFeedback) { tg.HapticFeedback.notificationOccurred("error"); } } catch (e) {} tovush("xato");
     }

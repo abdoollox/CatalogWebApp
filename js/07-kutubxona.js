@@ -129,7 +129,7 @@
           walS: "Galleon har hafta kubok ballari uchun beriladi", xar: "Xaridlar", tillar: { uz: "O'zbekcha", ru: "Русский", en: "English" },
           prof: "Profil", profS: "Fakultet, tayoqcha va nishonlar", lang: "Til",
           sec1: "Sehrgar", sec2: "Sozlamalar", me: "Mening sehrgarim",
-          bot: "Bot xabarlari", botS: "Boyo'g'li xatlari Telegram'da ham kelsin", ovz: "Qahramonlar ovozi", ovzS: "Yangi o'quvchi yo'lidagi gaplar ovozda", tov: "Tovushlar", tovS: "Eshik, afsun va yutuqlar tovushi", close: "Yopish" },
+          bot: "Bot xabarlari", botS: "Boyo'g'li xatlari Telegram'da ham kelsin", ovz: "Qahramonlar ovozi", ovzS: "Yangi o'quvchi yo'li va darslarda", tov: "Tovushlar", tovS: "Eshik, afsun va yutuqlar tovushi", close: "Yopish" },
     ru: { guest: "Волшебник", noHouse: "Ещё не распределён", gal: galRu,
           walS: "Галлеоны выдаются каждую неделю за очки Кубка", xar: "Покупки",
           prof: "Профиль", profS: "Факультет, палочка и значки", lang: "Язык",

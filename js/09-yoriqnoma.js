@@ -88,7 +88,8 @@
     o.innerHTML = '<div class="yq-teshik"></div><div class="yq-qol"><svg viewBox="0 0 24 24" fill="#fff" stroke="#10141a" stroke-width="1.1" stroke-linejoin="round"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l5.2 1.1A2.3 2.3 0 0 1 19 13.4l-.6 4.3A3.8 3.8 0 0 1 14.6 21h-2.9a3.8 3.8 0 0 1-3-1.5L5.3 15a1.4 1.4 0 0 1 2.1-1.8L9 14.6z"/></svg></div><div class="yq-box"><div class="yq-bosh"><img class="yq-rasm" alt=""><div><b class="yq-kim"></b><b class="yq-s"></b><p class="yq-m"></p></div></div>'
       + '<div class="yq-btm"><span class="yq-n"></span><button type="button" class="yq-yoq"></button><button type="button" class="yq-nx"></button></div></div>';
     document.body.appendChild(o);
-    yq = { i: 0, o: o, kut: 0, sur: -1, iv: 0, t0: 0, q: qadamlar, kalit: o2.kalit || "", tugash: o2.tugash || null, chala: o2.chala || null, yopN: 5, ekran: o2.ekran || "", onI: -1, zamon: !!o2.zamon };
+    yq = { i: 0, o: o, kut: 0, sur: -1, iv: 0, t0: 0, q: qadamlar, kalit: o2.kalit || "", tugash: o2.tugash || null, chala: o2.chala || null, yopN: 5, ekran: o2.ekran || "", onI: -1, zamon: !!o2.zamon,
+           fan: { "scr-tarix": "tarix", "scr-afsun": "afsun", "scr-iksir": "iksir", "scr-himoya": "himoya", "scr-uchish": "uchish", "scr-maxluq": "maxluq", "scr-astro": "astro", "scr-osimlik": "osimlik", "scr-trans": "trans" }[o2.ekran || ""] || "", ovI: -1 };
     // zamon: kutubxona uchun zamonaviy ko'rinish (egasi, 2026-10-12) - qahramon va rasm yo'q, qadamda sarlavha (s), nuqtalar, ko'rsatkich
     if (o2.zamon) { o.classList.add("zamon"); } else { o.querySelector(".yq-rasm").src = o2.rasm; }
     o.querySelector(".yq-kim").textContent = o2.kim || "";
@@ -116,6 +117,7 @@
     else if (yq.kalit) { try { window.localStorage.removeItem(yq.kalit); } catch (e) {} }
     clearInterval(yq.iv);
     document.removeEventListener("click", yqBosildi, true);
+    if (yq.fan) { ovToxta(); }
     if (yq.o.parentNode) { yq.o.parentNode.removeChild(yq.o); }
     yq = null;
     if (tugash) { try { tugash(); } catch (e) {} }
@@ -135,7 +137,7 @@
 
   // h - bosilgan yoki eng ustda turgan element: u e ni o'z ichiga olmagan katta (ekranning yarmidan ko'p) suzuvchi oyna ichidami?
   function yqTosiq(h, e) {
-    for (; h && h !== document.body && h !== document.documentElement && !(e && h.contains(e)); h = h.parentElement) {
+    for (; h && h !== document.body && h !== document.documentElement && !(e && h.contains(e.nodeEl || e)); h = h.parentElement) {
       if (h === yq.o) { return false; }
       var c = window.getComputedStyle(h);
       if (c.position !== "fixed" && !(c.position === "absolute" && parseInt(c.zIndex, 10) >= 10)) { continue; }
@@ -213,6 +215,12 @@
     tsh.style.left = (r.left - p) + "px"; tsh.style.top = (r.top - p) + "px";
     tsh.style.width = (r.width + p * 2) + "px"; tsh.style.height = (r.height + p * 2) + "px";
     o.querySelector(".yq-m").textContent = q.m || yqT(q.t);
+    // Dars yo'riqnomasi: qadam ochilganda professor gapiradi (q.ov - ekrandagidan boshqacha bo'laklangan matn)
+    if (yq.fan && yq.ovI !== yq.i) {
+      yq.ovI = yq.i;
+      profOvoz(yq.fan, q.ov || q.m, 250, o.querySelector(".yq-box"));
+      if (yq.q[yq.i + 1]) { profOl(yq.fan, yq.q[yq.i + 1].ov || yq.q[yq.i + 1].m); }
+    }
     if (yq.zamon) {
       var sv = o.querySelector(".yq-s"); sv.textContent = q.s || ""; sv.style.display = q.s ? "" : "none";
       var nq0 = "";

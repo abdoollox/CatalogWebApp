@@ -1016,6 +1016,7 @@
     im.className = "hk-pq"; im.alt = ""; im.src = IMG_DIR + "patronus/kes/" + id + ".webp";      // foni yo'q nusxasi: kumush nur shu qiyofaga kiradi
     sh.s.insertBefore(im, r);
     r.appendChild(lentaEl("span", "rv-place", LUPIN[lang].place));
+    setTimeout(function () { ovoz(LUPIN[lang].place + " " + p[lang], 1000, sh.s); }, 300);
     r.appendChild(lentaEl("h2", "reveal-name", p[lang]));
     r.appendChild(lentaEl("p", "reveal-note", p["n_" + lang]));
     r.appendChild(lentaEl("span", "pat-who", p["w_" + lang]));

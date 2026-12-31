@@ -10,7 +10,7 @@
   function ovBor(t) { var k = t ? ovKalit(hkImlo(t)) : ""; return OVOZ_R.indexOf(k) >= 0 ? k : ""; }
   function ovOl(k) {      // yuklab, chalishga tayyorlaydi
     if (!ovH.buf[k]) {
-      ovH.buf[k] = fetch("snd/ovoz/" + k + ".mp3?v=4").then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.arrayBuffer(); })
+      ovH.buf[k] = fetch("snd/ovoz/" + k + ".mp3?v=5").then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.arrayBuffer(); })
         .then(function (d) { return new Promise(function (ha, yoq) { var c = tovOch(true); if (!c) { yoq(new Error("ovoz yo'q")); return; } c.decodeAudioData(d, ha, yoq); }); });
       ovH.buf[k]["catch"](function () { ovH.buf[k] = null; });
     }
@@ -27,9 +27,23 @@
     ovH.nav = q;
     q.forEach(function (k) { ovOl(k); });
     i = OVOZ_R.indexOf(q[q.length - 1]);
-    OVOZ_R.slice(i + 1, i + 3).forEach(function (k) { ovOl(k); });      // keyingi sahna kutmasin
+    if (i < OVOZ_N) { OVOZ_R.slice(i + 1, Math.min(i + 3, OVOZ_N)).forEach(function (k) { ovOl(k); }); }      // hikoyada keyingi sahna kutmasin
     ovH.tm = setInterval(function () { if (document.hidden || (ovH.el && !ovH.el.getClientRects().length)) { ovToxta(); } }, 250);
     setTimeout(function () { ovKeyin(n); }, kech || 350);
+  }
+  /* DARSLARDAGI PROFESSOR GAPI. Kaliti «fan:matn» - bir xil gapni ikki professor o'z ovozida aytadi.
+     marta: shu gap bir kirishda faqat bir marta aytiladi (har darsda takrorlanadigan kirish gaplari). Bellashuv, rekord va sham
+     yonib turgan joyda chaqirilmaydi - o'yinga xalaqit bermasin. */
+  var ovAyt = {};
+  function profOvoz(fan, matnlar, kech, el, marta) {
+    var m = [].concat(matnlar).filter(Boolean).map(function (t) { return fan + ":" + t; }), k = m.join("|");
+    if (marta) { if (ovAyt[k] || !ovH.yoqiq || lang !== "uz") { return; } ovAyt[k] = 1; }
+    ovoz(m, kech, el);
+  }
+  // Oldindan yuklab qo'yish (yo'riqnomaning keyingi qadami)
+  function profOl(fan, matnlar) {
+    if (!ovH.yoqiq || lang !== "uz" || !tovH.ctx) { return; }
+    [].concat(matnlar).forEach(function (t) { var k = t && ovBor(fan + ":" + t); if (k) { ovOl(k); } });
   }
   function ovKeyin(n) {
     if (n !== ovH.n) { return; }
@@ -78,6 +92,14 @@
       b.type = "button"; b.className = "hub-ic ov-t";
       b.onclick = function () { ovSoz(!ovH.yoqiq); };
       h.appendChild(b);
+    });
+    // Darslar: sarlavhaning o'ng tomonidagi bo'sh joyda
+    ["tarix", "afsun", "iksir", "himoya", "uchish", "maxluq", "astro", "osimlik", "trans"].forEach(function (id) {
+      var j = $("scr-" + id) && $("scr-" + id).querySelector(".kb-sp"), b = document.createElement("button");
+      if (!j) { return; }
+      b.type = "button"; b.className = "ov-t ov-d";
+      b.onclick = function () { ovSoz(!ovH.yoqiq); };
+      j.removeAttribute("aria-hidden"); j.appendChild(b);
     });
     ovChiz();
     document.addEventListener("click", function (ev) { if (ovH.nav.length || ovH.s) { var b = ev.target.closest && ev.target.closest("button"); if (b) { ovToxta(); } } }, true);
