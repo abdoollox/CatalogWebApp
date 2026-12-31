@@ -479,7 +479,7 @@
   }
 
   // "Kubokni ko'rish": kubok sahifasi. Ortga - 9¾ ga.
-  function owlGoCup(raqam) {
+  function owlGoCup(haftaId) {
     owlFresh = {};
     function och() {
       ["scr-owl", "scr-hub"].forEach(function (id) { $(id).classList.add("hidden"); });
@@ -488,7 +488,7 @@
       // Xat YAKUNLANGAN hafta haqida - joriy hafta emas, tarixdagi o'sha hafta ochiladi (egasi, 2026-10-05)
       try { histFocus = true; openCupHistory(); } catch (e) {}
       // ustidan - o'sha haftaning kubok marosimi (o'quvchi taklifi, 2026-10-19)
-      try { kbmHafta(null, typeof raqam === "number" ? raqam : null); } catch (e) {}
+      try { kbmHafta(typeof haftaId === "number" ? haftaId : null); } catch (e) {}
     }
     if (cupData) { och(); } else { fetchCup(och); }
   }
