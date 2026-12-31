@@ -178,7 +178,7 @@ body.tg-fs .od-page .sahna{-webkit-mask-image:linear-gradient(transparent,#000 3
 /* --- NISHONLAR SAHIFASI --- */
 #scr-nsh > .sahna,#scr-qob > .sahna,#scr-xarid > .sahna{opacity:1}
 /* Kubok turgan shkaf son ustida, ochiq ko'rinadi */
-#scr-nsh > .sahna{--sahna-b:calc(360px + var(--fs,0px));background-size:620px auto;background-position:78% calc(-34px + var(--fs,0px))}
+#scr-nsh > .sahna{--sahna-b:calc(360px + var(--fs,0px));background-size:cover;background-position:72% calc(-98px + var(--fs,0px))}
 body.tg-fs #scr-nsh > .sahna{-webkit-mask-image:linear-gradient(transparent calc(var(--fs,0px) - 34px),#000 calc(var(--fs,0px) + 24px));mask-image:linear-gradient(transparent calc(var(--fs,0px) - 34px),#000 calc(var(--fs,0px) + 24px))}
 #scr-nsh > .sahna::after{background:linear-gradient(rgba(11,14,20,.6),rgba(11,14,20,.05) 26%,rgba(11,14,20,.05) 52%,rgba(11,14,20,.65) 76%,var(--bg))}
 #scr-nsh .nsh-sum,#scr-qb .nsh-sum{margin:40px 0 0;gap:10px;text-shadow:0 1px 10px rgba(11,14,20,.9)}

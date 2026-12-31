@@ -1014,7 +1014,7 @@
 
   // Topshiriq qayerda bajariladi - o'sha xonaning rasmi
   var SQ_RASM = { daily: "hub/bell", chat: "hub/chat", chess: "hub/chess", parvarish: "hub/issiq", dars: "hub/dars", alo: "hub/vik", bell3: "hub/bell", bell_top: "sahna/zal",
-    rek: "hub/rek", rek_yangi: "sahna/hovli", duel: "hub/duel", duel_yut: "sahna/duel", kitob: "sahna/xona", music: "sahna/zal", share: "hub/refs", cup: "sahna/zal", house: "sahna/yolak", owl: "sahna/zina" };
+    rek: "hub/rek", rek_yangi: "sahna/hovli", duel: "hub/duel", duel_yut: "sahna/duel", kitob: "sahna/xona", music: "sahna/zal", share: "hub/refs", cup: "sahna/kubok", house: "sahna/yolak", owl: "sahna/pochta" };
   function sqGo(code) {
     var h = null;
     try { h = validHouse(cupMe().house || house); } catch (e) {}
