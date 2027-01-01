@@ -208,7 +208,7 @@
     { k: /rahmat|raxmat|zo'?r|ajoyib/, j: function () { return ["Arzimaydi! Yana savol chiqsa, shu yerdaman.", "Arzimaydi. Kerak bo'lsam, chaqiring."]; } },
     { k: /salom|assalom|qalay|yaxshimi/, j: function () { return ["Salom! Bugun nimadan boshlaymiz?", "Salom! Ko'rganimdan xursandman. Nima qilamiz?"]; } }
   ];
-  function qhTayyorla(m) { return m.toLowerCase().replace(/[‘’ʻʼ`´]/g, "'"); }
+  function qhTayyorla(m) { return m.toLowerCase().replace(/\s+/g, " ").replace(/[‘’ʻʼ`´]/g, "'"); }
   // Og'ir gap: server yoki aloqa bo'lmasa ham to'g'ri javob chiqadi. Iboralar qahramon/ogir.json dan (js/13-qahramon-til.js QH_OGIR), serverdagi ogirmi() bilan bir xil
   var QH_KIR = { "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ж": "j", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "x", "ъ": "", "ы": "i", "э": "e", "қ": "q", "ғ": "g", "ҳ": "x", "ў": "u", "ё": "yo", "ш": "sh", "ч": "ch", "ю": "yu", "я": "ya", "ц": "ts", "щ": "sh", "ь": "" };
   function qhOgir(matn) {
