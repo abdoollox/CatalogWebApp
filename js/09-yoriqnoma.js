@@ -226,7 +226,7 @@
       var nq0 = "";
       for (var di = 0; di < yq.q.length; di++) { nq0 += '<i class="' + (di === yq.i ? "on" : di < yq.i ? "ot" : "") + '"></i>'; }
       o.querySelector(".yq-n").innerHTML = nq0;
-    } else { o.querySelector(".yq-n").textContent = (yq.i + 1) + " / " + yq.q.length; }
+    } else { o.querySelector(".yq-n").textContent = yq.q.length > 1 ? (yq.i + 1) + " / " + yq.q.length : ""; }
     var nx = o.querySelector(".yq-nx"), yoq = o.querySelector(".yq-yoq");
     o.classList.toggle("savol", !!q.savol);
     if (q.savol) {                          // so'rov: «Ko'rsating» / «Kerak emas»
@@ -237,7 +237,7 @@
     if (yq.t0i !== yq.i) { yq.t0i = yq.i; yq.t0 = Date.now(); }
     var ochiq = q.kut && Date.now() - yq.t0 > 40000;
     if (!q.savol) {
-    nx.textContent = q.tap ? yqT("bos") : q.kut && !ochiq ? (q.b || yqT("yoz")) : yqT("nx");
+    nx.textContent = q.tap ? yqT("bos") : q.kut && !ochiq ? (q.b || yqT("yoz")) : yq.i === yq.q.length - 1 && q.nx || yqT("nx");
     nx.disabled = !!q.tap || (!!q.kut && !ochiq);
     // Bosiladigan joyga barmoq ishorasi
     var qol = o.querySelector(".yq-qol");

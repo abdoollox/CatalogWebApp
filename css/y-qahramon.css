@@ -1,0 +1,52 @@
+/* AI QAHRAMONLAR (namuna, 2027-01-02): suzuvchi tugma (.qh-t), qahramon gapi (.qh-g), suhbat oynasi (.qh). Kod js/13-qahramon.js */
+.qh-t{position:fixed;z-index:60;right:max(14px,calc(50vw - 206px));bottom:calc(18px + var(--sab));width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--s3);box-shadow:var(--sh-ust);cursor:pointer;animation:qhKel .32s var(--ez) backwards}
+.qh-t img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 0}
+.qh-t i{position:absolute;right:-3px;top:-3px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--text);color:var(--bg);font:800 var(--f14)/1 'Manrope',sans-serif;box-shadow:0 0 0 3px var(--bg)}
+@keyframes qhKel{from{transform:scale(.6);opacity:0}}
+.qh-g{position:fixed;z-index:61;left:50%;bottom:calc(14px + var(--sab));width:min(calc(100vw - 24px),416px);margin-left:calc(min(calc(100vw - 24px),416px)/-2);animation:qhGap .46s var(--ez-oyna) backwards;transition:transform .2s,opacity .2s}
+.qh-g::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:0;height:420px;pointer-events:none;background:linear-gradient(transparent,rgba(8,10,16,.72) 45%,rgba(8,10,16,.94))}
+.qh-g.ket{transform:translateY(24px);opacity:0}
+.qh-g > img{display:block;height:148px;margin:0 0 -6px 14px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.qh-gp{position:relative;padding:16px;border-radius:var(--r-xl);background:var(--s2);box-shadow:var(--sh-ust)}
+.qh-gp b{display:block;font:600 var(--f20)/1.1 'Cormorant Garamond',serif;color:var(--text)}
+.qh-gp p{margin:6px 0 0;font:500 var(--f15)/1.45 'Manrope',sans-serif;color:var(--text)}
+.qh-gt{display:flex;gap:8px;margin-top:14px}
+.qh-k{min-height:46px;padding:0 18px;border:0;border-radius:var(--r-md);background:var(--tgm);color:var(--tgm-ink);font:700 var(--f15)/1.2 'Manrope',sans-serif;cursor:pointer}
+.qh-gt .qh-k{flex:1}
+.qh-kk{min-height:46px;padding:0 16px;border:0;border-radius:var(--r-md);background:transparent;color:var(--dim);font:600 var(--f15)/1.2 'Manrope',sans-serif;cursor:pointer}
+@keyframes qhGap{from{transform:translateY(60px);opacity:0}}
+.qh-ochiq,.qh-ochiq body{overflow:hidden}
+.qh{position:fixed;inset:0;z-index:2200;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,7,12,.68);animation:oynaFon .24s ease both}
+.qh.hidden{display:none}
+.qh-p{width:100%;max-width:520px;height:min(80vh,720px);height:min(80dvh,720px);display:flex;flex-direction:column;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--s1);box-shadow:var(--sh-past);animation:oynaChiq .42s var(--ez-oyna) both}
+.qh-h{flex:none;display:flex;align-items:flex-end;gap:10px;height:76px;padding:0 14px 0 16px;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--s2)}
+.qh-tan{flex:none;width:112px;height:118px;margin-left:-8px;overflow:hidden;display:flex;justify-content:center}
+.qh-tan img{height:156px;max-width:none;flex:none}
+.qh-nm{flex:1;min-width:0;align-self:center}
+.qh-nm b{display:block;font:600 var(--f24)/1.05 'Cormorant Garamond',serif;color:var(--text)}
+.qh-nm small{display:block;margin-top:3px;font:600 var(--f12)/1.2 'Manrope',sans-serif;color:var(--dim)}
+.qh-al{align-self:center;display:flex;align-items:center;gap:7px;height:44px;padding:0 12px 0 5px;border:0;border-radius:99px;background:var(--s3);color:var(--text);font:600 var(--f13)/1 'Manrope',sans-serif;cursor:pointer}
+.qh-al img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.qh-x{align-self:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--dim);cursor:pointer}
+.qh-x svg{width:22px;height:22px;display:block;margin:auto}
+.qh-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;padding:18px 16px 10px}
+.qh-l > :first-child{margin-top:auto}
+.qh-m{align-self:flex-start;max-width:86%;padding:12px 14px;border-radius:18px 18px 18px 6px;background:var(--s2);animation:kirish .28s var(--ez) backwards}
+.qh-m.jim{animation:none}
+.qh-m p{margin:0;font:500 var(--f15)/1.45 'Manrope',sans-serif;color:var(--text);overflow-wrap:anywhere}
+.qh-m.men{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--s3)}
+.qh-m .qh-k{display:block;width:100%;margin-top:12px}
+.qh-k.ikki{background:var(--s3);color:var(--text)}
+.qh-m.yoz{display:flex;gap:5px;padding:16px}
+.qh-m.yoz span{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:qhNuq 1s ease-in-out infinite} .qh-m.yoz span:nth-child(2){animation-delay:.15s} .qh-m.yoz span:nth-child(3){animation-delay:.3s}
+@keyframes qhNuq{0%,60%,100%{opacity:.35}30%{opacity:1}}
+.qh-c{flex:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 16px 8px} .qh-c::-webkit-scrollbar{display:none}
+.qh-c button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:var(--s2);color:var(--text);font:600 var(--f13)/1.2 'Manrope',sans-serif;cursor:pointer}
+.qh-c.hidden{display:none}
+.qh-f{flex:none;display:flex;gap:8px;padding:6px 12px calc(12px + var(--sab))}
+.qh-f input{flex:1;min-width:0;height:48px;padding:0 16px;border:0;border-radius:99px;background:var(--s2);color:var(--text);font:500 16px/1 'Manrope',sans-serif;outline:0}
+.qh-f input::placeholder{color:var(--dim)} .qh-f input:focus{box-shadow:inset 0 0 0 2px rgba(var(--gold-rgb),.6)}
+.qh-f button{flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--tgm);color:var(--tgm-ink);cursor:pointer} .qh-f button svg{width:20px;height:20px;display:block;margin:auto}
+@media (prefers-reduced-motion:reduce){.qh-t,.qh-g,.qh-m,.qh-p{animation:oynaFon .15s ease both}.qh-m.yoz span{animation:none}}
+@media (max-width:400px){.qh-al{width:44px;padding:0;justify-content:center}.qh-al span{display:none}}
+.qh-nm small{white-space:nowrap}
