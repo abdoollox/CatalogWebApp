@@ -52,3 +52,7 @@
 @media (prefers-reduced-motion:reduce){.qh-t,.qh-g,.qh-m,.qh-p{animation:oynaFon .15s ease both}.qh-m.yoz span{animation:none}}
 @media (max-width:400px){.qh-al button{gap:4px;font-size:var(--f12)}.qh-al img{width:28px;height:28px}}
 .qh-nm small{white-space:nowrap}
+/* Suhbat boshidagi bir qatorlik eslatma va AI javobi ostidagi «yoqmadi» */
+.qh-iz{margin:0 auto 4px;max-width:34em;text-align:center;color:var(--dim);font:500 var(--f12)/1.45 'Manrope',sans-serif}
+.qh-sh{display:block;min-height:32px;margin:6px 0 -6px;padding:0;border:0;background:none;color:var(--dim);font:500 var(--f12)/1 'Manrope',sans-serif;cursor:pointer}
+.qh-sh:disabled{cursor:default}
