@@ -56,3 +56,9 @@
 .qh-iz{margin:0 auto 4px;max-width:34em;text-align:center;color:var(--dim);font:500 var(--f12)/1.45 'Manrope',sans-serif}
 .qh-sh{display:block;min-height:32px;margin:6px 0 -6px;padding:0;border:0;background:none;color:var(--dim);font:500 var(--f12)/1 'Manrope',sans-serif;cursor:pointer}
 .qh-sh:disabled{cursor:default}
+.qh-f button:disabled,.qh-c button:disabled{opacity:.45;cursor:default}
+/* Pastda kichik musiqa pleyeri turganda tugma va gap uning ustida tursin */
+body.mp-on .qh-t{bottom:calc(104px + var(--sab))}
+body.mp-on .qh-g{bottom:calc(98px + var(--sab))}
+/* Klaviatura ochilib, ekran pasayganda: suhbat ko'rinib tursin */
+@media (max-height:520px){.qh-p{height:100vh;height:100dvh;border-radius:0}.qh-h{height:52px;border-radius:0}.qh-tan,.qh-al,.qh-iz,.qh-c{display:none}.qh-nm small{margin-top:0}.qh-l{padding-top:10px}.qh-f{padding-bottom:calc(8px + var(--sab))}}
