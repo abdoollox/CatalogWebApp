@@ -2,7 +2,7 @@
    1) qahramon o'zi gap boshlaydi - to'xtagan joydan davom ettiradi (qhGap, AI kerak emas);
    2) savolga javob beradi (qhOch, suhbat oynasi) - istalgan savolni istalgan qahramonga bersa bo'ladi;
    3) «Ko'rsating» - ilovaning o'zida joyni yoritib ko'rsatadi (QH_YOL -> yqOch, 09-yoriqnoma.js).
-   NAMUNADA javoblar TAYYOR matnlardan kalit so'z bo'yicha olinadi, haqiqiy AI hali ulanmagan. Faqat o'zbekcha.
+   Javobni AI beradi (/api/qahramon, lokal server; bilim va qoidalar webapp-lokal/qh/); AI javob bermasa QH_BILIM dagi tayyor javob chiqadi.
    Kim qayerda chiqishini ilova tanlaydi (QH_JOY); ro'yxatda yo'q ekranda (o'yin, dars, chat, o'qish) tugma ko'rinmaydi. */
 "use strict";
   var QH_KIM = {
@@ -74,6 +74,7 @@
     xat: { bosh: "cat", q: function () { return [qhQ("#scr-cat #hogc", "Mana, sizning xatingiz. Uni oching.", true)]; } },
     qasr: { bosh: "cat", q: function () { return [qhQ("#scr-cat #world-btn", "Xogvartsga shu qasr tugmasi olib kiradi.", true)]; } },
     patronus: { bosh: "hub", q: function () { return [qhQ("#hub-pat", "Patronus darsi shu yerda. Uni faqat bir marta chaqirasiz.")]; } },
+    goya: { bosh: "", fn: function () { goyOch(); } },
     patmen: { bosh: "pm", q: function () { return [qhQ("#pm #pu .pu-c:nth-child(3)", "Patronusingiz shu yerda. Bossangiz, u haqida o'qiysiz.")]; } }
   };
   function qhBosh(b) {
@@ -95,6 +96,13 @@
     var y = QH_YOL[nom];
     if (!y) { return; }
     qhYop(); qhGapYop();
+    if (nom === "patronus" && patronus) { nom = "patmen"; }
+    if (y.fn) { y.fn(); return; }
+    // AI hali ochilmagan xonani aytib qolsa - o'rniga kurs kartasi; xat va qasr - fakulteti bor-yo'qligiga qarab
+    if (hasHouse() && kursN() < ({ bell: 2, qurb: 2, qoriq: 3, patronus: 3, jadval: 4 }[nom] || 0)) { nom = "kurs"; }
+    if (nom === "qasr" && !hasHouse()) { nom = "xat"; } else if (nom === "xat" && hasHouse()) { nom = "qasr"; }
+    if (!hasHouse() && y.bosh === "hub") { nom = "xat"; }
+    y = QH_YOL[nom];
     if (nom === "kurs") { try { window.localStorage.setItem(KURS_OCH, "1"); } catch (e) {} }
     qhBosh(y.bosh);
     qhNafas(function () {
@@ -157,7 +165,7 @@
   }
 
   /* ---------- SUHBAT OYNASI ---------- */
-  var qhH = { kim: "germiona", yozuv: { garri: [], germiona: [] }, joy: "scr-hub", tak: {} };
+  var qhH = { kim: "germiona", yozuv: { garri: [], germiona: [] }, joy: "scr-hub", band: false };
   (function () {
     var o = qhEl("div", "qh hidden");
     o.id = "qh";
@@ -174,7 +182,7 @@
     o.addEventListener("click", function (e) { if (e.target === o) { qhYop(); } });
     $("qh-x").onclick = qhYop;
     $("qh-al").onclick = function () { qhKimQoy(qhH.kim === "garri" ? "germiona" : "garri"); };
-    $("qh-f").onsubmit = function (e) { e.preventDefault(); var i = $("qh-i"), m = i.value.trim(); if (m) { i.value = ""; qhSora(m); } };
+    $("qh-f").onsubmit = function (e) { e.preventDefault(); var i = $("qh-i"), m = i.value.trim(); if (m && !qhH.band) { i.value = ""; qhSora(m); } };
     BACK_PANELS.push(["qh", function () { qhYop(); }]);
   })();
 
@@ -217,29 +225,42 @@
     $("qh-l").appendChild(d);
     qhPast();
   }
+  // O'quvchining holati AI uchun bir-ikki gapda (ismi va raqami yuborilmaydi)
+  function qhHolat() {
+    var s = qhKeyin(), joy = { "scr-cat": "kutubxona", "scr-pleyer": "film sahifasi", "scr-kitob": "kitob sahifasi", "scr-hub": "Xogvarts bosh sahifasi", "scr-dars": "darslar", "pm": "profil" }[qhH.joy] || "Xogvarts";
+    if (!hasHouse()) { return "Hali Xogvartsga kirmagan, fakulteti yo'q. " + (filmOlgan() ? "Film olgan." : "Hali film olmagan.") + " Sahifa: " + joy + "."; }
+    var t = "Xogvarts o'quvchisi, fakulteti " + cupHouseName(cupMe().house || house) + ".";
+    if (s) { t += " " + s.kurs + "-kurs, jami " + s.jami + " dars o'tgan." + (s.har ? " " + (s.kurs + 1) + "-kurs uchun 9 fandan " + s.tayyor + " tasi tayyor (har fandan " + s.har + " tadan dars)." : "") + (s.kurs === 2 ? " Qurbaqa kartochkasi: " + s.qurb + ", bellashgan fanlar: " + s.bellf + "/9." : "") + (s.fan ? " Navbatdagi dars: " + s.fan.nom + ", " + s.fan.n + "-dars." : ""); }
+    return t + (patronus ? " Patronusi bor." : "") + " Sahifa: " + joy + ".";
+  }
+  // Oldingi savol-javoblar (shu suhbatdagi oxirgi 6 juft)
+  function qhTarix(y) { var j = [], i; for (i = 1; i < y.length; i++) { if (!y[i].u && y[i - 1].u) { j.push([y[i - 1].m, y[i].m]); } } return j.slice(-6); }
   function qhSora(m) {
-    var kim = qhH.kim, y = qhH.yozuv[kim], j = qhJavob(m, kim);
+    var kim = qhH.kim, y = qhH.yozuv[kim], t0 = Date.now(), bitdi = false, tarix = qhTarix(y);
+    if (qhH.band) { return; }
+    qhH.band = true;
     y.push({ u: 1, m: m }); qhQator(y[y.length - 1]); qhChiplar();
     var k = qhEl("div", "qh-m yoz"); k.innerHTML = "<span></span><span></span><span></span>"; k.setAttribute("aria-label", "yozmoqda"); $("qh-l").appendChild(k); qhPast();
     $("qh-im").src = qhRasm(kim, "oylash");
-    qhNafas(function () {
-      if (k.parentNode) { k.parentNode.removeChild(k); }
-      var x = { u: 0, m: j.m, y: j.y };
-      y.push(x);
-      if (qhH.kim !== kim || $("qh").classList.contains("hidden")) { return; }
-      $("qh-im").src = qhRasm(kim, j.yoq ? "oylash" : j.y ? "korsat" : "xursand");
-      qhQator(x);
-      // Javobdan keyin bitta keyingi qadam (bir kirishda bir marta, savolning o'zi shu haqda bo'lmasa)
-      var s = qhKeyin(), f = s && s.fan;
-      if (f && !qhH.tak[kim] && j.y && j.y !== "dars" && j.y !== "qiyin") {
-        qhH.tak[kim] = 1;
-        qhNafas(function () {
-          var z = { u: 0, m: "Aytgancha, " + f.nom + " sizni " + f.n + "-darsda kutyapti. Birga davom ettiramizmi?", davomN: f.nom + ", " + f.n + "-dars", davom: function () { qhFan(f.id, kim); } };
-          y.push(z);
-          if (qhH.kim === kim && !$("qh").classList.contains("hidden")) { qhQator(z); }
-        }, 1300);
-      }
-    }, 900 + Math.min(900, j.m.length * 5));
+    function tayyor(j) {
+      if (bitdi) { return; }
+      bitdi = true;
+      qhNafas(function () {
+        qhH.band = false;
+        if (k.parentNode) { k.parentNode.removeChild(k); }
+        var x = { u: 0, m: j.m, y: j.y };
+        y.push(x);
+        if (qhH.kim !== kim || $("qh").classList.contains("hidden")) { return; }
+        $("qh-im").src = qhRasm(kim, j.yoq || j.jiddiy ? "oylash" : j.y ? "korsat" : "xursand");
+        qhQator(x);
+        if (j.jiddiy) { $("qh-c").classList.add("hidden"); }      // og'ir gapda o'yin savollari ko'rinmasin
+      }, Math.max(0, 700 - (Date.now() - t0)));
+    }
+    // AI javob bermasa (aloqa, chegara, 20 soniya) - tayyor javob
+    var zaxira = function () { tayyor(qhJavob(m, kim)); };
+    setTimeout(zaxira, 20000);
+    fetch("/api/qahramon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kim: kim, savol: m, holat: qhHolat(), tarix: tarix }) })
+      .then(function (r) { return r.json(); }).then(function (r) { if (r && r.ok && r.javob) { tayyor({ m: r.javob, y: r.yol, yoq: r.bilmadim, jiddiy: r.jiddiy }); } else { zaxira(); } }).catch(zaxira);
   }
   function qhFan(id, kim) {
     var n = ((drData && drData[id] && drData[id].level) || 0) + 1;
