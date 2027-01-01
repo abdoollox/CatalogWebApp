@@ -39,77 +39,109 @@
     return { kurs: kn, har: har, tayyor: tayyor, fan: eng, jami: (drJami() || [0])[0], qurb: k.qurb || 0, bellf: k.bellf || 0 };
   }
 
-  /* ---------- YO'LLAR: «Ko'rsating» ---------- bosh - qaysi sahifadan boshlanadi; tap - odam o'zi bosadi */
-  function qhQ(sel, m, tap) { return { el: function () { return yhEl(sel); }, m: m, tap: !!tap, nx: "Tushunarli" }; }
+  /* ---------- YO'LLAR: «Ko'rsating» ----------
+     Egasi (2027-01-02): ilova O'ZI sahifa almashtirmaydi. Yo'l o'quvchi TURGAN sahifadan boshlanadi: qadamlardan biri shu sahifada bo'lsa - o'shandan,
+     aks holda «ortga», qasr, kitob yoki profil tugmasi yoritilib, kerakli sahifagacha o'quvchining o'zi bosib boradi (qhYur, qhOtish).
+     qhQ(tanlovchi, gap, tap, mos): tap - odam o'zi bosadi; sahifasi tanlovchidan bilinadi; mos() - shu sahifa bo'lsa ham ichi boshqa (masalan, boshqa fan) bo'lsa false. */
+  function qhQ(sel, m, tap, mos) {
+    var j = /^#(scr-[a-z]+|pm)\b/.exec(sel);
+    return { joy: j ? j[1] : /^#hub/.test(sel) ? "scr-hub" : /^#pm/.test(sel) ? "pm" : "scr-cat", el: function () { return yhEl(sel); }, m: m, tap: !!tap, mos: mos || null, nx: "Tushunarli" };
+  }
   var QH_YOL = {
-    kurs: { bosh: "hub", q: function () { return [qhQ("#hub-kurs", "Mana kursingiz. Keyingi kursga nima qolgani shu kartada turadi, har fan alohida.")]; } },
-    dars: { bosh: "hub", q: function () { var s = qhKeyin(), f = s && s.fan; return [
+    kurs: { q: function () { return [qhQ("#hub-kurs", "Mana kursingiz. Keyingi kursga nima qolgani shu kartada turadi, har fan alohida.")]; } },
+    dars: { q: function () { var s = qhKeyin(), f = s && s.fan; return [
       qhQ('#scr-hub .hx[data-k="dars"]', "Avval «Darslar» eshigini bosing.", true),
       qhQ('#scr-dars .dr-card[data-fan="' + (f ? f.id : "afsun") + '"]', (f ? f.nom : "Afsunlar") + " — shu fanni bosing.", true),
-      qhQ("#scr-fan .fn-l.now", "Yoritilgan dars — navbatdagisi. Uni bosing va boshlang!", true)]; } },
-    qiyin: { bosh: "hub", q: function () { return [
+      qhQ("#scr-fan .fn-l.now", "Yoritilgan dars — navbatdagisi. Uni bosing va boshlang!", true, function () { return fanId === (f ? f.id : "afsun"); })]; } },
+    qiyin: { q: function () { return [
       qhQ('#scr-hub .hx[data-k="dars"]', "«Darslar» eshigini bosing.", true),
       qhQ("#scr-dars .dr-card", "Qiynalayotgan faningizni oching. Darsning birinchi sahifasida «Qanday bajariladi?» yozuvi bor, professor qaytadan tushuntiradi.")]; } },
-    bell: { bosh: "hub", q: function () { return [
+    bell: { q: function () { return [
       qhQ('#scr-hub .hx[data-k="bell"]', "«Bellashuv» eshigini bosing.", true),
       qhQ("#scr-blh .dr-card, #scr-blh #blh-list > *", "Har fanda bugungi bitta topshiriq. Uchta urinish bor, eng yaxshisi hisobga olinadi.")]; } },
-    jadval: { bosh: "hub", q: function () { return [qhQ("#hub-jd", "Haftalik jadval shu yerda. Turnir kunini tanlang va «Qatnashaman»ni bosing, boyo'g'li eslatib turadi.")]; } },
-    qurb: { bosh: "hub", q: function () { return [qhQ("#hub-sq", "Shokolad qurbaqa shu qatorda. Oltita topshiriqni bajarsangiz, quti ochiladi.", true)]; } },
-    qoriq: { bosh: "hub", q: function () { return [qhQ('#scr-hub .hx[data-k="qoriq"]', "Maxluqlaringiz shu xonada yashaydi.", true)]; } },
-    chat: { bosh: "hub", q: function () { return [qhQ('#scr-hub .hx[data-k="chat"]', "Fakultetdoshlaringiz shu xonada. Kirib, salom yozing.", true)]; } },
-    hamyon: { bosh: "pm", q: function () { return [qhQ("#pm-wal", "Galleonlaringiz shu yerda ko'rinadi.")]; } },
-    film: { bosh: "cat", q: function () { return [
+    jadval: { q: function () { return [qhQ("#hub-jd", "Haftalik jadval shu yerda. Turnir kunini tanlang va «Qatnashaman»ni bosing, boyo'g'li eslatib turadi.")]; } },
+    qurb: { q: function () { return [qhQ("#hub-sq", "Shokolad qurbaqa shu qatorda. Oltita topshiriqni bajarsangiz, quti ochiladi.", true)]; } },
+    qoriq: { q: function () { return [qhQ('#scr-hub .hx[data-k="qoriq"]', "Maxluqlaringiz shu xonada yashaydi.", true)]; } },
+    chat: { q: function () { return [qhQ('#scr-hub .hx[data-k="chat"]', "Fakultetdoshlaringiz shu xonada. Kirib, salom yozing.", true)]; } },
+    hamyon: { q: function () { return [qhQ("#pm-wal", "Galleonlaringiz shu yerda ko'rinadi.")]; } },
+    film: { q: function () { return [
       qhQ("#rows .kv-film:not(.soon)", "Ko'rmoqchi bo'lgan filmingizni bosing. Masalan, birinchisini.", true),
       qhQ("#scr-pleyer #pl-bot", "«Yuklab olish»ni bossangiz, film Telegram chatingizga keladi.")]; } },
-    tilfilm: { bosh: "cat", q: function () { return [
+    tilfilm: { q: function () { return [
       qhQ("#rows .kv-film:not(.soon)", "Filmni oching.", true),
       qhQ("#scr-pleyer #pl-rows", "Til, dublyaj va sifat shu yerdan tanlanadi.")]; } },
-    til: { bosh: "cat", q: function () { return [qhQ("#scr-cat #pm-btn", "Profilingizni oching.", true), qhQ("#pm #pm-langs", "Kerakli tilni bosing, ilova shu zahoti almashadi.")]; } },
-    sozlama: { bosh: "pm", q: function () { return [qhQ("#pm #pm-sec2, #pm #pm-diz", "Ko'rinish, tovush va boshqa sozlamalar shu yerda.")]; } },
-    kitob: { bosh: "cat", q: function () { return [
+    til: { q: function () { return [qhQ("#pm #pm-langs", "Kerakli tilni bosing, ilova shu zahoti almashadi.")]; } },
+    sozlama: { q: function () { return [qhQ("#pm #pm-sec2, #pm #pm-diz", "Ko'rinish, tovush va boshqa sozlamalar shu yerda.")]; } },
+    kitob: { q: function () { return [
       qhQ("#rows .kt-shelf", "Kitoblar javoni shu. Yon tomoniga bossangiz, kitob javondan chiqadi."),
       qhQ("#rows .kt-info .kt-go", "Tanlangan kitobni «Ochish» bilan oching.", true),
       qhQ("#scr-kitob #kt-acts button", "«O'qish»ni bosing. Qayerda to'xtasangiz, keyingi safar o'sha betdan ochiladi.")]; } },
-    ost: { bosh: "cat", q: function () { return [qhQ("#rows .ms-row .ms-card:not(.lock)", "Birinchi albom bepul. Uni bosing va tinglang.", true)]; } },
-    xat: { bosh: "cat", q: function () { return [qhQ("#scr-cat #hogc", "Mana, sizning xatingiz. Uni oching.", true)]; } },
-    qasr: { bosh: "cat", q: function () { return [qhQ("#scr-cat #world-btn", "Xogvartsga shu qasr tugmasi olib kiradi.", true)]; } },
-    patronus: { bosh: "hub", q: function () { return [qhQ("#hub-pat", "Patronus darsi shu yerda. Uni faqat bir marta chaqirasiz.")]; } },
-    goya: { bosh: "", fn: function () { goyOch(); } },
-    patmen: { bosh: "pm", q: function () { return [qhQ("#pm #pu .pu-c:nth-child(3)", "Patronusingiz shu yerda. Bossangiz, u haqida o'qiysiz.")]; } }
+    ost: { q: function () { return [qhQ("#rows .ms-row .ms-card:not(.lock)", "Birinchi albom bepul. Uni bosing va tinglang.", true)]; } },
+    xat: { q: function () { return [qhQ(yhEl("#scr-cat #hogc") || !$("hogc").classList.contains("hidden") ? "#scr-cat #hogc" : "#scr-cat #owl-cat", "Mana, sizning xatingiz. Uni oching.", true)]; } },
+    qasr: { q: function () { return [qhQ("#scr-cat #world-btn", "Xogvartsga shu qasr tugmasi olib kiradi.", true)]; } },
+    patronus: { q: function () { return [qhQ("#hub-pat", "Patronus darsi shu yerda. Uni faqat bir marta chaqirasiz.")]; } },
+    goya: { fn: function () { goyOch(); }, q: function () { return [qhQ('#scr-hub .hx[data-k="goya"]', "Direktor xonasi shu yerda. Kirib, nima bo'lganini yozing.", true)]; } },
+    patmen: { q: function () { return [qhQ("#pm #pu .pu-c:nth-child(3)", "Patronusingiz shu yerda. Bossangiz, u haqida o'qiysiz.")]; } }
   };
-  function qhBosh(b) {
-    var ich = !!hasHouse();
-    if (b === "hub" && !ich) { b = "cat"; }
-    try { pmHide(); } catch (e) {}
-    if (b === "hub") {
-      try { sqQayt = false; drQayt = false; blQayt = false; rekFan = null; } catch (e) {}
-      hubY = 0;
-      if ($("scr-hub").classList.contains("hidden")) { [].forEach.call(document.querySelectorAll(".screen"), function (s) { s.classList.add("hidden"); }); openHub(); }
-    } else {
-      if (backTopScreen()) { try { if (!$("scr-pleyer").classList.contains("hidden")) { plClose(); } } catch (e) {} [].forEach.call(document.querySelectorAll(".screen"), function (s) { s.classList.add("hidden"); }); }
-      $("scr-cat").classList.remove("hidden");
-      if (b === "pm") { if (ich) { $("scr-cat").classList.add("hidden"); openHub(); } pmOpen(); } else { renderCatalog(); }
-    }
-    try { window.scrollTo(0, 0); } catch (e) {}
+  // Turgan sahifadan "nishon" sahifa tomon bitta qadam: qaysi tugma bosilishi kerak
+  function qhOtish(joy, nishon) {
+    var b = BACK_OF[joy], q = null;
+    if (joy === "scr-hub") { q = nishon === "pm" ? ["#scr-hub #pm-btn2", "Profilingiz shu yerda. Bosing."] : ["#scr-hub #hub-back", "Bu narsa kutubxonada. Shu tugma u yerga olib o'tadi."]; }
+    else if (joy === "scr-cat") { q = nishon === "pm" ? ["#scr-cat #pm-btn", "Profilingiz shu yerda. Bosing."] : hasHouse() ? ["#scr-cat #world-btn", "Bu narsa Xogvartsda. Qasr tugmasini bosing."] : null; }
+    else if (typeof b === "string") { q = ["#" + b, "Avval bu sahifadan chiqamiz. «Ortga»ni bosing."]; }
+    return q && yhEl(q[0]) ? qhQ(q[0], q[1], true) : null;
+  }
+  var qhYo = null;      // {q: qadamlar, i: navbatdagi, kim, n: necha qadam yurildi}
+  function qhYur() {
+    var y = qhYo, joy, t0 = Date.now(), oldin = y && y.oldin;
+    if (!y) { return; }
+    (function kut() {
+      if (qhYo !== y) { return; }
+      joy = qhTop();
+      var k = -1, j, q, e, eskirgan = oldin && oldin.joy === joy && oldin.ot;      // «ortga» yoki eshik bosildi, sahifa hali almashmagan
+      if (!gateBusy && !yqUstida() && !eskirgan) {
+        for (j = y.i; j < y.q.length; j++) { if (y.q[j].joy === joy && (!y.q[j].mos || y.q[j].mos())) { k = j; break; } }
+        q = k >= 0 ? y.q[k] : qhOtish(joy, y.q[y.i].joy);
+        e = q && q.el();
+        if (e) { qhQadam(y, q, k, joy, e); return; }
+      }
+      if (Date.now() - t0 < (gateBusy || yqUstida() ? 20000 : 7000)) { setTimeout(kut, 200); return; }
+      qhYo = null; qhTugma();
+      showToast("Bu joyni hozir topa olmadim. Savolni yana bir bor yozib ko'ring.");
+    })();
+  }
+  function qhQadam(y, q, k, joy, e) {
+    var r = e.getBoundingClientRect(), uzoq = r.top < 70 || r.bottom > window.innerHeight - 40;
+    if (uzoq) { try { e.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {} }      // sakramay, ko'z oldida suriladi
+    qhNafas(function () {
+      if (qhYo !== y || yq) { return; }
+      yqOch([q], { kim: QH_KIM[y.kim].nom, rasm: qhRasm(y.kim, "yuz"),
+        tugash: function () {
+          if (k >= 0) { y.i = k + 1; }
+          y.oldin = { joy: joy, ot: k < 0 || (q.tap && y.q[y.i] && y.q[y.i].joy !== joy) };
+          if (y.i >= y.q.length || ++y.n > 9) { qhYo = null; qhNafas(qhTugma, 300); return; }
+          qhNafas(qhYur, 450);
+        },
+        chala: function () { qhYo = null; qhNafas(qhTugma, 300); } });
+      qhTugma();
+    }, uzoq ? 650 : 120);
   }
   function qhYol(nom, kim) {
-    var y = QH_YOL[nom];
+    var y = QH_YOL[nom], joy = qhTop();
     if (!y) { return; }
     qhYop(); qhGapYop();
+    if (y.fn && !(hasHouse() && kursN() >= GOY_KURS && goyOn())) { y.fn(); return; }
     if (nom === "patronus" && patronus) { nom = "patmen"; }
-    if (y.fn) { y.fn(); return; }
     // AI hali ochilmagan xonani aytib qolsa - o'rniga kurs kartasi; xat va qasr - fakulteti bor-yo'qligiga qarab
     if (hasHouse() && kursN() < ({ bell: 2, qurb: 2, qoriq: 3, patronus: 3, jadval: 4 }[nom] || 0)) { nom = "kurs"; }
     if (nom === "qasr" && !hasHouse()) { nom = "xat"; } else if (nom === "xat" && hasHouse()) { nom = "qasr"; }
-    if (!hasHouse() && y.bosh === "hub") { nom = "xat"; }
+    if (nom === "qasr" && joy !== "scr-cat" && QH_JOY[joy] === "germiona" && joy !== "scr-kitob") { nom = "dars"; }      // allaqachon Xogvartsda
     y = QH_YOL[nom];
-    if (nom === "kurs") { try { window.localStorage.setItem(KURS_OCH, "1"); } catch (e) {} }
-    qhBosh(y.bosh);
-    qhNafas(function () {
-      if (nom === "kurs" && hubVisible()) { renderHub(); }
-      yqOch(y.q(), { kim: QH_KIM[kim].nom, rasm: qhRasm(kim, "yuz"), tugash: function () { qhNafas(qhTugma, 300); } });
-      qhTugma();
-    }, 750);
+    var q = y.q();
+    if (!hasHouse() && q[0].joy === "scr-hub") { nom = "xat"; q = QH_YOL.xat.q(); }
+    if (nom === "kurs") { try { window.localStorage.setItem(KURS_OCH, "1"); } catch (e) {} if (hubVisible()) { renderHub(); } }
+    qhYo = { q: q, i: 0, kim: kim, n: 0 };
+    qhNafas(qhYur, 350);
   }
 
   /* ---------- BILIM (namuna). Har karta: k - kalit so'zlar, j(s) - [Germiona gapi, Garri gapi], y - yo'l nomi yoki funksiya. Qoidalar o'zgarsa shu yer ham yangilanadi. */
@@ -220,8 +252,7 @@
   function qhQator(x, jim) {
     var kim = qhH.kim, d = qhEl("div", "qh-m" + (x.u ? " men" : "") + (jim ? " jim" : ""));
     d.appendChild(qhEl("p", "", x.m));
-    if (x.y && QH_YOL[x.y]) { var b = qhEl("button", "qh-k", "Ko'rsating"); b.type = "button"; b.onclick = function () { qhYol(x.y, kim); }; d.appendChild(b); }
-    if (x.davom) { var v = qhEl("button", "qh-k ikki", x.davomN); v.type = "button"; v.onclick = x.davom; d.appendChild(v); }
+    if (x.y && QH_YOL[x.y]) { var b = qhEl("button", "qh-k", x.y === "goya" && !(hasHouse() && kursN() >= GOY_KURS && goyOn()) ? "Direktor xonasini ochish" : "Ko'rsating"); b.type = "button"; b.onclick = function () { qhYol(x.y, kim); }; d.appendChild(b); }
     $("qh-l").appendChild(d);
     qhPast();
   }
@@ -262,12 +293,6 @@
     fetch("/api/qahramon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kim: kim, savol: m, holat: qhHolat(), tarix: tarix }) })
       .then(function (r) { return r.json(); }).then(function (r) { if (r && r.ok && r.javob) { tayyor({ m: r.javob, y: r.yol, yoq: r.bilmadim, jiddiy: r.jiddiy }); } else { zaxira(); } }).catch(zaxira);
   }
-  function qhFan(id, kim) {
-    var n = ((drData && drData[id] && drData[id].level) || 0) + 1;
-    qhYop(); qhGapYop(); qhBosh("hub");
-    qhNafas(function () { hubGo(function () { fanOpen(id); })(); qhNafas(function () { yqOch([qhQ("#scr-fan .fn-l.now", n > 1 ? "Mana, to'xtagan joyingiz. Shu tugmani bosing!" : "Boshlash uchun shu tugmani bosing. Omad!", true)], { kim: QH_KIM[kim].nom, rasm: qhRasm(kim, "yuz"), tugash: function () { qhNafas(qhTugma, 300); } }); qhTugma(); }, 600); }, 350);
-  }
-
   /* ---------- QAHRAMON O'ZI GAP BOSHLAYDI ---------- har mavzu kuniga bir marta; film ketayotganda va hali film olmagan odamga - yo'q */
   var qhGapEl = null, qhGapT = 0;
   function qhKun(k, qoy) { var K = "hp_qh_" + k, b = new Date().toDateString(); try { if (qoy) { localStorage.setItem(K, b); } return localStorage.getItem(K) === b; } catch (e) { return false; } }
@@ -275,8 +300,8 @@
     if (joy === "scr-hub") {
       var s = qhKeyin(), f = s && s.fan;
       if (!f) { return null; }
-      if (!s.jami) { return { k: "dars", kim: "germiona", h: "salom", m: "Xogvartsga xush kelibsiz! Birinchi darsingiz bir daqiqa vaqt oladi. Birga boshlaymizmi?", b: "Birinchi darsga", fn: function () { qhFan("afsun", "germiona"); } }; }
-      return { k: "dars", kim: "germiona", h: "korsat", m: f.nom + " sizni " + f.n + "-darsda kutyapti." + (s.har ? " " + (s.kurs + 1) + "-kurs uchun shu fandan yana " + f.qoldi + " ta dars qoldi." : "") + " Davom etamizmi?", b: "Davom etish", fn: function () { qhFan(f.id, "germiona"); } };
+      if (!s.jami) { return { k: "dars", kim: "germiona", h: "salom", m: "Xogvartsga xush kelibsiz! Birinchi darsingiz bir daqiqa vaqt oladi. Birga boshlaymizmi?", b: "Birinchi darsga", fn: function () { qhYol("dars", "germiona"); } }; }
+      return { k: "dars", kim: "germiona", h: "korsat", m: f.nom + " sizni " + f.n + "-darsda kutyapti." + (s.har ? " " + (s.kurs + 1) + "-kurs uchun shu fandan yana " + f.qoldi + " ta dars qoldi." : "") + " Davom etamizmi?", b: "Davom etish", fn: function () { qhYol("dars", "germiona"); } };
     }
     if (joy === "scr-cat" && filmOlgan()) {
       var h = null;
@@ -286,7 +311,7 @@
     }
     return null;
   }
-  function qhBand() { return !!yq || !$("qh").classList.contains("hidden") || yqUstida(); }
+  function qhBand() { return !!yq || !!qhYo || !$("qh").classList.contains("hidden") || yqUstida(); }
   function qhGap() {
     var joy = qhTop(), g;
     if (qhGapEl || qhBand()) { return; }
