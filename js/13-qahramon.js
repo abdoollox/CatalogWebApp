@@ -7,17 +7,31 @@
 "use strict";
   var QH_KIM = {
     garri: { nom: "Garri", sal: "Salom! Men Garriman. Film, kitob yoki Xogvarts haqida so'rang, bilganimni aytaman." },
-    germiona: { nom: "Germiona", sal: "Salom! Men Germionaman. Kurs, dars yoki ball bo'yicha savolingiz bormi? Birga hal qilamiz." }
+    germiona: { nom: "Germiona", sal: "Salom! Men Germionaman. Kurs, dars yoki ball bo'yicha savolingiz bormi? Birga hal qilamiz." },
+    ron: { nom: "Ron", sal: "Salom! Men Ronman. O'yin, turnir yoki shaxmat haqida so'rang. Dars haqida so'rasangiz ham mayli, Germionaga aytmasangiz bo'ldi." },
+    xagrid: { nom: "Xagrid", sal: "E, xush kelibsiz! Men Xagridman. Maxluqlar, o'simliklar yoki yana nima kerak bo'lsa, tortinmay so'rang." }
   };
   var QH_JOY = { "scr-cat": "garri", "scr-serial": "garri", "scr-pleyer": "garri", "scr-album": "garri", "scr-kitob": "germiona",
     "scr-hub": "germiona", "scr-dars": "germiona", "scr-fan": "germiona", "scr-blh": "germiona", "scr-bell": "germiona", "scr-qob": "germiona", "scr-sq": "germiona",
-    "scr-cup": "germiona", "scr-house": "germiona", "scr-nsh": "germiona", "scr-qoriq": "germiona", "scr-issiq": "germiona", "scr-dokon": "germiona", "scr-chess-hub": "germiona", "pm": "germiona" };
+    "scr-cup": "germiona", "scr-house": "germiona", "scr-nsh": "germiona", "scr-qoriq": "xagrid", "scr-issiq": "xagrid", "scr-dokon": "ron", "scr-chess-hub": "ron", "scr-duel": "ron", "scr-tosh": "ron", "scr-mjang": "ron", "scr-poyga": "ron", "scr-vik": "ron", "pm": "germiona" };
+  QH_JOY["scr-album"] = "ron";
+  // Fan sahifasida - shu fanga yaqin qahramon
+  var QH_FAN = { uchish: "garri", himoya: "garri", maxluq: "xagrid", osimlik: "xagrid" };
+  function qhKim(joy) { return joy === "scr-fan" && QH_FAN[fanId] || QH_JOY[joy] || ""; }
   // Har sahifada oldindan tayyor savollar: odam nima so'rashni bilmasa ham boshlay oladi
   var QH_SAVOL = { "scr-cat": ["Filmni qanday yuklab olaman?", "Xogvartsga qanday kiraman?", "Tilni qanday almashtiraman?"],
     "scr-pleyer": ["Filmni qanday yuklab olaman?", "Boshqa tilda ko'rsam bo'ladimi?", "Xogvartsga qanday kiraman?"],
     "scr-kitob": ["Kitobni qanday o'qiyman?", "Soundtrack qayerda?", "Galleon qanday yig'iladi?"],
     "scr-hub": ["Keyingi kurs qanday ochiladi?", "Ball qanday yig'iladi?", "Turnirga qanday kiraman?"],
     "scr-dars": ["Darsdan o'tolmayapman", "Keyingi kurs qanday ochiladi?", "Darslar ball beradimi?"] };
+  QH_SAVOL["scr-qoriq"] = ["Maxluqni qanday boqaman?", "Yangi maxluq qayerdan olinadi?", "Maxluqlarning foydasi nima?"];
+  QH_SAVOL["scr-issiq"] = ["Hosilni nima qilaman?", "Yangi urug' qayerdan olinadi?", "Sug'orishni unutsam nima bo'ladi?"];
+  QH_SAVOL["scr-chess-hub"] = ["Do'stim bilan qanday o'ynayman?", "Turnirga qanday yozilaman?", "Shaxmat ball beradimi?"];
+  QH_SAVOL["scr-duel"] = ["Duelda qanday yutaman?", "Do'stim bilan qanday o'ynayman?", "Turnirga qanday yozilaman?"];
+  QH_SAVOL["scr-tosh"] = QH_SAVOL["scr-mjang"] = QH_SAVOL["scr-poyga"] = QH_SAVOL["scr-vik"] = ["Bu o'yin qanday o'ynaladi?", "Turnirga qanday yozilaman?", "Yutsam nima beriladi?"];
+  QH_SAVOL["scr-dokon"] = ["Qaysi jihoz foydaliroq?", "Damlamalar qanday ishlaydi?", "Galleon qanday yig'iladi?"];
+  QH_SAVOL["scr-album"] = ["Albomni qanday ochaman?", "Musiqa yopilganda ham chalinadimi?", "Galleon qanday yig'iladi?"];
+  QH_SAVOL.pm = ["Tilni qanday almashtiraman?", "Tovushni qanday o'chiraman?", "Menga kim yozishini cheklasam bo'ladimi?"];
   var QH_SAVOL_U = ["Keyingi kurs qanday ochiladi?", "Ball qanday yig'iladi?", "Galleon qanday yig'iladi?"];
 
   function qhEl(t, c, m) { var e = document.createElement(t); if (c) { e.className = c; } if (m != null) { e.textContent = m; } return e; }
@@ -140,7 +154,7 @@
     // AI hali ochilmagan xonani aytib qolsa - o'rniga kurs kartasi; xat va qasr - fakulteti bor-yo'qligiga qarab
     if (hasHouse() && kursN() < (karta ? karta[0] : { bell: 2, qurb: 2, qoriq: 3, patronus: 3, jadval: 4 }[nom] || 0)) { nom = "kurs"; karta = null; }
     if (nom === "qasr" && !hasHouse()) { nom = "xat"; } else if (nom === "xat" && hasHouse()) { nom = "qasr"; }
-    if (nom === "qasr" && joy !== "scr-cat" && QH_JOY[joy] === "germiona" && joy !== "scr-kitob") { nom = "dars"; }      // allaqachon Xogvartsda
+    if (nom === "qasr" && joy !== "scr-cat" && ["scr-kitob", "scr-album", "scr-serial", "scr-pleyer", "pm"].indexOf(joy) < 0) { nom = "dars"; }      // allaqachon Xogvartsda
     y = QH_YOL[nom] || qhKarta(karta);
     var q = y.q();
     if (!hasHouse() && q[0].joy === "scr-hub") { nom = "xat"; q = QH_YOL.xat.q(); }
@@ -195,20 +209,22 @@
       if (b.k.test(t)) {
         var y = typeof b.y === "function" ? b.y(s) : b.y;
         if (b.b === "hub" && !hasHouse()) { return { m: b.j(s)[kim === "germiona" ? 0 : 1] + (/xat/.test(b.j(s)[0]) ? "" : " Buning uchun avval Xogvartsga kirish kerak."), y: "xat" }; }
-        return { m: b.j(s)[kim === "germiona" ? 0 : 1], y: y, b: b };
+        if (kim !== "germiona" && kim !== "garri" && !y) { break; }
+        return { m: b.j(s)[kim === "garri" ? 1 : 0], y: y, b: b };
       }
     }
+    if (kim === "ron" || kim === "xagrid") { return { m: "Hozir javob topolmay turibman. Bir ozdan keyin yana so'rab ko'ring.", yoq: true }; }
     return { m: kim === "germiona" ? "Buni aniq bilmayman, taxmin qilib chalg'itgim kelmaydi. Savolingizni boshqacha yozib ko'rasizmi?" : "Buni bilmas ekanman. Boshqacha so'rab ko'ring, yoki pastdagi savollardan birini tanlang.", yoq: true };
   }
 
   /* ---------- SUHBAT OYNASI ---------- */
-  var qhH = { kim: "germiona", yozuv: { garri: [], germiona: [] }, joy: "scr-hub", band: false };
+  var qhH = { kim: "germiona", yozuv: { garri: [], germiona: [], ron: [], xagrid: [] }, joy: "scr-hub", band: false };
   (function () {
     var o = qhEl("div", "qh hidden");
     o.id = "qh";
     o.innerHTML = '<div class="qh-p" role="dialog" aria-modal="true" aria-labelledby="qh-nom"><div class="qh-h"><span class="qh-tan"><img id="qh-im" alt=""></span><div class="qh-nm"><b id="qh-nom"></b><small>AI yordamchi</small></div>'
-      + '<button type="button" class="qh-al" id="qh-al"><img alt=""><span></span></button><button type="button" class="qh-x" id="qh-x" aria-label="Yopish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>'
-      + '<div class="qh-l" id="qh-l" aria-live="polite"></div><div class="qh-c" id="qh-c"></div>'
+      + '<button type="button" class="qh-x" id="qh-x" aria-label="Yopish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>'
+      + '<div class="qh-al" id="qh-al" role="tablist" aria-label="Qahramonni tanlang"></div><div class="qh-l" id="qh-l" aria-live="polite"></div><div class="qh-c" id="qh-c"></div>'
       + '<form class="qh-f" id="qh-f"><input id="qh-i" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Savolingizni yozing" aria-label="Savolingizni yozing"><button type="submit" aria-label="Yuborish"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></form></div>';
     document.body.appendChild(o);
     var t = qhEl("button", "qh-t hidden");
@@ -218,7 +234,13 @@
     document.body.appendChild(t);
     o.addEventListener("click", function (e) { if (e.target === o) { qhYop(); } });
     $("qh-x").onclick = qhYop;
-    $("qh-al").onclick = function () { qhKimQoy(qhH.kim === "garri" ? "germiona" : "garri"); };
+    Object.keys(QH_KIM).forEach(function (k) {
+      var b = qhEl("button"), i = qhEl("img");
+      b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("data-kim", k); i.src = qhRasm(k, "yuz"); i.alt = "";
+      b.appendChild(i); b.appendChild(qhEl("span", "", QH_KIM[k].nom));
+      b.onclick = function () { if (k !== qhH.kim) { qhKimQoy(k); } };
+      $("qh-al").appendChild(b);
+    });
     $("qh-f").onsubmit = function (e) { e.preventDefault(); var i = $("qh-i"), m = i.value.trim(); if (m && !qhH.band) { i.value = ""; qhSora(m); } };
     BACK_PANELS.push(["qh", function () { qhYop(); }]);
   })();
@@ -229,18 +251,16 @@
     qhH.joy = qhTop();
     $("qh").classList.remove("hidden");
     document.documentElement.classList.add("qh-ochiq");
-    qhKimQoy(kim || QH_JOY[qhH.joy] || "germiona");
+    qhKimQoy(kim || qhKim(qhH.joy) || "germiona");
     qhTugma();
   }
   function qhYop() { $("qh").classList.add("hidden"); document.documentElement.classList.remove("qh-ochiq"); $("qh-i").blur(); qhTugma(); }
   function qhKimQoy(kim) {
-    var bq = kim === "garri" ? "germiona" : "garri", y = qhH.yozuv[kim];
+    var y = qhH.yozuv[kim];
     qhH.kim = kim;
     $("qh-im").src = qhRasm(kim, "salom");
     $("qh-nom").textContent = QH_KIM[kim].nom;
-    $("qh-al").querySelector("img").src = qhRasm(bq, "yuz");
-    $("qh-al").querySelector("span").textContent = QH_KIM[bq].nom;
-    $("qh-al").setAttribute("aria-label", QH_KIM[bq].nom + " bilan gaplashish");
+    [].forEach.call($("qh-al").children, function (b) { b.setAttribute("aria-selected", b.getAttribute("data-kim") === kim ? "true" : "false"); });
     if (!y.length) { y.push({ u: 0, m: QH_KIM[kim].sal }); }
     $("qh-l").innerHTML = "";
     y.forEach(function (x) { qhQator(x, true); });
@@ -263,7 +283,9 @@
   }
   // O'quvchining holati AI uchun bir-ikki gapda (ismi va raqami yuborilmaydi)
   function qhHolat() {
-    var s = qhKeyin(), joy = { "scr-cat": "kutubxona", "scr-pleyer": "film sahifasi", "scr-kitob": "kitob sahifasi", "scr-hub": "Xogvarts bosh sahifasi", "scr-dars": "darslar", "pm": "profil" }[qhH.joy] || "Xogvarts";
+    var s = qhKeyin(), joy = { "scr-cat": "kutubxona", "scr-serial": "serial sahifasi", "scr-pleyer": "film sahifasi" + (pl && pl.id && kvFilm(pl.id) ? " («" + kvFilm(pl.id).uz + "»)" : ""), "scr-kitob": "kitob sahifasi", "scr-album": "soundtrack albomi sahifasi", "scr-hub": "Xogvarts bosh sahifasi", "scr-dars": "Darslar ro'yxati",
+      "scr-fan": "«" + ((drFan(fanId) || { nom: {} }).nom.uz || "fan") + "» fani sahifasi", "scr-blh": "Bellashuv", "scr-bell": "fan bellashuvi", "scr-sq": "Shokolad qurbaqa", "scr-cup": "Xogvarts kubogi", "scr-house": "fakultet sahifasi", "scr-nsh": "nishonlar", "scr-qob": "qobiliyatlar", "scr-qoriq": "Qo'riqxona", "scr-issiq": "Issiqxona", "scr-dokon": "Do'kon",
+      "scr-chess-hub": "Shaxmat o'yini sahifasi", "scr-duel": "Duel o'yini sahifasi", "scr-tosh": "Toshchalar o'yini sahifasi", "scr-mjang": "Maxluqlar jangi o'yini sahifasi", "scr-poyga": "Supurgi poygasi o'yini sahifasi", "scr-vik": "Viktorina o'yini sahifasi", "pm": "profil" }[qhH.joy] || "Xogvarts";
     if (!hasHouse()) { return "Hali Xogvartsga kirmagan, fakulteti yo'q. " + (filmOlgan() ? "Film olgan." : "Hali film olmagan.") + " Sahifa: " + joy + "."; }
     var t = "Xogvarts o'quvchisi, fakulteti " + cupHouseName(cupMe().house || house) + ".";
     if (s) { t += " " + s.kurs + "-kurs, jami " + s.jami + " dars o'tgan." + (s.har ? " " + (s.kurs + 1) + "-kurs uchun 9 fandan " + s.tayyor + " tasi tayyor (har fandan " + s.har + " tadan dars)." : "") + (s.kurs === 2 ? " Qurbaqa kartochkasi: " + s.qurb + ", bellashgan fanlar: " + s.bellf + "/9." : "") + (s.fan ? " Navbatdagi dars: " + s.fan.nom + ", " + s.fan.n + "-dars." : ""); }
@@ -286,7 +308,7 @@
         if (k.parentNode) { k.parentNode.removeChild(k); }
         var x = { u: 0, m: j.m, y: j.y };
         y.push(x);
-        if (qhH.kim !== kim || $("qh").classList.contains("hidden")) { return; }
+        if (qhH.kim !== kim || $("qh").classList.contains("hidden")) { return; }      // boshqa qahramonga o'tilgan: javob o'sha suhbatda turadi
         $("qh-im").src = qhRasm(kim, j.yoq || j.jiddiy ? "oylash" : j.y ? "korsat" : "xursand");
         qhQator(x);
         if (j.jiddiy) { $("qh-c").classList.add("hidden"); }      // og'ir gapda o'yin savollari ko'rinmasin
@@ -298,15 +320,21 @@
     fetch("/api/qahramon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kim: kim, savol: m, holat: qhHolat(), tarix: tarix }) })
       .then(function (r) { return r.json(); }).then(function (r) { if (r && r.ok && r.javob) { tayyor({ m: r.javob, y: r.yol, yoq: r.bilmadim, jiddiy: r.jiddiy }); } else { zaxira(); } }).catch(zaxira);
   }
-  /* ---------- QAHRAMON O'ZI GAP BOSHLAYDI ---------- har mavzu kuniga bir marta; film ketayotganda va hali film olmagan odamga - yo'q */
+  /* ---------- QAHRAMON O'ZI GAP BOSHLAYDI ---------- har mavzu kuniga bir marta, ikki gap orasi kamida 20 daqiqa; film ketayotganda va hali film olmagan odamga - yo'q */
   var qhGapEl = null, qhGapT = 0;
   function qhKun(k, qoy) { var K = "hp_qh_" + k, b = new Date().toDateString(); try { if (qoy) { localStorage.setItem(K, b); } return localStorage.getItem(K) === b; } catch (e) { return false; } }
   function qhGapTop(joy) {
     if (joy === "scr-hub") {
-      var s = qhKeyin(), f = s && s.fan;
-      if (!f) { return null; }
-      if (!s.jami) { return { k: "dars", kim: "germiona", h: "salom", m: "Xogvartsga xush kelibsiz! Birinchi darsingiz bir daqiqa vaqt oladi. Birga boshlaymizmi?", b: "Birinchi darsga", fn: function () { qhYol("dars", "germiona"); } }; }
-      return { k: "dars", kim: "germiona", h: "korsat", m: f.nom + " sizni " + f.n + "-darsda kutyapti." + (s.har ? " " + (s.kurs + 1) + "-kurs uchun shu fandan yana " + f.qoldi + " ta dars qoldi." : "") + " Davom etamizmi?", b: "Davom etish", fn: function () { qhYol("dars", "germiona"); } };
+      var s = qhKeyin(), f = s && s.fan, N = [], t = null, och = hubOchlar(), x;
+      if (!s) { return null; }
+      // Ron: bugungi turnir (4-kursdan, soat 9:00-21:50, hali yozilmagan bo'lsa)
+      try { t = s.kurs >= 4 && jdRoyxat().filter(function (r) { return r.tb.k !== "kubok" && jdBugunmi(r) && !r.ketmoqda && r.qol > 10 && (r.qol < 780 || window.QH_SINOV); })[0]; if (t && jdYozilgan(t)) { t = null; } } catch (e) { t = null; }
+      if (t) { x = (JD_TX[lang] || JD_TX.uz)[t.tb.k]; N.push({ k: "turnir", kim: "ron", h: "korsat", m: "Bugun " + jdSoat(t.tb) + " da " + x + " bor. Siz ham qatnashasizmi? Yozilib qo'ysangiz, boyo'g'li eslatadi.", b: "Ko'rsating", fn: function () { qhYol("jadval", "ron"); } }); }
+      if (f && !s.jami) { N.push({ k: "dars", kim: "germiona", h: "salom", m: "Xogvartsga xush kelibsiz! Birinchi darsingiz bir daqiqa vaqt oladi. Birga boshlaymizmi?", b: "Birinchi darsga", fn: function () { qhYol("dars", "germiona"); } }); }
+      else if (f) { N.push({ k: "dars", kim: "germiona", h: "korsat", m: f.nom + " sizni " + f.n + "-darsda kutyapti." + (s.har ? " " + (s.kurs + 1) + "-kurs uchun shu fandan yana " + f.qoldi + " ta dars qoldi." : "") + " Davom etamizmi?", b: "Davom etish", fn: function () { qhYol("dars", "germiona"); } }); }
+      // Xagrid: bugun boqilmagan maxluqlar
+      if (s.kurs >= 3 && och) { N.push({ k: "maxluq", kim: "xagrid", h: "salom", m: och === 1 ? "Maxluqingiz bugun hali ovqat yemadi. Borib, bir xabar olaylikmi?" : och + " ta maxluqingiz bugun hali ovqat yemadi. Borib, bir xabar olaylikmi?", b: "Ko'rsating", fn: function () { qhYol("qoriq", "xagrid"); } }); }
+      return N.filter(function (n) { return !qhKun(n.k); })[0] || null;
     }
     if (joy === "scr-cat" && filmOlgan()) {
       var h = null;
@@ -322,6 +350,7 @@
     if (qhGapEl || qhBand()) { return; }
     g = qhGapTop(joy);
     if (!g || qhKun(g.k)) { return; }
+    try { if (Date.now() - (+localStorage.getItem("hp_qh_vaqt") || 0) < 20 * 60000) { return; } localStorage.setItem("hp_qh_vaqt", String(Date.now())); } catch (e) {}      // ikki gap orasi kamida 20 daqiqa
     qhKun(g.k, true);
     var d = qhEl("div", "qh-g"), ic = qhEl("div", "qh-gp"), im = qhEl("img"), q = qhEl("div", "qh-gt");
     im.src = qhRasm(g.kim, g.h); im.alt = "";
@@ -337,9 +366,10 @@
 
   // Suzuvchi tugma: qaysi sahifa ochiqligiga qarab ko'rinadi va yuzi almashadi
   function qhTugma() {
-    var t = $("qh-t"), joy = qhTop(), kim = QH_JOY[joy], box = $("pl-box");
+    var t = $("qh-t"), joy = qhTop(), kim = qhKim(joy), box = $("pl-box"), ek = joy && $(joy);
     if (qhGapEl && qhGapEl.getAttribute("data-joy") !== joy) { qhGapYop(); return; }
     if (joy === "scr-pleyer" && box && !box.classList.contains("bosh")) { kim = ""; }      // film boshlangan
+    if (ek && (ek.classList.contains("oyinda") || (joy === "scr-duel" && !$("du-game").classList.contains("hidden")))) { kim = ""; }      // o'yin ketyapti (js/09-turnir-qolip.js tpOyinda)
     var kor = !!kim && !qhGapEl && !qhBand();
     t.classList.toggle("hidden", !kor);
     if (kim && t.getAttribute("data-kim") !== kim) { t.setAttribute("data-kim", kim); t.querySelector("img").src = qhRasm(kim, "yuz"); t.setAttribute("aria-label", QH_KIM[kim].nom + "dan so'rash"); }
