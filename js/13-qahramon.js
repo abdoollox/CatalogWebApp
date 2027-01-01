@@ -44,8 +44,8 @@
      aks holda «ortga», qasr, kitob yoki profil tugmasi yoritilib, kerakli sahifagacha o'quvchining o'zi bosib boradi (qhYur, qhOtish).
      qhQ(tanlovchi, gap, tap, mos): tap - odam o'zi bosadi; sahifasi tanlovchidan bilinadi; mos() - shu sahifa bo'lsa ham ichi boshqa (masalan, boshqa fan) bo'lsa false. */
   function qhQ(sel, m, tap, mos) {
-    var j = /^#(scr-[a-z]+|pm)\b/.exec(sel);
-    return { joy: j ? j[1] : /^#hub/.test(sel) ? "scr-hub" : /^#pm/.test(sel) ? "pm" : "scr-cat", el: function () { return yhEl(sel); }, m: m, tap: !!tap, mos: mos || null, nx: "Tushunarli" };
+    var j = /^#(scr-[a-z]+(?:-[a-z]+)*|pm)(?![\w-])/.exec(sel), p = /^#([a-z]+)/.exec(sel);
+    return { joy: j ? j[1] : /^#hub/.test(sel) ? "scr-hub" : /^#pm/.test(sel) ? "pm" : /^#(rows|hero|hogc|kv-)/.test(sel) || !p ? "scr-cat" : "oyna", oyna: !j && !/^#(hub|pm|rows|hero|hogc|kv-)/.test(sel), el: function () { return yhEl(sel); }, m: m, tap: !!tap, mos: mos || null, nx: "Tushunarli" };
   }
   var QH_YOL = {
     kurs: { q: function () { return [qhQ("#hub-kurs", "Mana kursingiz. Keyingi kursga nima qolgani shu kartada turadi, har fan alohida.")]; } },
@@ -99,7 +99,9 @@
       if (qhYo !== y) { return; }
       joy = qhTop();
       var k = -1, j, q, e, eskirgan = oldin && oldin.joy === joy && oldin.ot;      // «ortga» yoki eshik bosildi, sahifa hali almashmagan
-      if (!gateBusy && !yqUstida() && !eskirgan) {
+      // Qadam sahifa ustidagi oynada (masalan, qoida oynasi): oyna ochilishi bilan o'sha yerda ko'rsatiladi
+      if (y.q[y.i].oyna && (e = y.q[y.i].el())) { qhQadam(y, y.q[y.i], y.i, joy, e); return; }
+      if (!gateBusy && !yqUstida() && !eskirgan && !y.q[y.i].oyna) {
         for (j = y.i; j < y.q.length; j++) { if (y.q[j].joy === joy && (!y.q[j].mos || y.q[j].mos())) { k = j; break; } }
         q = k >= 0 ? y.q[k] : qhOtish(joy, y.q[y.i].joy);
         e = q && q.el();
@@ -123,20 +125,23 @@
           qhNafas(qhYur, 450);
         },
         chala: function () { qhYo = null; qhNafas(qhTugma, 300); } });
+      if (q.oyna && yq) { yq.o.style.zIndex = "2700"; }      // sahifa ustidagi oynadan ham yuqorida tursin
       qhTugma();
     }, uzoq ? 650 : 120);
   }
+  // Qo'llanma kartasi (js/13-qahramon-yol.js, yasaladi): [kurs, [[tanlovchi, gap, tap], ...]]
+  function qhKarta(k) { return { q: function () { return k[1].map(function (x) { return qhQ(x[0], x[1], x[2]); }); } }; }
   function qhYol(nom, kim) {
-    var y = QH_YOL[nom], joy = qhTop();
+    var karta = (typeof QH_KARTA !== "undefined" && QH_KARTA[nom]) || null, y = QH_YOL[nom] || (karta && qhKarta(karta)), joy = qhTop();
     if (!y) { return; }
     qhYop(); qhGapYop();
     if (y.fn && !(hasHouse() && kursN() >= GOY_KURS && goyOn())) { y.fn(); return; }
     if (nom === "patronus" && patronus) { nom = "patmen"; }
     // AI hali ochilmagan xonani aytib qolsa - o'rniga kurs kartasi; xat va qasr - fakulteti bor-yo'qligiga qarab
-    if (hasHouse() && kursN() < ({ bell: 2, qurb: 2, qoriq: 3, patronus: 3, jadval: 4 }[nom] || 0)) { nom = "kurs"; }
+    if (hasHouse() && kursN() < (karta ? karta[0] : { bell: 2, qurb: 2, qoriq: 3, patronus: 3, jadval: 4 }[nom] || 0)) { nom = "kurs"; karta = null; }
     if (nom === "qasr" && !hasHouse()) { nom = "xat"; } else if (nom === "xat" && hasHouse()) { nom = "qasr"; }
     if (nom === "qasr" && joy !== "scr-cat" && QH_JOY[joy] === "germiona" && joy !== "scr-kitob") { nom = "dars"; }      // allaqachon Xogvartsda
-    y = QH_YOL[nom];
+    y = QH_YOL[nom] || qhKarta(karta);
     var q = y.q();
     if (!hasHouse() && q[0].joy === "scr-hub") { nom = "xat"; q = QH_YOL.xat.q(); }
     if (nom === "kurs") { try { window.localStorage.setItem(KURS_OCH, "1"); } catch (e) {} if (hubVisible()) { renderHub(); } }
@@ -252,7 +257,7 @@
   function qhQator(x, jim) {
     var kim = qhH.kim, d = qhEl("div", "qh-m" + (x.u ? " men" : "") + (jim ? " jim" : ""));
     d.appendChild(qhEl("p", "", x.m));
-    if (x.y && QH_YOL[x.y]) { var b = qhEl("button", "qh-k", x.y === "goya" && !(hasHouse() && kursN() >= GOY_KURS && goyOn()) ? "Direktor xonasini ochish" : "Ko'rsating"); b.type = "button"; b.onclick = function () { qhYol(x.y, kim); }; d.appendChild(b); }
+    if (x.y && (QH_YOL[x.y] || (typeof QH_KARTA !== "undefined" && QH_KARTA[x.y]))) { var b = qhEl("button", "qh-k", x.y === "goya" && !(hasHouse() && kursN() >= GOY_KURS && goyOn()) ? "Direktor xonasini ochish" : "Ko'rsating"); b.type = "button"; b.onclick = function () { qhYol(x.y, kim); }; d.appendChild(b); }
     $("qh-l").appendChild(d);
     qhPast();
   }
