@@ -20,6 +20,7 @@
     var xat = [["t", "#scr-cat #hogc", goWorld], ["k", "#lt #lt-go"]];
     if (k === "yukla") { return [["t", "#rows .kv-film:not(.soon)"], ["k", "#scr-pleyer #pl-bot"]]; }
     if (k === "pleyer") { return [["t", "#rows .kv-film:not(.soon)"], ["k", "#scr-pleyer #pl-cta"]]; }
+    if (k === "qahramon") { return [["t", "#qh-t img"], ["k", "#qh #qh-f"]]; }      // AI qahramon tugmasi server ruxsatidan keyin chiqadi, shuning uchun kutiladi
     if (k === "ost") { return [["t", "#rows .ms-row .ms-card:not(.lock)"], ["k", "#scr-album #ms-play"]]; }
     if (k === "kitob") { return [["t", "#rows .kt-shelf .kt-bk"], ["t", "#rows .kt-info .kt-go"], ["t", "#scr-kitob #kt-acts button"]]; }
     if (k === "til") { return [["t", "#scr-cat #pm-btn"], ["k", "#pm #pm-langs"]]; }
