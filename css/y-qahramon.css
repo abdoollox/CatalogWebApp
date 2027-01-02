@@ -25,7 +25,7 @@
 .qh-nm{flex:1;min-width:0;align-self:center}
 .qh-nm b{display:block;font:600 var(--f24)/1.05 'Cormorant Garamond',serif;color:var(--text)}
 .qh-nm small{display:block;margin-top:3px;font:600 var(--f12)/1.2 'Manrope',sans-serif;color:var(--dim)}
-.qh-al{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 12px;background:var(--s2)}
+.qh-al{flex:none;display:grid;grid-template-columns:repeat(4,auto);gap:4px;padding:8px 12px;background:var(--s2)}
 .qh-al button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;height:44px;padding:0 4px;border:0;border-radius:99px;background:transparent;color:var(--dim);font:600 var(--f13)/1 'Manrope',sans-serif;cursor:pointer}
 .qh-al button[aria-selected="true"]{background:var(--s3);color:var(--text)}
 .qh-al img{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--s1);opacity:.75} .qh-al [aria-selected="true"] img{opacity:1}
@@ -51,9 +51,12 @@
 .qh-f button{flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--tgm);color:var(--tgm-ink);cursor:pointer} .qh-f button svg{width:20px;height:20px;display:block;margin:auto}
 @media (prefers-reduced-motion:reduce){.qh-t,.qh-g,.qh-m,.qh-p{animation:oynaFon .15s ease both}.qh-m.yoz span{animation:none}}
 @media (max-width:400px){.qh-al button{gap:4px;font-size:var(--f12)}.qh-al img{width:28px;height:28px}}
+@media (max-width:350px){.qh-al{padding:8px 6px;gap:2px}.qh-al img{width:24px;height:24px}}
 .qh-nm small{white-space:nowrap}
 /* Suhbat boshidagi bir qatorlik eslatma va AI javobi ostidagi «yoqmadi» */
 .qh-iz{margin:0 auto 4px;max-width:34em;text-align:center;color:var(--dim);font:500 var(--f12)/1.45 'Manrope',sans-serif}
+.qh-hq{align-self:center;min-height:44px;margin:-10px 0 -6px;padding:0 14px;border:0;background:none;color:var(--text);font:600 var(--f12)/1 'Manrope',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.qh-hm{text-align:left;padding:12px 14px;border-radius:var(--r-md);background:var(--s2);color:var(--text)} .qh-hm.hidden{display:none} .qh-hd{display:block;margin:4px 0 -8px;padding:0}
 .qh-sh{display:block;min-height:32px;margin:6px 0 -6px;padding:0;border:0;background:none;color:var(--dim);font:500 var(--f12)/1 'Manrope',sans-serif;cursor:pointer}
 .qh-sh:disabled{cursor:default}
 .qh-f button:disabled,.qh-c button:disabled{opacity:.45;cursor:default}
@@ -61,4 +64,8 @@
 body.mp-on .qh-t{bottom:calc(104px + var(--sab))}
 body.mp-on .qh-g{bottom:calc(98px + var(--sab))}
 /* Klaviatura ochilib, ekran pasayganda: suhbat ko'rinib tursin */
-@media (max-height:520px){.qh-p{height:100vh;height:100dvh;border-radius:0}.qh-h{height:52px;border-radius:0}.qh-tan,.qh-al,.qh-iz,.qh-c{display:none}.qh-nm small{margin-top:0}.qh-l{padding-top:10px}.qh-f{padding-bottom:calc(8px + var(--sab))}}
+@media (max-height:520px){.qh-p{height:100vh;height:100dvh;border-radius:0}.qh-h{height:52px;border-radius:0}.qh-tan,.qh-al,.qh-iz,.qh-hq,.qh-c{display:none}.qh-nm small{margin-top:0}.qh-l{padding-top:10px}.qh-f{padding-bottom:calc(8px + var(--sab))}}
+/* Tugma ko'rinib turganda sahifa oxirida bo'sh joy: oxirgi tugmalar uning ostida qolmasin */
+body.qh-bor .screen:not(.hidden)::after{content:"";display:block;height:84px}
+body.qh-bor.mp-on .screen:not(.hidden)::after{height:96px}
+.qh-g{pointer-events:none}.qh-g > *{pointer-events:auto}.qh-g > img{pointer-events:none}

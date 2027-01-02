@@ -202,7 +202,7 @@
     { k: /chat|suhbat|do'?st|gaplash/, j: function () { return ["«Umumiy xona»da fakultetdoshlaringiz bilan yozishasiz, Katta zalda esa hamma bilan.", "«Umumiy xona»ga kiring. Ron bilan men ham shunday tanishganmiz, faqat poyezdda."]; }, y: "chat", b: "hub" },
     { k: /sozlama|tovush|ovoz|ko'?rinish|dizayn/, j: function () { return ["Hammasi profil sahifasida, sozlamalar bo'limida.", "Profilni oching, pastroqda sozlamalar bor."]; }, y: "sozlama" },
     { k: /kimsan|kimsiz|robot|\bai\b|haqiqiy|sun'?iy|odammi/, j: function () { return ["Rostini aytaman: men haqiqiy odam emasman, Germiona ohangida gapiradigan AI yordamchiman. Xato qilishim ham mumkin.", "Men AI yordamchiman, haqiqiy Garri emas. Ammo ilovani yaxshi bilaman."]; } },
-    { k: /yolg'?iz|xafa|qo'?rq|yig'?la|o'?lgim|charcha/, j: function () { return ["Buni aytganingiz yaxshi bo'ldi. Men AI'man, shuning uchun bu haqda ishongan kattangiz bilan gaplashing: ota-onangiz, ustozingiz yoki yaqin odamingiz.", "Og'ir paytda yolg'iz qolmaslik kerak. Men AI'man, shuning uchun, iltimos, ishongan kattangizga ayting, u haqiqatan yordam bera oladi."]; } },
+    { k: /yolg'?iz|xafa|qo'?rq|yig'?la|o'?lgim|charcha/, g: true, j: function () { return ["Buni aytganingiz yaxshi bo'ldi. Men AI'man, shuning uchun bu haqda ishongan kattangiz bilan gaplashing: ota-onangiz, ustozingiz yoki yaqin odamingiz.", "Og'ir paytda yolg'iz qolmaslik kerak. Men AI'man, shuning uchun, iltimos, ishongan kattangizga ayting, u haqiqatan yordam bera oladi."]; } },
     { k: /sevgi|sevasan|uylan|turmush|\bo'?pi(sh|ch|b)/, j: function () { return ["Bu mavzuda gaplashmayman. Keling, Xogvartsga qaytamiz: bugun qaysi darsni o'tamiz?", "Buni qo'ya qolaylik. Yaxshisi, ayting-chi, qaysi film sizga ko'proq yoqadi?"]; } },
     { k: /sevimli|yoqadi|yoqtir/, j: function () { return ["Qadimiy runlar va Arifmantika. Lekin sizga Afsunlardan boshlashni maslahat beraman, u eng tushunarlisi.", "Uchish, albatta. Supurgida shamol yuzingizga urilganda hamma tashvish yerda qoladi."]; } },
     { k: /rahmat|raxmat|zo'?r|ajoyib/, j: function () { return ["Arzimaydi! Yana savol chiqsa, shu yerdaman.", "Arzimaydi. Kerak bo'lsam, chaqiring."]; } },
@@ -218,14 +218,15 @@
   function qhJavob(matn, kim) {
     if (qhOgir(matn)) { return { m: QH_OGIR.javob[lang] || QH_OGIR.javob.uz, jiddiy: true }; }
     var t = qhTayyorla(matn), s = qhKeyin(), i, b;
+    if (lang !== "uz" && /одинок|одиноч|груст|плачу|плакать|боюсь|страшно|мне плохо|lonely|\bsad\b|crying|scared|afraid|depress/.test(t)) { return { m: qhT("Buni aytganingiz yaxshi bo'ldi. Men AI yordamchiman, shuning uchun bu haqda ishongan kattangiz bilan gaplashing: ota-onangiz, ustozingiz yoki yaqin odamingiz."), g: true }; }
     if (lang !== "uz") { return { m: qhT("Hozir javob topolmay turibman. Bir ozdan keyin yana so'rab ko'ring."), yoq: true }; }      // tayyor javoblar faqat o'zbekcha
     for (i = 0; i < QH_BILIM.length; i++) {
       b = QH_BILIM[i];
       if (b.k.test(t)) {
         var y = typeof b.y === "function" ? b.y(s) : b.y;
         if (b.b === "hub" && !hasHouse()) { return { m: b.j(s)[kim === "germiona" ? 0 : 1] + (/xat/.test(b.j(s)[0]) ? "" : " Buning uchun avval Xogvartsga kirish kerak."), y: "xat" }; }
-        if (kim !== "germiona" && kim !== "garri" && !y) { break; }
-        return { m: b.j(s)[kim === "garri" ? 1 : 0], y: y, b: b };
+        if (kim !== "germiona" && kim !== "garri" && !y && !b.g) { break; }
+        return { m: b.j(s)[kim === "garri" ? 1 : 0], y: y, b: b, g: b.g };
       }
     }
     if (kim === "ron" || kim === "xagrid") { return { m: "Hozir javob topolmay turibman. Bir ozdan keyin yana so'rab ko'ring.", yoq: true }; }
@@ -284,6 +285,12 @@
     if (!y.length) { y.push({ u: 0, m: qhT(QH_KIM[kim].sal) }); }
     $("qh-l").innerHTML = "";
     $("qh-l").appendChild(qhEl("p", "qh-iz", qhT("Qahramonlar sun'iy intellekt, xato qilishi mumkin. Ism, telefon va manzilingizni yozmang. Suhbat sifat va xavfsizlik uchun 30 kun saqlanadi.")));
+    // Ochiq izoh (Claude shartlari talab qiladi): qisqa eslatma ostidagi tugma to'liq matnni ochadi
+    var hq = qhEl("button", "qh-hq", qhT("Qahramonlar haqida")), hm = qhEl("div", "qh-iz qh-hm hidden", qhT("Garri, Germiona, Ron va Xagrid bilan suhbatni sun'iy intellekt (Anthropic Claude) yozadi, ular haqiqiy odam emas va xato qilishi mumkin. Ilovadan bolalar ham foydalanadi, shuning uchun suhbat hamma uchun bolalarga mos qoidalar bilan cheklangan. Ilova Telegramdagi ismingiz va raqamingizni sun'iy intellektga yubormaydi. Lekin o'zingiz yozgan gap yuboriladi va saqlanadi, shuning uchun ism, telefon, manzil va maktabingizni yozmang. Suhbat matni 30 kun saqlanadi, keyin o'chiriladi. Jamoamiz xavfsizlik uchun ayrim yozuvlarni ko'rishi mumkin, kim yozgani ko'rsatilmaydi. Noto'g'ri javobni «Javob yoqmadi» bilan belgilang yoki Direktor xonasiga yozing."));
+    hq.type = "button"; hm.id = "qh-hm"; hq.setAttribute("aria-controls", "qh-hm"); hq.setAttribute("aria-expanded", "false");
+    hq.onclick = function () { var y = hm.classList.toggle("hidden"); hq.setAttribute("aria-expanded", y ? "false" : "true"); if (!y) { hm.scrollIntoView({ block: "nearest" }); } };
+    var hd = qhEl("button", "qh-hq qh-hd", qhT("Direktor xonasini ochish")); hd.type = "button"; hd.onclick = function () { qhYol("goya", qhH.kim); };
+    hm.appendChild(hd); $("qh-l").appendChild(hq); $("qh-l").appendChild(hm);
     y.forEach(function (x) { qhQator(x, true); });
     qhYozmoqda();
     qhChiplar();
@@ -319,10 +326,13 @@
   function qhServer(b) {
     return fetch(API_QAHRAMON, { method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": qhKalit() }, body: JSON.stringify(b) }).then(function (r) { return r.json(); });
   }
-  function qhTekshir() {
+  var qhVaqt = 0;
+  function qhTekshir(n) {
     if (!qhKalit()) { return; }
-    qhServer({}).then(function (r) { qhOn = !!(r && r.ok && r.on); qhTugma(); }).catch(function () {});
+    qhVaqt = Date.now(); n = +n || 0;
+    qhServer({}).then(function (r) { qhOn = !!(r && r.ok && r.on); qhTugma(); }).catch(function () { if (n < 3) { setTimeout(function () { qhTekshir(n + 1); }, [15000, 60000, 180000][n] * (.8 + Math.random() * .4)); } });      // aloqa uzilsa qayta so'raydi
   }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && !qhOn && Date.now() - qhVaqt > 600000) { qhTekshir(); } });
   // Javob kutilayotgan payt: yuborish tugmasi va tayyor savollar xira; kutilayotgan qahramonda uch nuqta
   function qhBandQoy(kim) {
     qhH.band = kim || "";
@@ -361,7 +371,9 @@
     // AI javob bermasa (aloqa, chegara, 25 soniya) - tayyor javob; kunlik savollar tugagan bo'lsa shuni aytadi
     var zaxira = function (r) {
       var j = qhJavob(m, kim);
-      if (r && r.error === "chegara" && !j.y && !j.jiddiy) { j = { m: qhT("Bugun ancha gaplashdik, sehrli siyohim tugab qoldi. Ertaga davom ettiramiz!"), yoq: true }; }
+      if (r && r.error === "pul" && !j.y && !j.jiddiy && !j.g) { j = { m: qhT("Bugun juda ko'p o'quvchi savol berdi, hammaga ulgurolmay qoldim. Keyinroq, yaxshisi ertaga yozing."), yoq: true }; }
+      if (r && r.error === "band" && !j.y && !j.jiddiy && !j.g) { j = { m: qhT("Hozir navbat ko'p ekan. Bir daqiqadan keyin yana yozing."), yoq: true }; }
+      if (r && r.error === "chegara" && !j.y && !j.jiddiy && !j.g) { j = { m: qhT("Bugun ancha gaplashdik, sehrli siyohim tugab qoldi. Ertaga davom ettiramiz!"), yoq: true }; }
       if (r && r.error === "yopiq") { qhOn = false; }
       tayyor(j);
     };
@@ -393,7 +405,7 @@
     }
     return null;
   }
-  function qhBand() { return !!yq || !!qhYo || !$("qh").classList.contains("hidden") || yqUstida(); }
+  function qhBand() { return !!yq || yqReja || kyTabrikda || !!qhYo || !$("qh").classList.contains("hidden") || yqUstida(); }
   function qhGap() {
     var joy = qhTop(), g;
     if (!qhOn || qhGapEl || qhBand()) { return; }
@@ -416,14 +428,15 @@
   // Suzuvchi tugma: qaysi sahifa ochiqligiga qarab ko'rinadi va yuzi almashadi
   function qhTugma() {
     var t = $("qh-t"), joy = qhTop(), kim = qhKim(joy), box = $("pl-box"), ek = joy && $(joy);
-    if (qhGapEl && qhGapEl.getAttribute("data-joy") !== joy) { qhGapYop(); return; }
+    if (qhGapEl && (qhGapEl.getAttribute("data-joy") !== joy || yq || yqUstida())) { qhGapYop(); return; }      // yo'riqnoma yoki oyna ochilsa, gap uning tugmasini to'sib qolmasin
     if (joy === "scr-pleyer" && box && !box.classList.contains("bosh")) { kim = ""; }      // film boshlangan
     if (ek && (ek.classList.contains("oyinda") || (joy === "scr-duel" && !$("du-game").classList.contains("hidden")))) { kim = ""; }      // o'yin ketyapti (js/09-turnir-qolip.js tpOyinda)
     var kor = qhOn && !!kim && !qhGapEl && !qhBand();
     t.classList.toggle("hidden", !kor);
+    document.body.classList.toggle("qh-bor", kor);      // sahifa oxirida joy qoladi: tugma oxirgi tugmani yopmasin
     if (kim && (t.getAttribute("data-kim") !== kim || t.getAttribute("data-til") !== lang)) { t.setAttribute("data-kim", kim); t.setAttribute("data-til", lang); t.querySelector("img").src = qhRasm(kim, "yuz"); t.setAttribute("aria-label", qhT("{0}dan so'rash", qhT(QH_KIM[kim].nom))); }
   }
-  qhNafas(qhTekshir, 1500);      // ilova ochilishini sekinlashtirmasin
+  qhNafas(function () { qhTekshir(); }, 1500);      // ilova ochilishini sekinlashtirmasin
   (function () {
     var oxir = "";
     setInterval(function () {
