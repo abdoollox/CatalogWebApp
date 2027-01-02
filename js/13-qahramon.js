@@ -230,6 +230,8 @@
   function qhJavob(matn, kim) {
     if (qhOgir(matn)) { return { m: QH_OGIR.javob[lang] || QH_OGIR.javob.uz, jiddiy: true }; }
     var t = qhTayyorla(matn), s = qhKeyin(), i, b;
+    // Gurung tayyor gaplariga yozma javob yo'q: «qo'rqinchli kun» og'ir gap, «maxluqdan voqea» yo'riqnoma deb olinmasin
+    if (Object.keys(QH_GURUNG).some(function (k) { return QH_GURUNG[k].some(function (x) { return matn === x || matn === qhT(x); }); })) { return { m: qhT("Hozir javob topolmay turibman. Bir ozdan keyin yana so'rab ko'ring."), yoq: true }; }
     if (lang !== "uz" && /одинок|одиноч|груст|плачу|плакать|боюсь|страшно|мне плохо|lonely|\bsad\b|crying|scared|afraid|depress/.test(t)) { return { m: qhT("Buni aytganingiz yaxshi bo'ldi. Men AI yordamchiman, shuning uchun bu haqda ishongan kattangiz bilan gaplashing: ota-onangiz, ustozingiz yoki yaqin odamingiz."), g: true }; }
     if (lang !== "uz") { return { m: qhT("Hozir javob topolmay turibman. Bir ozdan keyin yana so'rab ko'ring."), yoq: true }; }      // tayyor javoblar faqat o'zbekcha
     for (i = 0; i < QH_BILIM.length; i++) {
@@ -313,12 +315,12 @@
     if (qhH.eski[kim] || !qhKalit()) { return; }
     qhH.eski[kim] = 1;
     qhServer({ eski: kim }).then(function (r) {
-      var y = qhH.yozuv[kim];
+      var y = qhH.yozuv[kim], hm = $("qh-hm"), ochiq = hm && !hm.classList.contains("hidden");
       if (!r || !r.ok) { qhH.eski[kim] = 0; return; }
-      if (!r.eski || !r.eski.length || !y[0].sal) { return; }
+      if (!r.eski || !r.eski.length || y.some(function (x) { return x.u; })) { return; }      // suhbat boshlanib bo'lgan: gaplar ikki marta chiqmasin
       var o = []; r.eski.forEach(function (x) { o.push({ u: 1, m: x[0], e: 1 }, { u: 0, m: x[1], e: 1 }); });
-      y.splice.apply(y, [0, 1].concat(o));      // shu orada yozilgan gap oxirida qoladi
-      if (qhH.kim === kim && !$("qh").classList.contains("hidden")) { qhKimQoy(kim); }
+      y.splice.apply(y, [0, y[0].sal ? 1 : 0].concat(o));      // salom o'rniga; qahramon boshlagan gap oxirida qoladi
+      if (qhH.kim === kim && !$("qh").classList.contains("hidden")) { qhKimQoy(kim); if (ochiq) { $("qh-hm").classList.remove("hidden"); } }
     }).catch(function () { qhH.eski[kim] = 0; });
   }
   function qhChiplar() {
@@ -406,15 +408,15 @@
       tayyor(j);
     };
     setTimeout(zaxira, 25000);
-    var bo = qhH.boshi[kim]; qhH.boshi[kim] = "";
+    var bo = qhH.boshi[kim];      // faqat javob kelgach o'chadi: xato bo'lsa keyingi gap bilan yana ketadi
     qhServer({ kim: kim, savol: m, boshi: bo || undefined, lang: lang, joy: qhH.joy, fan: qhH.joy === "scr-fan" ? fanId : undefined, film: qhH.joy === "scr-pleyer" && pl ? pl.id : undefined, filmoldi: filmOlgan() })
-      .then(function (r) { if (r && r.ok && r.javob) { tayyor({ m: r.javob, y: r.yol, yoq: r.bilmadim, jiddiy: r.jiddiy, id: r.id }, true); } else { zaxira(r); } }).catch(function () { zaxira(); });
+      .then(function (r) { if (r && r.ok && r.javob) { qhH.boshi[kim] = ""; tayyor({ m: r.javob, y: r.yol, yoq: r.bilmadim, jiddiy: r.jiddiy, id: r.id }, true); } else { zaxira(r); } }).catch(function () { zaxira(); });
   }
   /* ---------- QAHRAMON O'ZI GAP BOSHLAYDI ---------- har mavzu kuniga bir marta, ikki gap orasi kamida 20 daqiqa; film ketayotganda va hali film olmagan odamga - yo'q */
   var qhGapEl = null, qhGapT = 0;
   function qhKun(k, qoy) { var K = "hp_qh_" + k, b = new Date().toDateString(); try { if (qoy) { localStorage.setItem(K, b); } return localStorage.getItem(K) === b; } catch (e) { return false; } }
   function qhGurungGap() {
-    var kun = Math.floor(Date.now() / 864e5), kimlar = Object.keys(QH_OCH), kim = kimlar[kun % kimlar.length], k = Object.keys(QH_OCH[kim]), kod = k[Math.floor(kun / kimlar.length) % k.length];
+    var kun = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), kimlar = Object.keys(QH_OCH), kim = kimlar[kun % kimlar.length], k = Object.keys(QH_OCH[kim]), kod = k[Math.floor(kun / kimlar.length) % k.length];
     return { k: "gurung", kim: kim, h: "salom", m: qhT(QH_OCH[kim][kod]), b: qhT("Gaplashamiz"), fn: function () {
       var y = qhH.yozuv[kim];
       qhH.boshi[kim] = kod; y.push({ u: 0, m: qhT(QH_OCH[kim][kod]) });
@@ -442,7 +444,8 @@
       try { h = kvTanla(); } catch (e) {}
       if (h && h.tur === "davom") { var d = kvJoy(h.m.id); return { k: "film", kim: "garri", h: "korsat", m: qhT("«{0}»ni yarmida qoldirgan ekansiz: {1} ko'rilgan. Davom ettiramizmi?", h.m[lang] || h.m.uz, kvVaqt(d / 60)), b: qhT("Davom etish"), fn: function () { qhGapYop(); filmOch(h.m.id); } }; }
       if (!hasHouse()) { return { k: "xat", kim: "garri", h: "salom", m: qhT("Menga ham bir kuni xat kelgan edi, hayotim o'zgarib ketdi. Sizniki ham kelibdi, ochib ko'ramizmi?"), b: qhT("Xatni ko'rsating"), fn: function () { qhYol("xat", "garri"); } }; }
-      return qhGurungGap();
+      // Kutubxonada gurung faqat bugungi eslatma chiqib bo'lgach: aks holda Xogvartsdagi turnir va dars eslatmasini to'sib qo'yadi
+      return ["turnir", "dars", "maxluq"].some(function (k) { return qhKun(k); }) ? qhGurungGap() : null;
     }
     return null;
   }

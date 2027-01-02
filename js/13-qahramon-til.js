@@ -365,7 +365,7 @@
     "Yutsam nima beriladi?": ["Что мне дадут, если я выиграю?", "What do I get if I win?"],
     "Zerikdim, nima qilamiz?": ["Мне скучно, чем займёмся?", "I'm bored, what shall we do?"],
     "yozmoqda": ["печатает", "is typing"],
-    "{0} bilan gaplashish": ["Поговорить с {0}", "Talk to {0}"],
+    "{0} bilan gaplashish": ["Поговорить: {0}", "Talk to {0}"],
     "{0} sizni {1}-darsda kutyapti. Davom etamizmi?": ["{0} ждёт вас на уроке {1}. Продолжим?", "{0} is waiting for you at lesson {1}. Shall we continue?"],
     "{0} sizni {1}-darsda kutyapti. {2}-kurs uchun shu fandan yana {3} ta dars qoldi. Davom etamizmi?": ["{0} ждёт вас на уроке {1}. Уроков по этому предмету до конца {2}-го курса: {3}. Продолжим?", "{0} is waiting for you at lesson {1}. Lessons left in this subject for year {2}: {3}. Shall we continue?"],
     "{0} ta maxluqingiz bugun hali ovqat yemadi. Borib, bir xabar olaylikmi?": ["Ваших существ, ещё не евших сегодня: {0}. Пойдём проведаем?", "Creatures of yours that haven't eaten today: {0}. Shall we go check on them?"],
