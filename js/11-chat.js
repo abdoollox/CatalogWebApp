@@ -1678,7 +1678,8 @@
       }).catch(function() {});
   }
 
-  function chatBadge(n) { return n > 99 ? "99+" : String(n); }
+  // 1000 gacha aniq son, undan keyin 1.2K, 12K (egasi, 2027-01-02: «99+» emas). Pastga yaxlitlanadi: 1999 -> 1.9K
+  function chatBadge(n) { return n < 1000 ? String(n) : (n < 10000 ? Math.floor(n / 100) / 10 : Math.floor(n / 1000)) + "K"; }
 
   function chatCountsUI() {
     var total = (chatCounts.house || 0) + (chatCounts.global || 0) + (chatCounts.dm || 0);

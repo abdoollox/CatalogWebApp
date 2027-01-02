@@ -265,7 +265,7 @@
       // Tartib (egasi, 2026-11-05): tepada Direktor xonasi, Do'kon, Umumiy xona; pastda Qo'riqxona va Issiqxona
       { t: HT("g2"), k: (function () { try { return goyTile(); } catch (e) { return []; } })().concat([
         { key: "dokon", kurs: 2, title: HT("dokon"), sub: dkGalleon() != null ? HT("dokonG").replace("%a", dkGalleon()) : HT("dokonS"), go: dkOpen },
-        { key: "chat", title: c.chatT, sub: chatN > 0 ? HT("chatP").replace("%a", chatN > 99 ? "99+" : chatN) : HT("chatP0"), badge: chatN, go: openChat },
+        { key: "chat", title: c.chatT, sub: chatN > 0 ? HT("chatP").replace("%a", chatBadge(chatN)) : HT("chatP0"), badge: chatN, go: openChat },
         { key: "qoriq", kurs: 3, title: dx.qrT, sub: HT("qoriqP").replace("%a", qrSoni()).replace("%b", 12), go: qrHubOpen },
         { key: "issiq", kurs: 3, title: HT("issiq"), sub: HT("issiqP").replace("%a", isSoni()).replace("%b", 12), badge: isKutmoqda(), go: isHubOpen }]) },
       { t: HT("g3"), k: [
@@ -289,7 +289,7 @@
       ph.style.backgroundImage = "url(" + IMG_DIR + (tile.key === "cup" ? "sahna/kubok.webp" : "hub/" + tile.key + ".webp" + (tile.key === "poyga" ? "?v=2" : "")) + ")";      // rasm almashgan - keshdagi eskisi chiqmasin
       if (tile.key === "cup") { ph.classList.add("im-kub"); }
       el.appendChild(ph);
-      if (!qulf && tile.badge > 0) { el.appendChild(drEl("i", "", tile.badge > 99 ? "99+" : String(tile.badge))); }
+      if (!qulf && tile.badge > 0) { el.appendChild(drEl("i", "", chatBadge(tile.badge))); }
       el.appendChild(drEl("b", "", tile.title));
       if (qulf) {      // hali ochilmagan: nima borligi ko'rinib turadi, qachon ochilishi guruh sarlavhasida va bosilganda
         var qt = HT("kursda").replace("%d", tile.kurs);
